@@ -54,7 +54,7 @@ Execution failed for task ':applyJST'.
        - jst-cli-bundle-1.0.67.jar (net.neoforged.jst:jst-cli-bundle:1.0.67) from repository mavenCentral_java8Unsupported
        - jst-cli-bundle-1.0.67.module (net.neoforged.jst:jst-cli-bundle:1.0.67) from repository MavenRepo
      If the artifacts are trustworthy, you will need to update the gradle/verification-metadata.xml file. For more on how to do this, please refer to https://docs.gradle.org/9.4.0/userguide/dependency_verification.html#sec:troubleshooting-verification in the Gradle documentation.
-     
+
      Open this report for more details: file:///E:/codex/Psi-1.7.10/build/reports/dependency-verification/at-1791259143573/dependency-verification-report.html
 
 * Try:
