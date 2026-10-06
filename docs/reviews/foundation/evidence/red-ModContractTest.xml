@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.ModContractTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-10-06T03:47:04.027Z" hostname="DESKTOP-FPCJMPF" time="0.032">
+  <properties/>
+  <testcase name="dedicatedServerLoadsAndInitializesTheEntryWithoutClientClasses()" classname="vazkii.psi.ModContractTest" time="0.017">
+    <failure message="org.opentest4j.AssertionFailedError: Forge Psi entry point is not implemented" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Forge Psi entry point is not implemented
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at vazkii.psi.ModContractTest.entryPoint(ModContractTest.java:72)
+	at vazkii.psi.ModContractTest.dedicatedServerLoadsAndInitializesTheEntryWithoutClientClasses(ModContractTest.java:59)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="forgeDiscoversPsiWithItsRequiredLegacyDependencies()" classname="vazkii.psi.ModContractTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Forge Psi entry point is not implemented" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Forge Psi entry point is not implemented
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at vazkii.psi.ModContractTest.entryPoint(ModContractTest.java:72)
+	at vazkii.psi.ModContractTest.forgeDiscoversPsiWithItsRequiredLegacyDependencies(ModContractTest.java:18)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

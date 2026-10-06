@@ -89,13 +89,13 @@ assertEquals(2.5, restored.get(2, 7).data().getDouble("constantValue"));
 
 侧序沿用当前源码：OFF=0, TOP=1, BOTTOM=2, LEFT=3, RIGHT=4。方法：`rotate(SpellDocument, boolean ccw)`、`mirrorVertical(SpellDocument)`、`shift(SpellDocument, int dx,int dy,boolean apply)`。原版 `rotate(false)` 为坐标 `(x,y)→(y,8-x)`，参数 TOP→LEFT、BOTTOM→RIGHT、LEFT→BOTTOM、RIGHT→TOP；不能按方法名擅自改变原行为。
 
-- [ ] 先写旋转测试：组件 `(2,7)`、参数值 TOP=1，`rotate(false)` 后在 `(7,6)` 且参数 LEFT=3；反向旋转恢复 `(2,7)` 和 TOP。先观察红灯。
-- [ ] 实现旋转并检查所有组件，包括未知 ID。对每个 `params` 的整数方向同步变换；OFF 保持 0，非法方向在读取时拒绝。
-- [ ] 先写镜像测试：`(2,7)→(2,1)`，TOP↔BOTTOM，LEFT/RIGHT 不变；镜像两次返回原文档。
-- [ ] 实现镜像，定向测试确认通过。
-- [ ] 先写平移测试：边界 `(8,2)` 右移失败且数据不变；可行的 dry-run 返回 true 且不改变网格；apply 移动位置但不改方向；空网格返回 false。
-- [ ] 实现平移，任一组件超界时保证整个文档不被部分修改。
-- [ ] 运行 `gradlew.bat test build`，核对 NBT 测试不回归；审查后提交 `feat: retain spell grid editing transforms`。
+- [x] 先写旋转测试：组件 `(2,7)`、参数值 TOP=1，`rotate(false)` 后在 `(7,6)` 且参数 LEFT=3；反向旋转恢复 `(2,7)` 和 TOP。先观察红灯。
+- [x] 实现旋转并检查所有组件，包括未知 ID。对每个 `params` 的整数方向同步变换；OFF 保持 0，非法方向在读取时拒绝。
+- [x] 先写镜像测试：`(2,7)→(2,1)`，TOP↔BOTTOM，LEFT/RIGHT 不变；镜像两次返回原文档。
+- [x] 实现镜像，定向测试确认通过。
+- [x] 先写平移测试：边界 `(8,2)` 右移失败且数据不变；可行的 dry-run 返回 true 且不改变网格；apply 移动位置但不改方向；空网格返回 false。
+- [x] 实现平移，任一组件超界时保证整个文档不被部分修改。
+- [x] 运行 `gradlew.bat test build`，核对 NBT 测试不回归；审查后提交 `feat: retain spell grid editing transforms`。
 
 ## 验收和继续顺序
 

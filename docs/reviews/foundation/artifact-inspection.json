@@ -1,0 +1,38 @@
+{
+  "tests": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": {
+    "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.spell.SpellGridTransformsTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.ModContractTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "runtime_base_classes": {
+    "vazkii/psi/Psi.class": 52,
+    "vazkii/psi/common/legacy/spell/PieceDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocumentCodec.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellGridTransforms.class": 52
+  },
+  "runtime_jar": "E:\\codex\\Psi-1.7.10\\build\\libs\\psi-1.7.10-0.1.0-foundation.jar",
+  "sha256": "726006bb682893e5c12567e12279581e10fac7d3836351cdc75f3c79e4972393",
+  "scope": "Build artifact and unit reports; no client or dedicated-server launch"
+}

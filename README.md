@@ -4,7 +4,8 @@ This is an independent backport of Psi by Vazkii and its contributors. The targe
 is the full Psi 110 content baseline recorded in `docs/source-inventory.json`.
 The approved design is in `docs/approved-design.md`.
 
-The current foundation establishes the Forge mod identity and build environment.
+The current foundation establishes the Forge mod identity and build environment,
+preserves spells through real legacy NBT, and implements grid editing transforms.
 Gameplay, spell execution, CADs, blocks, the Programmer UI, and rendering are not
 implemented in this foundation. It is not a playable release.
 
@@ -16,7 +17,7 @@ used for this build, for example in PowerShell:
 
 ```powershell
 $env:JAVA_HOME = 'E:/codex/.tools/java/jdk-25.0.2'
-./gradlew.bat test --tests vazkii.psi.ModContractTest
+./gradlew.bat test
 ./gradlew.bat build
 ```
 

@@ -1,0 +1,12 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+Recommend replacing '4.19.0' with '4.19' for Eclipse JDT
+
+> Task :spotlessJava
+> Task :spotlessJavaApply
+
+BUILD SUCCESSFUL in 797ms
+2 actionable tasks: 2 executed
+EXIT_CODE=0
