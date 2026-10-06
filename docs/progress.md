@@ -49,3 +49,13 @@ error handling, prediction, delays, or permissions are implemented by this task.
 The lossless document storage and locked Forge/Angelica toolchain are unchanged.
 Detailed tests and interface handoff are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-compiler/task-1-report.md`.
+
+Compiler task 2 adds validated dependency compilation, shared Action stack ordering,
+and isolated execution contexts. Compiler task 3 adds real Number, Sum, and Debug
+behaviors through codec-round-tripped execution fixtures. Both passed independent
+task review; task 2 also includes a reviewed independent-sibling regression test.
+The latest full build records 84 tests with no failures/errors/skips and Java 8
+runtime base classes. Existing JDT version and Spotless indentWithSpaces deprecation
+warnings remain. Component coverage and remaining acceptance are recorded in
+parity-status.md; connector support is the next compiler task. No client, dedicated
+server, multiplayer, or in-game casting verification is claimed.

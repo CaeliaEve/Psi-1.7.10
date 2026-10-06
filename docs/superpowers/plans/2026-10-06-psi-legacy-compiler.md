@@ -72,7 +72,7 @@ assertEquals("psi.spellerror.statoverflow", error.getMessage());
 
 真实 NBT fixture：Debug `(4,4)` `_target=RIGHT(4)`、`_number=OFF(0)`；Sum `(5,4)` `_number1=TOP(1)`、`_number2=RIGHT(4)`、`_number3=OFF(0)`；Number `(5,3)` `constantValue="1.5"`，Number `(6,4)` `constantValue="2.5"`。
 
-- [ ] 写执行测试，文档先用真实 SpellDocumentCodec 往返，再编译执行，期待以下独立推导结果。
+- [x] 写执行测试，文档先用真实 SpellDocumentCodec 往返，再编译执行，期待以下独立推导结果。
 
 ```java
 List<String> messages = new ArrayList<>();
@@ -85,12 +85,12 @@ assertEquals(0, compiled.metadata().cost());
 assertEquals(0, compiled.metadata().projection());
 ```
 
-- [ ] 实现 `constant_number`：NBT 字符串；空/超过五字符/解析失败返回 0；NaN/Infinity 在取参数时返回运行错误 `psi.spellerror.nan`。
-- [ ] 非有限值用 `"NaN"` 和 `"1e309"` 两个不超过五字符的字符串覆盖；`"Infinity"` 本身超过五字符，应依照原 evaluate 长度检查得到 0。Number 类型的有限性检查放在参数读取边界，同样覆盖 Any 类型参数消费非有限 Number；不能为测试便利改变常量长度限制。
-- [ ] 实现 `operator_sum`：必填 number1/number2，可选 number3 缺省 0，返回 Double，complexity=1。
-- [ ] 实现 `trick_debug`：target 必填、number 可选，元数据贡献为零；保留原 `number.doubleValue()-number.intValue()==0` 的编号格式条件，命中时使用 int 字符串，否则保留 Number 的原字符串，目标用 String.valueOf。验证普通整数、小数、负零及超过 int 范围的 `"1e10"`；带编号输出的格式是 `[编号] 目标`。实际聊天颜色由接下来的适配器处理，common 不导入客户端类型。
-- [ ] 写复用测试：同一编译结果执行两次各输出一次；第一次结果网格/停止状态不污染第二次；编译后修改原文档不改变已有结果。
-- [ ] 运行完整 `gradlew.bat test build`，检查底座测试不回归；更新 parity 记录，审查后提交。
+- [x] 实现 `constant_number`：NBT 字符串；空/超过五字符/解析失败返回 0；NaN/Infinity 在取参数时返回运行错误 `psi.spellerror.nan`。
+- [x] 非有限值用 `"NaN"` 和 `"1e309"` 两个不超过五字符的字符串覆盖；`"Infinity"` 本身超过五字符，应依照原 evaluate 长度检查得到 0。Number 类型的有限性检查放在参数读取边界，同样覆盖 Any 类型参数消费非有限 Number；不能为测试便利改变常量长度限制。
+- [x] 实现 `operator_sum`：必填 number1/number2，可选 number3 缺省 0，返回 Double，complexity=1。
+- [x] 实现 `trick_debug`：target 必填、number 可选，元数据贡献为零；保留原 `number.doubleValue()-number.intValue()==0` 的编号格式条件，命中时使用 int 字符串，否则保留 Number 的原字符串，目标用 String.valueOf。验证普通整数、小数、负零及超过 int 范围的 `"1e10"`；带编号输出的格式是 `[编号] 目标`。实际聊天颜色由接下来的适配器处理，common 不导入客户端类型。
+- [x] 写复用测试：同一编译结果执行两次各输出一次；第一次结果网格/停止状态不污染第二次；编译后修改原文档不改变已有结果。
+- [x] 运行完整 `gradlew.bat test build`，检查底座测试不回归；更新 parity 记录，审查后提交。
 
 ## 任务 4：连接器重定向
 
