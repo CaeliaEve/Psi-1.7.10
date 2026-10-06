@@ -96,9 +96,11 @@ public final class SpellDocumentCodec {
                 entry.removeTag("spellPosX");
                 entry.removeTag("spellPosY");
                 entry.removeTag("spellData");
+                NBTTagCompound data = piece.data();
+                validatePiece(data, "spellList[" + list.tagCount() + "].data");
                 entry.setInteger("x", x);
                 entry.setInteger("y", y);
-                entry.setTag("data", piece.data());
+                entry.setTag("data", data);
                 list.appendTag(entry);
             }
         }
@@ -125,7 +127,9 @@ public final class SpellDocumentCodec {
         for (int i = 0; i < mods.tagCount(); i++) {
             NBTTagCompound mod = mods.getCompoundTagAt(i);
             requireType(mod, "modName", TAG_STRING, "modsRequired[" + i + "]");
-            requireType(mod, "modVersion", TAG_STRING, "modsRequired[" + i + "]");
+            if (mod.hasKey("modVersion")) {
+                requireType(mod, "modVersion", TAG_STRING, "modsRequired[" + i + "]");
+            }
         }
     }
 

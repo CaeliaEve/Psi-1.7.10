@@ -23,6 +23,9 @@ Task 2 adds registration-independent NBT spell storage. It preserves unknown
 component IDs, component and root extensions, mod records, and legacy spell
 labels. Each `params` member is treated as a direction: an integer from 0 to 4.
 The reader rejects other values or NBT types; unknown parameter names remain
-intact. The document copy and tag accessors isolate mutable NBT at each boundary.
+intact. Mod records require `modName`; `modVersion` is optional because
+the source game omits it when a mod cannot be found. The writer validates
+component structure and directions before emitting NBT. The document copy and
+tag accessors isolate mutable NBT at each boundary.
 Directed test and strict build details are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-2-report.md`.

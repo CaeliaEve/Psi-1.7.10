@@ -140,6 +140,18 @@ class SpellDocumentCodecTest {
     }
 
     @Test
+    void modWithoutVersionSurvivesRoundTrip() {
+        NBTTagCompound root = fixture();
+        firstMod(root).removeTag("modVersion");
+
+        NBTTagCompound encoded = SpellDocumentCodec.write(SpellDocumentCodec.read(root));
+
+        assertEquals("alpha", firstMod(encoded).getString("modName"));
+        assertFalse(firstMod(encoded).hasKey("modVersion"));
+        assertNotNull(SpellDocumentCodec.read(encoded));
+    }
+
+    @Test
     void nonCompoundListElementsAreRejected() {
         NBTTagCompound root = fixture();
         NBTTagList strings = new NBTTagList();
@@ -190,6 +202,22 @@ class SpellDocumentCodecTest {
             .getCompoundTag("params")
             .setString("_target", "north");
         rejects(root, "params._target");
+    }
+
+    @Test
+    void writingMalformedPublicPieceDataIsRejectedBeforeOutput() {
+        NBTTagCompound invalidKey = piece();
+        invalidKey.setInteger("key", 4);
+        rejectsWrite(invalidKey, "key");
+
+        NBTTagCompound invalidParams = piece();
+        invalidParams.setString("params", "bad");
+        rejectsWrite(invalidParams, "params");
+
+        NBTTagCompound invalidDirection = piece();
+        invalidDirection.getCompoundTag("params")
+            .setInteger("_target", 5);
+        rejectsWrite(invalidDirection, "params._target");
     }
 
     @Test
@@ -348,6 +376,18 @@ class SpellDocumentCodecTest {
         IllegalArgumentException failure = assertThrows(
             IllegalArgumentException.class,
             () -> SpellDocumentCodec.read(root));
+        assertTrue(
+            failure.getMessage()
+                .contains(field),
+            failure.getMessage());
+    }
+
+    private static void rejectsWrite(NBTTagCompound data, String field) {
+        SpellDocument spell = new SpellDocument("invalid piece", ID);
+        spell.put(1, 1, new PieceDocument(data));
+        IllegalArgumentException failure = assertThrows(
+            IllegalArgumentException.class,
+            () -> SpellDocumentCodec.write(spell));
         assertTrue(
             failure.getMessage()
                 .contains(field),
