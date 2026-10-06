@@ -215,6 +215,44 @@ class SpellCompilerTest {
     }
 
     @Test
+    void independentSiblingDependenciesExecuteBeforeTheirConsumer() {
+        PieceRegistry registry = registry();
+        registry.register(
+            "psi:first",
+            behavior(PieceBehavior.Kind.CONSTANT, Integer.class, Collections.emptyList(), (p, e) -> {
+                e.debug("first");
+                return 11;
+            }));
+        registry.register(
+            "psi:second",
+            behavior(PieceBehavior.Kind.CONSTANT, Integer.class, Collections.emptyList(), (p, e) -> {
+                e.debug("second");
+                return 23;
+            }));
+        registry.register(
+            "psi:consume_two",
+            behavior(
+                PieceBehavior.Kind.TRICK,
+                Void.class,
+                Arrays.asList(parameter(INPUT, false), parameter(SECOND, false)),
+                (p, e) -> {
+                    e.debug("consumer:" + e.parameter(INPUT) + ":" + e.parameter(SECOND));
+                    return null;
+                }));
+        SpellDocument spell = spell("named");
+        spell.put(3, 4, piece("first"));
+        spell.put(4, 4, piece("consume_two", INPUT, 3, SECOND, 4));
+        spell.put(5, 4, piece("second"));
+        List<String> output = new ArrayList<>();
+        compile(registry, spell).execute(output::add);
+        assertEquals(3, output.size());
+        assertTrue(
+            output.subList(0, 2)
+                .containsAll(Arrays.asList("first", "second")));
+        assertEquals("consumer:11:23", output.get(2));
+    }
+
+    @Test
     void allFiveMetadataContributionsCountEachReachableCellOnce() {
         SpellDocument spell = sharedSpell();
         spell.put(8, 8, piece("value"));
