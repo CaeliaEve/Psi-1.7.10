@@ -49,6 +49,7 @@ public final class SpellGridTransforms {
         Objects.requireNonNull(spell, "spell");
         PieceDocument[][] next = new PieceDocument[SpellDocument.GRID_SIZE][SpellDocument.GRID_SIZE];
         boolean occupied = false;
+        boolean outOfBounds = false;
         for (int x = 0; x < SpellDocument.GRID_SIZE; x++) {
             for (int y = 0; y < SpellDocument.GRID_SIZE; y++) {
                 PieceDocument piece = spell.get(x, y);
@@ -60,13 +61,14 @@ public final class SpellGridTransforms {
                     if (nextX < 0 || nextY < 0
                         || nextX >= SpellDocument.GRID_SIZE
                         || nextY >= SpellDocument.GRID_SIZE) {
-                        return false;
+                        outOfBounds = true;
+                    } else {
+                        next[(int) nextX][(int) nextY] = piece;
                     }
-                    next[(int) nextX][(int) nextY] = piece;
                 }
             }
         }
-        if (!occupied) {
+        if (!occupied || outOfBounds) {
             return false;
         }
         if (apply) {

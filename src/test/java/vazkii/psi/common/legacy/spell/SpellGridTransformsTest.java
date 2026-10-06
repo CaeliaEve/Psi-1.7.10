@@ -128,6 +128,24 @@ class SpellGridTransformsTest {
     }
 
     @Test
+    void shiftReportsLaterInvalidParameterDespiteEarlierOutOfBoundsPiece() {
+        SpellDocument spell = spell(0, 0, 1);
+        NBTTagCompound invalid = data(1);
+        invalid.getCompoundTag("params")
+            .setString("foreign", "left");
+        spell.put(8, 0, new PieceDocument(invalid));
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> shift(spell, -1, 0, true));
+        assertTrue(
+            error.getMessage()
+                .contains("params.foreign"),
+            error.getMessage());
+        assertNotNull(spell.get(0, 0));
+        assertNotNull(spell.get(8, 0));
+        assertNull(spell.get(7, 0));
+    }
+
+    @Test
     void emptyShiftIsFalseAndOccupiedZeroShiftIsTrue() {
         SpellDocument empty = new SpellDocument("empty", ID);
         assertFalse(shift(empty, 0, 0, true));
