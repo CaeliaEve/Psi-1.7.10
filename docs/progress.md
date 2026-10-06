@@ -40,3 +40,12 @@ rejects out-of-bounds offsets without integer overflow, and leaves directions
 unchanged. Evidence and current validation scope are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-3-report.md`.
 Task 3 passed independent review after the complete-grid validation correction (e271c43). All 24 tests and strict builds pass. Full foundation review passed; see foundation-validation.md for scope and archived evidence.
+
+Compiler task 1 adds behavior/type contracts, stable ID registration, source-backed
+NBT lookup priorities, and checked metadata arithmetic. Bandwidth measures the
+entire occupied grid bounding box. No behaviors, compiler, execution context,
+world/client adapters, CAD validation, multipliers, flags, constant folding,
+error handling, prediction, delays, or permissions are implemented by this task.
+The lossless document storage and locked Forge/Angelica toolchain are unchanged.
+Detailed tests and interface handoff are in the local
+`.superpowers/sdd/2026-10-06-psi-legacy-compiler/task-1-report.md`.
