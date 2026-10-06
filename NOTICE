@@ -11,6 +11,11 @@ Initial changes establish an isolated GTNH Gradle build and a minimal Forge
 identity. Later migration work must retain original source copyright headers
 and record alterations. No original Psi API classes are copied in this baseline.
 
+The legacy spell document and NBT codec added in the foundation backport use
+the spell tag names and historical aliases documented by Psi's Spell, SpellGrid,
+and SpellPiece classes in the approved Psi 110 source snapshot. They are new
+storage classes for Minecraft 1.7.10, not copies of those API implementations.
+
 Gradle wrapper scripts and JAR originate from the GTNewHorizons ExampleMod1.7.10
 checkout and retain their upstream notices. Gradle is licensed under Apache 2.0.
 Build conventions originate from GTNewHorizons. Runtime dependencies remain

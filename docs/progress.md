@@ -6,7 +6,7 @@ The full approved target remains the Psi 110 content baseline in
 | Foundation task | Status |
 | --- | --- |
 | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
-| 2: piece/spell documents and real Forge NBT codec | Not implemented |
+| 2: piece/spell documents and real Forge NBT codec | Implemented; directed tests and strict build verified |
 | 3: grid transforms | Not implemented |
 
 Task 1 has two real red assertions before implementation, two passing tests,
@@ -18,3 +18,11 @@ classloader test checks entry loading/initialization with client packages denied
 
 Tool/dependency evidence and narrow workarounds are in `build-baseline.md` and
 the local `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-1-report.md`.
+
+Task 2 adds registration-independent NBT spell storage. It preserves unknown
+component IDs, component and root extensions, mod records, and legacy spell
+labels. Each `params` member is treated as a direction: an integer from 0 to 4.
+The reader rejects other values or NBT types; unknown parameter names remain
+intact. The document copy and tag accessors isolate mutable NBT at each boundary.
+Directed test and strict build details are in the local
+`.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-2-report.md`.
