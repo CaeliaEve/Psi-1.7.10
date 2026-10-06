@@ -36,14 +36,14 @@
 
 ## 任务 1：类型、注册与元数据契约
 
-- [ ] 写注册测试，缺类转明确 fail。`_constant_number` 与 `psi:constant_number` 指向同一行为；重复 ID 抛 IllegalArgumentException，未知 ID 不返回假常量。观察红灯后实现。
-- [ ] 编译文档中的 ID 时，`spellKey` 存在则优先于 `key`，对应原 `SpellPiece.createFromNBT`；解析与存储分离，不能反写文档原标签。规范化后的 ID 作为可用性策略和错误信息的稳定身份。历史类名或第三方额外别名只有有源码/fixture 依据时添加，不猜测注册不存在的行为。
-- [ ] 定义 `SpellParameter` 的 name、requiredType、canDisable、requiresConstant；`PieceBehavior` 的 kind、evaluationType、parameters、metadata contribution 和 execution 方法；`PieceRegistry.register(String,PieceBehavior)` 与 `resolve(String)`。
-- [ ] 为后续任务固定最小可扩展接口：`SpellParameter(String name, Class<?> requiredType, boolean canDisable, boolean requiresConstant)`、`canAccept(PieceBehavior)`、`side(PieceDocument)`；`PieceBehavior.Kind` 包含 SELECTOR/OPERATOR/CONSTANT/CONNECTOR/MODIFIER/TRICK/ERROR_HANDLER，TRICK 与 MODIFIER 为执行入口。行为接口为 `kind()`、`evaluationType()`、`parameters()`、`addToMetadata(PieceDocument,SpellMetadata)` 与 `execute(PieceDocument,PieceBehavior.Execution)`。Execution 是只声明 `parameter(String)`、`debug(String)`、`stop()` 的嵌套接口，不提供返回假结果的默认实现；下一任务的真实 SpellExecutionContext 实现它，避免任务 1 对尚不存在的编译器类产生依赖。编译与运行异常类型在本任务定义，以原翻译键为 message；编译异常提供 x()/y()，无位置为 -1/-1。
-- [ ] 参数 NBT 当前 `_number1` 与历史 `psi.spellparam.number1` 的读取优先级沿用原源码：完整名称优先。规范化只在解析阶段，不改存储原 key。
-- [ ] 写类型测试：Number 接受 Double；要求 CONSTANT 时拒绝返回 Double 的 OPERATOR；ANY 接受来源实际返回类型。实现类型匹配。
-- [ ] 写元数据测试：2147483647 再加 1 产生 `psi.spellerror.statoverflow`，不能变负数后被误用于 CAD 校验。实现五项属性；bandwidth 为全网格占用包围框的最大边长。
-- [ ] 元数据提供五项 getter 与 checked add 方法（例如 `complexity()` / `addComplexity(int)`）；bandwidth 的网格计算可在编译器任务调用 setter，需覆盖空网格与横纵包围框。此阶段不宣称已实现倍率、flags、常量 folding、CAD 校验或错误处理器，它们在完整组件计划继续实现。
+- [x] 写注册测试，缺类转明确 fail。`_constant_number` 与 `psi:constant_number` 指向同一行为；重复 ID 抛 IllegalArgumentException，未知 ID 不返回假常量。观察红灯后实现。
+- [x] 编译文档中的 ID 时，`spellKey` 存在则优先于 `key`，对应原 `SpellPiece.createFromNBT`；解析与存储分离，不能反写文档原标签。规范化后的 ID 作为可用性策略和错误信息的稳定身份。历史类名或第三方额外别名只有有源码/fixture 依据时添加，不猜测注册不存在的行为。
+- [x] 定义 `SpellParameter` 的 name、requiredType、canDisable、requiresConstant；`PieceBehavior` 的 kind、evaluationType、parameters、metadata contribution 和 execution 方法；`PieceRegistry.register(String,PieceBehavior)` 与 `resolve(String)`。
+- [x] 为后续任务固定最小可扩展接口：`SpellParameter(String name, Class<?> requiredType, boolean canDisable, boolean requiresConstant)`、`canAccept(PieceBehavior)`、`side(PieceDocument)`；`PieceBehavior.Kind` 包含 SELECTOR/OPERATOR/CONSTANT/CONNECTOR/MODIFIER/TRICK/ERROR_HANDLER，TRICK 与 MODIFIER 为执行入口。行为接口为 `kind()`、`evaluationType()`、`parameters()`、`addToMetadata(PieceDocument,SpellMetadata)` 与 `execute(PieceDocument,PieceBehavior.Execution)`。Execution 是只声明 `parameter(String)`、`debug(String)`、`stop()` 的嵌套接口，不提供返回假结果的默认实现；下一任务的真实 SpellExecutionContext 实现它，避免任务 1 对尚不存在的编译器类产生依赖。编译与运行异常类型在本任务定义，以原翻译键为 message；编译异常提供 x()/y()，无位置为 -1/-1。
+- [x] 参数 NBT 当前 `_number1` 与历史 `psi.spellparam.number1` 的读取优先级沿用原源码：完整名称优先。规范化只在解析阶段，不改存储原 key。
+- [x] 写类型测试：Number 接受 Double；要求 CONSTANT 时拒绝返回 Double 的 OPERATOR；ANY 接受来源实际返回类型。实现类型匹配。
+- [x] 写元数据测试：2147483647 再加 1 产生 `psi.spellerror.statoverflow`，不能变负数后被误用于 CAD 校验。实现五项属性；bandwidth 为全网格占用包围框的最大边长。
+- [x] 元数据提供五项 getter 与 checked add 方法（例如 `complexity()` / `addComplexity(int)`）；bandwidth 的网格计算可在编译器任务调用 setter，需覆盖空网格与横纵包围框。此阶段不宣称已实现倍率、flags、常量 folding、CAD 校验或错误处理器，它们在完整组件计划继续实现。
 
 ```java
 SpellMetadata stats = new SpellMetadata();
@@ -53,7 +53,7 @@ SpellCompilationException error = assertThrows(SpellCompilationException.class,
 assertEquals("psi.spellerror.statoverflow", error.getMessage());
 ```
 
-- [ ] 运行 `gradlew.bat test --tests '*PieceRegistryTest' --tests '*SpellMetadataTest'`；通过后审查并提交。
+- [x] 运行 `gradlew.bat test --tests '*PieceRegistryTest' --tests '*SpellMetadataTest'`；通过后审查并提交。
 
 ## 任务 2：当前顺序的编译校验
 
