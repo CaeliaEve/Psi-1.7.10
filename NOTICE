@@ -1,0 +1,17 @@
+Psi was created by Vazkii and its contributors.
+Original project: https://github.com/Vazkii/Psi
+License: https://psi.vazkii.net/license.php
+
+This is an independent, modified Forge 1.7.10 backport project, prepared for
+Caelia with Codex assistance starting on 2026-10-06. It is not an official Psi
+release. The approved source baseline is the local Psi 110 / Minecraft 1.21.1
+snapshot documented in docs/source-inventory.json.
+
+Initial changes establish an isolated GTNH Gradle build and a minimal Forge
+identity. Later migration work must retain original source copyright headers
+and record alterations. No original Psi API classes are copied in this baseline.
+
+Gradle wrapper scripts and JAR originate from the GTNewHorizons ExampleMod1.7.10
+checkout and retain their upstream notices. Gradle is licensed under Apache 2.0.
+Build conventions originate from GTNewHorizons. Runtime dependencies remain
+separate artifacts and retain their own licenses; they are not shaded into Psi.

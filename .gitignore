@@ -1,0 +1,7 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+.superpowers/sdd/**/evidence/*.jar
+hs_err_pid*.log

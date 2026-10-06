@@ -1,0 +1,42 @@
+# Psi for Forge 1.7.10
+
+This is an independent backport of Psi by Vazkii and its contributors. The target
+is the full Psi 110 content baseline recorded in `docs/source-inventory.json`.
+The approved design is in `docs/approved-design.md`.
+
+The current foundation establishes the Forge mod identity and build environment.
+Gameplay, spell execution, CADs, blocks, the Programmer UI, and rendering are not
+implemented in this foundation. It is not a playable release.
+
+## Build
+
+Use JDK 25 for Gradle. The distributed mod targets Java 8 base bytecode through
+JVM Downgrader; GTNHLib supplies its runtime stubs. Set Java only in the shell
+used for this build, for example in PowerShell:
+
+```powershell
+$env:JAVA_HOME = 'E:/codex/.tools/java/jdk-25.0.2'
+./gradlew.bat test --tests vazkii.psi.ModContractTest
+./gradlew.bat build
+```
+
+The wrapper pins Gradle 9.4.0 and GTNH conventions 2.0.27. Minecraft is 1.7.10
+with Forge 10.13.4.1614. Dependency locks and SHA-256 verification record the
+resolved build baseline. See `docs/build-baseline.md` for exact artifacts and
+validation, and `docs/progress.md` for implementation status.
+
+If your network requires a proxy, pass Java's `-Dhttps.proxyHost` /
+`-Dhttps.proxyPort` and corresponding HTTP properties for that invocation.
+Gradle does not automatically use the shell's `HTTPS_PROXY` variable. Do not
+store proxy credentials or machine-specific JDK paths in this repository.
+
+Angelica and GTNHLib are required on both installation sides. The foundation
+does not initialize client rendering from common code. Dependencies are separate
+artifacts and are not bundled into Psi. Successful unit tests do not establish
+a full client or dedicated-server launch test.
+
+## Attribution and license
+
+Psi was created by [Vazkii](https://github.com/Vazkii/Psi). This backport alters
+the platform/build target and is not an official upstream release. See `NOTICE`,
+`LICENSE`, and the preserved upstream license source in `docs/licenses/`.
