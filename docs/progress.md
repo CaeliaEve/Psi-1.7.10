@@ -7,13 +7,14 @@ The full approved target remains the Psi 110 content baseline in
 | --- | --- |
 | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
 | 2: piece/spell documents and real Forge NBT codec | Implemented; directed tests and strict build verified |
-| 3: grid transforms | Not implemented |
+| 3: grid transforms | Implemented; directed tests and strict build verified |
 
 Task 1 has two real red assertions before implementation, two passing tests,
 a strict dependency-verified build, and Java 8 bytecode/processed metadata
 inspection. It contains build configuration, tests, licensing/attribution,
-metadata and a minimum Forge entry. Gameplay, storage and rendering are not
-implemented. No actual client/dedicated-server launch was tested; the isolated
+metadata and a minimum Forge entry. At the end of task 1, gameplay, storage
+and rendering had not yet been implemented; task 2 subsequently added storage.
+No actual client/dedicated-server launch was tested; the isolated
 classloader test checks entry loading/initialization with client packages denied.
 
 Tool/dependency evidence and narrow workarounds are in `build-baseline.md` and
@@ -29,4 +30,12 @@ component structure and directions before emitting NBT. The document copy and
 tag accessors isolate mutable NBT at each boundary.
 Directed test and strict build details are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-2-report.md`.
-`SpellDocumentCodec` passed independent task review after correcting optional mod versions and validating both read and write paths. The review accepted commit 0e10719; grid transforms remain the next implementation task.
+`SpellDocumentCodec` passed independent task review after correcting optional mod versions and validating both read and write paths. The review accepted commit 0e10719.
+
+Task 3 adds in-place rotation, vertical mirroring, and bounded translation for
+the stored 9 by 9 grid. Rotation and mirroring update every parameter direction
+on unknown pieces while retaining component and entry extensions. Invalid
+parameter fields leave the whole grid unchanged. Translation supports dry runs,
+rejects out-of-bounds offsets without integer overflow, and leaves directions
+unchanged. Evidence and current validation scope are in the local
+`.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-3-report.md`.

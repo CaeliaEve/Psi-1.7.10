@@ -15,6 +15,9 @@ The legacy spell document and NBT codec added in the foundation backport use
 the spell tag names and historical aliases documented by Psi's Spell, SpellGrid,
 and SpellPiece classes in the approved Psi 110 source snapshot. They are new
 storage classes for Minecraft 1.7.10, not copies of those API implementations.
+The legacy grid transform behavior follows the approved Psi source's SpellGrid
+coordinate changes and SpellParam.Side direction mapping. The implementation
+is new code in the independent backport.
 
 Gradle wrapper scripts and JAR originate from the GTNewHorizons ExampleMod1.7.10
 checkout and retain their upstream notices. Gradle is licensed under Apache 2.0.

@@ -5,6 +5,10 @@ This foundation targets Minecraft 1.7.10 and Forge 10.13.4.1614. It uses Gradle
 JVM Downgrader targets Java 8 base classes with Java 21/25 multi-release support.
 The initial minimal entry needed only one base class; its JAR had no versioned
 entry copies. Task 2 adds the common spell document and NBT codec classes.
+Task 3 adds common grid transforms over those documents. Its strict offline
+test and build passed with the locked dependencies; 23 JUnit tests ran with
+zero failures, errors, or skips. The task-specific red/green and build records
+are in the local task 3 report and evidence directory.
 GTNHLib provides any required JVM Downgrader API stubs at runtime.
 
 ## Artifact identity
