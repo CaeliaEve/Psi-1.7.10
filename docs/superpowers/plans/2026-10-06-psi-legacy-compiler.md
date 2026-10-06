@@ -57,15 +57,16 @@ assertEquals("psi.spellerror.statoverflow", error.getMessage());
 
 ## 任务 2：当前顺序的编译校验
 
-- [ ] 定义 `new SpellCompiler(PieceRegistry)`、`compile(SpellDocument)` 返回 CompiledSpell，失败抛含 x/y 的 SpellCompilationException。
-- [ ] 提供可注入的可用性策略（默认全部启用/解锁）供真实配置和玩家进度适配器接入；策略接受稳定组件 ID，不引入现代 RegistryAccess/Player 类型。执行上下文实现任务 1 的 Execution 接口，参数从已解析依赖的结果中读取；任意 Number 为 NaN/Infinity 时抛原运行错误。`CompiledSpell.execute(Consumer<String>)` 每次创建独立上下文并按当前 Action 栈顺序执行，为本任务的共享依赖行为测试提供真实输出。
-- [ ] 写无 Spell、无 Trick、无名称测试，分别期待 `psi.spellerror.nospell/notricks/noname`；名称检查在结构编译之后。
-- [ ] 写必填 OFF、方向空目标、同组件两个参数同侧、类型不匹配 fixture，分别期待 unsetparam/nullparam/samesideparams/invalidparam 和正确坐标。观察失败后实现。
-- [ ] 写两个 OPERATOR 互相依赖且从 Trick 可达的 fixture，期待 `psi.spellerror.loop`，不能递归到栈溢出。
-- [ ] 实现当前算法：全网格可用性校验 → 当前反向扫描规则获取 Trick/Modifier → 创建/复用 Action → 递归参数。共享 Action 移到栈顶，执行从顶弹出。每个组件元数据只计一次。
-- [ ] 写策略禁止/锁定 fixture，包括未被引用的组件，返回原 disabled_piece/locked_piece 键。未知 ID 明确报 unknown_piece 并保留文档。
-- [ ] 写两个 Trick 共享依赖的行为测试，通过真实执行输出确认共享组件只执行一次且依赖先于使用者；不只断言内部栈形状。
-- [ ] 运行 `gradlew.bat test --tests '*SpellCompilerTest'`；审查后提交。
+- [x] 定义 `new SpellCompiler(PieceRegistry)`、`compile(SpellDocument)` 返回 CompiledSpell，失败抛含 x/y 的 SpellCompilationException。
+- [x] 提供可注入的可用性策略（默认全部启用/解锁）供真实配置和玩家进度适配器接入；策略接受稳定组件 ID，不引入现代 RegistryAccess/Player 类型。执行上下文实现任务 1 的 Execution 接口，参数从已解析依赖的结果中读取；任意 Number 为 NaN/Infinity 时抛原运行错误。`CompiledSpell.execute(Consumer<String>)` 每次创建独立上下文并按当前 Action 栈顺序执行，为本任务的共享依赖行为测试提供真实输出。
+- [x] 写无 Spell、无 Trick、无名称测试，分别期待 `psi.spellerror.nospell/notricks/noname`；名称检查在结构编译之后。
+- [x] 写必填 OFF、方向空目标、同组件两个参数同侧、类型不匹配 fixture，分别期待 unsetparam/nullparam/samesideparams/invalidparam 和正确坐标。观察失败后实现。
+- [x] 写两个 OPERATOR 互相依赖且从 Trick 可达的 fixture，期待 `psi.spellerror.loop`，不能递归到栈溢出。
+- [x] 实现当前算法：全网格可用性校验 → 当前反向扫描规则获取 Trick/Modifier → 创建/复用 Action → 递归参数。共享 Action 移到栈顶，执行从顶弹出。每个组件元数据只计一次。
+- [x] 记录源码的兄弟依赖遍历边界：原 HashSet 使用 SpellPiece 的坐标及 canonical toNBT hash。本阶段保持 HashSet 与 Action 栈规则，用固定坐标/原始 NBT 快照的内容 hash；入口及共享链输出精确验证，独立兄弟分支验证依赖先于消费者。完整内容验收仍须核对规范化 ID、参数、组件序列化和扩展标签对兄弟排列的影响，本阶段不宣称所有现代分支排列完全等价。
+- [x] 写策略禁止/锁定 fixture，包括未被引用的组件，返回原 disabled_piece/locked_piece 键。未知 ID 明确报 unknown_piece 并保留文档。
+- [x] 写两个 Trick 共享依赖的行为测试，通过真实执行输出确认共享组件只执行一次且依赖先于使用者；不只断言内部栈形状。
+- [x] 运行 `gradlew.bat test --tests '*SpellCompilerTest'`；审查后提交。
 
 ## 任务 3：常量、求和、Debug 的真实执行链
 
@@ -87,7 +88,7 @@ assertEquals(0, compiled.metadata().projection());
 - [ ] 实现 `constant_number`：NBT 字符串；空/超过五字符/解析失败返回 0；NaN/Infinity 在取参数时返回运行错误 `psi.spellerror.nan`。
 - [ ] 非有限值用 `"NaN"` 和 `"1e309"` 两个不超过五字符的字符串覆盖；`"Infinity"` 本身超过五字符，应依照原 evaluate 长度检查得到 0。Number 类型的有限性检查放在参数读取边界，同样覆盖 Any 类型参数消费非有限 Number；不能为测试便利改变常量长度限制。
 - [ ] 实现 `operator_sum`：必填 number1/number2，可选 number3 缺省 0，返回 Double，complexity=1。
-- [ ] 实现 `trick_debug`：target 必填、number 可选，元数据贡献为零；编号为整数时去掉 .0，目标用 String.valueOf。实际聊天颜色由接下来的适配器处理，common 不导入客户端类型。
+- [ ] 实现 `trick_debug`：target 必填、number 可选，元数据贡献为零；保留原 `number.doubleValue()-number.intValue()==0` 的编号格式条件，命中时使用 int 字符串，否则保留 Number 的原字符串，目标用 String.valueOf。验证普通整数、小数、负零及超过 int 范围的 `"1e10"`；带编号输出的格式是 `[编号] 目标`。实际聊天颜色由接下来的适配器处理，common 不导入客户端类型。
 - [ ] 写复用测试：同一编译结果执行两次各输出一次；第一次结果网格/停止状态不污染第二次；编译后修改原文档不改变已有结果。
 - [ ] 运行完整 `gradlew.bat test build`，检查底座测试不回归；更新 parity 记录，审查后提交。
 
