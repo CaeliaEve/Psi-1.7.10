@@ -5,7 +5,7 @@ The full approved target remains the Psi 110 content baseline in
 
 | Foundation task | Status |
 | --- | --- |
-| 1: build, Forge identity, Angelica baseline | Implemented and verified; independent task review pending |
+| 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
 | 2: piece/spell documents and real Forge NBT codec | Not implemented |
 | 3: grid transforms | Not implemented |
 
