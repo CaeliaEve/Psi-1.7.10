@@ -29,3 +29,4 @@ component structure and directions before emitting NBT. The document copy and
 tag accessors isolate mutable NBT at each boundary.
 Directed test and strict build details are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-2-report.md`.
+`SpellDocumentCodec` passed independent task review after correcting optional mod versions and validating both read and write paths. The review accepted commit 0e10719; grid transforms remain the next implementation task.

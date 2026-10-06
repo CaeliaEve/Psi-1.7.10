@@ -1,6 +1,6 @@
 # Psi 1.7.10 第一阶段：构建与存储底座实现计划
 
-> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development 逐任务实现此计划。步骤使用复选框（`- [ ]`）语法跟踪进度。
+> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development 逐任务实现此计划。步骤使用复选框（`- [x]`）语法跟踪进度。
 
 **目标：** 建立独立的 Forge 1.7.10 Psi 工程，锁定 Angelica 接口，交付真实旧版 NBT 法术存储和网格变换，为编辑、编译、施法闭环提供可测试的底座。
 
@@ -38,10 +38,10 @@
 
 ## 任务 1：可构建的 Forge 身份与 Angelica 依赖
 
-- [ ] 复制 ExampleMod 的 Gradle wrapper，使用 Angelica 已使用的 Gradle 9.4.0；settings 插件锁定 2.0.27。不复制样例 Java 源码、发布配置或任何 Git 元数据。
-- [ ] 使用隔离 JDK 25 运行 `gradlew.bat --version`，记录实际版本。Foojay 不可达时从 OpenJDK 官方 archive 下载 Windows x64 包并核对官方 SHA-256。
-- [ ] 读取 GTNH Maven 元数据，下载明确版本的 Angelica dev JAR，检查 TESR API version 2 以及 GLSM 包是否存在，再写精确依赖；不能只依据 mod 版本号猜接口。
-- [ ] 写 `ModContractTest`，通过反射加载 `vazkii.psi.Psi`，缺类时用 `fail("Forge Psi entry point is not implemented")` 产生预期红灯。检查真实 `cpw.mods.fml.common.Mod` 的 modid、1.7.10 范围和硬依赖，并从入口及 common 代码验证服务端类可加载。
+- [x] 复制 ExampleMod 的 Gradle wrapper，使用 Angelica 已使用的 Gradle 9.4.0；settings 插件锁定 2.0.27。不复制样例 Java 源码、发布配置或任何 Git 元数据。
+- [x] 使用隔离 JDK 25 运行 `gradlew.bat --version`，记录实际版本。Foojay 不可达时从 OpenJDK 官方 archive 下载 Windows x64 包并核对官方 SHA-256。
+- [x] 读取 GTNH Maven 元数据，下载明确版本的 Angelica dev JAR，检查 TESR API version 2 以及 GLSM 包是否存在，再写精确依赖；不能只依据 mod 版本号猜接口。
+- [x] 写 `ModContractTest`，通过反射加载 `vazkii.psi.Psi`，缺类时用 `fail("Forge Psi entry point is not implemented")` 产生预期红灯。检查真实 `cpw.mods.fml.common.Mod` 的 modid、1.7.10 范围和硬依赖，并从入口及 common 代码验证服务端类可加载。
 
 ```java
 Class<?> entry;
@@ -54,17 +54,17 @@ assertTrue(mod.dependencies().contains("required-after:angelica"));
 assertEquals("[1.7.10]", mod.acceptedMinecraftVersions());
 ```
 
-- [ ] 运行 `gradlew.bat test --tests vazkii.psi.ModContractTest`，确认失败确实源于入口未实现。
-- [ ] 实现最小 `@Mod` 入口及必要元数据；不在入口初始化客户端渲染。
-- [ ] 运行定向测试、`gradlew.bat build`，核对产物 Java 8 基础字节码、mod 元数据和依赖版本。记录依赖 JAR SHA-256 与解析结果；使用 Gradle dependency locking/verification 固化成功解析的构件。
-- [ ] 自审、任务审查通过后提交：`build: establish Forge 1.7.10 and Angelica baseline`。
+- [x] 运行 `gradlew.bat test --tests vazkii.psi.ModContractTest`，确认失败确实源于入口未实现。
+- [x] 实现最小 `@Mod` 入口及必要元数据；不在入口初始化客户端渲染。
+- [x] 运行定向测试、`gradlew.bat build`，核对产物 Java 8 基础字节码、mod 元数据和依赖版本。记录依赖 JAR SHA-256 与解析结果；使用 Gradle dependency locking/verification 固化成功解析的构件。
+- [x] 自审、任务审查通过后提交：`build: establish Forge 1.7.10 and Angelica baseline`。
 
 ## 任务 2：可恢复全部组件数据的法术 NBT
 
 存储契约：文档 `SpellDocument(String name, UUID uuid)`；`put(int x,int y,PieceDocument piece)`；`get(int x,int y)`；`name()`；`uuid()`。组件 `PieceDocument(NBTTagCompound data)` 与 `data()` 均深拷贝。编码器 `read(NBTTagCompound)` 和 `write(SpellDocument)` 返回新对象，不修改输入。
 
-- [ ] 先写基于真实 `NBTTagCompound`/`NBTTagList` 的 fixture：`validSpell`、`spellName`、`uuidMost`、`uuidLeast`、`modsRequired`、`spellList`；每个条目 `x/y/data`，组件 `key/params/comment` 并含额外数值、列表和嵌套 NBT。
-- [ ] 使用反射加载未实现的 codec，缺类转断言失败；运行定向测试取得红灯证据，再实现以下接口。类型存在后测试改为直接调用。
+- [x] 先写基于真实 `NBTTagCompound`/`NBTTagList` 的 fixture：`validSpell`、`spellName`、`uuidMost`、`uuidLeast`、`modsRequired`、`spellList`；每个条目 `x/y/data`，组件 `key/params/comment` 并含额外数值、列表和嵌套 NBT。
+- [x] 使用反射加载未实现的 codec，缺类转断言失败；运行定向测试取得红灯证据，再实现以下接口。类型存在后测试改为直接调用。
 
 ```java
 UUID id = UUID.fromString("b01f49f1-f14f-4d93-aed7-823532a17204");
@@ -79,11 +79,11 @@ assertEquals(id, restored.uuid());
 assertEquals(2.5, restored.get(2, 7).data().getDouble("constantValue"));
 ```
 
-- [ ] 读取兼容 `spellPosX/spellPosY/spellData` 和 `spellKey` 的历史标签；保留组件 key 原值以避免未知插件 ID 丢失。写出当前 `x/y/data` 格式，根写入 `psiLegacyFormat=1`。
-- [ ] `validSpell=false`/缺失时返回 `null`，保持原版行为；未来版本号、超界/重复位置、超过 81 条、错误 NBT 类型用 `IllegalArgumentException` 拒绝，并包含字段说明。未知组件 ID 合法且原样保存。
-- [ ] 名称、UUID、注释、方向、参数之外的组件数据、mod 记录均往返一致；无 UUID 的历史文件只在首次读取生成一个，后续写入保持它。未识别根标签也保留，防止升级丢失扩展内容。
-- [ ] 深拷贝测试分别修改原始输入、取出的组件数据、编码结果和复制文档，确认均不影响源文档。
-- [ ] 运行 `gradlew.bat test --tests '*SpellDocumentCodecTest'`，在输出中核实测试数和零失败；审查后提交 `feat: preserve Psi spells with legacy NBT`。
+- [x] 读取兼容 `spellPosX/spellPosY/spellData` 和 `spellKey` 的历史标签；保留组件 key 原值以避免未知插件 ID 丢失。写出当前 `x/y/data` 格式，根写入 `psiLegacyFormat=1`。
+- [x] `validSpell=false`/缺失时返回 `null`，保持原版行为；未来版本号、超界/重复位置、超过 81 条、错误 NBT 类型用 `IllegalArgumentException` 拒绝，并包含字段说明。未知组件 ID 合法且原样保存。
+- [x] 名称、UUID、注释、方向、参数之外的组件数据、mod 记录均往返一致；无 UUID 的历史文件只在首次读取生成一个，后续写入保持它。未识别根标签也保留，防止升级丢失扩展内容。
+- [x] 深拷贝测试分别修改原始输入、取出的组件数据、编码结果和复制文档，确认均不影响源文档。
+- [x] 运行 `gradlew.bat test --tests '*SpellDocumentCodecTest'`，在输出中核实测试数和零失败；审查后提交 `feat: preserve Psi spells with legacy NBT`。
 
 ## 任务 3：网格编辑变换保持法术语义
 
