@@ -1,7 +1,7 @@
 # Foundation validation
 
-The three foundation tasks are implemented and independently reviewed. The full
-foundation review is the remaining gate before executing the compiler plan.
+The three foundation tasks and the full foundation review passed. The compiler
+plan follows on the existing local development branch.
 This does not establish gameplay, a Minecraft launch, CADs, UI, or rendering.
 
 ## Verified behavior
@@ -39,14 +39,15 @@ The machine-readable result is [artifact-inspection.json](reviews/foundation/art
 Task/review reports are archived in `docs/reviews/foundation/`; their original
 execution workspace paths identify where evidence was generated.
 
-## Open review items
+## Deferred maintenance
 
-The final foundation reviewer must assess the inherited LWJGL timestamp/SNAPSHOT
-lock alias and verification-writer maintenance limitation in `build-baseline.md`,
-plus the inherited Eclipse JDT and Spotless deprecation notices. Ordinary strict
-builds succeeded; no dependency verification or source check was disabled.
+The final reviewer accepted the inherited LWJGL timestamp/SNAPSHOT lock alias,
+verification-writer maintenance limitation, and JDT/Spotless/Gradle notices as
+two nonblocking maintenance items. See [the full review](reviews/foundation/foundation-review.md).
+Ordinary strict builds succeeded; no dependency verification or source check
+was disabled. Keep the pinned toolchain and revalidate updates deliberately.
 
-The complete Psi 110 migration remains the approved target. After foundation
-acceptance, execution continues with typed behavior registration, metadata,
+The complete Psi 110 migration remains the approved target. Execution continues
+with typed behavior registration, metadata,
 source-order compilation, basic component execution and connectors, then player
 energy, CAD/Programmer/network and the Angelica client implementation.

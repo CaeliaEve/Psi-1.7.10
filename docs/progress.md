@@ -6,8 +6,8 @@ The full approved target remains the Psi 110 content baseline in
 | Foundation task | Status |
 | --- | --- |
 | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
-| 2: piece/spell documents and real Forge NBT codec | Implemented; directed tests and strict build verified |
-| 3: grid transforms | Implemented; directed tests and strict build verified |
+| 2: piece/spell documents and real Forge NBT codec | Implemented, strictly verified and independently reviewed |
+| 3: grid transforms | Implemented, strictly verified and independently reviewed |
 
 Task 1 has two real red assertions before implementation, two passing tests,
 a strict dependency-verified build, and Java 8 bytecode/processed metadata
@@ -39,4 +39,4 @@ parameter fields leave the whole grid unchanged. Translation supports dry runs,
 rejects out-of-bounds offsets without integer overflow, and leaves directions
 unchanged. Evidence and current validation scope are in the local
 `.superpowers/sdd/2026-10-06-psi-legacy-foundation/task-3-report.md`.
-Task 3 passed independent review after the complete-grid validation correction (e271c43). All 24 tests and strict builds pass. Full foundation review is pending; see foundation-validation.md for scope and archived evidence.
+Task 3 passed independent review after the complete-grid validation correction (e271c43). All 24 tests and strict builds pass. Full foundation review passed; see foundation-validation.md for scope and archived evidence.
