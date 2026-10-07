@@ -6,11 +6,12 @@ import java.util.List;
 
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
+import vazkii.psi.common.spell.PieceRedirector;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellMetadata;
 import vazkii.psi.common.spell.SpellParameter;
 
-/** Isolated source behavior for the first three components; game feedback is injected by the caller. */
+/** Isolated source component behaviors; game feedback is injected by the caller. */
 public final class BasicSpellPieces {
 
     private static final String NUMBER1 = "psi.spellparam.number1";
@@ -26,7 +27,83 @@ public final class BasicSpellPieces {
         registry.register("psi:constant_number", new ConstantNumber());
         registry.register("psi:operator_sum", new Sum());
         registry.register("psi:trick_debug", new Debug());
+        registry.register("psi:connector", new Connector());
+        registry.register("psi:cross_connector", new CrossConnector());
         return registry;
+    }
+
+    private abstract static class Redirector implements PieceRedirector {
+
+        public Kind kind() {
+            return Kind.CONNECTOR;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            return null;
+        }
+    }
+
+    private static final class Connector extends Redirector {
+
+        private final SpellParameter target = new SpellParameter(TARGET, SpellParameter.Any.class, false, false);
+
+        public List<SpellParameter> parameters() {
+            return Collections.singletonList(target);
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
+
+        public SpellParameter.Side remapSide(PieceDocument piece, SpellParameter.Side incomingSide) {
+            return target.side(piece);
+        }
+    }
+
+    private static final class CrossConnector extends Redirector {
+
+        private final SpellParameter in1 = new SpellParameter(
+            "psi.spellparam.from1",
+            SpellParameter.Any.class,
+            false,
+            false);
+        private final SpellParameter out1 = new SpellParameter(
+            "psi.spellparam.to1",
+            SpellParameter.Any.class,
+            false,
+            false);
+        private final SpellParameter in2 = new SpellParameter(
+            "psi.spellparam.from2",
+            SpellParameter.Any.class,
+            false,
+            false);
+        private final SpellParameter out2 = new SpellParameter(
+            "psi.spellparam.to2",
+            SpellParameter.Any.class,
+            false,
+            false);
+        private final List<SpellParameter> parameters = Collections
+            .unmodifiableList(Arrays.asList(in1, out1, in2, out2));
+
+        public List<SpellParameter> parameters() {
+            return parameters;
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            metadata.addComplexity(1);
+        }
+
+        public SpellParameter.Side remapSide(PieceDocument piece, SpellParameter.Side incomingSide) {
+            if (isOpposite(out1.side(piece), incomingSide)) return in1.side(piece);
+            if (isOpposite(out2.side(piece), incomingSide)) return in2.side(piece);
+            return SpellParameter.Side.OFF;
+        }
+
+        private boolean isOpposite(SpellParameter.Side output, SpellParameter.Side incoming) {
+            return output.offx == -incoming.offx && output.offy == -incoming.offy;
+        }
     }
 
     private static final class ConstantNumber implements PieceBehavior {

@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The current legacy foundation supports real NBT documents, isolated compilation and
-execution, and three source-derived component behaviors. This is unit/artifact
+execution, and five source-derived component behaviors. This is unit/artifact
 verification; CAD use and in-game spell casting are not implemented.
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
@@ -9,9 +9,11 @@ verification; CAD use and in-game spell casting are not implemented.
 | `psi:constant_number` | Reads `constantValue`; empty/missing, over five characters or failed parsing returns Double zero; parses other values with `Double.parseDouble`. Nonfinite Numbers fail at parameter consumption. | Number editor, keystrokes and presentation |
 | `psi:operator_sum` | Required Number inputs 1/2, optional input 3 defaults to zero; returns Double; contributes complexity 1. | Game registration, progression/unlock and editor presentation |
 | `psi:trick_debug` | Required Any target, optional Number label; uses `String.valueOf(target)`, source int-range label condition and `[label] target`; injected debug sink; no metadata contribution. | Caster chat delivery, AQUA/reset styles and client/game adapters |
+| `psi:connector` | Required Any target (`psi.spellparam.target`, historic `_target`); redirects lookup to that side; no metadata contribution or execution action. | Game registration, progression/unlock, connector presentation |
+| `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Game registration, progression/unlock, channel presentation |
 
 `BasicSpellPieces.registry()` creates a fresh registry containing exactly these
-three behaviors. Historic underscore aliases follow existing registry normalization.
+five behaviors. Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
 
@@ -22,10 +24,24 @@ overlong constants, NaN and overflow infinity (`1e309`), five-character limits,
 negative zero, decimal and out-of-int-range labels, required inputs, repeated
 execution, independent result/stop state and compiler document copies.
 
+Redirect lookup validates all parameters of every reached connector before remapping,
+including unused cross channels. A required OFF side reports `psi.spellerror.unsetparam`
+at the connector; enabled lookup ending at an empty/outside cell or a cross channel
+without a matching output reports `psi.spellerror.nullparam` at the consumer. Duplicate
+enabled cross sides report `psi.spellerror.samesideparams` at the connector. Redirection
+visits are tracked by both cell and incoming direction, so a legitimate second channel
+on the same walk is accepted, but a repeated pair reports `psi.spellerror.loop` without
+coordinates, matching source grid errors. Cross complexity counts once across repeated
+walks, parameters and entries. Executable dependencies retain the existing HashSet
+traversal and shared Action move rules; only the final resolved component is executed.
+Codec-round-tripped connector tests cover four directions, both cross channels in four
+orientations, literal outputs, direct/double lookup, real Sum inputs, parameter aliases,
+empty targets, loops, validation precedence, evaluation types and metadata deduplication.
+
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-Three isolated behaviors do not establish a complete port. Connectors, remaining
+Five isolated behaviors do not establish a complete port. Remaining
 components, world/caster adapters, CAD checks, energy/multipliers, prediction, delay,
 error handlers, permissions and live player/config/unlock adapters remain absent.
 There has been no client or dedicated-server launch verification for this chain.

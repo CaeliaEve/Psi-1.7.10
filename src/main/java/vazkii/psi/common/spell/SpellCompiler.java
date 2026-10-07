@@ -2,8 +2,10 @@ package vazkii.psi.common.spell;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -63,7 +65,10 @@ public final class SpellCompiler {
             }
         }
         if (entries.isEmpty()) throw new SpellCompilationException("psi.spellerror.notricks");
-        for (CompiledSpell.Action entry : entries) build(compiled, entry, new HashSet<CompiledSpell.Action>());
+        Set<CompiledSpell.Action> redirections = new HashSet<>();
+        for (CompiledSpell.Action entry : entries) {
+            build(compiled, entry, new HashSet<CompiledSpell.Action>(), redirections);
+        }
         if (compiled.metadata.cost() < 0 || compiled.metadata.potency() < 0) {
             throw new SpellCompilationException("psi.spellerror.statoverflow");
         }
@@ -72,7 +77,8 @@ public final class SpellCompiler {
         return compiled;
     }
 
-    private void build(CompiledSpell compiled, CompiledSpell.Action action, Set<CompiledSpell.Action> visited) {
+    private void build(CompiledSpell compiled, CompiledSpell.Action action, Set<CompiledSpell.Action> visited,
+        Set<CompiledSpell.Action> redirections) {
         if (!visited.add(action)) throw error("loop", action.x, action.y);
         if (compiled.actions.remove(action)) {
             compiled.actions.add(action);
@@ -84,24 +90,55 @@ public final class SpellCompiler {
         Set<CompiledSpell.Action> dependencies = new HashSet<>();
         for (SpellParameter parameter : action.behavior.parameters()) {
             SpellParameter.Side side = parameter.side(action.piece);
-            if (side == SpellParameter.Side.OFF) {
-                if (!parameter.canDisable()) throw error("unsetparam", action.x, action.y);
-                continue;
-            }
-            if (!usedSides.add(side)) throw error("samesideparams", action.x, action.y);
-            int x = action.x + side.offx;
-            int y = action.y + side.offy;
-            CompiledSpell.Action target = x < 0 || y < 0 || x >= SpellDocument.GRID_SIZE || y >= SpellDocument.GRID_SIZE
-                ? null
-                : compiled.grid[x][y];
+            if (checkSideDisabled(parameter, action, usedSides)) continue;
+            CompiledSpell.Action target = resolveRedirects(compiled, action.x, action.y, side, redirections);
             if (target == null) throw error("nullparam", action.x, action.y);
             if (!parameter.canAccept(target.behavior)) throw error("invalidparam", action.x, action.y);
             action.parameters.put(parameter.name(), target);
             dependencies.add(target);
         }
         for (CompiledSpell.Action dependency : dependencies) {
-            build(compiled, dependency, new HashSet<>(visited));
+            build(compiled, dependency, new HashSet<>(visited), redirections);
         }
+    }
+
+    private CompiledSpell.Action resolveRedirects(CompiledSpell compiled, int x, int y, SpellParameter.Side side,
+        Set<CompiledSpell.Action> redirections) {
+        Map<CompiledSpell.Action, EnumSet<SpellParameter.Side>> traversed = new HashMap<>();
+        while (true) {
+            x += side.offx;
+            y += side.offy;
+            CompiledSpell.Action target = x < 0 || y < 0 || x >= SpellDocument.GRID_SIZE || y >= SpellDocument.GRID_SIZE
+                ? null
+                : compiled.grid[x][y];
+            if (target == null || !(target.behavior instanceof PieceRedirector)) return target;
+            if (!traversed.computeIfAbsent(target, ignored -> EnumSet.noneOf(SpellParameter.Side.class))
+                .add(side)) {
+                // Source grid redirection loops have no consumer coordinates attached.
+                throw new SpellCompilationException("psi.spellerror.loop");
+            }
+            // Source walker validates every parameter before remapSide, even an unused channel.
+            if (redirections.add(target)) {
+                target.behavior.addToMetadata(target.piece, compiled.metadata);
+                EnumSet<SpellParameter.Side> usedSides = EnumSet.noneOf(SpellParameter.Side.class);
+                for (SpellParameter parameter : target.behavior.parameters()) {
+                    checkSideDisabled(parameter, target, usedSides);
+                }
+            }
+            side = ((PieceRedirector) target.behavior).remapSide(target.piece, side);
+            if (side == SpellParameter.Side.OFF) return null;
+        }
+    }
+
+    private boolean checkSideDisabled(SpellParameter parameter, CompiledSpell.Action action,
+        EnumSet<SpellParameter.Side> usedSides) {
+        SpellParameter.Side side = parameter.side(action.piece);
+        if (side == SpellParameter.Side.OFF) {
+            if (!parameter.canDisable()) throw error("unsetparam", action.x, action.y);
+            return true;
+        }
+        if (!usedSides.add(side)) throw error("samesideparams", action.x, action.y);
+        return false;
     }
 
     private static SpellCompilationException error(String suffix, int x, int y) {

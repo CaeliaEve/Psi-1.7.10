@@ -136,9 +136,6 @@ class BasicSpellPiecesTest {
     void registryLeavesOtherComponentsUnknownAndSupportsLegacyAliases() {
         assertNull(
             BasicSpellPieces.registry()
-                .resolve("psi:connector"));
-        assertNull(
-            BasicSpellPieces.registry()
                 .resolve("psi:trick_explode"));
         SpellDocument spell = debugTarget("7");
         spell.put(5, 4, numberWithId("_constant_number", "7"));
