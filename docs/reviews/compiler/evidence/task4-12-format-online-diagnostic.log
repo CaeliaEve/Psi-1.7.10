@@ -1,0 +1,82 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+Initialized native services in: C:\Users\Caelia\.gradle\native
+Initialized jansi services in: C:\Users\Caelia\.gradle\native
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'Gradle build daemon'. Working directory: C:\Users\Caelia\.gradle\daemon\9.4.0 Command: E:\codex\.tools\java\jdk-25.0.2\bin\java.exe --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -XX:+UseSerialGC -Xms32m -Xmx384m -Dfile.encoding=UTF-8 -Duser.country=CN -Duser.language=zh -Duser.variant -cp C:\Users\Caelia\.gradle\wrapper\dists\gradle-9.4.0-bin\lcvyxq3t37f6mx9miaydrrgs\gradle-9.4.0\lib\gradle-daemon-main-9.4.0.jar -javaagent:C:\Users\Caelia\.gradle\wrapper\dists\gradle-9.4.0-bin\lcvyxq3t37f6mx9miaydrrgs\gradle-9.4.0\lib\agents\gradle-instrumentation-agent-9.4.0.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.4.0
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.774 secs.
+The client will now receive all logging from the daemon (pid: 45856). The daemon log file: C:\Users\Caelia\.gradle\daemon\9.4.0\daemon-45856.out.log
+Daemon will be stopped at the end of the build 
+Using 1 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, resilientModelBuilding=false}
+Received JVM installation metadata from 'E:\codex\.tools\java\jdk-25.0.2': {JAVA_HOME=E:\codex\.tools\java\jdk-25.0.2, JAVA_VERSION=25.0.2, JAVA_VENDOR=Oracle Corporation, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=25.0.2+10-69, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=25.0.2+10-69, VM_VENDOR=Oracle Corporation, OS_ARCH=amd64}
+Watching the file system is configured to be enabled if available
+Now considering [E:\codex\Psi-1.7.10] as hierarchies to watch
+File system watching is active
+Starting Build
+Resolved plugin [id: 'com.gtnewhorizons.gtnhsettingsconvention', version: '2.0.27']
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{176} MaxSize{200}, CacheStats{hitCount=0, missCount=176, loadSuccessCount=177, loadExceptionCount=0, totalLoadTime=10737600, evictionCount=1} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{188} MaxSize{200}, CacheStats{hitCount=0, missCount=208, loadSuccessCount=209, loadExceptionCount=0, totalLoadTime=12324800, evictionCount=21} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Adding Spotless 8.3.0 to classpath due to Java 25
+Settings evaluated using settings file 'E:\codex\Psi-1.7.10\settings.gradle.kts'.
+Projects loaded. Root project using build file 'E:\codex\Psi-1.7.10\build.gradle.kts'.
+Included projects: [root project 'Psi']
+
+> Configure project :
+Evaluating root project 'Psi' using build file 'E:\codex\Psi-1.7.10\build.gradle.kts'.
+Resolved plugin [id: 'com.gtnewhorizons.gtnhconvention']
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{200} MaxSize{200}, CacheStats{hitCount=0, missCount=240, loadSuccessCount=241, loadExceptionCount=0, totalLoadTime=18997000, evictionCount=41} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{200} MaxSize{200}, CacheStats{hitCount=0, missCount=260, loadSuccessCount=261, loadExceptionCount=0, totalLoadTime=19622400, evictionCount=61} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+file or directory 'E:\codex\Psi-1.7.10\src\api\resources', not found
+You might want to check out './gradlew :faq' if your build fails.
+Cached resource https://nexus.gtnewhorizons.com/repository/public/com/gtnewhorizons/gtnhgradle/maven-metadata.xml is up-to-date (lastModified: Thu Oct 01 10:24:02 HKT 2026).
+Build script update from 2.0.27 to 2.0.34 available! Run ./gradlew updateBuildScript
+All projects evaluated.
+Task name matched 'spotlessJavaApply'
+Selected primary task 'spotlessJavaApply' from project :
+Tasks to be executed: [task ':spotlessJava', task ':spotlessJavaApply']
+Tasks that were excluded: []
+Resolve mutations for :spotlessJava (Thread[#62,included builds,5,main]) started.
+:spotlessJava (Thread[#62,included builds,5,main]) started.
+Recommend replacing '4.19.0' with '4.19' for Eclipse JDT
+
+> Task :spotlessJava
+Loaded state for lock with ID 'spotless865488016'
+Downloading https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom to C:\Users\Caelia\.gradle\.tmp\gradle_download9724342710934437087bin
+Loaded state for lock with ID 'spotless865488016'
+Downloading https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar to C:\Users\Caelia\.gradle\.tmp\gradle_download13121571300820757678bin
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{200} MaxSize{200}, CacheStats{hitCount=4, missCount=280, loadSuccessCount=281, loadExceptionCount=0, totalLoadTime=21744300, evictionCount=81} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Loaded state for lock with ID 'spotless896273001'
+Loaded state for lock with ID 'spotless896273001'
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{200} MaxSize{200}, CacheStats{hitCount=5, missCount=300, loadSuccessCount=301, loadExceptionCount=0, totalLoadTime=23542200, evictionCount=101} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Cache entries evicted. In-memory cache of E:\codex\Psi-1.7.10\.gradle\9.4.0\checksums\sha256-checksums.bin: Size{200} MaxSize{200}, CacheStats{hitCount=5, missCount=320, loadSuccessCount=321, loadExceptionCount=0, totalLoadTime=24913100, evictionCount=121} 
+Performance may suffer from in-memory cache misses. Increase max heap size of Gradle build process to reduce cache misses.
+Caching disabled for task ':spotlessJava' because:
+  Build cache is disabled
+Task ':spotlessJava' is not up-to-date because:
+  Input property 'target' file E:\codex\Psi-1.7.10\src\main\java\vazkii\psi\common\spell\SpellCompiler.java has changed.
+  Input property 'target' file E:\codex\Psi-1.7.10\src\main\java\vazkii\psi\common\spell\base\BasicSpellPieces.java has changed.
+  Input property 'target' file E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\spell\BasicSpellPiecesTest.java has changed.
+  and more...
+Writing clean file: E:\codex\Psi-1.7.10\build\spotless-clean\spotlessJava\src\main\java\vazkii\psi\common\spell\SpellCompiler.java
+Writing clean file: E:\codex\Psi-1.7.10\build\spotless-clean\spotlessJava\src\main\java\vazkii\psi\common\spell\base\BasicSpellPieces.java
+Writing clean file: E:\codex\Psi-1.7.10\build\spotless-clean\spotlessJava\src\main\java\vazkii\psi\common\spell\PieceRedirector.java
+Writing clean file: E:\codex\Psi-1.7.10\build\spotless-clean\spotlessJava\src\test\java\vazkii\psi\common\spell\SpellConnectorTest.java
+Resolve mutations for :spotlessJavaApply (Thread[#62,included builds,5,main]) started.
+:spotlessJavaApply (Thread[#62,included builds,5,main]) started.
+
+> Task :spotlessJavaApply
+Caching disabled for task ':spotlessJavaApply' because:
+  Build cache is disabled
+Task ':spotlessJavaApply' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+
+BUILD SUCCESSFUL in 9s
+2 actionable tasks: 2 executed
+Watched directory hierarchies: [E:\codex\Psi-1.7.10]

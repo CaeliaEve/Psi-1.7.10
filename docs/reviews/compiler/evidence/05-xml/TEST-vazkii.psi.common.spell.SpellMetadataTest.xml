@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellMetadataTest" tests="6" skipped="0" failures="6" errors="0" timestamp="2026-10-06T08:32:20.659Z" hostname="DESKTOP-FPCJMPF" time="0.016">
+  <properties/>
+  <testcase name="costOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:37)
+	at vazkii.psi.common.spell.SpellMetadataTest.costOverflow(SpellMetadataTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="projectionOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:37)
+	at vazkii.psi.common.spell.SpellMetadataTest.projectionOverflow(SpellMetadataTest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="bandwidthMeasuresAllOccupiedCellsAndResetsForEmptyGrid()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: Whole-grid bandwidth calculation is missing" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Whole-grid bandwidth calculation is missing
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at vazkii.psi.common.spell.SpellMetadataTest.bandwidthMeasuresAllOccupiedCellsAndResetsForEmptyGrid(SpellMetadataTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="potencyOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:37)
+	at vazkii.psi.common.spell.SpellMetadataTest.potencyOverflow(SpellMetadataTest.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="complexityOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:37)
+	at vazkii.psi.common.spell.SpellMetadataTest.complexityOverflow(SpellMetadataTest.java:9)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="bandwidthOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:37)
+	at vazkii.psi.common.spell.SpellMetadataTest.bandwidthOverflow(SpellMetadataTest.java:13)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+[port/legacy-foundation 048efc1] Implement legacy spell compilation and execution ordering
+ 6 files changed, 802 insertions(+)
+ create mode 100644 src/main/java/vazkii/psi/common/spell/CompiledSpell.java
+ create mode 100644 src/main/java/vazkii/psi/common/spell/SpellCompiler.java
+ create mode 100644 src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java
+ create mode 100644 src/test/java/vazkii/psi/common/spell/SpellCompilerTest.java
+ create mode 100644 src/test/java/vazkii/psi/common/spell/SpellExecutionTest.java
+ create mode 100644 src/test/java/vazkii/psi/common/spell/SpellFixtures.java

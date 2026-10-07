@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.BasicSpellPiecesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-06T16:19:46.514Z" hostname="DESKTOP-FPCJMPF" time="0.028">
+  <properties/>
+  <testcase name="realBasicRegistryExists()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

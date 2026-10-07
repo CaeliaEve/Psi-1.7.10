@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellMetadataTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-06T08:31:24.784Z" hostname="DESKTOP-FPCJMPF" time="0.003">
+  <properties/>
+  <testcase name="eachStatRejectsOverflowWithoutChangingItsLastValidValue()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.SpellMetadataTest.checkOverflow(SpellMetadataTest.java:20)
+	at vazkii.psi.common.spell.SpellMetadataTest.eachStatRejectsOverflowWithoutChangingItsLastValidValue(SpellMetadataTest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

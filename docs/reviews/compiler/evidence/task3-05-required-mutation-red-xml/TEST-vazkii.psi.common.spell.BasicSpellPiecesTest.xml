@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.BasicSpellPiecesTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-06T16:22:12.433Z" hostname="DESKTOP-FPCJMPF" time="0.701">
+  <properties/>
+  <testcase name="requiredSumNumbersAndDebugTargetCannotBeOff()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.689">
+    <failure message="org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected vazkii.psi.common.spell.SpellCompilationException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.BasicSpellPiecesTest.requiredSumNumbersAndDebugTargetCannotBeOff(BasicSpellPiecesTest.java:95)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

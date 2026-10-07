@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.BasicSpellPiecesTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-06T16:19:14.374Z" hostname="DESKTOP-FPCJMPF" time="0.032">
+  <properties/>
+  <testcase name="realBasicRegistryExists()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.019">
+    <failure message="org.opentest4j.AssertionFailedError: BasicSpellPieces must supply real Number/Sum/Debug behaviors" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: BasicSpellPieces must supply real Number/Sum/Debug behaviors
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:42)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:150)
+	at vazkii.psi.common.spell.BasicSpellPiecesTest.realBasicRegistryExists(BasicSpellPiecesTest.java:13)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.spell.base.BasicSpellPieces
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at java.base/java.lang.Class.forName(Class.java:458)
+	at vazkii.psi.common.spell.BasicSpellPiecesTest.realBasicRegistryExists(BasicSpellPiecesTest.java:11)
+	... 3 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

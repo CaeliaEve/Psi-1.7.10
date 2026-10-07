@@ -1,0 +1,5 @@
+[port/legacy-foundation d8b5158] Implement real Number Sum and Debug spell behaviors
+ 3 files changed, 413 insertions(+)
+ create mode 100644 docs/parity-status.md
+ create mode 100644 src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java
+ create mode 100644 src/test/java/vazkii/psi/common/spell/BasicSpellPiecesTest.java

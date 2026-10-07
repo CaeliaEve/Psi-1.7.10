@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellConnectorTest" tests="16" skipped="0" failures="16" errors="0" timestamp="2026-10-07T17:48:36.493Z" hostname="DESKTOP-FPCJMPF" time="0.709">
+  <properties/>
+  <testcase name="crossConnectorLegalSecondChannelOnSameWalkIsNotALoopAndCountsOnce()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.665">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorLegalSecondChannelOnSameWalkIsNotALoopAndCountsOnce(SpellConnectorTest.java:133)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ordinaryRedirectionCycleFailsWhenSamePieceAndIncomingSideRepeat()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.006">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.loop&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.loop&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.ordinaryRedirectionCycleFailsWhenSamePieceAndIncomingSideRepeat(SpellConnectorTest.java:97)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="redirectedNumbersFeedRealSumBeforeDebug()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.redirectedNumbersFeedRealSumBeforeDebug(SpellConnectorTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorRoutesBothChannelsInAllFourOrientationsAndCountsOnceAcrossEntries()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorRoutesBothChannelsInAllFourOrientationsAndCountsOnceAcrossEntries(SpellConnectorTest.java:117)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorChecksAllRequiredParametersBeforeChannelSelection()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorChecksAllRequiredParametersBeforeChannelSelection(SpellConnectorTest.java:187)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ordinaryConnectorOffFailsAtConnectorBeforeRemapping()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.ordinaryConnectorOffFailsAtConnectorBeforeRemapping(SpellConnectorTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ordinaryConnectorRedirectsInAllFourDirections()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.ordinaryConnectorRedirectsInAllFourDirections(SpellConnectorTest.java:62)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorWithoutMatchingOutputChannelFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.nullparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.nullparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorWithoutMatchingOutputChannelFailsAtConsumer(SpellConnectorTest.java:176)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="fullOrdinaryParameterNameWinsOverHistoricAlias()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.fullOrdinaryParameterNameWinsOverHistoricAlias(SpellConnectorTest.java:89)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ordinaryConnectorMatchesDirectAndDoubleRedirectedOutput()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.ordinaryConnectorMatchesDirectAndDoubleRedirectedOutput(SpellConnectorTest.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossFullParameterNamesWinOverAllHistoricAliases()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossFullParameterNamesWinOverAllHistoricAliases(SpellConnectorTest.java:213)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorRepeatedSecondChannelFailsAsRedirectionLoop()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.loop&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.loop&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorRepeatedSecondChannelFailsAsRedirectionLoop(SpellConnectorTest.java:153)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorCountsOnceAcrossTwoParametersOfOneConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece" type="vazkii.psi.common.spell.SpellCompilationException">vazkii.psi.common.spell.SpellCompilationException: psi.spellerror.unknown_piece
+	at vazkii.psi.common.spell.SpellCompiler.error(SpellCompiler.java:108)
+	at vazkii.psi.common.spell.SpellCompiler.compile(SpellCompiler.java:55)
+	at vazkii.psi.common.spell.SpellConnectorTest.compileBasic(SpellConnectorTest.java:249)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorCountsOnceAcrossTwoParametersOfOneConsumer(SpellConnectorTest.java:165)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="enabledRedirectToEmptyOrOutsideFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.nullparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.nullparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.enabledRedirectToEmptyOrOutsideFailsAtConsumer(SpellConnectorTest.java:77)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="redirectedNumberInputStillChecksFinalEvaluationType()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.invalidparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.invalidparam&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.redirectedNumberInputStillChecksFinalEvaluationType(SpellConnectorTest.java:223)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="crossConnectorRejectsEveryPairOfDuplicateEnabledSides()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.samesideparams&gt; but was: &lt;psi.spellerror.unknown_piece&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.samesideparams&gt; but was: &lt;psi.spellerror.unknown_piece&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorRejectsEveryPairOfDuplicateEnabledSides(SpellConnectorTest.java:200)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,36 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Could not resolve all artifacts for configuration 'classpath'.
+> Could not resolve com.squareup:javapoet:1.13.0.
+  Required by:
+      settings file 'settings.gradle.kts' > com.gtnewhorizons.gtnhsettingsconvention:com.gtnewhorizons.gtnhsettingsconvention.gradle.plugin:2.0.27 > com.gtnewhorizons:gtnhgradle:2.0.27 > com.github.gmazzo.buildconfig:com.github.gmazzo.buildconfig.gradle.plugin:5.7.1 > com.github.gmazzo.buildconfig:plugin:5.7.1
+   > No cached version of com.squareup:javapoet:1.13.0 available for offline mode.
+   > No cached version of com.squareup:javapoet:1.13.0 available for offline mode.
+> Could not resolve org.apache.httpcomponents:httpmime:4.5.14.
+  Required by:
+      settings file 'settings.gradle.kts' > com.gtnewhorizons.gtnhsettingsconvention:com.gtnewhorizons.gtnhsettingsconvention.gradle.plugin:2.0.27 > com.gtnewhorizons:gtnhgradle:2.0.27 > net.darkhax.curseforgegradle:net.darkhax.curseforgegradle.gradle.plugin:1.1.28 > net.darkhax.curseforgegradle:CurseForgeGradle:1.1.28
+   > No cached version of org.apache.httpcomponents:httpmime:4.5.14 available for offline mode.
+   > No cached version of org.apache.httpcomponents:httpmime:4.5.14 available for offline mode.
+> Could not resolve org.apache.httpcomponents:httpclient:4.5.14.
+  Required by:
+      settings file 'settings.gradle.kts' > com.gtnewhorizons.gtnhsettingsconvention:com.gtnewhorizons.gtnhsettingsconvention.gradle.plugin:2.0.27 > com.gtnewhorizons:gtnhgradle:2.0.27 > net.darkhax.curseforgegradle:net.darkhax.curseforgegradle.gradle.plugin:1.1.28 > net.darkhax.curseforgegradle:CurseForgeGradle:1.1.28
+   > No cached version of org.apache.httpcomponents:httpclient:4.5.14 available for offline mode.
+   > No cached version of org.apache.httpcomponents:httpclient:4.5.14 available for offline mode.
+> Could not resolve com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava.
+  Required by:
+      settings file 'settings.gradle.kts' > com.gtnewhorizons.gtnhsettingsconvention:com.gtnewhorizons.gtnhsettingsconvention.gradle.plugin:2.0.27 > com.gtnewhorizons:gtnhgradle:2.0.27 > com.palantir.git-version:com.palantir.git-version.gradle.plugin:4.2.0 > com.palantir.gradle.gitversion:gradle-git-version:4.2.0 > com.google.guava:guava:33.5.0-jre
+   > No cached version of com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava available for offline mode.
+   > No cached version of com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava available for offline mode.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 5s

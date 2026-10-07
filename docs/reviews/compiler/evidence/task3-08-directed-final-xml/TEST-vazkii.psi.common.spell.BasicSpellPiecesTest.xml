@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.BasicSpellPiecesTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-06T16:23:32.276Z" hostname="DESKTOP-FPCJMPF" time="0.773">
+  <properties/>
+  <testcase name="requiredSumNumbersAndDebugTargetCannotBeOff()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.739"/>
+  <testcase name="sumIncludesEnabledThirdNumber()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="numberSupportsFiveCharactersAndNegativeZero()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="codecRoundTripExecutesRealNumberSumDebugWithSourceMetadata()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.003"/>
+  <testcase name="registryLeavesOtherComponentsUnknownAndSupportsLegacyAliases()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="nonfiniteRealConstantFailsWhenSumConsumesIt()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="emptyOverlongInvalidAndMissingConstantsFallBackToZero()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="nonfiniteRealConstantFailsWhenAnyTargetConsumesIt()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="realCompiledSpellCopiesDocumentAndSeparatesResultsAndStopState()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="debugPreservesSourceIntegerDecimalNegativeZeroAndLargeNumberLabels()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

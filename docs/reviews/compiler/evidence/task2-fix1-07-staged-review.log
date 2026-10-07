@@ -1,0 +1,5 @@
+src/test/java/vazkii/psi/common/spell/SpellCompilerTest.java
+ M docs/player-energy-backport-notes.md
+ M docs/superpowers/plans/2026-10-06-psi-legacy-compiler.md
+M  src/test/java/vazkii/psi/common/spell/SpellCompilerTest.java
+?? docs/superpowers/plans/2026-10-06-psi-legacy-energy.md

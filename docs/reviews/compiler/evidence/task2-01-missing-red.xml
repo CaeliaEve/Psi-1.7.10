@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellCompilerTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-06T08:41:54.658Z" hostname="DESKTOP-FPCJMPF" time="0.032">
+  <properties/>
+  <testcase name="compilerAndExecutionTypesExist()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.023">
+    <failure message="org.opentest4j.MultipleFailuresError: Multiple Failures (3 failures)&#13;&#10;&#9;org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellCompiler&#13;&#10;&#9;org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.CompiledSpell&#13;&#10;&#9;org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellExecutionContext" type="org.opentest4j.MultipleFailuresError">org.opentest4j.MultipleFailuresError: Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellCompiler
+	org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.CompiledSpell
+	org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellExecutionContext
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+	at vazkii.psi.common.spell.SpellCompilerTest.compilerAndExecutionTypesExist(SpellCompilerTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellCompiler
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+		at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+		at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$0(SpellCompilerTest.java:12)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+	Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellCompiler
+		at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+		at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+		at java.base/java.lang.Class.forName0(Native Method)
+		at java.base/java.lang.Class.forName(Class.java:467)
+		at java.base/java.lang.Class.forName(Class.java:458)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$1(SpellCompilerTest.java:12)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+		... 19 more
+	Suppressed: org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.CompiledSpell
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+		at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+		at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$2(SpellCompilerTest.java:13)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+	Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.spell.CompiledSpell
+		at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+		at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+		at java.base/java.lang.Class.forName0(Native Method)
+		at java.base/java.lang.Class.forName(Class.java:467)
+		at java.base/java.lang.Class.forName(Class.java:458)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$3(SpellCompilerTest.java:13)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+		... 19 more
+	Suppressed: org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellExecutionContext
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+		at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+		at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$4(SpellCompilerTest.java:14)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+	Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.spell.SpellExecutionContext
+		at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+		at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+		at java.base/java.lang.Class.forName0(Native Method)
+		at java.base/java.lang.Class.forName(Class.java:467)
+		at java.base/java.lang.Class.forName(Class.java:458)
+		at vazkii.psi.common.spell.SpellCompilerTest.lambda$compilerAndExecutionTypesExist$5(SpellCompilerTest.java:14)
+		at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+		... 19 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellConnectorTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-10-07T17:53:42.354Z" hostname="DESKTOP-FPCJMPF" time="0.687">
+  <properties/>
+  <testcase name="crossConnectorChecksAllRequiredParametersBeforeChannelSelection()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.672">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.nullparam&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.nullparam&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.crossConnectorChecksAllRequiredParametersBeforeChannelSelection(SpellConnectorTest.java:187)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ordinaryConnectorOffFailsAtConnectorBeforeRemapping()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.nullparam&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;psi.spellerror.unsetparam&gt; but was: &lt;psi.spellerror.nullparam&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vazkii.psi.common.spell.SpellConnectorTest.failure(SpellConnectorTest.java:260)
+	at vazkii.psi.common.spell.SpellConnectorTest.ordinaryConnectorOffFailsAtConnectorBeforeRemapping(SpellConnectorTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

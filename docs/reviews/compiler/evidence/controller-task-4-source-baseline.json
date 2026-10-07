@@ -1,0 +1,14 @@
+[
+  {
+    "id": "psi:cross_connector",
+    "path": "E:/codex/Psi-master/Xplat/src/main/java/vazkii/psi/common/spell/other/PieceCrossConnector.java",
+    "sha256": "55d85e4ae0776dde875c237b593242c00e76ef3e1adad20259344a1230714c4d",
+    "matches_inventory": true
+  },
+  {
+    "id": "psi:connector",
+    "path": "E:/codex/Psi-master/Xplat/src/main/java/vazkii/psi/common/spell/other/PieceConnector.java",
+    "sha256": "2287bd081a9cdc174f2aefd831fba43226dcb01031a0cce6665dd588cf11ec69",
+    "matches_inventory": true
+  }
+]

@@ -1,0 +1,20 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+Recommend replacing '4.19.0' with '4.19' for Eclipse JDT
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+
+> Task :spotlessJava
+> Task :spotlessJavaApply
+> Task :spotlessKotlin UP-TO-DATE
+> Task :spotlessKotlinApply UP-TO-DATE
+> Task :spotlessMisc UP-TO-DATE
+> Task :spotlessMiscApply UP-TO-DATE
+> Task :spotlessScala UP-TO-DATE
+> Task :spotlessScalaApply UP-TO-DATE
+> Task :spotlessApply
+
+BUILD SUCCESSFUL in 909ms
+8 actionable tasks: 2 executed, 6 up-to-date

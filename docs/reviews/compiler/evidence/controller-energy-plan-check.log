@@ -1,0 +1,12 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+'indentWithSpaces' is deprecated, use 'leadingTabsToSpaces' in your gradle build script instead.
+
+> Task :spotlessMisc UP-TO-DATE
+> Task :spotlessMiscCheck UP-TO-DATE
+
+BUILD SUCCESSFUL in 8s
+2 actionable tasks: 2 up-to-date
