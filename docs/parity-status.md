@@ -47,8 +47,16 @@ error handlers, permissions and live player/config/unlock adapters remain absent
 There has been no client or dedicated-server launch verification for this chain.
 
 The compiler currently hashes raw document NBT with coordinates, while source
-`SpellPiece.hashCode()` hashes canonical `toNBT()`. Both use HashSet dependency
+`SpellPiece.hashCode()` is `Objects.hash(x, y, toNBT())`, using coordinates and
+canonical NBT only, with no class factor. Source `SpellPiece.equals()` separately
+requires the same class, coordinates and canonical NBT. Both use HashSet dependency
 traversal. Full-content acceptance must verify sibling action ordering and observable
 execution when aliases/extension tags cause raw and canonical hashes to differ,
 using all real component behaviors. The independent sibling dependency tests prove
 that both siblings precede the consumer; complete permutation parity is deferred.
+
+Future Programmer/server packet adapters must pass untrusted NBT through the real
+`SpellDocumentCodec` structural and direction validation before compilation, while
+preserving unknown component data and root/entry extensions. Publicly constructed
+`PieceDocument` instances do not imply Codec validation. See
+[compiler validation](compiler-validation.md) for the evidence and remaining gates.
