@@ -38,6 +38,23 @@ Codec-round-tripped connector tests cover four directions, both cross channels i
 orientations, literal outputs, direct/double lookup, real Sum inputs, parameter aliases,
 empty targets, loops, validation precedence, evaluation types and metadata deduplication.
 
+## Isolated player energy
+
+PlayerPsiState preserves original player NBT defaults, anchors and unknown
+extensions, with deep copies and the source custom-data initialization distinction.
+PsiRegeneration matches source allocation, configurable rate/order/limits,
+overflow healing and cooldown modifier sequencing. PsiEnergyDeduction returns
+immutable payment/overflow results and mutates player energy/cooldown/overflow;
+the test battery changes a real numeric balance. The source damage formula and
+infinite-CAD/shatter branches are implemented. Each task passed independent review;
+the overall energy review is pending. Validation is recorded in
+[energy validation](energy-validation.md).
+
+There is no real player binding, 5000/25 attribute registration, Forge cancellable
+regen event, real CAD ItemStack, world hurt or network synchronization yet.
+No game, client, dedicated-server, multiplayer or rendering verification follows
+from these isolated calculations. Component coverage remains five of 173.
+
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.

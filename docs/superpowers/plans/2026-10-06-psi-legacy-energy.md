@@ -74,8 +74,8 @@ assertEquals(0, regen.getCadRegen());
 
 `Result.becameOverflowed` 表示本次扣能执行了原源码的非 shatter、正剩余过载分支，供服务端伤害/同步适配器使用；玩家此前已经 overflowed 时，再次触发该分支仍返回 true。短路、shatter 和无剩余过载返回 false，既有过载状态保留在 state。
 
-- [ ] 写明确缺类失败，定义类型后用真实 PlayerPsiState 及简单电池数值 fixture 写行为红灯。运行 `gradlew.bat test --tests '*PsiEnergyDeductionTest' --offline`。
-- [ ] 玩家 100、消耗 150、电池 20：玩家为 0，请求电池 50，电池函数消费 20 后返回 30，普通伤害为 30/125；循环为 30/50。冷却取既有与请求最大值。输出不足部分、伤害与新过载状态，state 与 Result 值一致。
+- [x] 写明确缺类失败，定义类型后用真实 PlayerPsiState 及简单电池数值 fixture 写行为红灯。运行 `gradlew.bat test --tests '*PsiEnergyDeductionTest' --offline`。
+- [x] 玩家 100、消耗 150、电池 20：玩家为 0，请求电池 50，电池函数消费 20 后返回 30，普通伤害为 30/125；循环为 30/50。冷却取既有与请求最大值。输出不足部分、伤害与新过载状态，state 与 Result 值一致。
 
 ```java
 PlayerPsiState state = new PlayerPsiState();
@@ -89,10 +89,10 @@ assertEquals(0.24F, result.overflowDamage(), 0.000001F);
 assertTrue(state.overflowed());
 ```
 
-- [ ] 验证 shatter=true：仍扣玩家/电池与更新冷却，但不制造新过载或伤害；既有 overflowed=true 不被扣能清除。电池足够与玩家足够的 fixture 不产生过载，玩家足够时不调用电池函数。
-- [ ] 有 CAD（consumeBattery 非 null）且 cadStoredPsi=-1 时完整短路：玩家、冷却、过载均不变，不调用电池函数，Result.skipped=true。无 CAD（consumeBattery=null）时直接保留不足部分并计算过载，不尝试调用 null。电池容量 -1 的 tick 置满逻辑属于真实恢复适配器，不能误用为 storedPsi=-1 的同一判断。
-- [ ] damageDeduction 使用 `(int)(totalPsi * 0.02 * damage)`，容量 5000/伤害 1.5→150；availablePsi=40 时结果 40；无正扣能时结果 0。真实伤害调用使用 cooldown=20、shatter=true，在玩家绑定计划接入。
-- [ ] 扣能纯计算不调用 World、EntityPlayer.hurt/attackEntityFrom 或任何网络/客户端对象；Result 的 damage 只能由服务端接入层应用。测试可观察电池函数实际数值变化，不能仅断言调用次数。
+- [x] 验证 shatter=true：仍扣玩家/电池与更新冷却，但不制造新过载或伤害；既有 overflowed=true 不被扣能清除。电池足够与玩家足够的 fixture 不产生过载，玩家足够时不调用电池函数。
+- [x] 有 CAD（consumeBattery 非 null）且 cadStoredPsi=-1 时完整短路：玩家、冷却、过载均不变，不调用电池函数，Result.skipped=true。无 CAD（consumeBattery=null）时直接保留不足部分并计算过载，不尝试调用 null。电池容量 -1 的 tick 置满逻辑属于真实恢复适配器，不能误用为 storedPsi=-1 的同一判断。
+- [x] damageDeduction 使用 `(int)(totalPsi * 0.02 * damage)`，容量 5000/伤害 1.5→150；availablePsi=40 时结果 40；无正扣能时结果 0。真实伤害调用使用 cooldown=20、shatter=true，在玩家绑定计划接入。
+- [x] 扣能纯计算不调用 World、EntityPlayer.hurt/attackEntityFrom 或任何网络/客户端对象；Result 的 damage 只能由服务端接入层应用。测试可观察电池函数实际数值变化，不能仅断言调用次数。
 - [ ] 保存红绿日志；完整 `gradlew.bat test build --offline`、产物检查及独立审查后提交。三项全部通过后做一次整体审查，更新状态与范围记录。
 
 ## 接入顺序与验收边界

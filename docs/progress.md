@@ -80,3 +80,11 @@ cooldown. Independent specification/quality review passed at a114e68 with no
 Critical/Important findings; the full offline build recorded 121 tests with no
 failures/errors/skips and 31 Java 8 runtime base classes. No Forge regeneration
 event, cancellation or game-side application is claimed by the numeric class.
+
+Player energy task 3 adds source-matched deduction, immutable result snapshots,
+battery payment and overflow/shatter calculations. Independent specification and
+quality review passed at 9ecde1e with no Critical/Important findings. The offline
+build executed 134 tests with no failures/errors/skips and generated 33 Java 8
+runtime base classes. A double-versus-float regression fixture is a recorded
+nonblocking review suggestion; the overall energy review remains the next gate.
+See energy-validation.md for actual evidence and the absent game integration.
