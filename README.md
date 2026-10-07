@@ -6,8 +6,10 @@ The approved design is in `docs/approved-design.md`.
 
 The current foundation establishes the Forge mod identity and build environment,
 preserves spells through real legacy NBT, and implements grid editing transforms.
-Gameplay, spell execution, CADs, blocks, the Programmer UI, and rendering are not
-implemented in this foundation. It is not a playable release.
+The common compiler validates and executes isolated spells with real Number,
+Sum, Debug, connector and cross-connector behaviors. See `docs/parity-status.md`
+for component coverage and remaining acceptance. Gameplay, CADs, blocks, the
+Programmer UI and rendering are not implemented. It is not a playable release.
 
 ## Build
 

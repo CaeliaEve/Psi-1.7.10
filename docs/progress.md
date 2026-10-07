@@ -56,6 +56,10 @@ behaviors through codec-round-tripped execution fixtures. Both passed independen
 task review; task 2 also includes a reviewed independent-sibling regression test.
 The latest full build records 84 tests with no failures/errors/skips and Java 8
 runtime base classes. Existing JDT version and Spotless indentWithSpaces deprecation
-warnings remain. Component coverage and remaining acceptance are recorded in
-parity-status.md; connector support is the next compiler task. No client, dedicated
+warnings remain. Compiler task 4 adds ordinary and cross-connector redirection,
+validates directions before remapping, tracks loops by cell and incoming side,
+and counts redirector metadata once across entries and parameters. Its independent
+review passed; the final offline build executed 100 tests with no failures/errors/skips.
+Component coverage and remaining acceptance are recorded in parity-status.md.
+Overall compiler review precedes the player energy plan. No client, dedicated
 server, multiplayer, or in-game casting verification is claimed.

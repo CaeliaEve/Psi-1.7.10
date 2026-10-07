@@ -94,11 +94,11 @@ assertEquals(0, compiled.metadata().projection());
 
 ## 任务 4：连接器重定向
 
-- [ ] 写 connector 直连/双重重定向 fixture，期望与直连相同输出。编译时 walker 先检查重定向组件的必填参数，所以 connector 的 `_target` OFF 报 `psi.spellerror.unsetparam` 并定位到 connector；方向已启用但最终目标为空，或合法 cross_connector 入侧没有对应输出通道时，消费组件报 `psi.spellerror.nullparam`。这一区别来自原版 `SpellGrid.getPieceAtSideWithRedirections` 在 `remapSide` 之前调用 `SpellCompiler.buildRedirect`；不能把无 walker 的运行期查询行为误用于编译测试。
-- [ ] 写重定向环 fixture，沿 `(piece,incoming side)` 记录访问，重复时抛 loop；不能只按坐标把交叉连接器合法的第二通道判为环。
-- [ ] 实现 connector 和 cross_connector 的当前 remapSide：普通去 `_target`；交叉当 out1 的 opposite==入侧时走 in1，out2 类似，否则 OFF。交叉 complexity=1，重复经过只统计一次；四个方向仍检查必填和重复侧。
-- [ ] 写四方向和两通道测试，输出字面量独立推导；重定向不创建会执行的假 Action。
-- [ ] 运行定向 `SpellConnectorTest` 和完整 `test build`，审查后提交。
+- [x] 写 connector 直连/双重重定向 fixture，期望与直连相同输出。编译时 walker 先检查重定向组件的必填参数，所以 connector 的 `_target` OFF 报 `psi.spellerror.unsetparam` 并定位到 connector；方向已启用但最终目标为空，或合法 cross_connector 入侧没有对应输出通道时，消费组件报 `psi.spellerror.nullparam`。这一区别来自原版 `SpellGrid.getPieceAtSideWithRedirections` 在 `remapSide` 之前调用 `SpellCompiler.buildRedirect`；不能把无 walker 的运行期查询行为误用于编译测试。
+- [x] 写重定向环 fixture，沿 `(piece,incoming side)` 记录访问，重复时抛 loop；不能只按坐标把交叉连接器合法的第二通道判为环。
+- [x] 实现 connector 和 cross_connector 的当前 remapSide：普通去 `_target`；交叉当 out1 的 opposite==入侧时走 in1，out2 类似，否则 OFF。交叉 complexity=1，重复经过只统计一次；四个方向仍检查必填和重复侧。
+- [x] 写四方向和两通道测试，输出字面量独立推导；重定向不创建会执行的假 Action。
+- [x] 运行定向 `SpellConnectorTest` 和完整 `test build`，审查后提交。
 
 ## 继续第一阶段
 
