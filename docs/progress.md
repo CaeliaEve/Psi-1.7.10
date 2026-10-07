@@ -61,5 +61,14 @@ validates directions before remapping, tracks loops by cell and incoming side,
 and counts redirector metadata once across entries and parameters. Its independent
 review passed; the final offline build executed 100 tests with no failures/errors/skips.
 Component coverage and remaining acceptance are recorded in parity-status.md.
-Overall compiler review precedes the player energy plan. No client, dedicated
+Overall compiler review and its documentation re-review passed; the archived
+100-test evidence and remaining gates are in compiler-validation.md.
+No client, dedicated
 server, multiplayer, or in-game casting verification is claimed.
+
+Player energy task 1 adds isolated PlayerPsiState persistence with original NBT
+defaults, preserved Eidos anchors/unknown extensions and deep-copy boundaries.
+Its independent specification/quality review passed at d804370 with no
+Critical/Important findings. The offline build recorded 107 tests with no
+failures/errors/skips and 30 Java 8 runtime base classes. Regeneration, deduction,
+real Forge player binding, CAD and synchronization remain subsequent tasks.

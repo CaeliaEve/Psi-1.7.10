@@ -38,7 +38,7 @@
 
 ## 任务 1：隔离的玩家存档状态
 
-- [ ] 写缺类与初始值测试，运行 `gradlew.bat test --tests '*PlayerPsiStateTest' --offline` 保存预期红灯，再定义类并改用直接调用。
+- [x] 写缺类与初始值测试，运行 `gradlew.bat test --tests '*PlayerPsiStateTest' --offline` 保存预期红灯，再定义类并改用直接调用。
 
 ```java
 PlayerPsiState state = new PlayerPsiState();
@@ -47,10 +47,10 @@ assertEquals(0, state.regenCooldown());
 assertFalse(state.overflowed());
 ```
 
-- [ ] 写真实 NBT fixture：availablePsi=1234、regenCd=17、overflowed=true；六个锚点坐标/角度/时间字段以及 customData 和未知根字段均保留。读取再写回，按标签内容逐项断言；新增状态写出原已知标签默认值。
-- [ ] 实现 read/write。原字段名为 availablePsi、regenCd、overflowed、eidosAnchorX/Y/Z、eidosAnchorPitch/Yaw、eidosAnchorTime、customData；锚点字段本计划仅存储，不注册空 Eidos 行为。已知能量字段更新覆盖旧值；其他原标签不因修改能量被丢弃。读取保留原 getInteger/getBoolean 默认读取语义，不以新格式标记替换旧字段。
-- [ ] 写复制隔离测试：读入后修改输入根与嵌套 customData；修改 write() 输出；修改 copy() 的能量与 customData；各次修改均不能影响另一持有者。实现所有 NBT 边界深拷贝。临时施法上下文、扣能动画和循环状态不序列化。
-- [ ] 运行定向测试、完整 `test build --offline`，检查 Java 8/common 隔离，自审、独立审查后提交。
+- [x] 写真实 NBT fixture：availablePsi=1234、regenCd=17、overflowed=true；六个锚点坐标/角度/时间字段以及 customData 和未知根字段均保留。读取再写回，按标签内容逐项断言；新增状态写出原已知标签默认值。
+- [x] 实现 read/write。原字段名为 availablePsi、regenCd、overflowed、eidosAnchorX/Y/Z、eidosAnchorPitch/Yaw、eidosAnchorTime、customData；锚点字段本计划仅存储，不注册空 Eidos 行为。已知能量字段更新覆盖旧值；其他原标签不因修改能量被丢弃。读取保留原 getInteger/getBoolean 默认读取语义，不以新格式标记替换旧字段。
+- [x] 写复制隔离测试：读入后修改输入根与嵌套 customData；修改 write() 输出；修改 copy() 的能量与 customData；各次修改均不能影响另一持有者。实现所有 NBT 边界深拷贝。临时施法上下文、扣能动画和循环状态不序列化。
+- [x] 运行定向测试、完整 `test build --offline`，检查 Java 8/common 隔离，自审、独立审查后提交。
 
 ## 任务 2：当前恢复分配规则
 
