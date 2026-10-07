@@ -129,7 +129,13 @@ class PsiEnergyDeductionTest {
         assertState(state, 120, -3, false);
     }
 
-    // Catches changed floating-point promotion, rounding up, or missing available-energy cap.
+    // Catches replacing the source double literal with float, which rounds this fixture to 7.
+    @Test
+    void damageDeductionPreservesDoubleLiteralPromotion() {
+        assertEquals(6, PsiEnergyDeduction.damageDeduction(500, 500, 0.7F));
+    }
+
+    // Catches rounding up fractional deductions or missing the available-energy cap.
     @Test
     void damageDeductionTruncatesSourceFormulaAndCapsAtAvailableEnergy() {
         assertEquals(150, PsiEnergyDeduction.damageDeduction(5000, 5000, 1.5F));
