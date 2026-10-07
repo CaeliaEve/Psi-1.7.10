@@ -54,8 +54,8 @@ assertFalse(state.overflowed());
 
 ## 任务 2：当前恢复分配规则
 
-- [ ] 写缺类断言红灯，建立最小类型后写正常行为红灯，运行 `gradlew.bat test --tests '*PsiRegenerationTest' --offline`。
-- [ ] 冷却为 1 的 fixture 在构造时变为 0，同 tick 恢复；冷却 2 变 1，无恢复。先计算 max(0,previousCooldown-1)。例如无 CAD、容量 5000、玩家 100、恢复率 25：冷却 1 输出 playerRegen=25、cadRegen=0。
+- [x] 写缺类断言红灯，建立最小类型后写正常行为红灯，运行 `gradlew.bat test --tests '*PsiRegenerationTest' --offline`。
+- [x] 冷却为 1 的 fixture 在构造时变为 0，同 tick 恢复；冷却 2 变 1，无恢复。先计算 max(0,previousCooldown-1)。例如无 CAD、容量 5000、玩家 100、恢复率 25：冷却 1 输出 playerRegen=25、cadRegen=0。
 
 ```java
 PsiRegeneration regen = new PsiRegeneration(5000, 100, 0, 0, false, 1, 25);
@@ -64,13 +64,15 @@ assertEquals(25, regen.getPlayerRegen());
 assertEquals(0, regen.getCadRegen());
 ```
 
-- [ ] 验证默认 CAD 优先：电池缺口 1、恢复点 1→电池 1/玩家 0；恢复点 3→电池 1/玩家 1；电池缺口 100、恢复点 25→电池 12/玩家 0，cadRegenCost=25。保留 `min(regenLeft, deficit*2)` 与 `min(max(1,cost/2),deficit)` 的原边界，不用 regenRate/2 代替。
-- [ ] 验证玩家优先与上限：玩家缺口 10、电池缺口 10、恢复点 25、regenCadFirst(false)→玩家 10/电池 7；maxPlayerRegen=3 改变剩余分配；maxCadRegen=0 禁止电池恢复。负恢复率不产生正恢复；每个修改方法重新计算，不累加先前结果。
-- [ ] 验证清除过载：玩家和电池全满、正恢复点→willHealOverflow=true；玩家缺口恰好用完恢复点→false；玩家优先且 wasOverflowed=true 时，清除过载占用 1 个剩余恢复点，再给电池。
-- [ ] 根据原源码补充修改顺序 fixture：先 setRegenCooldown(0) 产生结果，再 setRegenCooldown(2)，原 applyRegen 的早返回保留此前结果。保留并明确记录此源码语义，不能静默改变为清空。所有 getter 与修改方法有直接调用测试，不把取消功能冒充为本数值类能力。
-- [ ] 实现分配规则；保存红绿证据，运行定向与完整 test/build，自审、独立审查后提交。
+- [x] 验证默认 CAD 优先：电池缺口 1、恢复点 1→电池 1/玩家 0；恢复点 3→电池 1/玩家 1；电池缺口 100、恢复点 25→电池 12/玩家 0，cadRegenCost=25。保留 `min(regenLeft, deficit*2)` 与 `min(max(1,cost/2),deficit)` 的原边界，不用 regenRate/2 代替。
+- [x] 验证玩家优先与上限：玩家缺口 10、电池缺口 10、恢复点 25、regenCadFirst(false)→玩家 10/电池 7；maxPlayerRegen=3 改变剩余分配；maxCadRegen=0 禁止电池恢复。负恢复率不产生正恢复；每个修改方法重新计算，不累加先前结果。
+- [x] 验证清除过载：玩家和电池全满、正恢复点→willHealOverflow=true；玩家缺口恰好用完恢复点→false；玩家优先且 wasOverflowed=true 时，清除过载占用 1 个剩余恢复点，再给电池。
+- [x] 根据原源码补充修改顺序 fixture：先 setRegenCooldown(0) 产生结果，再 setRegenCooldown(2)，原 applyRegen 的早返回保留此前结果。保留并明确记录此源码语义，不能静默改变为清空。所有 getter 与修改方法有直接调用测试，不把取消功能冒充为本数值类能力。
+- [x] 实现分配规则；保存红绿证据，运行定向与完整 test/build，自审、独立审查后提交。
 
 ## 任务 3：扣能、电池及过载结果
+
+`Result.becameOverflowed` 表示本次扣能执行了原源码的非 shatter、正剩余过载分支，供服务端伤害/同步适配器使用；玩家此前已经 overflowed 时，再次触发该分支仍返回 true。短路、shatter 和无剩余过载返回 false，既有过载状态保留在 state。
 
 - [ ] 写明确缺类失败，定义类型后用真实 PlayerPsiState 及简单电池数值 fixture 写行为红灯。运行 `gradlew.bat test --tests '*PsiEnergyDeductionTest' --offline`。
 - [ ] 玩家 100、消耗 150、电池 20：玩家为 0，请求电池 50，电池函数消费 20 后返回 30，普通伤害为 30/125；循环为 30/50。冷却取既有与请求最大值。输出不足部分、伤害与新过载状态，state 与 Result 值一致。

@@ -72,3 +72,11 @@ Its independent specification/quality review passed at d804370 with no
 Critical/Important findings. The offline build recorded 107 tests with no
 failures/errors/skips and 30 Java 8 runtime base classes. Regeneration, deduction,
 real Forge player binding, CAD and synchronization remain subsequent tasks.
+
+Player energy task 2 adds source-matched cooldown and configurable regeneration
+allocation. Direct fixtures cover single/odd CAD points, limits/order, overflow
+healing and modifier sequencing, including retained results after a nonzero
+cooldown. Independent specification/quality review passed at a114e68 with no
+Critical/Important findings; the full offline build recorded 121 tests with no
+failures/errors/skips and 31 Java 8 runtime base classes. No Forge regeneration
+event, cancellation or game-side application is claimed by the numeric class.
