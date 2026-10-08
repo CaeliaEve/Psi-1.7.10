@@ -40,7 +40,7 @@
 **创建：** 上述 enum、ICADComponent、definition、registry、lookup、ItemCADComponent、ModCADComponents；36 原 JSON、显式内置 ID 清单。测试文件放在既有测试结构内；实际 Forge 场景仍通过当前 player fixture launcher。
 **修改：** `Psi.preInit` 调用 `ModCADComponents.register()`；fixture runtime 可以路由 `cad-components-` 场景到新的 `LegacyCADScenarios`，不复制游戏 bootstrap。
 
-- [ ] 先编写失败测试。pure registry 使用字面量期待：iron efficiency=70/potency=100，basic battery overflow=100，basic socket bandwidth=5/sockets=4/saved_vectors=7，red color=0xFFFF0000，creative assembly efficiency/potency=-1。源中其它静态项逐一与原 JSON 数据对照，不用生产 parser 算 expected。
+- [x] 先编写失败测试。pure registry 使用字面量期待：iron efficiency=70/potency=100，basic battery overflow=100，basic socket bandwidth=5/sockets=4/saved_vectors=7，red color=0xFFFF0000，creative assembly efficiency/potency=-1。源中其它静态项逐一与原 JSON 数据对照，不用生产 parser 算 expected。
 
 ```java
 CADComponentRegistry registry = CADComponentRegistry.loadBuiltin();
@@ -49,17 +49,17 @@ assertEquals(100, registry.get("psi:cad_battery_basic").stat(EnumCADStat.OVERFLO
 assertEquals(0xFFFF0000, registry.get("psi:cad_colorizer_red").color().intValue());
 ```
 
-- [ ] 覆盖解码跨类型 stat、unknown type/stat、缺失 dye color、非整数/溢出、可选 stats/model、signed values；构造者/访问者与 replaceAll 输入不得共享可变 map。写一个有效后非法的替换 fixture，断言失败仍保留 iron=70。
-- [ ] 真 Forge 场景先用反射找缺失类并明确 AssertionError，记录 missing RED；已有类阶段运行实际行为 RED。调用真实 `Psi.preInit`，在 active `psi` container 下验证稳定 ID 查询、ItemStack NBT roundtrip、stack limit=1。断言 generic 注册物品可通过 registry 获得类型/stat；真实 addon Item implements ICADComponent 无定义时返回 77，有定义时返回 14。null/零 count/普通非组件返回空类型、stat=0。
-- [ ] 运行定向测试确认预期 RED，保留日志/exit/XML；环境启动失败与功能缺失分别记录。
+- [x] 覆盖解码跨类型 stat、unknown type/stat、缺失 dye color、非整数/溢出、可选 stats/model、signed values；构造者/访问者与 replaceAll 输入不得共享可变 map。写一个有效后非法的替换 fixture，断言失败仍保留 iron=70。
+- [x] 真 Forge 场景先用反射找缺失类并明确 AssertionError，记录 missing RED；已有类阶段运行实际行为 RED。调用真实 `Psi.preInit`，在 active `psi` container 下验证稳定 ID 查询、ItemStack NBT roundtrip、stack limit=1。断言 generic 注册物品可通过 registry 获得类型/stat；真实 addon Item implements ICADComponent 无定义时返回 77，有定义时返回 14。null/零 count/普通非组件返回空类型、stat=0。
+- [x] 运行定向测试确认预期 RED，保留日志/exit/XML；环境启动失败与功能缺失分别记录。
 
 ```powershell
 ./gradlew.bat test --tests '*CADComponentRegistryTest' --tests '*PsiCADComponentsTest' --rerun --offline --no-daemon --max-workers=1
 ```
 
-- [ ] 实现 enum 与不可变 definition，实际 Gson decode 和 builtin load；registry `get(String)` 未知返回 null，`replaceAll(Map<String,CADComponentDefinition>)` 先完整验证后替换。lookup 提供 `componentType(ItemStack)`（空为 null）、`statValue(ItemStack,EnumCADStat)`，使用全局 `ModCADComponents.definitions()`，无定义时才调用接口。definition 的 `color()` 空为 null，`model()` 返回 optional 字符串或 null。
-- [ ] `ModCADComponents.register()` 幂等，先加载原始静态定义，再按稳定清单注册 36 件 ItemCADComponent；每件 maxStackSize=1，注册域固定 psi；提供 `get(String path)`、`definitions()`。`ItemCADComponent` 实现类型接口，接口 stat fallback 默认 0。不通过 fixture 写 registry 代替 production 注册。
-- [ ] 定向 GREEN → format → full test/build，检查实际输出并自审。不新增客户端链接。检查 36 资源复制 SHA-256 与 source 一致、runtime base major52。提交代码及测试，完整报告写本计划 workspace `task-1-report.md`，记录实际命令、RED/GREEN、限制和提交。
+- [x] 实现 enum 与不可变 definition，实际 Gson decode 和 builtin load；registry `get(String)` 未知返回 null，`replaceAll(Map<String,CADComponentDefinition>)` 先完整验证后替换。lookup 提供 `componentType(ItemStack)`（空为 null）、`statValue(ItemStack,EnumCADStat)`，使用全局 `ModCADComponents.definitions()`，无定义时才调用接口。definition 的 `color()` 空为 null，`model()` 返回 optional 字符串或 null。
+- [x] `ModCADComponents.register()` 幂等，先加载原始静态定义，再按稳定清单注册 36 件 ItemCADComponent；每件 maxStackSize=1，注册域固定 psi；提供 `get(String path)`、`definitions()`。`ItemCADComponent` 实现类型接口，接口 stat fallback 默认 0。不通过 fixture 写 registry 代替 production 注册。
+- [x] 定向 GREEN → format → full test/build，检查实际输出并自审。不新增客户端链接。检查 36 资源复制 SHA-256 与 source 一致、runtime base major52。提交代码及测试，完整报告写本计划 workspace `task-1-report.md`，记录实际命令、RED/GREEN、限制和提交。
 
 ```powershell
 ./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1
