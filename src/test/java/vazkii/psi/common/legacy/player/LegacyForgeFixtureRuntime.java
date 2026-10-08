@@ -54,6 +54,10 @@ public final class LegacyForgeFixtureRuntime {
         metadata.version = "1";
         set(controller, "activeContainer", new DummyModContainer(metadata));
         if (scenario.equals("environment")) return;
+        if (scenario.startsWith("energy-selection-")) {
+            LegacyEnergySelectionScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("cad-") && !scenario.startsWith("cad-components-")) {
             LegacyCADItemScenarios.run(scenario, directory);
             return;

@@ -8,6 +8,45 @@ import org.junit.jupiter.api.Test;
 
 class PsiEnergyDeductionTest {
 
+    // Catches setting overflow before damage listeners can observe the original flag.
+    @Test
+    void prepareAppliesEnergyAndBatteryBeforeHurtWithoutSettingOverflow() {
+        PlayerPsiState state = state(20, 0, false);
+        Battery battery = new Battery(10, state, 7);
+        PsiEnergyDeduction.Result result = PsiEnergyDeduction.prepare(state, 100, 7, 10, battery, false, false);
+        assertResult(result, 20, 0, 7, 80, 70, 0.56F, true, false);
+        assertState(state, 0, 7, false);
+        assertEquals(0, battery.balance);
+        assertEquals(80, battery.requested);
+    }
+
+    // Catches resetting an existing flag or suppressing a repeated overflow branch.
+    @Test
+    void prepareRetainsExistingOverflow() {
+        PlayerPsiState state = state(20, 0, true);
+        PsiEnergyDeduction.Result result = PsiEnergyDeduction.prepare(state, 100, 7, 10, n -> n - 10, false, false);
+        assertResult(result, 20, 0, 7, 80, 70, 0.56F, true, false);
+        assertState(state, 0, 7, true);
+    }
+
+    // Catches bypassing battery consumption in shatter or creating overload damage/flag.
+    @Test
+    void prepareShatterConsumesWithoutDamageOrNewOverflow() {
+        PlayerPsiState state = state(20, 0, false);
+        PsiEnergyDeduction.Result result = PsiEnergyDeduction.prepare(state, 100, 7, 10, n -> n - 10, false, true);
+        assertResult(result, 20, 0, 7, 80, 70, 0F, false, false);
+        assertState(state, 0, 7, false);
+    }
+
+    // Catches breaking the public adapter's previously accepted overflow mutation.
+    @Test
+    void publicDeductStillSetsOverflowWithThePreHurtFixture() {
+        PlayerPsiState state = state(20, 0, false);
+        PsiEnergyDeduction.Result result = PsiEnergyDeduction.deduct(state, 100, 7, 10, n -> n - 10, false, false);
+        assertResult(result, 20, 0, 7, 80, 70, 0.56F, true, false);
+        assertState(state, 0, 7, true);
+    }
+
     // Catches missing player deduction, wrong battery request, or reversed mutation order.
     @Test
     void normalOverflowConsumesPlayerThenBatteryAndRaisesCooldown() {

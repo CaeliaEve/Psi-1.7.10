@@ -9,6 +9,16 @@ public final class PsiEnergyDeduction {
 
     public static Result deduct(PlayerPsiState state, int amount, int cooldown, int cadStoredPsi,
         IntUnaryOperator consumeBattery, boolean loopcasting, boolean shatter) {
+        Result result = prepare(state, amount, cooldown, cadStoredPsi, consumeBattery, loopcasting, shatter);
+        if (result.becameOverflowed()) {
+            state.overflowed(true);
+        }
+        return result;
+    }
+
+    /** Applies payment before hurt listeners run, preserving the original overflow flag. */
+    static Result prepare(PlayerPsiState state, int amount, int cooldown, int cadStoredPsi,
+        IntUnaryOperator consumeBattery, boolean loopcasting, boolean shatter) {
         int previousPsi = state.availablePsi();
         if (consumeBattery != null && cadStoredPsi == -1) {
             return new Result(previousPsi, previousPsi, state.regenCooldown(), 0, 0, 0F, false, true);
@@ -32,7 +42,6 @@ public final class PsiEnergyDeduction {
             }
             if (!shatter && overflow > 0) {
                 damage = (float) overflow / (loopcasting ? 50 : 125);
-                state.overflowed(true);
                 becameOverflowed = true;
             }
         }
