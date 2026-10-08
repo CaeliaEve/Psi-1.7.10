@@ -53,7 +53,13 @@ public final class LegacyForgeFixtureRuntime {
         metadata.name = "Psi fixture";
         metadata.version = "1";
         set(controller, "activeContainer", new DummyModContainer(metadata));
+        // FML normally injects this side boundary before preInit; the fresh fixture is a dedicated server.
+        vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
         if (scenario.equals("environment")) return;
+        if (scenario.startsWith("energy-network-")) {
+            LegacyEnergyNetworkScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("energy-runtime-")) {
             LegacyEnergyRuntimeScenarios.run(scenario, directory);
             return;

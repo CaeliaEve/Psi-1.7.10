@@ -18,6 +18,19 @@ public final class PsiEnergyRuntime {
     public static void tick(PsiPlayerProperties properties, PlayerPsiSync sync) {
         EntityPlayer player = properties.boundPlayer();
         if (player == null) return;
+        properties.energyView()
+            .beginTick(
+                properties.state()
+                    .availablePsi());
+        try {
+            tickEnergy(properties, player, sync);
+        } finally {
+            properties.energyView()
+                .endTick();
+        }
+    }
+
+    private static void tickEnergy(PsiPlayerProperties properties, EntityPlayer player, PlayerPsiSync sync) {
         PlayerPsiState state = properties.state();
         int max = properties.getTotalPsi();
         state.availablePsi(Math.min(max, state.availablePsi()));

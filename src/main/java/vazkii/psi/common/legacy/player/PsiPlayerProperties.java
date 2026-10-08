@@ -13,10 +13,15 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
     public static final String KEY = "psi.player_data";
     private PlayerPsiState state = new PlayerPsiState();
+    private final PsiPlayerEnergyView energyView = new PsiPlayerEnergyView();
     private WeakReference<EntityPlayer> owner = new WeakReference<>(null);
 
     public PlayerPsiState state() {
         return state;
+    }
+
+    public PsiPlayerEnergyView energyView() {
+        return energyView;
     }
 
     public EntityPlayer boundPlayer() {
