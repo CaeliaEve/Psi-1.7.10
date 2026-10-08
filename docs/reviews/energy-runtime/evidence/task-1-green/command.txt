@@ -1,0 +1,1 @@
+./gradlew.bat test --tests '*PsiCADSelectionTest' --tests '*PsiEnergyDeductionTest' --rerun --offline --no-daemon --max-workers=1

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-08T08:16:38.551Z" hostname="DESKTOP-FPCJMPF" time="0.711">
+  <properties/>
+  <testcase name="malformedEntryFieldsAreRejectedWithFieldNames()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.686"/>
+  <testcase name="allCopyBoundariesIsolateDocumentsAndTags()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.002"/>
+  <testcase name="writingMalformedPublicPieceDataIsRejectedBeforeOutput()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="malformedRootFieldsAreRejectedWithFieldNames()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="legacyCoordinatesDataAndKeySurviveInCurrentShape()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.002"/>
+  <testcase name="malformedParameterDirectionsAreRejectedOnRead()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="duplicateCoordinatesAndMoreThanEightyOneEntriesAreRejected()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.002"/>
+  <testcase name="nonCompoundListElementsAreRejected()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="invalidOrAbsentValidityReturnsNull()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="modWithoutVersionSurvivesRoundTrip()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.0"/>
+  <testcase name="pieceConstructionAndInsertionCopyTheirInput()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <testcase name="roundTripPreservesUnknownPieceAndNestedData()" classname="vazkii.psi.common.legacy.spell.SpellDocumentCodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

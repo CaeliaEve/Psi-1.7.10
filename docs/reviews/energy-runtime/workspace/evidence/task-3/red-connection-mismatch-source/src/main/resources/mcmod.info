@@ -1,0 +1,19 @@
+{
+  "modListVersion": 2,
+  "modList": [
+    {
+      "modid": "${modId}",
+      "name": "${modName}",
+      "description": "Independent Forge 1.7.10 backport of Psi. Partial implementation with CAD components and synchronized player energy; full gameplay port in progress.",
+      "version": "${modVersion}",
+      "mcversion": "${minecraftVersion}",
+      "url": "https://github.com/Vazkii/Psi",
+      "authorList": ["Vazkii", "Psi contributors"],
+      "credits": "Original Psi by Vazkii and contributors. Independent 1.7.10 platform changes by Caelia with Codex assistance.",
+      "requiredMods": ["angelica", "gtnhlib"],
+      "dependencies": ["angelica", "gtnhlib"],
+      "useDependencyInformation": false
+    }
+  ]
+}
+

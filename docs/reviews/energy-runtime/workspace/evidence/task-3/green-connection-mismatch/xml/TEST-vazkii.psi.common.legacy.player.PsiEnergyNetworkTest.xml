@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-08T08:13:12.147Z" hostname="DESKTOP-FPCJMPF" time="1.286">
+  <properties/>
+  <testcase name="inboxAppliesOnlyOnDrainAndIsolatesConnections()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="1.277"/>
+  <system-out><![CDATA[ENERGY_NETWORK_EVIDENCE energy-network-inbox native registered codec/production messages/inbox; no game acceptance
+]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 4:13:13 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

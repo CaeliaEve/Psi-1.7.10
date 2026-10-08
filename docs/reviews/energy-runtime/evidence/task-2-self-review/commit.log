@@ -1,0 +1,8 @@
+[port/legacy-foundation d006f97] feat: apply cancellable regeneration and ordered overload damage
+ 9 files changed, 1001 insertions(+)
+ create mode 100644 src/main/java/vazkii/psi/api/cad/RegenPsiEvent.java
+ create mode 100644 src/main/java/vazkii/psi/common/legacy/player/PlayerPsiSync.java
+ create mode 100644 src/main/java/vazkii/psi/common/legacy/player/PsiEnergyRuntime.java
+ create mode 100644 src/test/java/vazkii/psi/common/legacy/player/LegacyEnergyRuntimeScenarios.java
+ create mode 100644 src/test/java/vazkii/psi/common/legacy/player/LegacyEnergyServerFixture.java
+ create mode 100644 src/test/java/vazkii/psi/common/legacy/player/PsiEnergyRuntimeTest.java

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-08T07:28:02.932Z" hostname="DESKTOP-FPCJMPF" time="2.286">
+  <properties/>
+  <testcase name="realOverloadHurtRetainsOrderedLiveStateAndLoopcastingSemantics()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.781"/>
+  <testcase name="cancellableRegenerationPreservesSourceAllocationAndCooldownOrdering()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.702"/>
+  <testcase name="damagePersistenceAndDeductionHonorOwnerSideAndCadBoundaries()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.802"/>
+  <system-out><![CDATA[FIXTURE_DIAG scenario=energy-runtime-hurt-group priorAlive=7 used=64418640 max=129761280
+[15:28:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@474deb4c)
+[15:28:03] [Test worker/INFO]: Unloading dimension 0
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt actual Forge events/native players; no game loop or network acceptance
+[15:28:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@533a27f8)
+[15:28:03] [Test worker/INFO]: Unloading dimension 0
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-live actual Forge events/native players; no game loop or network acceptance
+[15:28:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@48224381)
+[15:28:03] [Test worker/INFO]: Unloading dimension 0
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-cancel actual Forge events/native players; no game loop or network acceptance
+[15:28:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@1bca9b64)
+[15:28:03] [Test worker/INFO]: Unloading dimension 0
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-loop actual Forge events/native players; no game loop or network acceptance
+[15:28:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher:run:22]: FIXTURE_DIAG scenario=energy-runtime-regeneration-group priorAlive=8 used=74168760 max=129761280
+[15:28:04] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@2cd6fae8)
+[15:28:04] [Test worker/INFO]: Unloading dimension 0
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-regen actual Forge events/native players; no game loop or network acceptance
+[15:28:04] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@2e7cd4bb)
+[15:28:04] [Test worker/INFO]: Unloading dimension 0
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-cancel actual Forge events/native players; no game loop or network acceptance
+[15:28:04] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@1e3c4c12)
+[15:28:04] [Test worker/INFO]: Unloading dimension 0
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-infinite actual Forge events/native players; no game loop or network acceptance
+[15:28:04] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@56c7e2d1)
+[15:28:04] [Test worker/INFO]: Unloading dimension 0
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-allocation actual Forge events/native players; no game loop or network acceptance
+[15:28:04] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher:run:22]: FIXTURE_DIAG scenario=energy-runtime-boundaries-group priorAlive=9 used=83630296 max=129761280
+[15:28:05] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@1fcef7)
+[15:28:05] [Test worker/INFO]: Unloading dimension 0
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-damage actual Forge events/native players; no game loop or network acceptance
+[15:28:05] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@33224703)
+[15:28:05] [Test worker/INFO]: Unloading dimension 0
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-boundaries actual Forge events/native players; no game loop or network acceptance
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=ContextSelector childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:52]: ENERGY_FIXTURE_JMX name=org.apache.logging.log4j2:type=StatusLogger childLoader=false
+[15:28:05] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:63]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-save actual Forge events/native players; no game loop or network acceptance
+]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 3:28:03 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 3:28:04 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 3:28:04 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

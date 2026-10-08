@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADSelectionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:44:51.007Z" hostname="DESKTOP-FPCJMPF" time="1.599">
+  <properties/>
+  <testcase name="duplicateCadSlotsAreRejectedEvenWhenTheyShareIdentity()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="0.561"/>
+  <testcase name="emptyInvalidAndOrdinaryStacksAreIgnored()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="0.526"/>
+  <testcase name="uniqueCadIncludesEveryInventorySlotWithoutMutatingStack()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="0.511"/>
+  <system-out><![CDATA[ENERGY_SELECTION_EVIDENCE scenario=energy-selection-duplicates major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+ENERGY_SELECTION_EVIDENCE scenario=energy-selection-empty major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+ENERGY_SELECTION_EVIDENCE scenario=energy-selection-unique major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

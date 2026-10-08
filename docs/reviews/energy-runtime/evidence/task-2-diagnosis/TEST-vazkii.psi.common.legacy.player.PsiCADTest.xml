@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-08T07:28:01.533Z" hostname="DESKTOP-FPCJMPF" time="1.384">
+  <properties/>
+  <testcase name="batteryUsesSourceSignedArithmeticAndIndependentNbt()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="0.463"/>
+  <testcase name="forgeEventsAreTransformedAndCreativeStatsRemainEditable()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="0.467"/>
+  <testcase name="slotsStoreOnlyIdentityAndReadsDoNotMutate()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="0.453"/>
+  <system-out><![CDATA[FIXTURE_DIAG scenario=cad-battery priorAlive=4 used=44938880 max=129761280
+FIXTURE_DIAG scenario=cad-events priorAlive=5 used=51494184 max=129761280
+CAD_EVENT_EVIDENCE major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/cad/CADStatEvent.class distinctListenerList=true probePosts=2
+FIXTURE_DIAG scenario=cad-slots priorAlive=6 used=57932720 max=129761280
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

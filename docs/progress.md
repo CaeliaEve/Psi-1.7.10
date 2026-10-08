@@ -3,11 +3,14 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Latest accepted checkpoint: real CAD static components, stat events and batteries.
-The full build from absent production/downgrade outputs executed 154 tests with
-zero failures/errors/skips; all 50 runtime base classes are Java8. Both tasks and
-the overall review passed with no Critical/Important findings. See
-[CAD validation](cad-validation.md) for scope, provenance and remaining gates.
+Latest accepted checkpoint: real player/CAD energy application and three
+Forge client synchronization messages. The full build from absent production/
+downgrade outputs executed 172 tests in 20 suites with zero failures/errors/skips;
+all 69 runtime base classes are Java8. All three task reviews and the overall
+review passed with no Critical/Important findings. See
+[energy runtime validation](energy-runtime-validation.md) for scope, provenance
+and remaining gates. The preceding CAD checkpoint remains in
+[CAD validation](cad-validation.md).
 
 | Foundation task | Status |
 | --- | --- |
@@ -124,6 +127,18 @@ Task 2's initial TDD deviation and corrective RED/GREEN restart remain explicitl
 recorded, along with inherited toolchain warnings. Evidence is archived in
 docs/reviews/cad-stats; no game launch or Angelica rendering is claimed.
 
+Energy runtime task 1 adds unique whole-inventory CAD selection and the payment
+phase before overload damage. Task 2 adds real cancellable regeneration, native
+overload damage with source listener/sync/save ordering, and server snapshots.
+Task 3 adds actual registered Forge codecs and owner transport, connection-scoped
+client queues, FML END regeneration and login/respawn/dimension synchronization.
+Nonpersistent view state preserves source interpolation and deduction animations.
+All preceding test names/counts remain. Native logging heap-root diagnosis led to
+test-class process isolation without increasing heap or weakening assertions.
+Task 2's historical TDD reconstruction limit and Task 3's failed setup/style runs
+are retained in the validation record rather than counted as passing evidence.
+
 Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
-CAD time/memory/bullets, cost/casting, actual player regeneration/hurt/tick and
-network synchronization remain open. Spell behavior coverage is still 5 of 173.
+CAD time/memory/bullets, cost/casting, the precise incoming-damage hook, actual
+game/client/server/multiplayer/Angelica rendering acceptance and remaining
+messages/content remain open. Spell behavior coverage is still 5 of 173.

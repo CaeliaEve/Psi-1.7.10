@@ -1,8 +1,9 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-five source-derived component behaviors and registered CAD component/stat/battery
-storage. This is unit/artifact verification; in-game spell casting is not implemented.
+five source-derived component behaviors, registered CAD component/stat/battery
+storage, native energy application and three Forge client synchronization messages.
+This is automated fixture/artifact verification; in-game spell casting is not implemented.
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
 | --- | --- | --- |
@@ -65,10 +66,32 @@ Both tasks and the overall CAD review passed; the final build from absent produc
 outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
 See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
 Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components). CAD
-time/memory/bullets, cost/casting, Forge cancellable regen/tick, world hurt and
-network synchronization remain integration gates.
+time/memory/bullets and cost/casting remain integration gates.
 No game, client, dedicated-server, multiplayer or rendering verification follows
 from these isolated calculations. Component coverage remains five of 173.
+
+## Player energy runtime and synchronization
+
+Unique CAD selection scans the complete native inventory and returns the actual
+stack only when unambiguous. A real cancellable Forge regeneration event applies
+source ordering to player energy/cooldown and CAD batteries. Native overload
+damage occurs after payment and before marking overflow, synchronization and
+server snapshot saving; listener changes are read live.
+
+SimpleNetworkWrapper channel psi implements 3 of 16 baseline messages: full
+state, deduction and overflow. Actual registered codecs/handlers, native owner
+channels and real FML lifecycle/tick events are tested. Client network handlers
+snapshot into a connection FIFO; START ticks apply it, first-login data waits for
+the player, and stale handlers cannot erase new-connection messages. Source
+energy interpolation and 20-tick deduction animation state are nonpersistent.
+
+All three task reviews and the overall review passed without Critical/Important
+findings. The clean full build ran 172 tests in 20 suites with no failures/errors/
+skips, retaining all prior cases. All69 base classes are Java8; 36 resources retain
+their source byte hashes. See [energy runtime validation](energy-runtime-validation.md).
+The precise post-reduction/pre-absorption incoming-damage hook remains uninstalled.
+Actual client singleton ticking, game/server launch, reconnect/multiplayer and
+Angelica rendering still require launched-game acceptance.
 
 ## Remaining acceptance
 

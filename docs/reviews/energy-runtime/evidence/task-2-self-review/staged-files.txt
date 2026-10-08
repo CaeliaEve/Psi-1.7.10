@@ -1,0 +1,9 @@
+build.gradle.kts
+src/main/java/vazkii/psi/api/cad/RegenPsiEvent.java
+src/main/java/vazkii/psi/common/legacy/player/PlayerPsiSync.java
+src/main/java/vazkii/psi/common/legacy/player/PsiEnergyRuntime.java
+src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java
+src/test/java/vazkii/psi/common/legacy/player/LegacyEnergyRuntimeScenarios.java
+src/test/java/vazkii/psi/common/legacy/player/LegacyEnergyServerFixture.java
+src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+src/test/java/vazkii/psi/common/legacy/player/PsiEnergyRuntimeTest.java

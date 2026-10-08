@@ -6,6 +6,11 @@ and quality review, as did task 3. The overall review and its final regression
 re-review passed. It does not establish
 a playable mod or complete PlayerData/CAD integration.
 
+The later [energy runtime checkpoint](energy-runtime-validation.md) applies these
+calculations to real Forge players/CAD/events and adds three synchronization
+messages. The historical numeric evidence below is unchanged. Precise incoming
+damage hooking and actual game/multiplayer/render acceptance remain open.
+
 | Class | Verified behavior |
 | --- | --- |
 | PlayerPsiState | Fresh energy/cooldown/overflow defaults 0/0/false; original NBT numeric/default reads; five Double anchors and one Int anchor; known energy tag updates; unknown root/nested extensions; lazy customData and detached read/write/copy/getter/setter boundaries. |

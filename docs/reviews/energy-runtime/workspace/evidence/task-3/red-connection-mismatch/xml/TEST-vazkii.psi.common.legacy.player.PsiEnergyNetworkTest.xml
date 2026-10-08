@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-08T08:12:17.099Z" hostname="DESKTOP-FPCJMPF" time="1.319">
+  <properties/>
+  <testcase name="inboxAppliesOnlyOnDrainAndIsolatesConnections()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="1.309">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;20&gt; but was: &lt;321&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;20&gt; but was: &lt;321&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.inbox(LegacyEnergyNetworkScenarios.java:414)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.run(LegacyEnergyNetworkScenarios.java:57)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:60)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.run(PsiEnergyNetworkTest.java:49)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.inboxAppliesOnlyOnDrainAndIsolatesConnections(PsiEnergyNetworkTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 4:12:18 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

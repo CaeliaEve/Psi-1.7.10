@@ -1,0 +1,1039 @@
+{
+  "tests": {
+    "tests": 172,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suite_count": 20,
+  "suites": {
+    "vazkii.psi.common.legacy.cad.CADComponentRegistryTest": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PlayerPsiStateTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiCADComponentsTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiCADSelectionTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiCADTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiRegenerationTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.spell.SpellGridTransformsTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.BasicSpellPiecesTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.PieceRegistryTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellCompilerTest": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellConnectorTest": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellExecutionTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellMetadataTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.ModContractTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "predecessor_suite_count": 19,
+  "predecessor_test_count": 164,
+  "predecessor_testcase_names_retained": true,
+  "runtime_base_classes": {
+    "vazkii/psi/Psi.class": 52,
+    "vazkii/psi/api/PsiAPI.class": 52,
+    "vazkii/psi/api/cad/CADComponentDefinition.class": 52,
+    "vazkii/psi/api/cad/CADComponentLookup.class": 52,
+    "vazkii/psi/api/cad/CADStatEvent.class": 52,
+    "vazkii/psi/api/cad/EnumCADComponent.class": 52,
+    "vazkii/psi/api/cad/EnumCADStat.class": 52,
+    "vazkii/psi/api/cad/ICAD.class": 52,
+    "vazkii/psi/api/cad/ICADComponent.class": 52,
+    "vazkii/psi/api/cad/RegenPsiEvent.class": 52,
+    "vazkii/psi/client/ClientEnergyInbox.class": 52,
+    "vazkii/psi/client/ClientProxy.class": 52,
+    "vazkii/psi/common/CommonProxy.class": 52,
+    "vazkii/psi/common/item/ItemCAD.class": 52,
+    "vazkii/psi/common/item/base/ModCADComponents.class": 52,
+    "vazkii/psi/common/item/base/ModCADItem.class": 52,
+    "vazkii/psi/common/item/component/DefaultStats$1.class": 52,
+    "vazkii/psi/common/item/component/DefaultStats.class": 52,
+    "vazkii/psi/common/item/component/ItemCADComponent.class": 52,
+    "vazkii/psi/common/legacy/cad/CADComponentRegistry.class": 52,
+    "vazkii/psi/common/legacy/player/NetworkPlayerPsiSync.class": 52,
+    "vazkii/psi/common/legacy/player/PlayerPsiState.class": 52,
+    "vazkii/psi/common/legacy/player/PlayerPsiSync.class": 52,
+    "vazkii/psi/common/legacy/player/PsiEnergyDeduction$Result.class": 52,
+    "vazkii/psi/common/legacy/player/PsiEnergyDeduction.class": 52,
+    "vazkii/psi/common/legacy/player/PsiEnergyRuntime.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerAttributes.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerEnergyView$Deduction.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerEnergyView.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerGameplay.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerLifecycle.class": 52,
+    "vazkii/psi/common/legacy/player/PsiPlayerProperties.class": 52,
+    "vazkii/psi/common/legacy/player/PsiRegeneration.class": 52,
+    "vazkii/psi/common/legacy/spell/PieceDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocumentCodec.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellGridTransforms.class": 52,
+    "vazkii/psi/common/network/PsiNetwork$DeductionHandler.class": 52,
+    "vazkii/psi/common/network/PsiNetwork$FullHandler.class": 52,
+    "vazkii/psi/common/network/PsiNetwork$OverflowHandler.class": 52,
+    "vazkii/psi/common/network/PsiNetwork.class": 52,
+    "vazkii/psi/common/network/message/EnergyMessage.class": 52,
+    "vazkii/psi/common/network/message/MessageDataSync.class": 52,
+    "vazkii/psi/common/network/message/MessageDeductPsi.class": 52,
+    "vazkii/psi/common/network/message/MessagePsiOverflow.class": 52,
+    "vazkii/psi/common/spell/CompiledSpell$Action.class": 52,
+    "vazkii/psi/common/spell/CompiledSpell.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior$Execution.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior$Kind.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior.class": 52,
+    "vazkii/psi/common/spell/PieceRedirector.class": 52,
+    "vazkii/psi/common/spell/PieceRegistry.class": 52,
+    "vazkii/psi/common/spell/SpellCompilationException.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler$1.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler$Availability.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler.class": 52,
+    "vazkii/psi/common/spell/SpellExecutionContext.class": 52,
+    "vazkii/psi/common/spell/SpellMetadata.class": 52,
+    "vazkii/psi/common/spell/SpellParameter$Any.class": 52,
+    "vazkii/psi/common/spell/SpellParameter$Side.class": 52,
+    "vazkii/psi/common/spell/SpellParameter.class": 52,
+    "vazkii/psi/common/spell/SpellRuntimeException.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Connector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$ConstantNumber.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$CrossConnector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Debug.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Redirector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Sum.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces.class": 52
+  },
+  "common_side_checked": [
+    "vazkii/psi/Psi.class",
+    "vazkii/psi/api/PsiAPI.class",
+    "vazkii/psi/api/cad/CADComponentDefinition.class",
+    "vazkii/psi/api/cad/CADComponentLookup.class",
+    "vazkii/psi/api/cad/CADStatEvent.class",
+    "vazkii/psi/api/cad/EnumCADComponent.class",
+    "vazkii/psi/api/cad/EnumCADStat.class",
+    "vazkii/psi/api/cad/ICAD.class",
+    "vazkii/psi/api/cad/ICADComponent.class",
+    "vazkii/psi/api/cad/RegenPsiEvent.class",
+    "vazkii/psi/common/CommonProxy.class",
+    "vazkii/psi/common/item/ItemCAD.class",
+    "vazkii/psi/common/item/base/ModCADComponents.class",
+    "vazkii/psi/common/item/base/ModCADItem.class",
+    "vazkii/psi/common/item/component/DefaultStats$1.class",
+    "vazkii/psi/common/item/component/DefaultStats.class",
+    "vazkii/psi/common/item/component/ItemCADComponent.class",
+    "vazkii/psi/common/legacy/cad/CADComponentRegistry.class",
+    "vazkii/psi/common/legacy/player/NetworkPlayerPsiSync.class",
+    "vazkii/psi/common/legacy/player/PlayerPsiState.class",
+    "vazkii/psi/common/legacy/player/PlayerPsiSync.class",
+    "vazkii/psi/common/legacy/player/PsiEnergyDeduction$Result.class",
+    "vazkii/psi/common/legacy/player/PsiEnergyDeduction.class",
+    "vazkii/psi/common/legacy/player/PsiEnergyRuntime.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerAttributes.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerEnergyView$Deduction.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerEnergyView.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerGameplay.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerLifecycle.class",
+    "vazkii/psi/common/legacy/player/PsiPlayerProperties.class",
+    "vazkii/psi/common/legacy/player/PsiRegeneration.class",
+    "vazkii/psi/common/legacy/spell/PieceDocument.class",
+    "vazkii/psi/common/legacy/spell/SpellDocument.class",
+    "vazkii/psi/common/legacy/spell/SpellDocumentCodec.class",
+    "vazkii/psi/common/legacy/spell/SpellGridTransforms.class",
+    "vazkii/psi/common/network/PsiNetwork$DeductionHandler.class",
+    "vazkii/psi/common/network/PsiNetwork$FullHandler.class",
+    "vazkii/psi/common/network/PsiNetwork$OverflowHandler.class",
+    "vazkii/psi/common/network/PsiNetwork.class",
+    "vazkii/psi/common/network/message/EnergyMessage.class",
+    "vazkii/psi/common/network/message/MessageDataSync.class",
+    "vazkii/psi/common/network/message/MessageDeductPsi.class",
+    "vazkii/psi/common/network/message/MessagePsiOverflow.class",
+    "vazkii/psi/common/spell/CompiledSpell$Action.class",
+    "vazkii/psi/common/spell/CompiledSpell.class",
+    "vazkii/psi/common/spell/PieceBehavior$Execution.class",
+    "vazkii/psi/common/spell/PieceBehavior$Kind.class",
+    "vazkii/psi/common/spell/PieceBehavior.class",
+    "vazkii/psi/common/spell/PieceRedirector.class",
+    "vazkii/psi/common/spell/PieceRegistry.class",
+    "vazkii/psi/common/spell/SpellCompilationException.class",
+    "vazkii/psi/common/spell/SpellCompiler$1.class",
+    "vazkii/psi/common/spell/SpellCompiler$Availability.class",
+    "vazkii/psi/common/spell/SpellCompiler.class",
+    "vazkii/psi/common/spell/SpellExecutionContext.class",
+    "vazkii/psi/common/spell/SpellMetadata.class",
+    "vazkii/psi/common/spell/SpellParameter$Any.class",
+    "vazkii/psi/common/spell/SpellParameter$Side.class",
+    "vazkii/psi/common/spell/SpellParameter.class",
+    "vazkii/psi/common/spell/SpellRuntimeException.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Connector.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$ConstantNumber.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$CrossConnector.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Debug.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Redirector.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Sum.class",
+    "vazkii/psi/common/spell/base/BasicSpellPieces.class"
+  ],
+  "processed_metadata": {
+    "modid": "psi",
+    "name": "Psi",
+    "description": "Independent Forge 1.7.10 backport of Psi. Partial implementation with CAD components and synchronized player energy; full gameplay port in progress.",
+    "version": "1.7.10-0.1.0-foundation",
+    "mcversion": "1.7.10",
+    "url": "https://github.com/Vazkii/Psi",
+    "authorList": [
+      "Vazkii",
+      "Psi contributors"
+    ],
+    "credits": "Original Psi by Vazkii and contributors. Independent 1.7.10 platform changes by Caelia with Codex assistance.",
+    "requiredMods": [
+      "angelica",
+      "gtnhlib"
+    ],
+    "dependencies": [
+      "angelica",
+      "gtnhlib"
+    ],
+    "useDependencyInformation": false
+  },
+  "static_definitions": {
+    "data/psi/psi/cad_component/cad_assembly_creative.json": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f",
+    "data/psi/psi/cad_component/cad_assembly_ebony_psimetal.json": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14",
+    "data/psi/psi/cad_component/cad_assembly_gold.json": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490",
+    "data/psi/psi/cad_component/cad_assembly_iron.json": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d",
+    "data/psi/psi/cad_component/cad_assembly_ivory_psimetal.json": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18",
+    "data/psi/psi/cad_component/cad_assembly_psimetal.json": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d",
+    "data/psi/psi/cad_component/cad_battery_basic.json": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba",
+    "data/psi/psi/cad_component/cad_battery_extended.json": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8",
+    "data/psi/psi/cad_component/cad_battery_ultradense.json": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520",
+    "data/psi/psi/cad_component/cad_colorizer_black.json": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7",
+    "data/psi/psi/cad_component/cad_colorizer_blue.json": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961",
+    "data/psi/psi/cad_component/cad_colorizer_brown.json": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9",
+    "data/psi/psi/cad_component/cad_colorizer_cyan.json": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803",
+    "data/psi/psi/cad_component/cad_colorizer_empty.json": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463",
+    "data/psi/psi/cad_component/cad_colorizer_gray.json": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be",
+    "data/psi/psi/cad_component/cad_colorizer_green.json": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8",
+    "data/psi/psi/cad_component/cad_colorizer_light_blue.json": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0",
+    "data/psi/psi/cad_component/cad_colorizer_light_gray.json": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1",
+    "data/psi/psi/cad_component/cad_colorizer_lime.json": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe",
+    "data/psi/psi/cad_component/cad_colorizer_magenta.json": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3",
+    "data/psi/psi/cad_component/cad_colorizer_orange.json": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a",
+    "data/psi/psi/cad_component/cad_colorizer_pink.json": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30",
+    "data/psi/psi/cad_component/cad_colorizer_purple.json": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c",
+    "data/psi/psi/cad_component/cad_colorizer_red.json": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab",
+    "data/psi/psi/cad_component/cad_colorizer_white.json": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619",
+    "data/psi/psi/cad_component/cad_colorizer_yellow.json": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2",
+    "data/psi/psi/cad_component/cad_core_basic.json": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3",
+    "data/psi/psi/cad_component/cad_core_conductive.json": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38",
+    "data/psi/psi/cad_component/cad_core_hyperclocked.json": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2",
+    "data/psi/psi/cad_component/cad_core_overclocked.json": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1",
+    "data/psi/psi/cad_component/cad_core_radiative.json": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e",
+    "data/psi/psi/cad_component/cad_socket_basic.json": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697",
+    "data/psi/psi/cad_component/cad_socket_huge.json": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2",
+    "data/psi/psi/cad_component/cad_socket_large.json": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77",
+    "data/psi/psi/cad_component/cad_socket_signaling.json": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1",
+    "data/psi/psi/cad_component/cad_socket_transmissive.json": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda"
+  },
+  "source_hashes_verified": [
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\api\\PsiAPI.java",
+      "sha256": "91c1bd5da184855aab8b770c571fc65e647ecf43da423c07892a7ee472ba8041",
+      "size": 6000
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\api\\cad\\RegenPsiEvent.java",
+      "sha256": "a1d6875b35de51186569e089e027853db1c7da649e2382e9f570f4a6a3accdcb",
+      "size": 7858
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\core\\handler\\PlayerData.java",
+      "sha256": "9106a0497b2cfb6ad70101f01d89f44aa6323bd120e0b38afc7ce5ced0334bc0",
+      "size": 20240
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\core\\handler\\PlayerDataHandler.java",
+      "sha256": "2608d5e1d09537b0ba8ad9fc8ebac84e6d1bc2c5a30c3ce3754fe62ecd9a682d",
+      "size": 4175
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\platform\\PsiPlayerDataSync.java",
+      "sha256": "fd7b78fb3b1380fda02976d27dac2e6c5a64421c5cb9fdb789bc425e26e3ac92",
+      "size": 1771
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessageDataSync.java",
+      "sha256": "1afb320d5a85f0fb036f2be9c264ee36848109cc1bd3eb59278088f4eda28b11",
+      "size": 1636
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessageDeductPsi.java",
+      "sha256": "8bdbd248112831441861bbf484fab6c040becf7f96cc898f653d63c1ac8560ee",
+      "size": 1744
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessagePsiOverflow.java",
+      "sha256": "7e0dde2e575b74847bbd1f0d9c7dd4dbb35d5c65ad2d835abf5dfb5636156a67",
+      "size": 1422
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\damage_type\\psi_overload.json",
+      "sha256": "1934f0a30fff708fa1a6de433bd51f0e7c293fbe35a5e93902c7424ee23d74e3",
+      "size": 104
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\NeoForge\\src\\main\\java\\vazkii\\psi\\neoforge\\NeoForgePsiGameplayEvents.java",
+      "sha256": "cd0f884ca6e70653f0dfe93eef540ef0f424e1979d29b0d72e281a1671a04579",
+      "size": 2974
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Fabric\\src\\main\\java\\vazkii\\psi\\fabric\\mixin\\MixinLivingEntityDamage.java",
+      "sha256": "f0f4f3ac7c25931df7504ac34004d0d667d087a517037eaa07e04f7495f030f2",
+      "size": 1065
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_armor.json",
+      "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+      "size": 44
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_effects.json",
+      "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+      "size": 44
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_enchantments.json",
+      "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+      "size": 44
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_shield.json",
+      "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+      "size": 44
+    },
+    {
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_resistance.json",
+      "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+      "size": 44
+    }
+  ],
+  "dependency_baseline_retained": true,
+  "implementation_head": "dfef1e2c635edb24ffa1b3da238e1818f946f2de",
+  "production_hashes_verified_against_HEAD": {
+    "src/main/java/vazkii/psi/api/cad/CADComponentDefinition.java": {
+      "checkout_sha256": "d583de2763e1704758ac314394467afe0ad47ba44a3a80639c6aa9e7955596ff",
+      "HEAD_blob_sha256": "ba3a0a757a7296ef2e55ee884e43bb11b8796efaea4f4363abcfee645fdbd882",
+      "git_blob_id": "bb158e9288be1340c719d1510d0d9f8c391f5c3b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/CADComponentLookup.java": {
+      "checkout_sha256": "f176b7ba11606553da9fb63f81e33cfb3c1b4f7133b7367d7c6f39008ab5f4e5",
+      "HEAD_blob_sha256": "74799157d2a967a5a859840286f49b2f54d4ccfffcc7bb8e60621d575e8581b2",
+      "git_blob_id": "82931db45c6a2a1a48288d7152e968bf68cd6db5",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/CADStatEvent.java": {
+      "checkout_sha256": "e19c585936ad1754c65500d9fa95adac594a241d2b0b9e538da88fbefdc7cc85",
+      "HEAD_blob_sha256": "8026fa0e88d46f605b0b9675d889ea79a2b2674c189ae91f96e320046d8ccbaa",
+      "git_blob_id": "0d747ea45a5cf7946e1179cf2ca4d4eea55c9fac",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/EnumCADComponent.java": {
+      "checkout_sha256": "020c3dbb7b7824d6391a3f04625b3066fa9cecf5b0a657136a442c025730c5a8",
+      "HEAD_blob_sha256": "a787ee6fd84dce7074e6fc052867abae6bd4a31c6107bee97a6b3e486b499263",
+      "git_blob_id": "d6cfa4f6e70415532778a3dc829460f4d4934a4d",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/EnumCADStat.java": {
+      "checkout_sha256": "dc5b78649616a7a0cffd3118f76d9a0370926106e1494fee8708553a2113cf0e",
+      "HEAD_blob_sha256": "47a1b294d49592f7ba38b9b4a9969fee124ad30eca68f71fbf24d2e41fea5e3f",
+      "git_blob_id": "c58f90e58c79f586b389450836ea22e714b0944b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/ICAD.java": {
+      "checkout_sha256": "b8c04eb7129880828d09e6fa0e3b27c01a0595aff487dd192e721889165651f1",
+      "HEAD_blob_sha256": "54fa07acbdcf0787463a75919ba9ba4db9746cca9dc83ad56114cb73e2020024",
+      "git_blob_id": "09ac3165828c0f600501a2c639757905ccc3ae30",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/ICADComponent.java": {
+      "checkout_sha256": "a975079bca69fef4904f304bb54df89007ecb76d5ca555d5ea8e0e311e59dc9a",
+      "HEAD_blob_sha256": "37b33db708bc564565b155c4956b2b0902bfd926a91474056d7a3fcbdbe29780",
+      "git_blob_id": "02fb236a4163d342cba8fbe73fe662d7128deced",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/cad/RegenPsiEvent.java": {
+      "checkout_sha256": "ef8910809cf06ca7d08364cc8c9ac8046777d11213edd8d181d9da68be620876",
+      "HEAD_blob_sha256": "7afc87fa75b91c4b4713d1a6a40eabc6a2bd9ecbe0c91242a6177d5b474ad74c",
+      "git_blob_id": "ceff07418307fa9da3637e737e7d5e579cf9b82a",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/api/PsiAPI.java": {
+      "checkout_sha256": "1e6f140e749a52afeb280a21f40d52d24edb3a2e8e97c506ec5083ea07f90ba7",
+      "HEAD_blob_sha256": "0cf9f5d872405795e23121903f5e2abb9207a86da2a12aa2ef27e55b960f3bf0",
+      "git_blob_id": "8190261a54bad42ed07b81d77d5cd2ca5257511b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/client/ClientEnergyInbox.java": {
+      "checkout_sha256": "cfc6d37d7eb8cd6ce545fb18a438babfa41cd1ae410d023d05ba5a79e7ce2340",
+      "HEAD_blob_sha256": "4089ec02c063e89c6c3ae42cd79a86cce1d8c29849c3c7f694d21bd578ae1cfb",
+      "git_blob_id": "7e9e2397f8073328ce32ca2b5e03c6cd423ee299",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/client/ClientProxy.java": {
+      "checkout_sha256": "4880ec64dc172348ed078b211435549f0f62c1c4b7ea10ac86dbe99a5559398e",
+      "HEAD_blob_sha256": "14b133779cc51d994dd1af90eedb2c36fc4dd690a665c1d36516e1db407f2809",
+      "git_blob_id": "7cc3bc12e98696abaf176c9aa607308317b4d61a",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/CommonProxy.java": {
+      "checkout_sha256": "bc5ae3cef85842790c05459035cc866892cd56ae6e1f17df66d72022afe31fd8",
+      "HEAD_blob_sha256": "15c8d956fd2b8984b19f5d41fad5989976422c1509f758c01545a008103b4c1f",
+      "git_blob_id": "88471e76e25cda0317b8c0424eb5a8fbd3c328fe",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/item/base/ModCADComponents.java": {
+      "checkout_sha256": "5d31a5e57ec2291dd1cf603047b3b0adac7a5a2b7e8a755a400118552332341d",
+      "HEAD_blob_sha256": "060719d91c5f7b0430826a0b58637082837e3f27bf71fd727359484cd28e204b",
+      "git_blob_id": "d4f6262bcc4ab8597b0ded05c5b64e02e6bca98a",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/item/base/ModCADItem.java": {
+      "checkout_sha256": "3f5f82d49dd5fbc02dae1ce178c291dca27fd9154bec343af1e41f712c40e213",
+      "HEAD_blob_sha256": "7d04d805ccc0c7789b0aa0721e69aa96bc269eec75289a55d8518cde5a476a90",
+      "git_blob_id": "c68805d5db2289c763f70e7ed3fc71477cf74293",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/item/component/DefaultStats.java": {
+      "checkout_sha256": "73940e1f9702a30d74444823b75ed10c35a719a3dacce1b6864890daa585019c",
+      "HEAD_blob_sha256": "34734c5320dc730cc73fec3b0488271b817ada12301064fe61835c0e1ff43db6",
+      "git_blob_id": "a633e802b401097fd1b75cbc725b9816ea50211b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/item/component/ItemCADComponent.java": {
+      "checkout_sha256": "f009b41e6e1891e359cde46aa77f45b9cca6946d3fc7f1dc6b718cc3d3898ae7",
+      "HEAD_blob_sha256": "cf19eeaac2d4161ba1a3599507c22063cf74d73db25f3c1d09c587bc5f8f25ef",
+      "git_blob_id": "948ec13b26a04fcdb2ed648be88f56a129d1129e",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/item/ItemCAD.java": {
+      "checkout_sha256": "9d3c5a8f8f35a7748eb9a3c2bc912277eab3426000dce87f60ea20cb19e5c92e",
+      "HEAD_blob_sha256": "a8b1f61e7b5e666bbbc71bcbc8837575f840f66ee3494742d53518d5c4f15736",
+      "git_blob_id": "b42133ef45a4612e393ce19279170813fc674d51",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/cad/CADComponentRegistry.java": {
+      "checkout_sha256": "74d1b9e009a07df6ae1c23d2e9878bb90a0c9ce0089e8bef65b67d52245543b9",
+      "HEAD_blob_sha256": "41fd45df76f470941a4b4bf1c445c5a6a61df9effe14dda88b7150e8e11cdb7c",
+      "git_blob_id": "29eb3cbef958034c8e1d9c219511b53fcab729bd",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/NetworkPlayerPsiSync.java": {
+      "checkout_sha256": "63e2f76c108ead4840158d1a42998e74200c0ba4e4ffad6bd17e1f827d6f997a",
+      "HEAD_blob_sha256": "a2b1072d6062b69eecd2ee3a65a4a11b21ebee6dee1439ce452ec9699cc8d96d",
+      "git_blob_id": "2b5f6d091dfb0ff3c8324bd09615689f1493e2b6",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PlayerPsiState.java": {
+      "checkout_sha256": "91d5171e171ddf3c08abec7834df860e65f14490aa0e8664608a161f89115c85",
+      "HEAD_blob_sha256": "6ae63387b20710ae90bfc2d62c0084a76034e0c8112bbc0ee977018fe61ceed7",
+      "git_blob_id": "fecf01f4e9282855fe2c5f87d3b5dd24b89a2e6c",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PlayerPsiSync.java": {
+      "checkout_sha256": "82d599aae272151f2fd1ba497e549185ee4d60771ad11000ce9a95d37a055ab5",
+      "HEAD_blob_sha256": "40298897c027346d41ad53dedf84899475f5f67cc78ff8e4d11b7306467b5ffd",
+      "git_blob_id": "534b5864a89d5da4a71cd9f223a398996156b7d4",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiEnergyDeduction.java": {
+      "checkout_sha256": "7700ee0a1b8406ef6991d25fe66b0a3ec43928725b229c09e5caddf43ede0710",
+      "HEAD_blob_sha256": "a22f0263976ab89cf638a46f896c3bd1cd09d8eb1c30c6a3e11b045c6f30f2cf",
+      "git_blob_id": "2b1815868dd66d7816757b2631a436cc78d21430",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiEnergyRuntime.java": {
+      "checkout_sha256": "20178328ea86453f607b59bfe91c7e397f8868bd9ee47627b0db192b90f08801",
+      "HEAD_blob_sha256": "397696c964e0969e2836327baf0f1ba0d79f4470dbe9e2e7332c44db078d70c6",
+      "git_blob_id": "668a3782fdb4e7d7c4daf26942a48043a027d550",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerAttributes.java": {
+      "checkout_sha256": "1ee79b89e46c0583a0019b04c423f78088cca2082bb91025cdea3b4af2ca535c",
+      "HEAD_blob_sha256": "e7fe62d9490b3ba6eb1bc6fb91e8ea94a0a94d8748ff0442ebec34702e469857",
+      "git_blob_id": "865db8c64bab70c41f8f35f5ef666ced418cf821",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerEnergyView.java": {
+      "checkout_sha256": "42874733ac8fb93c0c5a918a198d0bd73d339fce7a29d4cdc55f0b7c3ee84400",
+      "HEAD_blob_sha256": "96637d250821344194b8a398cc7a42542851d620df680c80856c3fc1ae182731",
+      "git_blob_id": "695cba08380de22084fd4779e0691182b55d9087",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerGameplay.java": {
+      "checkout_sha256": "a497d139ddacd9e005d6bf3b4fe318488e2c9be6b7de3349ebf8cffc10c48e42",
+      "HEAD_blob_sha256": "e3d109128232dad5cc52c37fdf72efa767f7a34242b5d7223eca94b4dc912739",
+      "git_blob_id": "ab3dd91ba89d2baafc3856cb22dab70f2e8f50d1",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerLifecycle.java": {
+      "checkout_sha256": "f060e852b18285548eb47fd747044550ee9c67e98692e9a271a17695d5c5cd41",
+      "HEAD_blob_sha256": "53467d333efb60a414f65c5aac9a6f0234cdf01acd2519650b0a68418a0b07e8",
+      "git_blob_id": "e31695de523310a0a62e49a5c5687d16a9ccbe87",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java": {
+      "checkout_sha256": "6a5b6abeec6375fcff11d59eeb674388f5fdccd3dcd14be4c158fd918647d6c0",
+      "HEAD_blob_sha256": "b1f2c81655af89ce7b341b83332c575154884f3ebcca943e7a0b49464291a30f",
+      "git_blob_id": "c823db70ce9fe535dc6227eba17d8aef754528ac",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/player/PsiRegeneration.java": {
+      "checkout_sha256": "12cc44ae4ca890a3c2a243122ec85b1d066c57c26e21bf117c32f0df3aa513ca",
+      "HEAD_blob_sha256": "94105f6c385e41361495ca003cc2217101b631da3b0463e41bf7a18671691167",
+      "git_blob_id": "db3fae8d068df4c07f0557d8e8d3a05100595bad",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/spell/PieceDocument.java": {
+      "checkout_sha256": "cc10d55c71ef4a2b08c8d8b99e6390bf7f90c9831e3b2dd1a3c14a20ab189cfb",
+      "HEAD_blob_sha256": "e7eba2dabf84eb9d0dfa89b6f76d57050c5bb8403de97cd905a5007a17ace8ba",
+      "git_blob_id": "5f040fdc7ad36f99e7315958e5e630fe05c84c1f",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/spell/SpellDocument.java": {
+      "checkout_sha256": "9a0a56d4ca06b1cef1c91f2d68e82e93583196c89ee82f403c6e1cae6086a18d",
+      "HEAD_blob_sha256": "1539c6e672f61f8e9e5053e950ef89ab1a80e4a06e102187713e410fe111975f",
+      "git_blob_id": "62fe655c4201650a5829348adb0d47bdd1f96df8",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/spell/SpellDocumentCodec.java": {
+      "checkout_sha256": "1309f515365afcb1a6cc0260481021ea83992b37d788fea55be2320eaeed5413",
+      "HEAD_blob_sha256": "f7bd2db4660433400582fb87bcd52ca6ad072c3365c07293616d0d5b8c7be10d",
+      "git_blob_id": "0605b7feb75e50753621da3e16bc324107507510",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/legacy/spell/SpellGridTransforms.java": {
+      "checkout_sha256": "02b6bdb7156bd7c80179192cdeae8526ca0d991fca00451591e1e11a8fb00b8b",
+      "HEAD_blob_sha256": "fe36cb8958254cea1d4bce6799263f5bf5923446073bf879a891a91d1cb1ee05",
+      "git_blob_id": "93109bdb78ed0b1bd6285fc38a5d43b993e1b085",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/network/message/EnergyMessage.java": {
+      "checkout_sha256": "e39e6fda5fa7362565a15ee104c5b1f48b8db42eba9be68981a0de4aa40e418d",
+      "HEAD_blob_sha256": "5ef7efbcb19f4abf54cdd561278c7ceacaf53a6e6714434bed4dd2a667e72065",
+      "git_blob_id": "4f83583eae128e8be9e998ba885a280d6cd35c25",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/network/message/MessageDataSync.java": {
+      "checkout_sha256": "a19adbc511a21d3c4c5f076f377b0e10e97226e363fe63dc9f6d754374039510",
+      "HEAD_blob_sha256": "b17559234f56875d1feadf30169a7a5251ae298972a2bd6e6a99fa494bb234c4",
+      "git_blob_id": "f6013f666c16e6580d90d063f99d22d6d33126b1",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/network/message/MessageDeductPsi.java": {
+      "checkout_sha256": "e6ba15be2fcffe9c1ea314d027974e3cb4941cbb64daf630db78a5fe68d4cc45",
+      "HEAD_blob_sha256": "af03a08874d0f58188cb5f00ee0b763e31a5cfe45cc2e6e70543c8bd5c09c6f0",
+      "git_blob_id": "cdd993cea125f68c698007f6ba59ced57323eb66",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/network/message/MessagePsiOverflow.java": {
+      "checkout_sha256": "25e932f80a14734dbb468222a746d445a02bb853d5c7d3fabb3bc156233be007",
+      "HEAD_blob_sha256": "a5e4d11e949414c8a12386d02acf4117877b2dc0a95f816dbeb80f7c65d69622",
+      "git_blob_id": "b7a03b5536f51c5888c2a1118728d3b97886ca68",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/network/PsiNetwork.java": {
+      "checkout_sha256": "f612b518c3cc07d3ddaff8d894c3f2b14393b60ac959c8fd0aa90a4918c04b7b",
+      "HEAD_blob_sha256": "bf8880b4c7b408d96489c00862033c3c9e17bf9db740c385a9bad66fb9afea02",
+      "git_blob_id": "4fc2ba49d71a32c0f3b6c69d51be04e23cbecd2e",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java": {
+      "checkout_sha256": "6759093bb641fdb1abb6e7459049c37ddb602e64e1c0a90f8f447748d3c557c3",
+      "HEAD_blob_sha256": "0825e1f7d70a1e7e56e8cd1aba3627e0176740babebc5f51a44d68e4192f76ff",
+      "git_blob_id": "4f8557a1d646c676e11efd0b1982f6774c222ae6",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/CompiledSpell.java": {
+      "checkout_sha256": "dd1ac9d5b2ba04d87c610dff51993a843399a8c45896f436ee294e7449710a3c",
+      "HEAD_blob_sha256": "f87ed0bf90a9f236baa39feb809baf8122dbd42771dcadb9ce37af636bd76a0e",
+      "git_blob_id": "86a1a70586e2a5cf55d18f20f9d72d7be91f945c",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/PieceBehavior.java": {
+      "checkout_sha256": "727a972d0b378f0a1a3b46aec4b63328e68a208478d700a88d63294f8bf6ba2a",
+      "HEAD_blob_sha256": "e08aeb5dc458d38cb0d8f5a5c8c82a6870cf4b9e9bdccdbabb2162661b3cd8e8",
+      "git_blob_id": "510dcf3f09b42dc1ccfa11c5bb64b4842a043fc5",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/PieceRedirector.java": {
+      "checkout_sha256": "3b473cb47103feac3d38924ef5c49616fb33f7383fddb1ffb799ce1c0df1a7ea",
+      "HEAD_blob_sha256": "ee2556bde87a8a2f6fb99a83c235031ca66a31e422968e161ed9b44ac56d9b22",
+      "git_blob_id": "806d19ba1144dbf3591d22b371547506cd93e14e",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/PieceRegistry.java": {
+      "checkout_sha256": "3190b6cfda6b5853881f4ac51742a3e863e61280c9f8d4645e6ee826fcf959ab",
+      "HEAD_blob_sha256": "6b44682d9a7bd9620a7f2ee6678d94dd2bf452846b1472e7772143f88cd511ca",
+      "git_blob_id": "d0fe2e0eb3892102e882f902878cae11603e1e20",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellCompilationException.java": {
+      "checkout_sha256": "8005bffd52b788edb8cf92064a8271fed9ea5d224e15ab923c3ce27155a65a74",
+      "HEAD_blob_sha256": "b6aa26fc8f7107986b00ce0f2ad8fd6642aa4ea51a0a93ade23bcbe43561ca67",
+      "git_blob_id": "cbbee4c2079858187cbe1dd0a68f4a3a26c1e33c",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellCompiler.java": {
+      "checkout_sha256": "60e42b21c063c067d53a0ad377bb7402212f4411333195d955bc0916af7a1c44",
+      "HEAD_blob_sha256": "95987dd877b64d70ae67222da433d0e3120441ce406197446cfcb0868a211694",
+      "git_blob_id": "451dba450d3b4de85b63dd4a242f5273330e2572",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java": {
+      "checkout_sha256": "962ed737f768661942a453c19cb6b37e69cb67625d672b569076d01ac104ed24",
+      "HEAD_blob_sha256": "b54ac942f71ddaef03a793734494aaff1c87a3e059be7c9df758c14350c06d53",
+      "git_blob_id": "85071e5a6b84c1c06c58453305b810dd99142b00",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellMetadata.java": {
+      "checkout_sha256": "ff888f094267b4d2635e5895400962d39874e72cd6a45b2d9179605d3e56827a",
+      "HEAD_blob_sha256": "a383a427d36cd04b6b27379782b288d71bc1e2205ade57d830c59a3e79eb648a",
+      "git_blob_id": "d1a46b3ca5f16433eec08c49869ab40df01f9bb5",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellParameter.java": {
+      "checkout_sha256": "c32e8030cc1adaba4fb37ea28118e0ac79f77a70b63aa859137959f453121c16",
+      "HEAD_blob_sha256": "f4e78d57fc07eb68adccf8f1d1a8c60a3114e700a573719fdc0a76696427fa73",
+      "git_blob_id": "5620d17803d220e0fc621fc906681b2e6d8f8a6d",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java": {
+      "checkout_sha256": "1f453435c87b7ae7b9f0ea23af65886026c15b4f1b3a5f9cb8977e5bef655d4a",
+      "HEAD_blob_sha256": "9acc7b29dab7b0267d6d26f61095bac9cb5d9d8872bf49af6935ca27722ed3b3",
+      "git_blob_id": "652bff4369346d570e90952ae99055a2050b8166",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/java/vazkii/psi/Psi.java": {
+      "checkout_sha256": "02f8f45dcd86e947f8a0348ef083406545a7957278a98ae5202f3a6fb335d239",
+      "HEAD_blob_sha256": "d9cbe9837ec17f8fdf0a330642706b579268bebc19057d3a61f4719615b6c866",
+      "git_blob_id": "06adbcc6fbe8a8fc796d3b3e3d1940e972892635",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/resources/data/psi/psi/cad_component/builtin.txt": {
+      "checkout_sha256": "5cf15e7877613ba81b2f740eca54917cb617e126bdc4ac4fd3b45534020e3a1c",
+      "HEAD_blob_sha256": "7fc113987e06db02f3b04d3db9fd164b3509387b14d6c215732edc9f46ab2e64",
+      "git_blob_id": "413143bfc5981b3c0d0496d63036a0f7a56798a9",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": false
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_creative.json": {
+      "checkout_sha256": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f",
+      "HEAD_blob_sha256": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f",
+      "git_blob_id": "989e817842ca25368469ede739b6cdd2b536fd9b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_ebony_psimetal.json": {
+      "checkout_sha256": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14",
+      "HEAD_blob_sha256": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14",
+      "git_blob_id": "74ffe6a495b974020aa46785dc1fe8765b62e5f0",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_gold.json": {
+      "checkout_sha256": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490",
+      "HEAD_blob_sha256": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490",
+      "git_blob_id": "cf063ee575dcc01ec4ac5fdbee0f772052ea2019",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_iron.json": {
+      "checkout_sha256": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d",
+      "HEAD_blob_sha256": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d",
+      "git_blob_id": "6301439bbd0ce675afdbd309021ed06c8afbacd8",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_ivory_psimetal.json": {
+      "checkout_sha256": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18",
+      "HEAD_blob_sha256": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18",
+      "git_blob_id": "e1866128382137a5b41311e170091e54301804df",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_assembly_psimetal.json": {
+      "checkout_sha256": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d",
+      "HEAD_blob_sha256": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d",
+      "git_blob_id": "38d8c36f25450481887b491159dd5854698b693b",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_battery_basic.json": {
+      "checkout_sha256": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba",
+      "HEAD_blob_sha256": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba",
+      "git_blob_id": "96fe40ec4011e7886dd6a08ed8caa3fb969b38e3",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_battery_extended.json": {
+      "checkout_sha256": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8",
+      "HEAD_blob_sha256": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8",
+      "git_blob_id": "5a59b834ae1a0034637663c3129acb307c085771",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_battery_ultradense.json": {
+      "checkout_sha256": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520",
+      "HEAD_blob_sha256": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520",
+      "git_blob_id": "19875afaed73d35e0d4c2fd34b449f2debaf5775",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_black.json": {
+      "checkout_sha256": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7",
+      "HEAD_blob_sha256": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7",
+      "git_blob_id": "d3d5cfc6f098bf951affce985f35a6ef6527d541",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_blue.json": {
+      "checkout_sha256": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961",
+      "HEAD_blob_sha256": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961",
+      "git_blob_id": "1b0e6de9b7e57f68d5a507a66be5719276ea44b7",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_brown.json": {
+      "checkout_sha256": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9",
+      "HEAD_blob_sha256": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9",
+      "git_blob_id": "edfbc7272616c951082ce72cbdfbc6395654c1c5",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_cyan.json": {
+      "checkout_sha256": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803",
+      "HEAD_blob_sha256": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803",
+      "git_blob_id": "eb85b8f627a7bc446e79627c51dd43fa39a7e159",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_empty.json": {
+      "checkout_sha256": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463",
+      "HEAD_blob_sha256": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463",
+      "git_blob_id": "7a0a34e770d86584000bb081454b4df99f77cc62",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_gray.json": {
+      "checkout_sha256": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be",
+      "HEAD_blob_sha256": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be",
+      "git_blob_id": "3fe7f30fa4cd6433ed483ec220e7691f15c3989d",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_green.json": {
+      "checkout_sha256": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8",
+      "HEAD_blob_sha256": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8",
+      "git_blob_id": "690ec08dbf42e74bec9bc1ed91bc34cee26e28eb",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_light_blue.json": {
+      "checkout_sha256": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0",
+      "HEAD_blob_sha256": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0",
+      "git_blob_id": "b623ddb12e23fc1c0c935f91f86f41975c4603e7",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_light_gray.json": {
+      "checkout_sha256": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1",
+      "HEAD_blob_sha256": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1",
+      "git_blob_id": "695ee26084b94123eff37b10cb5452fc81242e07",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_lime.json": {
+      "checkout_sha256": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe",
+      "HEAD_blob_sha256": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe",
+      "git_blob_id": "7a2cf1c229e459fbefdebfbfc16375068cfe3ded",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_magenta.json": {
+      "checkout_sha256": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3",
+      "HEAD_blob_sha256": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3",
+      "git_blob_id": "526ec23c02a873b22b93ca688e54acc1e10b68df",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_orange.json": {
+      "checkout_sha256": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a",
+      "HEAD_blob_sha256": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a",
+      "git_blob_id": "cf32d1f56d8c4629f310b6428fca762ecb3dc723",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_pink.json": {
+      "checkout_sha256": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30",
+      "HEAD_blob_sha256": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30",
+      "git_blob_id": "10d3623e63e218ca0b88b76fde1b726db083d93f",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_purple.json": {
+      "checkout_sha256": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c",
+      "HEAD_blob_sha256": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c",
+      "git_blob_id": "01d4eb3ff54c8a830304c38628f209eb5411c5e0",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_red.json": {
+      "checkout_sha256": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab",
+      "HEAD_blob_sha256": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab",
+      "git_blob_id": "48263580bc6a1615e39de612eb79b5fb37aba7bc",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_white.json": {
+      "checkout_sha256": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619",
+      "HEAD_blob_sha256": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619",
+      "git_blob_id": "75efbaa4d30dd5b0c6c4a144546110b177e9b286",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_colorizer_yellow.json": {
+      "checkout_sha256": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2",
+      "HEAD_blob_sha256": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2",
+      "git_blob_id": "f203eccc23fce21194d8ebee945a92ea0622628e",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_core_basic.json": {
+      "checkout_sha256": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3",
+      "HEAD_blob_sha256": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3",
+      "git_blob_id": "16e22e6c5d329e421c256e9971923e10e704feeb",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_core_conductive.json": {
+      "checkout_sha256": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38",
+      "HEAD_blob_sha256": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38",
+      "git_blob_id": "e13eb53b8a4efdacc66072955b951a98f31b75c0",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_core_hyperclocked.json": {
+      "checkout_sha256": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2",
+      "HEAD_blob_sha256": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2",
+      "git_blob_id": "718ac99ef574778daa9e762d278d032fa1778e83",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_core_overclocked.json": {
+      "checkout_sha256": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1",
+      "HEAD_blob_sha256": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1",
+      "git_blob_id": "be33516ceb47382a6c55c1214b4f6aef6eed7736",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_core_radiative.json": {
+      "checkout_sha256": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e",
+      "HEAD_blob_sha256": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e",
+      "git_blob_id": "7321afc7d5da30ac8f72cb675915f0ec65a48d2e",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_socket_basic.json": {
+      "checkout_sha256": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697",
+      "HEAD_blob_sha256": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697",
+      "git_blob_id": "dfacd54c04e3fafe8a42048177a20062291a9152",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_socket_huge.json": {
+      "checkout_sha256": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2",
+      "HEAD_blob_sha256": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2",
+      "git_blob_id": "ee9015a5dc231f70f061c11ab73662a1a37e9282",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_socket_large.json": {
+      "checkout_sha256": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77",
+      "HEAD_blob_sha256": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77",
+      "git_blob_id": "1ad0110bf72cd879dd025d9f866d247533f68b4c",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_socket_signaling.json": {
+      "checkout_sha256": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1",
+      "HEAD_blob_sha256": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1",
+      "git_blob_id": "b71c3682ebf4e9b8d278e7b52ecf749645eb3544",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/data/psi/psi/cad_component/cad_socket_transmissive.json": {
+      "checkout_sha256": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda",
+      "HEAD_blob_sha256": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda",
+      "git_blob_id": "7082427f254511f06cd451392d9d37a6a9f01438",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    },
+    "src/main/resources/mcmod.info": {
+      "checkout_sha256": "de9b7b74095e9fe5dd4506b7ba686f7b9753ea0081eb3c54825eb8ef985ccdae",
+      "HEAD_blob_sha256": "de9b7b74095e9fe5dd4506b7ba686f7b9753ea0081eb3c54825eb8ef985ccdae",
+      "git_blob_id": "3cb80b0a1f8d32ffa607900f05f8af73ab583fad",
+      "clean_filter_matches_HEAD": true,
+      "checkout_bytes_equal_HEAD_blob": true
+    }
+  },
+  "runtime_jar": "E:\\codex\\Psi-1.7.10\\build\\libs\\psi-1.7.10-0.1.0-foundation.jar",
+  "jar_sha256": "6a58ec553999ce1e48fed413d5b1fadb35e3db1227ad0817955e93eef481ad2f",
+  "scope": "Saved unit reports and actual runtime artifact; no client/server/multiplayer/render acceptance"
+}

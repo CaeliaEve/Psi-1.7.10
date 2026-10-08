@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-10-08T05:35:36.449Z" hostname="DESKTOP-FPCJMPF" time="1.768">
+  <properties/>
+  <testcase name="regenerationAppliesRealPlayerEnergy()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="1.099"/>
+  <testcase name="overloadHurtsAfterPaymentAndBeforeOverflow()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.658">
+    <failure message="java.lang.RuntimeException: Old Chunk Storage is no longer supported." type="java.lang.RuntimeException">java.lang.RuntimeException: Old Chunk Storage is no longer supported.
+	at net.minecraft.world.storage.SaveHandler.getChunkLoader(SaveHandler.java:122)
+	at net.minecraft.world.WorldServer.createChunkProvider(WorldServer.java:692)
+	at net.minecraft.world.World.&lt;init&gt;(World.java:281)
+	at net.minecraft.world.WorldServer.&lt;init&gt;(WorldServer.java:102)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture.player(LegacyEnergyServerFixture.java:21)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.hurt(LegacyEnergyRuntimeScenarios.java:18)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:8)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:57)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.overloadHurtsAfterPaymentAndBeforeOverflow(PsiEnergyRuntimeTest.java:7)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 1:35:38 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

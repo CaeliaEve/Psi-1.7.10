@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.PieceRegistryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-08T08:16:42.432Z" hostname="DESKTOP-FPCJMPF" time="0.698">
+  <properties/>
+  <testcase name="duplicateRegistrationCannotReplaceBehavior()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.013"/>
+  <testcase name="fullParameterNameWinsOverAbbreviation()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.665"/>
+  <testcase name="modernDocumentIdResolvesRegisteredThirdPartyBehavior()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <testcase name="abbreviatedParameterFallsBackWithoutMutatingDocument()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <testcase name="abbreviatedRegistrationAlsoRejectsCanonicalDuplicates()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <testcase name="numberAcceptsDoubleAndRejectsString()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.002"/>
+  <testcase name="anyAcceptsActualSourceTypes()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.001"/>
+  <testcase name="aliasesResolveToTheRegisteredBehavior()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.001"/>
+  <testcase name="emptyLegacyKeyStillTakesPriorityOverModernKey()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <testcase name="constantRequirementRejectsOperatorWithMatchingType()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.001"/>
+  <testcase name="absentParameterDefaultsToOff()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <testcase name="documentIdUsesLegacyPriorityWithoutRewritingTags()" classname="vazkii.psi.common.spell.PieceRegistryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

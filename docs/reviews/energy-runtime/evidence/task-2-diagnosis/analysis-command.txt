@@ -1,0 +1,3 @@
+C:/Users/Caelia/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe .superpowers/sdd/2026-10-08-psi-legacy-energy-runtime/evidence/task-2-diagnosis/analyze_heap.py
+
+Exit: 0. Output: heap-roots.txt. Only class/field/root information is emitted.

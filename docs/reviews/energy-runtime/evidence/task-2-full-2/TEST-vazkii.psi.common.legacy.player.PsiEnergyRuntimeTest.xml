@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" tests="7" skipped="1" failures="0" errors="0" timestamp="2026-10-08T05:46:46.507Z" hostname="DESKTOP-FPCJMPF" time="16.688">
+  <properties/>
+  <testcase name="batteryAllocationAndCooldownModifiersPreserveSourceOrdering()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.802"/>
+  <testcase name="explicitSavePreservesOtherModsAndUsesAnIndependentServerSnapshot()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.532"/>
+  <testcase name="alreadyOverflowedLoopcastingUsesFiftyDenominator()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.619"/>
+  <testcase name="hurtListenerChangesAreSyncedAndSavedFromLiveState()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.79"/>
+  <testcase name="deductionHonorsUniqueCadOwnerSideAndSyncBoundaries()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.81"/>
+  <testcase name="canceledHurtStillMarksOverflow()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="1.102"/>
+  <testcase name="infiniteCapacityBypassesCancelableRegeneration()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="12.032">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[[13:46:47] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@3eb8057c)
+[13:46:47] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-allocation actual Forge events/native players; no game loop or network acceptance
+[13:46:47] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-save actual Forge events/native players; no game loop or network acceptance
+[13:46:48] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@4075c0d8)
+[13:46:48] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-loop actual Forge events/native players; no game loop or network acceptance
+[13:46:49] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@12b0440b)
+[13:46:49] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-live actual Forge events/native players; no game loop or network acceptance
+[13:46:49] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@3f31ccef)
+[13:46:50] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-boundaries actual Forge events/native players; no game loop or network acceptance
+[13:46:51] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@7065ae93)
+[13:46:51] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:39]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-cancel actual Forge events/native players; no game loop or network acceptance
+]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 1:46:47 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:46:48 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:46:49 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:46:49 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:46:50 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:46:56 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

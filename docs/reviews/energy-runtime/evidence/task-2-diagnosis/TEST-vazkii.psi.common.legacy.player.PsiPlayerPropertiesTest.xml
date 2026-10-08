@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" tests="2" skipped="1" failures="0" errors="0" timestamp="2026-10-08T07:28:08.515Z" hostname="DESKTOP-FPCJMPF" time="5.164">
+  <properties/>
+  <testcase name="canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.002"/>
+  <testcase name="bindsRealPlayersAndCopiesWithoutSharingOwnersOrData()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="5.161">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[[15:28:08] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher:run:22]: FIXTURE_DIAG scenario=owners priorAlive=14 used=122980912 max=129761280
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

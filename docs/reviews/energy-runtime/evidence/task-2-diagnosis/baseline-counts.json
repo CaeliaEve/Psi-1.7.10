@@ -1,0 +1,74 @@
+[
+  {
+    "name": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+    "tests": 5
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+    "tests": 7
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiCADComponentsTest",
+    "tests": 1
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiCADSelectionTest",
+    "tests": 3
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiCADTest",
+    "tests": 3
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+    "tests": 18
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+    "tests": 4
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+    "tests": 6
+  },
+  {
+    "name": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+    "tests": 14
+  },
+  {
+    "name": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+    "tests": 12
+  },
+  {
+    "name": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+    "tests": 10
+  },
+  {
+    "name": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+    "tests": 12
+  },
+  {
+    "name": "vazkii.psi.common.spell.PieceRegistryTest",
+    "tests": 12
+  },
+  {
+    "name": "vazkii.psi.common.spell.SpellCompilerTest",
+    "tests": 24
+  },
+  {
+    "name": "vazkii.psi.common.spell.SpellConnectorTest",
+    "tests": 16
+  },
+  {
+    "name": "vazkii.psi.common.spell.SpellExecutionTest",
+    "tests": 6
+  },
+  {
+    "name": "vazkii.psi.common.spell.SpellMetadataTest",
+    "tests": 6
+  },
+  {
+    "name": "vazkii.psi.ModContractTest",
+    "tests": 2
+  }
+]

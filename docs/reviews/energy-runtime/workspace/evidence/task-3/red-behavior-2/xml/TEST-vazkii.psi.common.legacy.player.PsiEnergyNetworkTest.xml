@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" tests="4" skipped="0" failures="4" errors="0" timestamp="2026-10-08T07:56:30.861Z" hostname="DESKTOP-FPCJMPF" time="2.8">
+  <properties/>
+  <testcase name="preInitRegistersExactlyOneEndTickAndFullLifecycleSync()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="1.103">
+    <failure message="org.opentest4j.AssertionFailedError: END must regenerate once after repeated preInit ==&gt; expected: &lt;25&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: END must regenerate once after repeated preInit ==&gt; expected: &lt;25&gt; but was: &lt;0&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.gameplay(LegacyEnergyNetworkScenarios.java:184)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.run(LegacyEnergyNetworkScenarios.java:31)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.run(PsiEnergyNetworkTest.java:13)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.preInitRegistersExactlyOneEndTickAndFullLifecycleSync(PsiEnergyNetworkTest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="decodedMessagesApplySourceViewAndAnimationRules()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="0.59">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;321&gt; but was: &lt;77&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;321&gt; but was: &lt;77&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.application(LegacyEnergyNetworkScenarios.java:129)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.run(LegacyEnergyNetworkScenarios.java:37)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.run(PsiEnergyNetworkTest.java:13)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.decodedMessagesApplySourceViewAndAnimationRules(PsiEnergyNetworkTest.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="inboxAppliesOnlyOnDrainAndIsolatesConnections()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="0.593">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;321&gt; but was: &lt;77&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;321&gt; but was: &lt;77&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.inbox(LegacyEnergyNetworkScenarios.java:164)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.run(LegacyEnergyNetworkScenarios.java:38)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.run(PsiEnergyNetworkTest.java:13)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.inboxAppliesOnlyOnDrainAndIsolatesConnections(PsiEnergyNetworkTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="registeredCodecPreservesDiscriminatorsWireValuesAndSnapshots()" classname="vazkii.psi.common.legacy.player.PsiEnergyNetworkTest" time="0.504">
+    <failure message="org.opentest4j.AssertionFailedError: full packet must contain an independent NBT snapshot ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: full packet must contain an independent NBT snapshot ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.codec(LegacyEnergyNetworkScenarios.java:83)
+	at vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios.run(LegacyEnergyNetworkScenarios.java:33)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.run(PsiEnergyNetworkTest.java:13)
+	at vazkii.psi.common.legacy.player.PsiEnergyNetworkTest.registeredCodecPreservesDiscriminatorsWireValuesAndSnapshots(PsiEnergyNetworkTest.java:9)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 3:56:32 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 3:56:33 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 3:56:33 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

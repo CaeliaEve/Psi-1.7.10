@@ -1,0 +1,51 @@
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 62af0ab..2391cee 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -60,6 +60,10 @@ tasks.withType<Test>().configureEach {
+         languageVersion.set(JavaLanguageVersion.of(25))
+     })
+     maxParallelForks = 1
++    // Each fresh Forge bootstrap installs process-wide FML print streams and
++    // Log4j shutdown hooks that retain its LaunchClassLoader until JVM exit.
++    // Bound that lifetime to one test class without weakening tests or increasing heap.
++    forkEvery = 1
+     minHeapSize = "16m"
+     maxHeapSize = "128m"
+     jvmArgs("-XX:+UseSerialGC")
+diff --git a/src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java b/src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java
+index ca6914d..0a4189d 100644
+--- a/src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java
++++ b/src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java
+@@ -58,6 +58,16 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
+         return state.customDataForOwner();
+     }
+ 
++    /** Explicit server snapshot; Forge IEEP serialization remains the canonical persistence path. */
++    public void save() {
++        EntityPlayer player = boundPlayer();
++        if (player == null || player.worldObj.isRemote) return;
++        NBTTagCompound entityData = player.getEntityData();
++        NBTTagCompound persisted = entityData.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
++        persisted.setTag("PsiData", state.write());
++        entityData.setTag(EntityPlayer.PERSISTED_NBT_TAG, persisted);
++    }
++
+     public int getTotalPsi() {
+         return PsiPlayerAttributes.totalPsi(boundPlayer());
+     }
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+index 098ff7f..3f94862 100644
+--- a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+@@ -54,6 +54,10 @@ public final class LegacyForgeFixtureRuntime {
+         metadata.version = "1";
+         set(controller, "activeContainer", new DummyModContainer(metadata));
+         if (scenario.equals("environment")) return;
++        if (scenario.startsWith("energy-runtime-")) {
++            LegacyEnergyRuntimeScenarios.run(scenario, directory);
++            return;
++        }
+         if (scenario.startsWith("energy-selection-")) {
+             LegacyEnergySelectionScenarios.run(scenario, directory);
+             return;

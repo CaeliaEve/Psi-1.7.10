@@ -1,0 +1,28 @@
+commit dfef1e2c635edb24ffa1b3da238e1818f946f2de
+Author:     CaeliaEve <1911271716@qq.com>
+AuthorDate: Thu Oct 8 16:24:36 2026 +0800
+Commit:     CaeliaEve <1911271716@qq.com>
+CommitDate: Thu Oct 8 16:24:36 2026 +0800
+
+    feat: synchronize player energy through Forge networking
+
+ src/main/java/vazkii/psi/Psi.java                  |  10 +
+ .../java/vazkii/psi/client/ClientEnergyInbox.java  |  45 ++
+ src/main/java/vazkii/psi/client/ClientProxy.java   |  49 ++
+ src/main/java/vazkii/psi/common/CommonProxy.java   |  15 +
+ .../common/legacy/player/NetworkPlayerPsiSync.java |  36 +
+ .../psi/common/legacy/player/PsiEnergyRuntime.java |  13 +
+ .../common/legacy/player/PsiPlayerEnergyView.java  |  73 ++
+ .../common/legacy/player/PsiPlayerGameplay.java    |  51 ++
+ .../common/legacy/player/PsiPlayerProperties.java  |   5 +
+ .../java/vazkii/psi/common/network/PsiNetwork.java |  55 ++
+ .../psi/common/network/message/EnergyMessage.java  |  12 +
+ .../common/network/message/MessageDataSync.java    |  50 ++
+ .../common/network/message/MessageDeductPsi.java   |  63 ++
+ .../common/network/message/MessagePsiOverflow.java |  42 ++
+ src/main/resources/mcmod.info                      |   2 +-
+ src/test/java/vazkii/psi/ModContractTest.java      |  81 ++-
+ .../player/LegacyEnergyNetworkScenarios.java       | 793 +++++++++++++++++++++
+ .../legacy/player/LegacyForgeFixtureRuntime.java   |   6 +
+ .../common/legacy/player/PsiEnergyNetworkTest.java |  51 ++
+ 19 files changed, 1450 insertions(+), 2 deletions(-)

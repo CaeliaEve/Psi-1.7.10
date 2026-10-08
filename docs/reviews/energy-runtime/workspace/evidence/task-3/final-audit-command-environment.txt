@@ -1,0 +1,4 @@
+cwd=E:\codex\Psi-1.7.10
+python=C:\Users\Caelia\AppData\Local\Programs\Python\Python314\python.exe
+command=python .superpowers/sdd/2026-10-08-psi-legacy-energy-runtime/workspace/audit-task3.py
+version=Python 3.14.7

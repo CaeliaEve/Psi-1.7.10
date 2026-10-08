@@ -1,0 +1,145 @@
+{
+  "suites": 19,
+  "tests": 164.0,
+  "failures": 0.0,
+  "errors": 0.0,
+  "skipped": 0.0,
+  "baselineSuites": 18,
+  "baselineTests": 161.0,
+  "allBaselineCountsRetained": true,
+  "results": [
+    {
+      "name": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiCADComponentsTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiCADSelectionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiCADTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.PieceRegistryTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.SpellCompilerTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.SpellConnectorTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.SpellExecutionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.common.spell.SpellMetadataTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "vazkii.psi.ModContractTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

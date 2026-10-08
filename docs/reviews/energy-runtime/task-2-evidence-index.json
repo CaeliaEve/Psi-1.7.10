@@ -1,0 +1,559 @@
+[
+  {
+    "name": "task-2-cleanup",
+    "exit": "0",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-cleanup\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-coverage",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-coverage\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "1",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-coverage-2",
+    "exit": "0",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-coverage-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "11",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-damage-green",
+    "exit": "0",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-damage-green\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-damage-red",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-damage-red\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "org.opentest4j.AssertionFailedError"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-format",
+    "exit": "0",
+    "command": "./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1",
+    "suites": []
+  },
+  {
+    "name": "task-2-format-2",
+    "exit": "0",
+    "command": "./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1",
+    "suites": []
+  },
+  {
+    "name": "task-2-format-3",
+    "exit": "0",
+    "command": "./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1",
+    "suites": []
+  },
+  {
+    "name": "task-2-format-4",
+    "exit": "0",
+    "command": "./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1",
+    "suites": []
+  },
+  {
+    "name": "task-2-full",
+    "exit": "1",
+    "command": "./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.cad.CADComponentRegistryTest.xml",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PlayerPsiStateTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PsiCADComponentsTest.xml",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PsiCADSelectionTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PsiCADTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PsiEnergyDeductionTest.xml",
+        "tests": "18",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "1",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full\\TEST-vazkii.psi.ModContractTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-full-2",
+    "exit": "1",
+    "command": "./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.cad.CADComponentRegistryTest.xml",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PlayerPsiStateTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PsiCADComponentsTest.xml",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PsiCADSelectionTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PsiCADTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyDeductionTest.xml",
+        "tests": "18",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "1",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-2\\TEST-vazkii.psi.ModContractTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-full-3",
+    "exit": "1",
+    "command": "./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.cad.CADComponentRegistryTest.xml",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PlayerPsiStateTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiCADComponentsTest.xml",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiCADSelectionTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiCADTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiEnergyDeductionTest.xml",
+        "tests": "18",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.xml",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "1",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-3\\TEST-vazkii.psi.ModContractTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-full-4",
+    "exit": "1",
+    "command": "./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.cad.CADComponentRegistryTest.xml",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PlayerPsiStateTest.xml",
+        "tests": "7",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiCADComponentsTest.xml",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiCADSelectionTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiCADTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiEnergyDeductionTest.xml",
+        "tests": "18",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "3",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "java.lang.ClassCastException",
+          "java.lang.ClassCastException",
+          "java.lang.ClassCastException"
+        ]
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.xml",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.xml",
+        "tests": "3",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "1",
+        "failure_types": [
+          "java.lang.NoClassDefFoundError"
+        ]
+      },
+      {
+        "file": "evidence\\task-2-full-4\\TEST-vazkii.psi.ModContractTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-hurt-green",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-hurt-green\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "2",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "org.junit.platform.commons.JUnitException"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-hurt-green-2",
+    "exit": "0",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-hurt-green-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-hurt-red",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-hurt-red\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "2",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "java.lang.RuntimeException"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-hurt-red-2",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-hurt-red-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "2",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "java.lang.NullPointerException"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-hurt-red-3",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-hurt-red-3\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "2",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "org.opentest4j.AssertionFailedError"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-jmx",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-jmx\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "3",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "java.lang.ClassCastException",
+          "java.lang.ClassCastException",
+          "java.lang.ClassCastException"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "task-2-jmx-2",
+    "exit": "0",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-jmx-2\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": []
+      }
+    ]
+  },
+  {
+    "name": "task-2-red",
+    "exit": "1",
+    "command": "./gradlew.bat test --tests *PsiEnergyRuntimeTest --rerun --offline --no-daemon --max-workers=1",
+    "suites": [
+      {
+        "file": "evidence\\task-2-red\\TEST-vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.xml",
+        "tests": "1",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "failure_types": [
+          "org.opentest4j.AssertionFailedError"
+        ]
+      }
+    ]
+  }
+]

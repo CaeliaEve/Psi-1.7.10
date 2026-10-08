@@ -1,0 +1,2 @@
+path=E:\codex\Psi-1.7.10\build\classes\java\main absent=True
+path=E:\codex\Psi-1.7.10\build\tmp\downgradeMainClasses\main absent=True

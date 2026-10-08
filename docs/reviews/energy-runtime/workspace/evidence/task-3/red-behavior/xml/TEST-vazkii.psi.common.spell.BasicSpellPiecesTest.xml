@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.BasicSpellPiecesTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-08T07:35:19.854Z" hostname="DESKTOP-FPCJMPF" time="0.705">
+  <properties/>
+  <testcase name="requiredSumNumbersAndDebugTargetCannotBeOff()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.675"/>
+  <testcase name="sumIncludesEnabledThirdNumber()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="debugStringifiesTextAndNullAnyTargets()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="numberSupportsFiveCharactersAndNegativeZero()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="codecRoundTripExecutesRealNumberSumDebugWithSourceMetadata()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="registryLeavesOtherComponentsUnknownAndSupportsLegacyAliases()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="nonfiniteRealConstantFailsWhenSumConsumesIt()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="emptyOverlongInvalidAndMissingConstantsFallBackToZero()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="nonfiniteRealConstantFailsWhenAnyTargetConsumesIt()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <testcase name="realCompiledSpellCopiesDocumentAndSeparatesResultsAndStopState()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="debugPreservesSourceIntegerDecimalNegativeZeroAndLargeNumberLabels()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.002"/>
+  <testcase name="debugKeepsOriginalFiniteNumberSubtypeString()" classname="vazkii.psi.common.spell.BasicSpellPiecesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

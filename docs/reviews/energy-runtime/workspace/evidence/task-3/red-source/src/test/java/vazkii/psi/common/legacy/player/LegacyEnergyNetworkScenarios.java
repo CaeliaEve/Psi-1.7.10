@@ -1,0 +1,187 @@
+package vazkii.psi.common.legacy.player;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.File;
+import java.lang.reflect.Field;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.INetHandler;
+import net.minecraft.util.IChatComponent;
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.discovery.ASMDataTable;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import cpw.mods.fml.common.network.*;
+import cpw.mods.fml.common.network.internal.FMLProxyPacket;
+import cpw.mods.fml.common.network.simpleimpl.*;
+import cpw.mods.fml.relauncher.Side;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.embedded.EmbeddedChannel;
+import vazkii.psi.Psi;
+import vazkii.psi.client.ClientEnergyInbox;
+import vazkii.psi.common.network.PsiNetwork;
+import vazkii.psi.common.network.message.*;
+
+/** Exercises production packets/queues through the wrapper's registered native codec. */
+public final class LegacyEnergyNetworkScenarios {
+    public static void run(String scenario, File directory) throws Exception {
+        try {
+            if (scenario.endsWith("gameplay")) { gameplay(directory); return; }
+            PsiNetwork.initialize();
+            if (scenario.endsWith("codec")) codec();
+            else {
+                EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "clientenergy");
+                PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
+                if (scenario.endsWith("application")) application(properties);
+                else inbox(player, properties);
+            }
+            System.out.println("ENERGY_NETWORK_EVIDENCE " + scenario + " native registered codec/production messages/inbox; no game acceptance");
+        } finally {
+            net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
+            LegacyEnergyServerFixture.cleanup();
+        }
+    }
+
+    static NBTTagCompound full() {
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setInteger("availablePsi", 321); tag.setInteger("regenCd", 7); tag.setBoolean("overflowed", true);
+        NBTTagCompound custom = new NBTTagCompound(); custom.setInteger("addon", 8); tag.setTag("customData", custom);
+        tag.setDouble("eidosAnchorX", 12.5); tag.setString("extension", "unknown");
+        return tag;
+    }
+
+    static EmbeddedChannel codecChannel() throws Exception {
+        Field field = SimpleNetworkWrapper.class.getDeclaredField("packetCodec"); field.setAccessible(true);
+        EmbeddedChannel channel = new EmbeddedChannel((io.netty.channel.ChannelHandler) field.get(PsiNetwork.channel()));
+        channel.attr(NetworkRegistry.FML_CHANNEL).set("psi");
+        return channel;
+    }
+
+    static EnergyMessage roundtrip(EnergyMessage message) throws Exception {
+        EmbeddedChannel channel = codecChannel();
+        FMLProxyPacket packet = null;
+        try {
+            assertTrue(channel.writeOutbound(message)); packet = (FMLProxyPacket) channel.readOutbound();
+            assertEquals("psi", packet.channel());
+            assertTrue(channel.writeInbound(packet));
+            EnergyMessage decoded = (EnergyMessage) channel.readInbound();
+            assertNotSame(message, decoded); assertNull(channel.readInbound());
+            return decoded;
+        } finally { if (packet != null) packet.payload().release(); channel.finish(); }
+    }
+
+    static void codec() throws Exception {
+        // Catches wire omission, wrong discriminator/field order and sharing the source NBT.
+        NBTTagCompound source = full(); MessageDataSync full = new MessageDataSync(source);
+        source.setInteger("availablePsi", 1); source.getCompoundTag("customData").setInteger("addon", 9);
+        source.setString("extension", "changed");
+        FMLProxyPacket packet = (FMLProxyPacket) PsiNetwork.channel().getPacketFrom(full);
+        try {
+            ByteBuf wire = packet.payload(); assertEquals("psi", packet.channel()); assertEquals(0, wire.readUnsignedByte());
+            assertTrue(wire.readableBytes() > 2, "full packet must contain an independent NBT snapshot");
+            NBTTagCompound tag = ByteBufUtils.readTag(wire);
+            assertFull(tag); assertEquals(0, wire.readableBytes());
+        } finally { packet.payload().release(); }
+        assertTrue(roundtrip(full) instanceof MessageDataSync);
+        for (boolean flag : new boolean[] { true, false }) {
+            packet = (FMLProxyPacket) PsiNetwork.channel().getPacketFrom(new MessageDeductPsi(321, -9, 4, flag));
+            try {
+                ByteBuf wire = packet.payload(); assertEquals(1, wire.readUnsignedByte()); assertEquals(321, wire.readInt());
+                assertEquals(-9, wire.readInt()); assertEquals(4, wire.readInt()); assertEquals(flag, wire.readBoolean()); assertEquals(0, wire.readableBytes());
+            } finally { packet.payload().release(); }
+            PsiPlayerProperties data = new PsiPlayerProperties();
+            roundtrip(new MessageDeductPsi(321, -9, 4, flag)).apply(data);
+            assertEquals(-9, data.state().availablePsi()); assertEquals(4, data.state().regenCooldown());
+            assertEquals(flag, data.energyView().deductions().get(0).shatter);
+            packet = (FMLProxyPacket) PsiNetwork.channel().getPacketFrom(new MessagePsiOverflow(flag));
+            try { ByteBuf wire = packet.payload(); assertEquals(2, wire.readUnsignedByte()); assertEquals(flag, wire.readBoolean()); assertEquals(0, wire.readableBytes()); }
+            finally { packet.payload().release(); }
+            data.state().overflowed(!flag); roundtrip(new MessagePsiOverflow(flag)).apply(data); assertEquals(flag, data.state().overflowed());
+        }
+        // Catches a truncated payload being accepted as a usable default-valued message.
+        for (int discriminator : new int[] { 0, 1, 2 }) {
+            EmbeddedChannel channel = codecChannel(); ByteBuf wire = Unpooled.buffer().writeByte(discriminator);
+            try {
+                assertThrows(io.netty.handler.codec.DecoderException.class, () -> channel.writeInbound(new FMLProxyPacket(wire, "psi")));
+                assertNull(channel.readInbound());
+            } finally { wire.release(); channel.finish(); }
+        }
+        FMLEmbeddedChannel client = NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT);
+        FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
+        assertEquals(3, handlerCount(client)); assertEquals(0, handlerCount(server));
+    }
+    static int handlerCount(FMLEmbeddedChannel channel) {
+        int count = 0;
+        for (java.util.Map.Entry<String, io.netty.channel.ChannelHandler> handler : channel.pipeline()) if (handler.getValue() instanceof SimpleChannelHandlerWrapper) count++;
+        return count;
+    }
+    static void assertFull(NBTTagCompound tag) {
+        assertEquals(321, tag.getInteger("availablePsi")); assertEquals(7, tag.getInteger("regenCd")); assertTrue(tag.getBoolean("overflowed"));
+        assertEquals(8, tag.getCompoundTag("customData").getInteger("addon")); assertEquals(12.5, tag.getDouble("eidosAnchorX")); assertEquals("unknown", tag.getString("extension"));
+    }
+
+    static void application(PsiPlayerProperties properties) throws Exception {
+        // Catches skipping previous-energy capture, deductTick, or source animation clamp/expiration ordering.
+        properties.state().availablePsi(77);
+        EnergyMessage full = roundtrip(new MessageDataSync(full())); full.apply(properties);
+        assertEquals(321, properties.state().availablePsi()); assertEquals(77, properties.energyView().lastAvailablePsi()); assertFull(properties.state().write());
+        properties.state().availablePsi(77);
+        roundtrip(new MessageDeductPsi(100, 30, 4, true)).apply(properties);
+        assertEquals(77, properties.energyView().lastAvailablePsi()); assertEquals(30, properties.state().availablePsi());
+        assertEquals(4, properties.state().regenCooldown()); assertTrue(properties.energyView().deductTick());
+        PsiPlayerEnergyView.Deduction d = properties.energyView().deductions().get(0);
+        assertEquals(100, d.current); assertEquals(70, d.deduct); assertEquals(20, d.cd); assertTrue(d.shatter);
+        roundtrip(new MessagePsiOverflow(false)).apply(properties);
+        assertFalse(properties.state().overflowed()); assertEquals(30, properties.state().availablePsi()); assertEquals(4, properties.state().regenCooldown());
+        LegacyEnergyRuntimeScenarios.RecordingSync sync = new LegacyEnergyRuntimeScenarios.RecordingSync(null);
+        PsiEnergyRuntime.tick(properties, sync); assertFalse(properties.energyView().deductTick()); assertEquals(77, properties.energyView().lastAvailablePsi());
+        int after = properties.state().availablePsi(); PsiEnergyRuntime.tick(properties, sync); assertEquals(after, properties.energyView().lastAvailablePsi());
+        for (int tick = 2; tick < 20; tick++) PsiEnergyRuntime.tick(properties, sync);
+        assertEquals(20, d.elapsed); assertTrue(d.invalid); assertEquals(1, properties.energyView().deductions().size());
+        PsiEnergyRuntime.tick(properties, sync); assertTrue(properties.energyView().deductions().isEmpty());
+        int[][] values = { { 100, 110, 0 }, { 100, -30, 100 }, { 0, -5, 0 }, { -5, -10, 0 }, { Integer.MAX_VALUE, -1, 0 }, { Integer.MIN_VALUE, 1, 0 } };
+        for (int[] value : values) {
+            PsiPlayerProperties data = new PsiPlayerProperties(); roundtrip(new MessageDeductPsi(value[0], value[1], 0, false)).apply(data);
+            assertEquals(value[2] == 0 ? 0 : 1, data.energyView().deductions().size());
+            if (value[2] > 0) assertEquals(value[2], data.energyView().deductions().get(0).deduct);
+        }
+        assertFalse(properties.state().write().hasKey("deductTick")); assertFalse(properties.state().write().hasKey("lastAvailablePsi"));
+    }
+
+    static final class Connection implements INetHandler {
+        public void onDisconnect(IChatComponent reason) {}
+        public void onNetworkTick() {}
+        public void onConnectionStateTransition(net.minecraft.network.EnumConnectionState oldState, net.minecraft.network.EnumConnectionState newState) {}
+    }
+    static void inbox(EntityPlayer player, PsiPlayerProperties properties) throws Exception {
+        // Catches network-thread mutation, non-FIFO application, stale connection writes and lost initial login data.
+        ClientEnergyInbox inbox = new ClientEnergyInbox(); Connection old = new Connection(), fresh = new Connection();
+        inbox.connected(old); properties.state().availablePsi(77);
+        final EnergyMessage full = roundtrip(new MessageDataSync(full()));
+        Thread worker = new Thread(() -> inbox.enqueue(old, full), "psi-network-fixture"); worker.start(); worker.join();
+        assertEquals(77, properties.state().availablePsi()); inbox.drain(old, player); assertEquals(321, properties.state().availablePsi());
+        inbox.enqueue(old, roundtrip(new MessageDataSync(full()))); inbox.enqueue(old, roundtrip(new MessagePsiOverflow(false))); inbox.enqueue(old, roundtrip(new MessageDeductPsi(100, 30, 4, true)));
+        inbox.drain(old, player); assertEquals(30, properties.state().availablePsi()); assertFalse(properties.state().overflowed()); assertEquals(321, properties.energyView().lastAvailablePsi());
+        inbox.enqueue(old, roundtrip(new MessageDataSync(full()))); inbox.disconnected(old); inbox.connected(fresh);
+        inbox.enqueue(old, full); inbox.drain(fresh, player); assertEquals(30, properties.state().availablePsi());
+        inbox.enqueue(null, full); inbox.drain(null, player); assertEquals(30, properties.state().availablePsi());
+        inbox.enqueue(fresh, full); inbox.drain(null, null); inbox.drain(fresh, null); assertEquals(30, properties.state().availablePsi());
+        inbox.drain(fresh, player); assertEquals(321, properties.state().availablePsi());
+        inbox.enqueue(fresh, roundtrip(new MessageDeductPsi(321, 20, 4, false))); inbox.drain(old, player); inbox.drain(fresh, player); assertEquals(321, properties.state().availablePsi());
+        inbox.connected(fresh); inbox.enqueue(fresh, full); inbox.disconnected(old); inbox.drain(fresh, player); assertEquals(321, properties.state().availablePsi());
+    }
+
+    static void gameplay(File directory) throws Exception {
+        Psi psi = new Psi(); FMLPreInitializationEvent event = new FMLPreInitializationEvent(new ASMDataTable(), directory);
+        psi.preInit(event); psi.preInit(event);
+        EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "tickenergy");
+        PsiPlayerProperties properties = PsiPlayerProperties.get(player);
+        FMLCommonHandler.instance().bus().post(new TickEvent.PlayerTickEvent(TickEvent.Phase.START, player));
+        assertEquals(0, properties.state().availablePsi());
+        FMLCommonHandler.instance().bus().post(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+        assertEquals(25, properties.state().availablePsi(), "END must regenerate once after repeated preInit");
+        assertNotNull(PsiNetwork.channel());
+    }
+}

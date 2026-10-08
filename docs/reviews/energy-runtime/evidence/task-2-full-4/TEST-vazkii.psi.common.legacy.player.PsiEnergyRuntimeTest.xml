@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-10-08T05:52:20.115Z" hostname="DESKTOP-FPCJMPF" time="1.721">
+  <properties/>
+  <testcase name="realOverloadHurtRetainsOrderedLiveStateAndLoopcastingSemantics()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.628">
+    <failure message="java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @66e62fc4)" type="java.lang.ClassCastException">java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @66e62fc4)
+	at net.minecraft.world.WorldServer.getChunkSaveLocation(WorldServer.java:1143)
+	at net.minecraftforge.common.WorldSpecificSaveHandler.&lt;init&gt;(WorldSpecificSaveHandler.java:26)
+	at net.minecraft.world.World.&lt;init&gt;(World.java:285)
+	at net.minecraft.world.WorldServer.&lt;init&gt;(WorldServer.java:102)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$FixtureWorld.&lt;init&gt;(LegacyEnergyServerFixture.java:115)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture.player(LegacyEnergyServerFixture.java:44)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.hurt(LegacyEnergyRuntimeScenarios.java:217)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:41)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:33)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.run(PsiEnergyRuntimeTest.java:29)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.realOverloadHurtRetainsOrderedLiveStateAndLoopcastingSemantics(PsiEnergyRuntimeTest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="cancellableRegenerationPreservesSourceAllocationAndCooldownOrdering()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.56">
+    <failure message="java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @62376bdd)" type="java.lang.ClassCastException">java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @62376bdd)
+	at net.minecraft.world.WorldServer.getChunkSaveLocation(WorldServer.java:1143)
+	at net.minecraftforge.common.WorldSpecificSaveHandler.&lt;init&gt;(WorldSpecificSaveHandler.java:26)
+	at net.minecraft.world.World.&lt;init&gt;(World.java:285)
+	at net.minecraft.world.WorldServer.&lt;init&gt;(WorldServer.java:102)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$FixtureWorld.&lt;init&gt;(LegacyEnergyServerFixture.java:115)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture.player(LegacyEnergyServerFixture.java:44)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.tick(LegacyEnergyRuntimeScenarios.java:80)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:45)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:33)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.run(PsiEnergyRuntimeTest.java:29)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.cancellableRegenerationPreservesSourceAllocationAndCooldownOrdering(PsiEnergyRuntimeTest.java:15)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="damagePersistenceAndDeductionHonorOwnerSideAndCadBoundaries()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.532">
+    <failure message="java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @2e41b65a)" type="java.lang.ClassCastException">java.lang.ClassCastException: class vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 cannot be cast to class net.minecraft.world.chunk.storage.AnvilChunkLoader (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$MemorySaveHandler$1 and net.minecraft.world.chunk.storage.AnvilChunkLoader are in unnamed module of loader net.minecraft.launchwrapper.LaunchClassLoader @2e41b65a)
+	at net.minecraft.world.WorldServer.getChunkSaveLocation(WorldServer.java:1143)
+	at net.minecraftforge.common.WorldSpecificSaveHandler.&lt;init&gt;(WorldSpecificSaveHandler.java:26)
+	at net.minecraft.world.World.&lt;init&gt;(World.java:285)
+	at net.minecraft.world.WorldServer.&lt;init&gt;(WorldServer.java:102)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$FixtureWorld.&lt;init&gt;(LegacyEnergyServerFixture.java:115)
+	at vazkii.psi.common.legacy.player.LegacyEnergyServerFixture.player(LegacyEnergyServerFixture.java:44)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.damage(LegacyEnergyRuntimeScenarios.java:331)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:42)
+	at vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios.run(LegacyEnergyRuntimeScenarios.java:33)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:70)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.run(PsiEnergyRuntimeTest.java:29)
+	at vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest.damagePersistenceAndDeductionHonorOwnerSideAndCadBoundaries(PsiEnergyRuntimeTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 08, 2026 1:52:20 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:52:21 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 08, 2026 1:52:21 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

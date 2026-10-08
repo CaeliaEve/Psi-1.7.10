@@ -4,6 +4,12 @@ This checkpoint implements actual Forge registration and ItemStack behavior for
 the approved independent Psi 1.7.10 backport. Angelica remains a required dependency.
 It does not complete CAD gameplay or the full Psi port.
 
+The later [energy runtime checkpoint](energy-runtime-validation.md) adds unique
+CAD selection, cancellable regeneration, native overload damage and three
+synchronization messages. The historical evidence below remains this CAD stage's
+scope; its listed player tick/network gaps are addressed by that later checkpoint.
+Incoming-damage hooks, casting and actual game/render acceptance remain open.
+
 ## Implemented behavior
 
 - All 36 static source definitions and their component items are registered under

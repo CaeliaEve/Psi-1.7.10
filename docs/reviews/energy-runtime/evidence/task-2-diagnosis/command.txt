@@ -1,0 +1,1 @@
+./gradlew.bat test --rerun --offline --no-daemon --max-workers=1 -I .superpowers/sdd/2026-10-08-psi-legacy-energy-runtime/evidence/task-2-diagnosis/diagnostic.init.gradle

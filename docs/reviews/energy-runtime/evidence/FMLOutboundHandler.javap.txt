@@ -1,0 +1,131 @@
+Compiled from "FMLOutboundHandler.java"
+public class cpw.mods.fml.common.network.FMLOutboundHandler extends io.netty.channel.ChannelOutboundHandlerAdapter {
+  public static final io.netty.util.AttributeKey<cpw.mods.fml.common.network.FMLOutboundHandler$OutboundTarget> FML_MESSAGETARGET;
+
+  public static final io.netty.util.AttributeKey<java.lang.Object> FML_MESSAGETARGETARGS;
+
+  public cpw.mods.fml.common.network.FMLOutboundHandler();
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method io/netty/channel/ChannelOutboundHandlerAdapter."<init>":()V
+         4: return
+
+  public void write(io.netty.channel.ChannelHandlerContext, java.lang.Object, io.netty.channel.ChannelPromise) throws java.lang.Exception;
+    Code:
+         0: aload_2
+         1: instanceof    #27                 // class cpw/mods/fml/common/network/internal/FMLProxyPacket
+         4: ifne          8
+         7: return
+         8: aload_2
+         9: checkcast     #27                 // class cpw/mods/fml/common/network/internal/FMLProxyPacket
+        12: astore        4
+        14: aconst_null
+        15: astore        6
+        17: aload_1
+        18: invokeinterface #33,  1           // InterfaceMethod io/netty/channel/ChannelHandlerContext.channel:()Lio/netty/channel/Channel;
+        23: getstatic     #38                 // Field cpw/mods/fml/common/network/handshake/NetworkDispatcher.FML_DISPATCHER:Lio/netty/util/AttributeKey;
+        26: invokeinterface #44,  2           // InterfaceMethod io/netty/channel/Channel.attr:(Lio/netty/util/AttributeKey;)Lio/netty/util/Attribute;
+        31: invokeinterface #50,  1           // InterfaceMethod io/netty/util/Attribute.get:()Ljava/lang/Object;
+        36: checkcast     #35                 // class cpw/mods/fml/common/network/handshake/NetworkDispatcher
+        39: astore        7
+        41: aload         7
+        43: ifnull        56
+        46: aload_1
+        47: aload_2
+        48: aload_3
+        49: invokeinterface #53,  3           // InterfaceMethod io/netty/channel/ChannelHandlerContext.write:(Ljava/lang/Object;Lio/netty/channel/ChannelPromise;)Lio/netty/channel/ChannelFuture;
+        54: pop
+        55: return
+        56: aload_1
+        57: invokeinterface #33,  1           // InterfaceMethod io/netty/channel/ChannelHandlerContext.channel:()Lio/netty/channel/Channel;
+        62: getstatic     #59                 // Field FML_MESSAGETARGET:Lio/netty/util/AttributeKey;
+        65: invokeinterface #44,  2           // InterfaceMethod io/netty/channel/Channel.attr:(Lio/netty/util/AttributeKey;)Lio/netty/util/Attribute;
+        70: invokeinterface #50,  1           // InterfaceMethod io/netty/util/Attribute.get:()Ljava/lang/Object;
+        75: checkcast     #9                  // class cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget
+        78: astore        5
+        80: aload_1
+        81: invokeinterface #33,  1           // InterfaceMethod io/netty/channel/ChannelHandlerContext.channel:()Lio/netty/channel/Channel;
+        86: getstatic     #64                 // Field cpw/mods/fml/common/network/NetworkRegistry.CHANNEL_SOURCE:Lio/netty/util/AttributeKey;
+        89: invokeinterface #44,  2           // InterfaceMethod io/netty/channel/Channel.attr:(Lio/netty/util/AttributeKey;)Lio/netty/util/Attribute;
+        94: invokeinterface #50,  1           // InterfaceMethod io/netty/util/Attribute.get:()Ljava/lang/Object;
+        99: checkcast     #66                 // class cpw/mods/fml/relauncher/Side
+       102: astore        8
+       104: aload         5
+       106: ifnull        153
+       109: aload         5
+       111: getfield      #70                 // Field cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget.allowed:Lcom/google/common/collect/ImmutableSet;
+       114: aload         8
+       116: invokevirtual #76                 // Method com/google/common/collect/ImmutableSet.contains:(Ljava/lang/Object;)Z
+       119: ifeq          153
+       122: aload_1
+       123: invokeinterface #33,  1           // InterfaceMethod io/netty/channel/ChannelHandlerContext.channel:()Lio/netty/channel/Channel;
+       128: getstatic     #78                 // Field FML_MESSAGETARGETARGS:Lio/netty/util/AttributeKey;
+       131: invokeinterface #44,  2           // InterfaceMethod io/netty/channel/Channel.attr:(Lio/netty/util/AttributeKey;)Lio/netty/util/Attribute;
+       136: invokeinterface #50,  1           // InterfaceMethod io/netty/util/Attribute.get:()Ljava/lang/Object;
+       141: astore        6
+       143: aload         5
+       145: aload         6
+       147: invokevirtual #82                 // Method cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget.validateArgs:(Ljava/lang/Object;)V
+       150: goto          179
+       153: aload         8
+       155: getstatic     #86                 // Field cpw/mods/fml/relauncher/Side.CLIENT:Lcpw/mods/fml/relauncher/Side;
+       158: if_acmpne     169
+       161: getstatic     #90                 // Field cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget.TOSERVER:Lcpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget;
+       164: astore        5
+       166: goto          179
+       169: new           #92                 // class cpw/mods/fml/common/network/FMLNetworkException
+       172: dup
+       173: ldc           #94                 // String Packet arrived at the outbound handler without a valid target!
+       175: invokespecial #97                 // Method cpw/mods/fml/common/network/FMLNetworkException."<init>":(Ljava/lang/String;)V
+       178: athrow
+       179: aload         5
+       181: aload         6
+       183: aload_1
+       184: aload         4
+       186: invokevirtual #101                // Method cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget.selectNetworks:(Ljava/lang/Object;Lio/netty/channel/ChannelHandlerContext;Lcpw/mods/fml/common/network/internal/FMLProxyPacket;)Ljava/util/List;
+       189: astore        9
+       191: aload         9
+       193: ifnonnull     213
+       196: aload_1
+       197: aload_2
+       198: aload_3
+       199: invokeinterface #53,  3           // InterfaceMethod io/netty/channel/ChannelHandlerContext.write:(Ljava/lang/Object;Lio/netty/channel/ChannelPromise;)Lio/netty/channel/ChannelFuture;
+       204: pop
+       205: aload_3
+       206: invokeinterface #105,  1          // InterfaceMethod io/netty/channel/ChannelPromise.setSuccess:()Lio/netty/channel/ChannelPromise;
+       211: pop
+       212: return
+       213: aload         9
+       215: invokeinterface #111,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       220: astore        10
+       222: aload         10
+       224: invokeinterface #117,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       229: ifeq          256
+       232: aload         10
+       234: invokeinterface #120,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       239: checkcast     #35                 // class cpw/mods/fml/common/network/handshake/NetworkDispatcher
+       242: astore        11
+       244: aload         11
+       246: aload_2
+       247: checkcast     #27                 // class cpw/mods/fml/common/network/internal/FMLProxyPacket
+       250: invokevirtual #124                // Method cpw/mods/fml/common/network/handshake/NetworkDispatcher.sendProxy:(Lcpw/mods/fml/common/network/internal/FMLProxyPacket;)V
+       253: goto          222
+       256: aload_3
+       257: invokeinterface #105,  1          // InterfaceMethod io/netty/channel/ChannelPromise.setSuccess:()Lio/netty/channel/ChannelPromise;
+       262: pop
+       263: return
+
+  static {};
+    Code:
+         0: new           #146                // class io/netty/util/AttributeKey
+         3: dup
+         4: ldc           #148                // String fml:outboundTarget
+         6: invokespecial #149                // Method io/netty/util/AttributeKey."<init>":(Ljava/lang/String;)V
+         9: putstatic     #59                 // Field FML_MESSAGETARGET:Lio/netty/util/AttributeKey;
+        12: new           #146                // class io/netty/util/AttributeKey
+        15: dup
+        16: ldc           #151                // String fml:outboundTargetArgs
+        18: invokespecial #149                // Method io/netty/util/AttributeKey."<init>":(Ljava/lang/String;)V
+        21: putstatic     #78                 // Field FML_MESSAGETARGETARGS:Lio/netty/util/AttributeKey;
+        24: return
+}

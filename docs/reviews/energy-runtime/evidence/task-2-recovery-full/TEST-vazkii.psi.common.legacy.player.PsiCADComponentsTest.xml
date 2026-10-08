@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADComponentsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-08T07:34:58.493Z" hostname="DESKTOP-FPCJMPF" time="1.047">
+  <properties/>
+  <testcase name="actualPreInitRegistersStaticComponents()" classname="vazkii.psi.common.legacy.player.PsiCADComponentsTest" time="1.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

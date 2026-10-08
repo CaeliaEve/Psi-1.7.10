@@ -1,0 +1,4 @@
+cwd=E:\codex\Psi-1.7.10
+JAVA_HOME=E:/codex/.tools/java/jdk-25.0.2
+JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC
+command=./gradlew.bat test --tests *PsiEnergyNetworkTest --rerun --offline --no-daemon --max-workers=1

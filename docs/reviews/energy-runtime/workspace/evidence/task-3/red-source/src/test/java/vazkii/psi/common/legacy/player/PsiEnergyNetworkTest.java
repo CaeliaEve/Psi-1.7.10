@@ -1,0 +1,14 @@
+package vazkii.psi.common.legacy.player;
+
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class PsiEnergyNetworkTest {
+    @TempDir Path directory;
+    @Test void registeredCodecPreservesDiscriminatorsWireValuesAndSnapshots() throws Throwable { run("codec"); }
+    @Test void decodedMessagesApplySourceViewAndAnimationRules() throws Throwable { run("application"); }
+    @Test void inboxAppliesOnlyOnDrainAndIsolatesConnections() throws Throwable { run("inbox"); }
+    @Test void preInitRegistersExactlyOneEndTickAndFullLifecycleSync() throws Throwable { run("gameplay"); }
+    private void run(String scenario) throws Throwable { LegacyForgeFixtureLauncher.run("energy-network-" + scenario, directory.toFile()); }
+}

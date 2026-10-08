@@ -7,6 +7,11 @@ Both independent task reviews and the [overall review](reviews/player-binding/bi
 accepted this scope with zero Critical/Important findings. No final repair wave
 was required; inherited toolchain maintenance remains separately deferred.
 
+The later [energy runtime checkpoint](energy-runtime-validation.md) adds actual
+regeneration/overload application, server snapshots, client views and three-message
+FML synchronization. The historical storage/Clone evidence below is unchanged;
+actual game/server/multiplayer/render launch remains unverified.
+
 | Class | Verified behavior |
 | --- | --- |
 | PsiPlayerProperties | Real IExtendedEntityProperties, weak owner, typed canonical PsiData before ForgeData/PlayerPersisted/PsiData fallback, fresh state for missing/invalid paths, save host preservation, six anchors/extensions, independent copy and mutable owner customData. Static get only looks up; repeated init preserves state. |

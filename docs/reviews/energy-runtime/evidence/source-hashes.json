@@ -1,0 +1,82 @@
+[
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\api\\PsiAPI.java",
+    "sha256": "91c1bd5da184855aab8b770c571fc65e647ecf43da423c07892a7ee472ba8041",
+    "size": 6000
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\api\\cad\\RegenPsiEvent.java",
+    "sha256": "a1d6875b35de51186569e089e027853db1c7da649e2382e9f570f4a6a3accdcb",
+    "size": 7858
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\core\\handler\\PlayerData.java",
+    "sha256": "9106a0497b2cfb6ad70101f01d89f44aa6323bd120e0b38afc7ce5ced0334bc0",
+    "size": 20240
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\core\\handler\\PlayerDataHandler.java",
+    "sha256": "2608d5e1d09537b0ba8ad9fc8ebac84e6d1bc2c5a30c3ce3754fe62ecd9a682d",
+    "size": 4175
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\platform\\PsiPlayerDataSync.java",
+    "sha256": "fd7b78fb3b1380fda02976d27dac2e6c5a64421c5cb9fdb789bc425e26e3ac92",
+    "size": 1771
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessageDataSync.java",
+    "sha256": "1afb320d5a85f0fb036f2be9c264ee36848109cc1bd3eb59278088f4eda28b11",
+    "size": 1636
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessageDeductPsi.java",
+    "sha256": "8bdbd248112831441861bbf484fab6c040becf7f96cc898f653d63c1ac8560ee",
+    "size": 1744
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\network\\message\\MessagePsiOverflow.java",
+    "sha256": "7e0dde2e575b74847bbd1f0d9c7dd4dbb35d5c65ad2d835abf5dfb5636156a67",
+    "size": 1422
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\damage_type\\psi_overload.json",
+    "sha256": "1934f0a30fff708fa1a6de433bd51f0e7c293fbe35a5e93902c7424ee23d74e3",
+    "size": 104
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\NeoForge\\src\\main\\java\\vazkii\\psi\\neoforge\\NeoForgePsiGameplayEvents.java",
+    "sha256": "cd0f884ca6e70653f0dfe93eef540ef0f424e1979d29b0d72e281a1671a04579",
+    "size": 2974
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Fabric\\src\\main\\java\\vazkii\\psi\\fabric\\mixin\\MixinLivingEntityDamage.java",
+    "sha256": "f0f4f3ac7c25931df7504ac34004d0d667d087a517037eaa07e04f7495f030f2",
+    "size": 1065
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_armor.json",
+    "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+    "size": 44
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_effects.json",
+    "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+    "size": 44
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_enchantments.json",
+    "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+    "size": 44
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_shield.json",
+    "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+    "size": 44
+  },
+  {
+    "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\minecraft\\tags\\damage_type\\bypasses_resistance.json",
+    "sha256": "4c3fb13b465295926e0734cd0ba3d6111e3f33ce15a8385e8a705ed08226c317",
+    "size": 44
+  }
+]

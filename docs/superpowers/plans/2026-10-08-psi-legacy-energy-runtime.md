@@ -72,7 +72,7 @@ $env:JAVA_TOOL_OPTIONS='-Xms8m -Xmx64m -XX:+UseSerialGC'
 **创建：** api/PsiAPI.java、PsiCADSelectionTest、LegacyEnergySelectionScenarios。
 **修改：** PsiEnergyDeduction.java、PsiEnergyDeductionTest、LegacyForgeFixtureRuntime 路由。
 
-- [ ] 编写选择 fixture。复用当前真实 world/player/preInit；分别放 CAD 到 mainInventory 与 armorInventory（全库存扫描），另一个 ordinary Item 与 null/count0/negative count CAD 不计数。唯一 CAD 返回 assertSame 实际 stack 和对应 slot；两个 CAD 返回 null/-1；null player 返回 null/-1。读取不得修改 NBT 或数量，不依据仅主手判断。
+- [x] 编写选择 fixture。复用当前真实 world/player/preInit；分别放 CAD 到 mainInventory 与 armorInventory（全库存扫描），另一个 ordinary Item 与 null/count0/negative count CAD 不计数。唯一 CAD 返回 assertSame 实际 stack 和对应 slot；两个 CAD 返回 null/-1；null player 返回 null/-1。读取不得修改 NBT 或数量，不依据仅主手判断。
 
 ```java
 player.inventory.mainInventory[17] = cad;
@@ -83,7 +83,7 @@ assertNull(PsiAPI.getPlayerCAD(player));
 assertEquals(-1, PsiAPI.getPlayerCADSlot(player));
 ```
 
-- [ ] 先写 package 同域 prepare assertion 测试；无行为 skeleton 后得到真实 RED。damage 前：player=20,amount=100,cd=7,stored=10,consume 实际按 requested80 支付10→remaining70；期望 player0/cd7、overflowDamage0.56F、result.becameOverflowed=true、**state.overflowed=false**。初始 overflow=true 仍保持 true；shatter 不伤害不置标记。旧 public deduct 同参数仍置 true。
+- [x] 先写 package 同域 prepare assertion 测试；无行为 skeleton 后得到真实 RED。damage 前：player=20,amount=100,cd=7,stored=10,consume 实际按 requested80 支付10→remaining70；期望 player0/cd7、overflowDamage0.56F、result.becameOverflowed=true、**state.overflowed=false**。初始 overflow=true 仍保持 true；shatter 不伤害不置标记。旧 public deduct 同参数仍置 true。
 
 ```java
 PlayerPsiState state = new PlayerPsiState();
@@ -96,14 +96,14 @@ assertEquals(0.56F, beforeHurt.overflowDamage());
 assertTrue(beforeHurt.becameOverflowed());
 ```
 
-- [ ] 运行 targeted RED 保存证据：
+- [x] 运行 targeted RED 保存证据：
 
 ```powershell
 ./gradlew.bat test --tests '*PsiCADSelectionTest' --tests '*PsiEnergyDeductionTest' --rerun --offline --no-daemon --max-workers=1
 ```
 
-- [ ] 实现选择扫描；两入口共享唯一槽位逻辑。抽出 prepare 保持原算术、battery callback 时机与 Result，public deduct 调 prepare 后在本次 overload 分支置 overflow。不改旧测试以迎合新实现。
-- [ ] targeted GREEN → spotlessApply → full test/build。确认前序 154 tests 保留；提交代码/测试，完整 task-1-report.md，含 fresh fixture 来源与 RED/GREEN。
+- [x] 实现选择扫描；两入口共享唯一槽位逻辑。抽出 prepare 保持原算术、battery callback 时机与 Result，public deduct 调 prepare 后在本次 overload 分支置 overflow。不改旧测试以迎合新实现。
+- [x] targeted GREEN → spotlessApply → full test/build。确认前序 154 tests 保留；提交代码/测试，完整 task-1-report.md，含 fresh fixture 来源与 RED/GREEN。
 
 ```powershell
 ./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1
@@ -115,14 +115,14 @@ git commit -m "feat: preserve unique CAD selection and pre-hurt energy phase"
 ## 任务 2：实际恢复、过载伤害与存储
 
 **创建：** RegenPsiEvent、PlayerPsiSync、PsiEnergyRuntime、PsiEnergyRuntimeTest、LegacyEnergyRuntimeScenarios。
-**修改：** PsiPlayerProperties.save() 与 fixture 路由。
+**修改：** PsiPlayerProperties.save() 与 fixture 路由。根据 task-2-diagnosis/heap-roots.txt 的实际堆引用证据，build.gradle.kts 增加 forkEvery=1，按测试类隔离进程；保留128m heap、maxParallelForks=1、全部前序suite/test数和原生Forge引导。不侵入式拆除Forge/Log4j的JVM退出钩子。
 
-- [ ] 编写真实 Forge event/ItemStack/player 场景。RegenPsiEvent 注册 listener 独立于 CADStatEvent，@Cancelable 生效。snapshot cap/current/cd/rate 和 actual cad 身份；modifiers 委托已经源核对的数值能力。用实际 EventBus cancellation 判定应用结果，不使用 fake event。
-- [ ] 取消场景：player=6000,total=5000,cd=4,overflow=true,battery raw10；tick 先 cap 到5000，然后被取消，cd4/overflowtrue/battery10 全保持；没有 save 快照。capacity=-1 CAD + 取消监听器：player10/cd4/overflowtrue → player5000，**不发 RegenPsiEvent**，cd4/overflowtrue/raw10 均保持。
-- [ ] 实际 battery100 容量：player100,cd0,battery90,regen25 → battery100/player105；battery-only：player5000/battery90 → battery100/player5000，不 save/sync。无 CAD player4990,cd1,overflowtrue → player5000/cd0/overflowfalse（剩余点足够 heal）。addon 将 cd0 再设3仍应用已算 player regen，保留源结果。
-- [ ] 用真实 player.attackEntityFrom 与真实 LivingHurtEvent listener 验证伤害阶段，玩家开启生命/实际 world 必要初始化。player20,cd0,battery10，扣100/cd7 → player0/cd7/battery0，伤害0.56F；监听器见 overflow=false，结束 overflow=true；预先 overflow=true 与 loopcasting 50 分母另测。注入同步接口的测试替身只记录运行时边界，不把它作为网络验收。
-- [ ] 内嵌伤害监听器修改 player energy/cooldown，扣能同步和保存必须使用 listener 后的 live state，而非 prepare Result 缓存。比如 listener 将 player energy=3/cd=9，最终 deduction 是 previous20/current3/cd9。取消 hurt 不取消 overflow 标记。
-- [ ] stored=-1、两个 CAD、无 CAD、shatter、syncRequested=false、client world、弱 owner=null 分支；有唯一 CAD 实际 pay 才能改变它，重复 CAD 不消费任一。damage 方法手工期待：total5000/player200/damage3 → 扣200/cd20/shattertrue，不对 battery 额外支付；保留 double 0.02 既有回归。
+- [x] 编写真实 Forge event/ItemStack/player 场景。RegenPsiEvent 注册 listener 独立于 CADStatEvent，@Cancelable 生效。snapshot cap/current/cd/rate 和 actual cad 身份；modifiers 委托已经源核对的数值能力。用实际 EventBus cancellation 判定应用结果，不使用 fake event。
+- [x] 取消场景：player=6000,total=5000,cd=4,overflow=true,battery raw10；tick 先 cap 到5000，然后被取消，cd4/overflowtrue/battery10 全保持；没有 save 快照。capacity=-1 CAD + 取消监听器：player10/cd4/overflowtrue → player5000，**不发 RegenPsiEvent**，cd4/overflowtrue/raw10 均保持。
+- [x] 实际 battery100 容量：player100,cd0,battery90,regen25 → battery100/player105；battery-only：player5000/battery90 → battery100/player5000，不 save/sync。无 CAD player4990,cd1,overflowtrue → player5000/cd0/overflowfalse（剩余点足够 heal）。addon 将 cd0 再设3仍应用已算 player regen，保留源结果。
+- [x] 用真实 player.attackEntityFrom 与真实 LivingHurtEvent listener 验证伤害阶段，玩家开启生命/实际 world 必要初始化。player20,cd0,battery10，扣100/cd7 → player0/cd7/battery0，伤害0.56F；监听器见 overflow=false，结束 overflow=true；预先 overflow=true 与 loopcasting 50 分母另测。注入同步接口的测试替身只记录运行时边界，不把它作为网络验收。
+- [x] 内嵌伤害监听器修改 player energy/cooldown，扣能同步和保存必须使用 listener 后的 live state，而非 prepare Result 缓存。比如 listener 将 player energy=3/cd=9，最终 deduction 是 previous20/current3/cd9。取消 hurt 不取消 overflow 标记。
+- [x] stored=-1、两个 CAD、无 CAD、shatter、syncRequested=false、client world、弱 owner=null 分支；有唯一 CAD 实际 pay 才能改变它，重复 CAD 不消费任一。damage 方法手工期待：total5000/player200/damage3 → 扣200/cd20/shattertrue，不对 battery 额外支付；保留 double 0.02 既有回归。
 
 ```java
 PsiEnergyRuntime.deduct(properties, 100, 7, true, false, false, transport);
@@ -132,10 +132,10 @@ assertEquals(0, cad.getTagCompound().getInteger("storedPsi"));
 assertEquals(7, player.getEntityData().getCompoundTag("PlayerPersisted").getCompoundTag("PsiData").getInteger("regenCd"));
 ```
 
-- [ ] 得到实际 assertion RED 后实现。RegenPsiEvent snapshot 依源先属性/player 数据，再 CAD capacity/stored；只包裹算法，不重写它。PsiEnergyRuntime.tick cap 后查唯一 CAD stat；非无限则创建/发布 event，按照全局顺序应用。anyChange 只来自源 player regen、overflow heal、cooldown。
-- [ ] PsiEnergyRuntime.deduct 捕获 previous，检查 bound owner，唯一 CAD stored=-1 早退；调用 prepare；非 client 且本次 overflow 正值且 !shatter 用自定义 DamageSource("psi_overload").setDamageBypassesArmor().setDamageIsAbsolute()，exhaustion0。之后标记并按 syncRequested+EntityPlayerMP 发 overflow，再以 live state 发 deduction，最后 properties.save()。不回滚 overflow 标记。damage 调用上述 shatter 路径。
-- [ ] save 只服务器把 state.write() 的独立快照写入 player entity data 的 PlayerPersisted/PsiData；保留其中其它模组键。IEEP serialization 和兼容 load 不变；client/null owner 无写入。
-- [ ] targeted RED/GREEN 保存日志/XML，最终 format、full test/build、提交，并记录真实伤害调用中 fixture 的限制（不能称为游戏启动）。
+- [x] 得到实际 assertion RED 后实现。RegenPsiEvent snapshot 依源先属性/player 数据，再 CAD capacity/stored；只包裹算法，不重写它。PsiEnergyRuntime.tick cap 后查唯一 CAD stat；非无限则创建/发布 event，按照全局顺序应用。anyChange 只来自源 player regen、overflow heal、cooldown。
+- [x] PsiEnergyRuntime.deduct 捕获 previous，检查 bound owner，唯一 CAD stored=-1 早退；调用 prepare；非 client 且本次 overflow 正值且 !shatter 用自定义 DamageSource("psi_overload").setDamageBypassesArmor().setDamageIsAbsolute()，exhaustion0。之后标记并按 syncRequested+EntityPlayerMP 发 overflow，再以 live state 发 deduction，最后 properties.save()。不回滚 overflow 标记。damage 调用上述 shatter 路径。
+- [x] save 只服务器把 state.write() 的独立快照写入 player entity data 的 PlayerPersisted/PsiData；保留其中其它模组键。IEEP serialization 和兼容 load 不变；client/null owner 无写入。
+- [x] targeted RED/GREEN 保存日志/XML，最终 format、full test/build、提交，并记录真实伤害调用中 fixture 的限制（不能称为游戏启动）。
 
 ```powershell
 ./gradlew.bat test --tests '*PsiEnergyRuntimeTest' --rerun --offline --no-daemon --max-workers=1
@@ -148,18 +148,18 @@ git commit -m "feat: apply cancellable regeneration and ordered overload damage"
 ## 任务 3：真实网络、客户端线程与 FML 接入
 
 **创建：** 文件职责节的网络、proxy、client inbox、gameplay、energy view 及网络测试场景。
-**修改：** Psi.preInit、properties.energyView、runtime.tick 的 view tracking、fixture 路由；必要的 bytecode side check 扩展既有测试，不改工具链依赖。
+**修改：** Psi.preInit、properties.energyView、runtime.tick 的 view tracking、fixture 路由；必要的 bytecode side check 扩展既有测试，不改工具链依赖。更新 src/main/resources/mcmod.info 的 description 为 `Independent Forge 1.7.10 backport of Psi. Partial implementation with CAD components and synchronized player energy; full gameplay port in progress.`，去除已经过时的 gameplay is not implemented 说明。此可逆文字修正无需专门测试，但沿用既有元数据验证。
 
-- [ ] 编写真实 SimpleNetworkWrapper 注册/编解码场景。频道 `psi`，discriminator0 full/1 deduction/2 overflow，均 Side.CLIENT；使用注册的 actual encoder/decoder 或 actual FMLIndexedMessageToMessageCodec + EmbeddedChannel 验证 discriminator/payload/decoded message，不只分别直接 fromBytes/toBytes。字段：full NBT 独立快照；deduction INT prev/current/cd + boolean shatter；overflow boolean。decode 用新 public noarg message，packet 数据独立于 source/state 后续变更。
-- [ ] 网络 roundtrip 字面量：full available=321/cd7/overflowtrue/customData addon8/unknown anchor extension 保留；deduction prev321/current-9/cd4/shattertrue 和 false；overflowtrue/false。ByteBuf 编码/解码边界真实读取，所有 buffer 释放。畸形截断不得悄悄生成可应用消息。
-- [ ] 实际 message 客户端应用：full 应用前 last=当前77，再读 state321；deduction current30/cd4 前 state77 → last77/current30/deductTicktrue，addDeduction(previous100,70,20,shattertrue)；prev-current negative/overflow arithmetic、zero/clamp 依源规则。overflowfalse 只改标记。tick 有 deductTick 时仅清 flag，下一 tick 更新 last；deductions 20 ticks 失效，源次 tick 清理顺序保留。
-- [ ] 客户端线程队列测试：工作线程 enqueue decoded messages，state 在 drain 前保持77，游戏线程 drain 后321；同一连接 FIFO 保持 full→overflow→deduction；断开后 pending 清空，旧 connection identity 无法覆盖新连接数据，空 player/空 connection 不应用。测试运行队列生产算法与实际 messages/properties，不建立只有测试才调用的生产 reset 方法。
-- [ ] FML 与 Forge bus 真实场景：preInit 连续两次不重复 tick/网络注册；START 不恢复，END 一次25；PlayerLoggedInEvent/PlayerRespawnEvent/PlayerChangedDimensionEvent 发送 full state。尽量使用真实 EntityPlayerMP+FML codec 通道获取 outbound payload，而非断言 spy call。不能创建只有测试使用的生产 setter/transport reset。
-- [ ] 新 `PsiNetwork` 构建真实 wrapper，注册 message handlers。`NetworkPlayerPsiSync` 将运行时发送转换为 actual packets，server only；客户端 handler 只通过 SidedProxy 入队并返回 null。所有 packets immutable payload snapshots，decode 不共享 NBT。
-- [ ] ClientProxy 注册客户端 tick 与连接生命周期监听器；queue 绑定接收的 context.netHandler 身份，drain 将其与 Minecraft.getMinecraft().getNetHandler() 比较，应用给当前 thePlayer。ClientTick.START drain，PlayerTick.END 恢复，连接变化清空旧任务。CommonProxy 接收包误侧明确抛出异常。按 Forge 支持的 @SidedProxy 注入，不在 common static initializer 引用 Minecraft 类。
-- [ ] PsiPlayerGameplay 幂等注册到 FML bus；PlayerTick.END 调真实运行时，login/respawn/dimension full sync 对 EntityPlayerMP 发包。普通 hurt hook 不注册（范围节已解释），不把未完成盔甲/loopcast/Eidos 设置空 listener。
-- [ ] `PsiPlayerEnergyView` 实现源 last/deductTick 与 Deduction 消费规则；不进入 PlayerPsiState NBT。tick 进入能量段前追踪 last，退出后更新 deductions。
-- [ ] targeted assertion RED/GREEN → format → full test/build；CommonProxy+entry 用拒绝 client 的 loader 验证；JAR 全部 base major52，common/entry API 无 client/LWJGL/GLSM 直接符号。最终独立 clean 与 build：先单独 spotlessApply clean，再确认 production/downgrade 不存在，然后 test --rerun build。记录继承告警，不声称 warning-free。提交。
+- [x] 编写真实 SimpleNetworkWrapper 注册/编解码场景。频道 `psi`，discriminator0 full/1 deduction/2 overflow，均 Side.CLIENT；使用注册的 actual encoder/decoder 或 actual FMLIndexedMessageToMessageCodec + EmbeddedChannel 验证 discriminator/payload/decoded message，不只分别直接 fromBytes/toBytes。字段：full NBT 独立快照；deduction INT prev/current/cd + boolean shatter；overflow boolean。decode 用新 public noarg message，packet 数据独立于 source/state 后续变更。
+- [x] 网络 roundtrip 字面量：full available=321/cd7/overflowtrue/customData addon8/unknown anchor extension 保留；deduction prev321/current-9/cd4/shattertrue 和 false；overflowtrue/false。ByteBuf 编码/解码边界真实读取，所有 buffer 释放。畸形截断不得悄悄生成可应用消息。
+- [x] 实际 message 客户端应用：full 应用前 last=当前77，再读 state321；deduction current30/cd4 前 state77 → last77/current30/deductTicktrue，addDeduction(previous100,70,20,shattertrue)；prev-current negative/overflow arithmetic、zero/clamp 依源规则。overflowfalse 只改标记。tick 有 deductTick 时仅清 flag，下一 tick 更新 last；deductions 20 ticks 失效，源次 tick 清理顺序保留。
+- [x] 客户端线程队列测试：工作线程 enqueue decoded messages，state 在 drain 前保持77，游戏线程 drain 后321；同一连接 FIFO 保持 full→overflow→deduction；断开后 pending 清空，旧 connection identity 无法覆盖新连接数据，空 player/空 connection 不应用；同连接初始 full 包必须保留直到 player 可用，不能因世界尚未建立而丢失首次登录同步。测试运行队列生产算法与实际 messages/properties，不建立只有测试才调用的生产 reset 方法。
+- [x] FML 与 Forge bus 真实场景：preInit 连续两次不重复 tick/网络注册；START 不恢复，END 一次25；PlayerLoggedInEvent/PlayerRespawnEvent/PlayerChangedDimensionEvent 发送 full state。尽量使用真实 EntityPlayerMP+FML codec 通道获取 outbound payload，而非断言 spy call。不能创建只有测试使用的生产 setter/transport reset。
+- [x] 新 `PsiNetwork` 构建真实 wrapper，注册 message handlers。`NetworkPlayerPsiSync` 将运行时发送转换为 actual packets，server only；客户端 handler 只通过 SidedProxy 入队并返回 null。所有 packets immutable payload snapshots，decode 不共享 NBT。
+- [x] ClientProxy 注册客户端 tick 与连接生命周期监听器；queue 绑定接收的 context.netHandler 身份，drain 将其与 Minecraft.getMinecraft().getNetHandler() 比较，应用给当前 thePlayer。ClientTick.START drain，PlayerTick.END 恢复，连接变化清空旧任务。CommonProxy 接收包误侧明确抛出异常。按 Forge 支持的 @SidedProxy 注入，不在 common static initializer 引用 Minecraft 类。
+- [x] PsiPlayerGameplay 幂等注册到 FML bus；PlayerTick.END 调真实运行时，login/respawn/dimension full sync 对 EntityPlayerMP 发包。普通 hurt hook 不注册（范围节已解释），不把未完成盔甲/loopcast/Eidos 设置空 listener。
+- [x] `PsiPlayerEnergyView` 实现源 last/deductTick 与 Deduction 消费规则；不进入 PlayerPsiState NBT。tick 进入能量段前追踪 last，退出后更新 deductions。
+- [x] targeted assertion RED/GREEN → format → full test/build；CommonProxy+entry 用拒绝 client 的 loader 验证；JAR 全部 base major52，common/entry API 无 client/LWJGL/GLSM 直接符号。最终独立 clean 与 build：先单独 spotlessApply clean，再确认 production/downgrade 不存在，然后 test --rerun build。记录继承告警，不声称 warning-free。提交。
 
 ```powershell
 ./gradlew.bat test --tests '*PsiEnergyNetworkTest' --rerun --offline --no-daemon --max-workers=1
@@ -174,3 +174,12 @@ git commit -m "feat: synchronize player energy through Forge networking"
 每任务分派前记录实际 dispatch BASE；审查包包含该 BASE..HEAD 的完整 log/stat/diff，不用 HEAD~1。简报仅含该任务+全局约束。实现者采用 gpt-6.1-sol medium；独立任务审查 gpt-6.1-sol high；整体审查 gpt-6.1-sol xhigh（该环境已验证可用，Astra 历史 signature failure 不无变化重试）。任何 Critical/Important 均进入技能修复循环；Minor 记录账本并交整体审查判断。
 
 完成后更新 docs/progress.md、parity-status.md 与 energy-runtime-validation.md，归档本计划逐字节证据和 SHA-256 manifest 到 docs/reviews/energy-runtime。不要尝试删除此前审批拒绝的其他计划 workspace。完整移植仍在推进；本阶段不请求合并/发布菜单。
+
+
+### 网络平台裁定与前序环境
+
+前序已在 build.gradle.kts 设置 forkEvery=1，原因有 task-2-diagnosis/heap-roots.txt 的原生日志JVM hook保留根证据；保持这一测试类隔离和128m heap。Native MP/WorldServer helper为 LegacyEnergyServerFixture，chunk disk边界内存化、固定spawn、保留原生attackEntityFrom，复用其已验收环境。SimpleNetworkWrapper 注册handler时用handler.getClass().getName()作为pipeline name，同一Handler class注册三次会重名；每类message必须有独立handler类或等效不重名的真实注册。IMessage.fromBytes是解码生命周期，成型payload/入队snapshot不得与原state/NBT或可再解码的对象共享可变引用，适配这一接口时可增加小型common message契约，不能为了字面final字段破坏真实Forge decoder。首次login full packet同连接等待player可用；断线旧connection消息不得污染新连接。
+
+### 阶段验收
+
+实现提交为 dfef1e2c635edb24ffa1b3da238e1818f946f2de；三项任务与整体独立审查均通过，Critical/Important 为0。最终独立 clean/full 为20 suites/172 tests、零failure/error/skip，69个Java8基础类。审查因 gpt-6.1-sol 额度限制使用已验证可用的 gpt-6-sol high/xhigh；没有降低规格或跳过审查。继承工具诊断、预期截断日志与网络fixture拆分为延期维护项。详见 energy-runtime-validation.md；完整移植与真实游戏/渲染验收仍未完成。
