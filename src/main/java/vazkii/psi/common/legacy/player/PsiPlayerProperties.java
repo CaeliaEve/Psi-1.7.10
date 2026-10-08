@@ -58,6 +58,16 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         return state.customDataForOwner();
     }
 
+    /** Explicit server snapshot; Forge IEEP serialization remains the canonical persistence path. */
+    public void save() {
+        EntityPlayer player = boundPlayer();
+        if (player == null || player.worldObj.isRemote) return;
+        NBTTagCompound entityData = player.getEntityData();
+        NBTTagCompound persisted = entityData.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        persisted.setTag("PsiData", state.write());
+        entityData.setTag(EntityPlayer.PERSISTED_NBT_TAG, persisted);
+    }
+
     public int getTotalPsi() {
         return PsiPlayerAttributes.totalPsi(boundPlayer());
     }

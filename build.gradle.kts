@@ -60,6 +60,10 @@ tasks.withType<Test>().configureEach {
         languageVersion.set(JavaLanguageVersion.of(25))
     })
     maxParallelForks = 1
+    // Each fresh Forge bootstrap installs process-wide FML print streams and
+    // Log4j shutdown hooks that retain its LaunchClassLoader until JVM exit.
+    // Bound that lifetime to one test class without weakening tests or increasing heap.
+    forkEvery = 1
     minHeapSize = "16m"
     maxHeapSize = "128m"
     jvmArgs("-XX:+UseSerialGC")
