@@ -49,8 +49,8 @@
 
 **文件：** 创建 PsiPlayerProperties、LegacyPlayerFixture、LegacyForgeFixtureLauncher、LegacyForgeFixtureRuntime、PsiPlayerPropertiesTest；修改 PlayerPsiState 的 package-private 拥有者入口。运行环境准备折入真实属性存储任务，不作为只有脚手架的独立交付。
 
-- [ ] 先新增明确缺类断言，运行 `gradlew.bat test --tests '*PsiPlayerPropertiesTest' --offline --no-daemon --max-workers=1` 保存 RED。建立接口的 inert 类型后改为直接调用并保存实际存档/隔离行为 RED。
-- [ ] 真实 NBT fixture：顶层 PsiData 中 availablePsi=1234、regenCd=17、overflowed=true、六锚点和嵌套扩展；宿主 CustomHost="keep"。load/save 逐项断言；save 不改宿主未知字段。更新能量后保留锚点/扩展；修改输入/输出不影响状态。
+- [x] 先新增明确缺类断言，运行 `gradlew.bat test --tests '*PsiPlayerPropertiesTest' --offline --no-daemon --max-workers=1` 保存 RED。建立接口的 inert 类型后改为直接调用并保存实际存档/隔离行为 RED。
+- [x] 真实 NBT fixture：顶层 PsiData 中 availablePsi=1234、regenCd=17、overflowed=true、六锚点和嵌套扩展；宿主 CustomHost="keep"。load/save 逐项断言；save 不改宿主未知字段。更新能量后保留锚点/扩展；修改输入/输出不影响状态。
 
 ```java
 PsiPlayerProperties properties = new PsiPlayerProperties();
@@ -64,9 +64,9 @@ assertEquals(900, saved.getCompoundTag("PsiData").getInteger("availablePsi"));
 assertEquals("keep", saved.getString("CustomHost"));
 ```
 
-- [ ] 覆盖只有 ForgeData/PlayerPersisted/PsiData 的兼容读取；canonical=1234/legacy=50 时取1234；缺少全部/错类型路径时回到 fresh 0/0/false。检查再次 load 替换旧状态，所有读取不修改输入。首次 getCustomData 懒初始化；重复 getter 返回同一拥有者对象，实际修改会写回；公开 state.customData 返回副本，仍不能通过它修改原状态。
-- [ ] 测试 fixture 使用实际 EntityPlayer 和 common World 构造器：真实 SaveHandler(@TempDir, "world", false)、WorldSettings(...SURVIVAL...DEFAULT)、WorldProviderSurface、Profiler、实际 ChunkProviderFlat。World 子类仅实现必需 abstract 方法；EntityPlayer 子类只实现实际 ICommandSender abstract 方法。不使用 client-only SaveHandlerMP 或 client-only World 构造器，不创建现代 World/Player 仿真。若真实 Bootstrap/FML 初始化阻止 fixture，先系统排错并上报实际错误，不能跳过这些测试冒充通过。
-- [ ] Launcher 从实际测试 runtime URL classloader/code source 获取锁定 classpath，建立官方 LaunchClassLoader，将 Forge、Minecraft、生产/场景类一起在该 loader 中加载。JUnit/assertion 包委派给外层；JDK 25 编译的普通 `vazkii.psi.` 生产/fixture 类排除事件转换，避免锁定 ASM5 在非事件现代字节码上误解析；本计划尚无 Psi 自定义 Event 子类。官方 Transformer 必须从同一 LaunchClassLoader 加载，不能在父 loader 的原始事件上做手工注入或替代 ListenerList。
+- [x] 覆盖只有 ForgeData/PlayerPersisted/PsiData 的兼容读取；canonical=1234/legacy=50 时取1234；缺少全部/错类型路径时回到 fresh 0/0/false。检查再次 load 替换旧状态，所有读取不修改输入。首次 getCustomData 懒初始化；重复 getter 返回同一拥有者对象，实际修改会写回；公开 state.customData 返回副本，仍不能通过它修改原状态。
+- [x] 测试 fixture 使用实际 EntityPlayer 和 common World 构造器：真实 SaveHandler(@TempDir, "world", false)、WorldSettings(...SURVIVAL...DEFAULT)、WorldProviderSurface、Profiler、实际 ChunkProviderFlat。World 子类仅实现必需 abstract 方法；EntityPlayer 子类只实现实际 ICommandSender abstract 方法。不使用 client-only SaveHandlerMP 或 client-only World 构造器，不创建现代 World/Player 仿真。若真实 Bootstrap/FML 初始化阻止 fixture，先系统排错并上报实际错误，不能跳过这些测试冒充通过。
+- [x] Launcher 从实际测试 runtime URL classloader/code source 获取锁定 classpath，建立官方 LaunchClassLoader，将 Forge、Minecraft、生产/场景类一起在该 loader 中加载。JUnit/assertion 包委派给外层；JDK 25 编译的普通 `vazkii.psi.` 生产/fixture 类排除事件转换，避免锁定 ASM5 在非事件现代字节码上误解析；本计划尚无 Psi 自定义 Event 子类。官方 Transformer 必须从同一 LaunchClassLoader 加载，不能在父 loader 的原始事件上做手工注入或替代 ListenerList。
 
 ```java
 runtime.addClassLoaderExclusion("org.junit.");
@@ -75,10 +75,10 @@ runtime.addTransformerExclusion("vazkii.psi.");
 runtime.registerTransformer("cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer");
 ```
 
-运行环境使用官方 FMLInjectionData.build/data 读取现有 fmlversion.properties，再 Loader.injectData；build 是 package-private，可在测试桥中反射调用。源 ModClassLoader 需要实际 LaunchClassLoader。测试专用反射设置 Loader/LoadController 的 activeContainer 为实际 MinecraftDummyContainer 来 Bootstrap，随后实际 DummyModContainer 测试元数据拥有注册；这些只补齐加载上下文，不代替或修改事件/玩家/存档行为。禁止屏蔽 EventBus 的 registrant ERROR 后假称成功，不能改锁定 ASM/依赖去掩盖 fixture 问题。结束时恢复 Launch.classLoader/blackboard、线程 context loader，关闭 fixture loader；不能将它当作游戏启动验收。
+运行环境使用官方 FMLInjectionData.build/data 读取现有 fmlversion.properties，再 Loader.injectData；build 是 package-private，可在测试桥中反射调用。源 ModClassLoader 需要实际 LaunchClassLoader。Bootstrap 阶段采用真实游戏的 null active-container 路径：测试专用反射暂令 Loader.modController=null，官方 GameData.addPrefix 使用 minecraft 前缀；之后恢复/安装真实 LoadController 与 DummyModContainer 测试元数据拥有事件注册。不得把 metadata.modId 为 Minecraft 的 MinecraftDummyContainer 用作原版注册的 activeContainer，也不修改其 metadata；实际检查 Blocks.fire 与 minecraft:fire 注册一致。这些只补齐加载上下文，不代替或修改事件/玩家/存档行为。禁止屏蔽 EventBus 的 registrant ERROR 后假称成功，不能改锁定 ASM/依赖去掩盖 fixture 问题。结束时恢复 Launch.classLoader/blackboard、线程 context loader，关闭 fixture loader；不能将它当作游戏启动验收。
 
 转换环境先独立断言 EntityConstructing/Clone 的无参构造存在、不同事件各自 ListenerList 不相同；缺少转换或 FML 初始化是环境错误，不算产品行为 RED。真实 properties 测试场景在该 runtime 内执行，并将外层反射 InvocationTargetException 的实际 assertion cause 交给 JUnit，不能只检查桥函数被调用。普通 NBT contract 测试仍直接调用，无需桥。
-- [ ] 绑定两个真实玩家，init 重复调用保留状态/customData；copyFrom 复制到另一 owner，修改旧/新 energy 和 nested customData 互不影响，owner 保持目标。attach 同玩家两次只有同一个同键实例，get 只查询不重绑。测试错误类型键碰撞的明确异常。
+- [x] 绑定两个真实玩家，init 重复调用保留状态/customData；copyFrom 复制到另一 owner，修改旧/新 energy 和 nested customData 互不影响，owner 保持目标。attach 同玩家两次只有同一个同键实例，get 只查询不重绑。测试错误类型键碰撞的明确异常。
 
 ```java
 PsiPlayerProperties oldData = PsiPlayerProperties.attach(oldPlayer);
@@ -91,7 +91,7 @@ newData.getCustomData().setInteger("addon", 9);
 assertEquals(8, oldData.getCustomData().getInteger("addon"));
 ```
 
-- [ ] 实现最小存储/复制/weak init，既有 PlayerPsiState 七项测试继续通过。定向 GREEN 后格式，完整 `test --rerun build --offline`、实际 XML/Java8/common/JAR 检查，自审并提交指定文件，再独立规格/质量审查。
+- [x] 实现最小存储/复制/weak init，既有 PlayerPsiState 七项测试继续通过。定向 GREEN 后格式，完整 `test --rerun build --offline`、实际 XML/Java8/common/JAR 检查，自审并提交指定文件，再独立规格/质量审查。
 
 ## 任务 2：属性注册、真实构造与克隆事件
 
