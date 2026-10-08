@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiRegenerationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-07T18:57:03.575Z" hostname="DESKTOP-FPCJMPF" time="0.028">
+  <properties/>
+  <testcase name="regenerationCalculationTypeExists()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.018">
+    <failure message="org.opentest4j.AssertionFailedError: The isolated regeneration calculation type must exist ==&gt; Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.legacy.player.PsiRegeneration" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: The isolated regeneration calculation type must exist ==&gt; Unexpected exception thrown: java.lang.ClassNotFoundException: vazkii.psi.common.legacy.player.PsiRegeneration
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:62)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3280)
+	at vazkii.psi.common.legacy.player.PsiRegenerationTest.regenerationCalculationTypeExists(PsiRegenerationTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.legacy.player.PsiRegeneration
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at java.base/java.lang.Class.forName(Class.java:458)
+	at vazkii.psi.common.legacy.player.PsiRegenerationTest.lambda$regenerationCalculationTypeExists$0(PsiRegenerationTest.java:11)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -2,7 +2,8 @@
 
 This gate covers isolated common persistence and numeric energy calculations for
 the approved Psi 110 backport. Task 1 and task 2 passed independent specification
-and quality review, as did task 3. The overall review is pending. It does not establish
+and quality review, as did task 3. The overall review and its final regression
+re-review passed. It does not establish
 a playable mod or complete PlayerData/CAD integration.
 
 | Class | Verified behavior |
@@ -29,17 +30,17 @@ its separate negative-return stub run is recorded separately. The final suites u
 direct calls, native NBTTagCompound and a balance-changing battery fixture, with
 literal expected outcomes rather than mocks or a copied expectation algorithm.
 
-The final [offline build log](reviews/energy/evidence/task3-06-full-test-build.log)
+The final [offline build log](reviews/energy/evidence/energy-fix1-04-full-test-build.log)
 records `gradlew.bat test --rerun build --offline --no-daemon --max-workers=1`,
-`BUILD SUCCESSFUL` and [exit 0](reviews/energy/evidence/task3-06-full-test-build.exit).
-The saved [JUnit XML directory](reviews/energy/evidence/task3-06-full-test-build-xml/)
-contains **134 tests, zero failures/errors/skips**, across twelve suites. The three
-energy suites account for 7 + 14 + 13 = 34 tests. `:test` actually ran, together
-with compilation, downgrade/JAR/reobfuscation, Spotless and Checkstyle checks;
-the log reports 13 executed and 16 up-to-date actionable tasks. Convention/setup
+`BUILD SUCCESSFUL` and [exit 0](reviews/energy/evidence/energy-fix1-04-full-test-build.exit).
+The saved [JUnit XML directory](reviews/energy/evidence/energy-fix1-04-full-test-build-xml/)
+contains **135 tests, zero failures/errors/skips**, across twelve suites. The three
+energy suites account for 7 + 14 + 14 = 35 tests. `:test`, Java Spotless and test
+Checkstyle actually ran; unchanged runtime JAR/reobfuscation and main checks were
+up-to-date. The log reports 5 executed and 24 up-to-date actionable tasks. Convention/setup
 Gradle tasks marked SKIPPED are distinct from JUnit tests; no JUnit test was skipped.
 
-The [controller artifact inspection](reviews/energy/evidence/controller-task-3-inspection.json)
+The [final artifact inspection](reviews/energy/evidence/energy-fix1-05-inspection.json)
 confirms those XML counts and **33 runtime base classes at major 52 (Java 8)**,
 including both deduction classes. Psi/common classes contain no direct Minecraft
 client, LWJGL or Angelica GLSM links. Unit tests run against the native JDK 25
@@ -49,6 +50,14 @@ separately. Neither check proves dedicated-server or client launch behavior.
 Runtime JAR: `build/libs/psi-1.7.10-0.1.0-foundation.jar`.
 SHA-256: `849fc98d4b622c7e116c2b02310f4b250ca72a50719511aaae740da48d2ea572`.
 Code commits: state `d804370`, regeneration `a114e68`, deduction `9ecde1e`.
+The [overall review](reviews/energy/energy-review.md) accepted the isolated scope
+with zero Critical/Important findings. Test-only fix `a4a8cdb` adds the literal
+`damageDeduction(500, 500, 0.7F) == 6` regression: an executed temporary `0.02F`
+mutation failed with actual 7, then the restored production formula passed.
+The [fix report](reviews/energy/energy-fix1-report.md) and
+[re-review](reviews/energy/energy-fix1-review.md) record acceptance, unchanged
+production/JAR bytes and the retained formatter maintenance deferral. The earlier
+task 3 delivery recorded 134 tests; the final follow-up adds one test.
 The [source baseline](reviews/energy/evidence/source-baseline.json) identifies the
 four unchanged source files used for the energy rules. Delivery hashes and source
 checks are saved with each report. Strict dependency verification, locking and the

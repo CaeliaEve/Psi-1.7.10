@@ -1,0 +1,3 @@
+# Preserve original record bytes and diagnostic whitespace.
+* -text -whitespace
+evidence/** -whitespace

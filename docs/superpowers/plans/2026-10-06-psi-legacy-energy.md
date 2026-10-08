@@ -93,7 +93,7 @@ assertTrue(state.overflowed());
 - [x] 有 CAD（consumeBattery 非 null）且 cadStoredPsi=-1 时完整短路：玩家、冷却、过载均不变，不调用电池函数，Result.skipped=true。无 CAD（consumeBattery=null）时直接保留不足部分并计算过载，不尝试调用 null。电池容量 -1 的 tick 置满逻辑属于真实恢复适配器，不能误用为 storedPsi=-1 的同一判断。
 - [x] damageDeduction 使用 `(int)(totalPsi * 0.02 * damage)`，容量 5000/伤害 1.5→150；availablePsi=40 时结果 40；无正扣能时结果 0。真实伤害调用使用 cooldown=20、shatter=true，在玩家绑定计划接入。
 - [x] 扣能纯计算不调用 World、EntityPlayer.hurt/attackEntityFrom 或任何网络/客户端对象；Result 的 damage 只能由服务端接入层应用。测试可观察电池函数实际数值变化，不能仅断言调用次数。
-- [ ] 保存红绿日志；完整 `gradlew.bat test build --offline`、产物检查及独立审查后提交。三项全部通过后做一次整体审查，更新状态与范围记录。
+- [x] 保存红绿日志；完整 `gradlew.bat test build --offline`、产物检查及独立审查后提交。三项全部通过后做一次整体审查，更新状态与范围记录。
 
 ## 接入顺序与验收边界
 

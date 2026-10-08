@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PlayerPsiStateTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-10-07T18:40:01.352Z" hostname="DESKTOP-FPCJMPF" time="0.028">
+  <properties/>
+  <testcase name="newPlayerStartsWithoutEnergyCooldownOrOverflow()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.01"/>
+  <testcase name="persistenceAndCopyBoundariesExist()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.007">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NoSuchMethodException: vazkii.psi.common.legacy.player.PlayerPsiState.read(net.minecraft.nbt.NBTTagCompound)" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NoSuchMethodException: vazkii.psi.common.legacy.player.PlayerPsiState.read(net.minecraft.nbt.NBTTagCompound)
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3259)
+	at vazkii.psi.common.legacy.player.PlayerPsiStateTest.persistenceAndCopyBoundariesExist(PlayerPsiStateTest.java:19)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.NoSuchMethodException: vazkii.psi.common.legacy.player.PlayerPsiState.read(net.minecraft.nbt.NBTTagCompound)
+	at java.base/java.lang.Class.getMethod(Class.java:2166)
+	at vazkii.psi.common.legacy.player.PlayerPsiStateTest.lambda$persistenceAndCopyBoundariesExist$0(PlayerPsiStateTest.java:19)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

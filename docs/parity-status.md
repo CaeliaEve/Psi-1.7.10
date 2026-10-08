@@ -47,7 +47,8 @@ overflow healing and cooldown modifier sequencing. PsiEnergyDeduction returns
 immutable payment/overflow results and mutates player energy/cooldown/overflow;
 the test battery changes a real numeric balance. The source damage formula and
 infinite-CAD/shatter branches are implemented. Each task passed independent review;
-the overall energy review is pending. Validation is recorded in
+the overall energy review and final regression re-review passed. The final full
+offline build executed 135 tests with zero failures/errors/skips. Validation is recorded in
 [energy validation](energy-validation.md).
 
 There is no real player binding, 5000/25 attribute registration, Forge cancellable

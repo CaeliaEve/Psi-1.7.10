@@ -1,0 +1,112 @@
+{
+  "tests": {
+    "tests": 121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": {
+    "vazkii.psi.common.legacy.player.PlayerPsiStateTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.player.PsiRegenerationTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.legacy.spell.SpellGridTransformsTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.BasicSpellPiecesTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.PieceRegistryTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellCompilerTest": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellConnectorTest": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellExecutionTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.common.spell.SpellMetadataTest": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "vazkii.psi.ModContractTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "runtime_base_classes": {
+    "vazkii/psi/Psi.class": 52,
+    "vazkii/psi/common/legacy/player/PlayerPsiState.class": 52,
+    "vazkii/psi/common/legacy/player/PsiRegeneration.class": 52,
+    "vazkii/psi/common/legacy/spell/PieceDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocument.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellDocumentCodec.class": 52,
+    "vazkii/psi/common/legacy/spell/SpellGridTransforms.class": 52,
+    "vazkii/psi/common/spell/CompiledSpell$Action.class": 52,
+    "vazkii/psi/common/spell/CompiledSpell.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior$Execution.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior$Kind.class": 52,
+    "vazkii/psi/common/spell/PieceBehavior.class": 52,
+    "vazkii/psi/common/spell/PieceRedirector.class": 52,
+    "vazkii/psi/common/spell/PieceRegistry.class": 52,
+    "vazkii/psi/common/spell/SpellCompilationException.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler$1.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler$Availability.class": 52,
+    "vazkii/psi/common/spell/SpellCompiler.class": 52,
+    "vazkii/psi/common/spell/SpellExecutionContext.class": 52,
+    "vazkii/psi/common/spell/SpellMetadata.class": 52,
+    "vazkii/psi/common/spell/SpellParameter$Any.class": 52,
+    "vazkii/psi/common/spell/SpellParameter$Side.class": 52,
+    "vazkii/psi/common/spell/SpellParameter.class": 52,
+    "vazkii/psi/common/spell/SpellRuntimeException.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Connector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$ConstantNumber.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$CrossConnector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Debug.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Redirector.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces$Sum.class": 52,
+    "vazkii/psi/common/spell/base/BasicSpellPieces.class": 52
+  },
+  "runtime_jar": "E:\\codex\\Psi-1.7.10\\build\\libs\\psi-1.7.10-0.1.0-foundation.jar",
+  "sha256": "94081e9ecd411729bd43870ce895b844898bb4ec2db68b7bc967cc36a55f6179",
+  "scope": "Build artifact and unit reports; no client or dedicated-server launch"
+}

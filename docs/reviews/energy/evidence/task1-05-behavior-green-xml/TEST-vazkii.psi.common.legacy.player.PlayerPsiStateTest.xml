@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PlayerPsiStateTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-07T18:41:39.830Z" hostname="DESKTOP-FPCJMPF" time="0.659">
+  <properties/>
+  <testcase name="freshSaveHasOriginalAnchorDefaultsAndLazyCustomData()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.628"/>
+  <testcase name="newPlayerStartsWithoutEnergyCooldownOrOverflow()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.001"/>
+  <testcase name="missingAndWrongTypedEnergyUseOriginalNbtGetterSemanticsAndReplacePriorState()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.014"/>
+  <testcase name="copiesOwnIndependentEnergyCustomDataAndRootExtensions()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.001"/>
+  <testcase name="customDataSetterAndGetterAreIsolatedAndInitializeTheSaveTag()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.001"/>
+  <testcase name="readAndWriteDeepCopyRootNestedCompoundsAndLists()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.0"/>
+  <testcase name="roundTripPreservesAnchorsCustomDataAndRootExtensionsWhileUpdatingEnergy()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

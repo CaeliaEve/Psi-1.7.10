@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PlayerPsiStateTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-07T18:39:40.863Z" hostname="DESKTOP-FPCJMPF" time="0.022">
+  <properties/>
+  <testcase name="newPlayerStartsWithoutEnergyCooldownOrOverflow()" classname="vazkii.psi.common.legacy.player.PlayerPsiStateTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

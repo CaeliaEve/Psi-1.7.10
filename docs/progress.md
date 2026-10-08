@@ -85,6 +85,9 @@ Player energy task 3 adds source-matched deduction, immutable result snapshots,
 battery payment and overflow/shatter calculations. Independent specification and
 quality review passed at 9ecde1e with no Critical/Important findings. The offline
 build executed 134 tests with no failures/errors/skips and generated 33 Java 8
-runtime base classes. A double-versus-float regression fixture is a recorded
-nonblocking review suggestion; the overall energy review remains the next gate.
+runtime base classes. Overall energy review passed with zero Critical/Important
+findings. Its final test-only correction at a4a8cdb adds a double-versus-float
+regression proven by an executed failing mutation and passing restored formula;
+independent re-review accepted it. The final full offline build executed 135 tests
+with no failures/errors/skips, retaining the same 33-class runtime JAR.
 See energy-validation.md for actual evidence and the absent game integration.
