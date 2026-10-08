@@ -97,7 +97,7 @@ assertEquals(8, oldData.getCustomData().getInteger("addon"));
 
 **文件：** 创建 PsiPlayerAttributes、PsiPlayerLifecycle、PsiPlayerLifecycleTest；给 Properties 增加两个属性 getter；修改 Psi.preInit。
 
-- [ ] 缺类测试 RED 后建立 inert 接口，用真实玩家/属性/事件结果测试 RED：首次实际 EntityConstructing 得到同键 Psi properties，能量仍0；total=5000，regen=25，watched=true，base/范围与源一致。注册修改过的玩家第二次不能重置 base 或 modifier。
+- [x] 缺类测试 RED 后建立 inert 接口，用真实玩家/属性/事件结果测试 RED：首次实际 EntityConstructing 得到同键 Psi properties，能量仍0；total=5000，regen=25，watched=true，base/范围与源一致。注册修改过的玩家第二次不能重置 base 或 modifier。
 
 ```java
 PsiPlayerAttributes.register(player);
@@ -109,9 +109,9 @@ assertEquals(30, PsiPlayerProperties.get(player).getRegenPerTick());
 assertEquals(0, PsiPlayerProperties.get(player).state().availablePsi());
 ```
 
-- [ ] 使用实际 AttributeModifier 检验容量/恢复读的是有效值，非默认或缓存；测试非整数截断、0/上限与 unbound 默认。使用真实 EntityConstructing 总线触发，证明事件发生时无需 inventory/profile 已完成；非玩家 Entity 不获得 Psi 属性。Psi.preInit 必须调用真实 register，入口 common 加载检查保持。
-- [ ] 真实 `newPlayer.clonePlayer(oldPlayer,false)` 死亡路径（keepInventory=false/true 两 fixture）触发真实 Forge Clone 监听器：独立 properties/state 深复制，能量/冷却/过载、锚点/扩展保存，修改新 nested customData 不改旧。不要只手动调用 Clone handler 来代表引擎路径。
-- [ ] 真实 `clonePlayer(oldPlayer,true)` 保留/维度转交路径：明确 assertSame 两端 properties 映射内实例，owner 是新玩家，状态保留；调用 get(oldPlayer) 后 owner 仍为新玩家。该原路径只存在一个拥有者，不制造“两个深复制对象”的断言或误报共享映射为新 bug。
+- [x] 使用实际 AttributeModifier 检验容量/恢复读的是有效值，非默认或缓存；测试非整数截断、0/上限与 unbound 默认。使用真实 EntityConstructing 总线触发，证明事件发生时无需 inventory/profile 已完成；非玩家 Entity 不获得 Psi 属性。Psi.preInit 必须调用真实 register，入口 common 加载检查保持。
+- [x] 真实 `newPlayer.clonePlayer(oldPlayer,false)` 死亡路径（keepInventory=false/true 两 fixture）触发真实 Forge Clone 监听器：独立 properties/state 深复制，能量/冷却/过载、锚点/扩展保存，修改新 nested customData 不改旧。不要只手动调用 Clone handler 来代表引擎路径。
+- [x] 真实 `clonePlayer(oldPlayer,true)` 保留/维度转交路径：明确 assertSame 两端 properties 映射内实例，owner 是新玩家，状态保留；调用 get(oldPlayer) 后 owner 仍为新玩家。该原路径只存在一个拥有者，不制造“两个深复制对象”的断言或误报共享映射为新 bug。
 
 ```java
 newPlayer.clonePlayer(oldPlayer, true);
