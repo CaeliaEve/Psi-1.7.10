@@ -10,6 +10,8 @@ package vazkii.psi;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import vazkii.psi.common.item.base.ModCADComponents;
+import vazkii.psi.common.item.base.ModCADItem;
+import vazkii.psi.common.item.component.DefaultStats;
 import vazkii.psi.common.legacy.player.PsiPlayerLifecycle;
 
 /** Forge identity for the independent 1.7.10 backport foundation. */
@@ -23,7 +25,9 @@ public final class Psi {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        PsiPlayerLifecycle.register();
         ModCADComponents.register();
+        ModCADItem.register();
+        DefaultStats.register();
+        PsiPlayerLifecycle.register();
     }
 }

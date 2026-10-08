@@ -31,7 +31,23 @@ configurations.named("lwjgl3Classpath") {
     }
 }
 
+// Forge's ASM5 transformer must read Java8 fixture listeners and a fresh Java8 event.
+val compileLegacyForgeFixtures = tasks.register<JavaCompile>("compileLegacyForgeFixtures") {
+    dependsOn(tasks.named("compileJava"))
+    source(fileTree("src/test/java") {
+        include("**/Legacy*.java")
+        exclude("**/LegacyForgeFixtureLauncher.java")
+    })
+    classpath = sourceSets["test"].compileClasspath + files(tasks.named<JavaCompile>("compileJava").flatMap { it.destinationDirectory })
+    destinationDirectory.set(layout.buildDirectory.dir("classes/java/legacyForgeFixtures"))
+    options.release.set(8)
+    options.compilerArgs.add("-Xlint:-options")
+}
+
 tasks.withType<Test>().configureEach {
+    dependsOn(tasks.named("downgradeMainClasses"), compileLegacyForgeFixtures)
+    systemProperty("psi.fixture.main", layout.buildDirectory.dir("tmp/downgradeMainClasses/main").get().asFile.absolutePath)
+    systemProperty("psi.fixture.classes", compileLegacyForgeFixtures.get().destinationDirectory.get().asFile.absolutePath)
     useJUnitPlatform()
     // JVMDG 1.3.5 snapshots only existing input directories when registering
     // outputs; on the first clean build this makes the convention skip tests.
