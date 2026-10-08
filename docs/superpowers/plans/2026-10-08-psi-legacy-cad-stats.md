@@ -94,8 +94,9 @@ assertEquals(0, item.getStoredPsi(cad));
 - [ ] 实现 ICAD：`setCADComponent/getComponentInSlot/getStatValue/getStoredPsi/regenPsi/consumePsi`；ItemCAD static `makeCAD(ItemStack... components)`；剩余能力不提供返回默认值的占位函数。电池严格沿用源 min/分支/写入：
 
 ```java
-// getStoredPsi
-return Math.min(rawBattery, getStatValue(stack, EnumCADStat.OVERFLOW));
+// getStoredPsi: 先查询属性（发布事件），之后读 rawBattery，再取 min。
+int max = getStatValue(stack, EnumCADStat.OVERFLOW);
+return Math.min(rawBattery, max);
 // regenPsi: overflow==-1 return; current=getStoredPsi; end=Math.min(current+psi,max);
 // 仅 end!=current 写 storedPsi。
 // consumePsi: psi==0 return0; current==-1 return0;
