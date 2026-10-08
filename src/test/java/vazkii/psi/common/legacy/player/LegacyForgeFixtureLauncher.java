@@ -52,7 +52,14 @@ final class LegacyForgeFixtureLauncher {
         try (LaunchClassLoader runtime = new LaunchClassLoader(urls.toArray(new URL[0]))) {
             runtime.addClassLoaderExclusion("org.junit.");
             runtime.addClassLoaderExclusion("org.opentest4j.");
-            runtime.addTransformerExclusion("vazkii.psi.");
+            // Native JDK25 fixtures need exclusions from Forge's old ASM reader.
+            // Do not exclude api.cad as a package: CADStatEvent must be transformed.
+            for (String prefix : new String[] { "vazkii.psi.Psi", "vazkii.psi.common.legacy.player.",
+                "vazkii.psi.common.legacy.cad.", "vazkii.psi.common.legacy.spell.", "vazkii.psi.common.spell.",
+                "vazkii.psi.common.item.", "vazkii.psi.api.cad.EnumCAD", "vazkii.psi.api.cad.ICADComponent",
+                "vazkii.psi.api.cad.CADComponent" }) {
+                runtime.addTransformerExclusion(prefix);
+            }
             Launch.classLoader = runtime;
             Launch.blackboard = new java.util.HashMap<>();
             Thread.currentThread()

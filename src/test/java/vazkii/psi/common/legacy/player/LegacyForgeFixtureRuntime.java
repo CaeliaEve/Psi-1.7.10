@@ -49,11 +49,15 @@ public final class LegacyForgeFixtureRuntime {
         assertFalse(net.minecraft.block.Block.blockRegistry.containsKey("Minecraft:fire"));
         set(loader, "modController", controller);
         ModMetadata metadata = new ModMetadata();
-        metadata.modId = "psi_fixture";
+        metadata.modId = "psi";
         metadata.name = "Psi fixture";
         metadata.version = "1";
         set(controller, "activeContainer", new DummyModContainer(metadata));
         if (scenario.equals("environment")) return;
+        if (scenario.startsWith("cad-components-")) {
+            LegacyCADScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("lifecycle-")) {
             LegacyLifecycleScenarios.run(scenario, directory);
             return;
