@@ -8,6 +8,8 @@
 package vazkii.psi;
 
 import cpw.mods.fml.common.Mod;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import vazkii.psi.common.legacy.player.PsiPlayerLifecycle;
 
 /** Forge identity for the independent 1.7.10 backport foundation. */
 @Mod(
@@ -17,4 +19,9 @@ import cpw.mods.fml.common.Mod;
     acceptedMinecraftVersions = "[1.7.10]",
     dependencies = "required-after:angelica@[2.2.29,);required-after:gtnhlib@[0.11.52,)")
 public final class Psi {
+
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        PsiPlayerLifecycle.register();
+    }
 }

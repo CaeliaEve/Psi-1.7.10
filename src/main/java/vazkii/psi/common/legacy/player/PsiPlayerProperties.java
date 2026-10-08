@@ -58,6 +58,14 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         return state.customDataForOwner();
     }
 
+    public int getTotalPsi() {
+        return PsiPlayerAttributes.totalPsi(boundPlayer());
+    }
+
+    public int getRegenPerTick() {
+        return PsiPlayerAttributes.regenPerTick(boundPlayer());
+    }
+
     public void copyFrom(PsiPlayerProperties source) {
         state = source.state.copy();
     }

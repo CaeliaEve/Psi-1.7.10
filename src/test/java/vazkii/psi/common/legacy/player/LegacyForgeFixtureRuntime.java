@@ -54,6 +54,10 @@ public final class LegacyForgeFixtureRuntime {
         metadata.version = "1";
         set(controller, "activeContainer", new DummyModContainer(metadata));
         if (scenario.equals("environment")) return;
+        if (scenario.startsWith("lifecycle-")) {
+            LegacyLifecycleScenarios.run(scenario, directory);
+            return;
+        }
         World world = LegacyPlayerFixture.world(directory);
         EntityPlayer oldPlayer = LegacyPlayerFixture.player(world, "old");
         EntityPlayer newPlayer = LegacyPlayerFixture.player(world, "new");
