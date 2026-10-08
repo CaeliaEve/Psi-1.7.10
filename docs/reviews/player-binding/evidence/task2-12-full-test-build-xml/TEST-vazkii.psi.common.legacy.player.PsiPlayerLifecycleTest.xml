@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-08T00:27:14.663Z" hostname="DESKTOP-FPCJMPF" time="2.686">
+  <properties/>
+  <testcase name="dimensionCloneTransfersOwnershipWithoutLookupRebinding()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="1.115"/>
+  <testcase name="constructorRegistersRealAttributesWithoutFillingEnergy()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.561"/>
+  <testcase name="deathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.524"/>
+  <testcase name="keepInventoryDeathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.471"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

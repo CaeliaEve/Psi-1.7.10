@@ -51,8 +51,15 @@ the overall energy review and final regression re-review passed. The final full
 offline build executed 135 tests with zero failures/errors/skips. Validation is recorded in
 [energy validation](energy-validation.md).
 
-There is no real player binding, 5000/25 attribute registration, Forge cancellable
-regen event, real CAD ItemStack, world hurt or network synchronization yet.
+Real IExtendedEntityProperties storage, mutable customData, watched 5000/25
+attributes and preInit construction/Clone registration now pass independent task
+and overall review. Actual engine death copies (both keepInventory settings) and
+shared dimension transfer/rebinding are covered by real Forge fixtures. The final
+build ran 145 tests with no failures/errors/skips; see
+[player binding validation](player-binding-validation.md).
+
+Forge cancellable regen events, real CAD ItemStacks, world hurt and network
+synchronization remain the next integration gate.
 No game, client, dedicated-server, multiplayer or rendering verification follows
 from these isolated calculations. Component coverage remains five of 173.
 

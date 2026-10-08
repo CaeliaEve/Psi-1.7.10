@@ -91,3 +91,17 @@ regression proven by an executed failing mutation and passing restored formula;
 independent re-review accepted it. The final full offline build executed 135 tests
 with no failures/errors/skips, retaining the same 33-class runtime JAR.
 See energy-validation.md for actual evidence and the absent game integration.
+
+Player binding task 1 connects PlayerPsiState to real IExtendedEntityProperties,
+weak owners and canonical/legacy storage, with the actual mutable customData API
+and independent copies. Its independent review passed at 2f05da1; the full offline
+build recorded 141 tests with no failures/errors/skips and 34 Java 8 base classes.
+Fixture environment errors were separately investigated and excluded from behavior RED.
+
+Player binding task 2 registers watched 5000/25 attributes and the real Forge
+construction/Clone listeners through preInit. Real modifier reads, early construction,
+both death keepInventory rules and native dimension transfer are tested. Its review
+passed at 54a1751; the final full offline build executed 145 tests with no
+failures/errors/skips and 36 Java 8 base classes. The overall player binding review
+passed with no Critical/Important findings and no repair wave. Raw evidence and
+remaining CAD/tick/hurt/sync/game-launch gates are in player-binding-validation.md.

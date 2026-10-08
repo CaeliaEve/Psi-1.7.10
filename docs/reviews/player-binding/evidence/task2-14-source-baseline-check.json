@@ -1,0 +1,37 @@
+[
+  {
+    "path": "E:\\codex\\Psi-1.7.10\\build\\rfg\\minecraft-src\\java\\net\\minecraft\\entity\\Entity.java",
+    "expected": "cac520166dc9bc621392a38011166ef9a26bf9bf199eb5def74ad0659748cc14",
+    "actual": "cac520166dc9bc621392a38011166ef9a26bf9bf199eb5def74ad0659748cc14"
+  },
+  {
+    "path": "E:\\codex\\Psi-1.7.10\\build\\rfg\\minecraft-src\\java\\net\\minecraft\\entity\\player\\EntityPlayer.java",
+    "expected": "dbc5a1664af70a57d01fb774560b45d7b82967548f384bc8ee2f43ee59caa26d",
+    "actual": "dbc5a1664af70a57d01fb774560b45d7b82967548f384bc8ee2f43ee59caa26d"
+  },
+  {
+    "path": "E:\\codex\\Psi-1.7.10\\build\\rfg\\minecraft-src\\java\\net\\minecraftforge\\common\\IExtendedEntityProperties.java",
+    "expected": "7459ac2c0e0c473121246cdc0085b1894bbf30f840924b270177440aca444fc3",
+    "actual": "7459ac2c0e0c473121246cdc0085b1894bbf30f840924b270177440aca444fc3"
+  },
+  {
+    "path": "E:\\codex\\Psi-1.7.10\\build\\rfg\\minecraft-src\\java\\net\\minecraftforge\\event\\entity\\player\\PlayerEvent.java",
+    "expected": "3829cd4f7af7bc54c1ba86c50224ec9d3780a0d44e2ec2e5637bce7ea6db2238",
+    "actual": "3829cd4f7af7bc54c1ba86c50224ec9d3780a0d44e2ec2e5637bce7ea6db2238"
+  },
+  {
+    "path": "E:\\codex\\Psi-1.7.10\\build\\rfg\\minecraft-src\\java\\net\\minecraft\\entity\\ai\\attributes\\RangedAttribute.java",
+    "expected": "54c647848f287453332c06d5d41e08dbcb821a802e6b90f8ea9e3baaa280da95",
+    "actual": "54c647848f287453332c06d5d41e08dbcb821a802e6b90f8ea9e3baaa280da95"
+  },
+  {
+    "path": "E:\\codex\\Psi-master\\NeoForge\\src\\main\\java\\vazkii\\psi\\neoforge\\platform\\NeoForgePsiPlayerDataStorageService.java",
+    "expected": "54ba5adddc14f75443658b27546b25777d39f366fa66c297ec197c8b809a5b2e",
+    "actual": "54ba5adddc14f75443658b27546b25777d39f366fa66c297ec197c8b809a5b2e"
+  },
+  {
+    "path": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\common\\attribute\\base\\ModAttributes.java",
+    "expected": "2ee3c4c031c3c555f09c2613df912d62df8ec247e60acedb1ec79ff5bbc3f875",
+    "actual": "2ee3c4c031c3c555f09c2613df912d62df8ec247e60acedb1ec79ff5bbc3f875"
+  }
+]

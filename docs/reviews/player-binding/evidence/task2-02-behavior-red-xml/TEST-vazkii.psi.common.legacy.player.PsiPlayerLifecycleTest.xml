@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" tests="5" skipped="0" failures="4" errors="0" timestamp="2026-10-08T00:23:17.800Z" hostname="DESKTOP-FPCJMPF" time="3.031">
+  <properties/>
+  <testcase name="dimensionCloneTransfersOwnershipWithoutLookupRebinding()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="1.391">
+    <failure message="java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data" type="java.lang.IllegalStateException">java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.checked(PsiPlayerProperties.java:90)
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.get(PsiPlayerProperties.java:85)
+	at vazkii.psi.common.legacy.player.LegacyLifecycleScenarios.run(LegacyLifecycleScenarios.java:74)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:64)
+	at vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.dimensionCloneTransfersOwnershipWithoutLookupRebinding(PsiPlayerLifecycleTest.java:13)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="constructorRegistersRealAttributesWithoutFillingEnergy()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.613">
+    <failure message="java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data" type="java.lang.IllegalStateException">java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.checked(PsiPlayerProperties.java:90)
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.get(PsiPlayerProperties.java:85)
+	at vazkii.psi.common.legacy.player.LegacyLifecycleScenarios.run(LegacyLifecycleScenarios.java:25)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:64)
+	at vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.constructorRegistersRealAttributesWithoutFillingEnergy(PsiPlayerLifecycleTest.java:10)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="deathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.491">
+    <failure message="java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data" type="java.lang.IllegalStateException">java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.checked(PsiPlayerProperties.java:90)
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.get(PsiPlayerProperties.java:85)
+	at vazkii.psi.common.legacy.player.LegacyLifecycleScenarios.run(LegacyLifecycleScenarios.java:74)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:64)
+	at vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.deathCloneDeepCopiesState(PsiPlayerLifecycleTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="keepInventoryDeathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.519">
+    <failure message="java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data" type="java.lang.IllegalStateException">java.lang.IllegalStateException: Missing or invalid Psi player properties at psi.player_data
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.checked(PsiPlayerProperties.java:90)
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.get(PsiPlayerProperties.java:85)
+	at vazkii.psi.common.legacy.player.LegacyLifecycleScenarios.run(LegacyLifecycleScenarios.java:74)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:64)
+	at vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.keepInventoryDeathCloneDeepCopiesState(PsiPlayerLifecycleTest.java:12)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="requiredLifecycleTypesExist()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -121,7 +121,7 @@ assertSame(newPlayer, transferred.boundPlayer());
 assertEquals(1234, transferred.state().availablePsi());
 ```
 
-- [ ] 实现真实属性、两个 Forge listener 和 FML preInit。定向 GREEN、格式、完整严格离线 test/build 与 runtime common检查，源码baseline核验、自审/提交/独立审查；两任务通过后整体审查，归档原字节证据并更新范围文档。
+- [x] 实现真实属性、两个 Forge listener 和 FML preInit。定向 GREEN、格式、完整严格离线 test/build 与 runtime common检查，源码baseline核验、自审/提交/独立审查；两任务通过后整体审查，归档原字节证据并更新范围文档。
 
 ## 后续闭环与验收
 

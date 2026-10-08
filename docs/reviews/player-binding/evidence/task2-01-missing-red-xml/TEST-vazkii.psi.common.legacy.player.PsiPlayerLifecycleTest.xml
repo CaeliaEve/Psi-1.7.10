@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-08T00:21:51.145Z" hostname="DESKTOP-FPCJMPF" time="0.031">
+  <properties/>
+  <testcase name="requiredLifecycleTypesExist()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.022">
+    <failure message="java.lang.ClassNotFoundException: vazkii.psi.common.legacy.player.PsiPlayerAttributes" type="java.lang.ClassNotFoundException">java.lang.ClassNotFoundException: vazkii.psi.common.legacy.player.PsiPlayerAttributes
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at java.base/java.lang.Class.forName(Class.java:458)
+	at vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest.requiredLifecycleTypesExist(PsiPlayerLifecycleTest.java:11)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

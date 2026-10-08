@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2026-10-08T00:11:19.108Z" hostname="DESKTOP-FPCJMPF" time="2.148">
+  <properties/>
+  <testcase name="canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.657"/>
+  <testcase name="bindsRealPlayersAndCopiesWithoutSharingOwnersOrData()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.536"/>
+  <testcase name="officialForgeEnvironmentIsReady()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.453"/>
+  <testcase name="rejectsMissingAndWrongTypedRegistration()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.471"/>
+  <testcase name="ownerCustomDataIsMutableLazyAndTracksStateSetterWhilePublicGetterIsIsolated()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.002"/>
+  <testcase name="legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.017">
+    <failure message="java.lang.ExceptionInInitializerError" type="java.lang.ExceptionInInitializerError">java.lang.ExceptionInInitializerError
+	at net.minecraft.crash.CrashReport.populateEnvironment(CrashReport.java:153)
+	at net.minecraft.crash.CrashReport.&lt;init&gt;(CrashReport.java:46)
+	at net.minecraft.crash.CrashReport.makeCrashReport(CrashReport.java:421)
+	at net.minecraft.nbt.NBTTagCompound.createCrashReport(NBTTagCompound.java:408)
+	at net.minecraft.nbt.NBTTagCompound.getCompoundTag(NBTTagCompound.java:338)
+	at vazkii.psi.common.legacy.player.PsiPlayerProperties.loadNBTData(PsiPlayerProperties.java:28)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput(PsiPlayerPropertiesTest.java:67)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassCastException: class jdk.internal.loader.ClassLoaders$AppClassLoader cannot be cast to class net.minecraft.launchwrapper.LaunchClassLoader (jdk.internal.loader.ClassLoaders$AppClassLoader is in module java.base of loader 'bootstrap'; net.minecraft.launchwrapper.LaunchClassLoader is in unnamed module of loader 'app')
+	at cpw.mods.fml.common.ModClassLoader.&lt;init&gt;(ModClassLoader.java:46)
+	at cpw.mods.fml.common.Loader.&lt;init&gt;(Loader.java:197)
+	at cpw.mods.fml.common.Loader.instance(Loader.java:176)
+	at cpw.mods.fml.common.FMLCommonHandler.&lt;init&gt;(FMLCommonHandler.java:87)
+	at cpw.mods.fml.common.FMLCommonHandler.&lt;clinit&gt;(FMLCommonHandler.java:77)
+	... 10 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -71,12 +71,12 @@ cache deletion, version change or verification bypass was needed for this plan.
 
 ## Integration gates
 
-The next implementation must bind real Forge players through
-IExtendedEntityProperties, restore/import `PlayerPersisted/PsiData`, register
-modifiable 5000/25 attributes, expose the real mutable custom-data extension API,
-and cover death copies separately from dimension property transfer/re-init.
-EntityConstructing occurs before the player subclass constructor finishes;
-registration must not assume inventory or other later fields already exist.
+Real Forge binding through IExtendedEntityProperties, canonical/legacy import,
+modifiable 5000/25 attributes, the mutable custom-data API and distinct death/
+dimension Clone paths are now covered by [player binding validation](player-binding-validation.md).
+The real EntityConstructing fixture confirms safe registration before inventory/
+profile initialization. This raises the storage/lifecycle evidence; CAD application,
+hurt ordering and synchronization below remain separate gates.
 
 The actual cancellable Forge regeneration event must forward all numeric settings.
 Cancellation prevents applying event cooldown, player/CAD regeneration and overflow

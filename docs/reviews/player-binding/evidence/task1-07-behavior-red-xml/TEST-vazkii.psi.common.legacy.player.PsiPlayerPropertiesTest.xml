@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" tests="6" skipped="0" failures="5" errors="0" timestamp="2026-10-08T00:10:40.073Z" hostname="DESKTOP-FPCJMPF" time="2.264">
+  <properties/>
+  <testcase name="canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.657">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;1234&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;1234&gt; but was: &lt;0&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs(PsiPlayerPropertiesTest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="bindsRealPlayersAndCopiesWithoutSharingOwnersOrData()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.676">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;vazkii.psi.common.legacy.player.PsiPlayerProperties@12968227&gt; but was: &lt;vazkii.psi.common.legacy.player.PsiPlayerProperties@144ab54&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;vazkii.psi.common.legacy.player.PsiPlayerProperties@12968227&gt; but was: &lt;vazkii.psi.common.legacy.player.PsiPlayerProperties@144ab54&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+	at org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+	at org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:30)
+	at org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2860)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:45)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:41)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.bindsRealPlayersAndCopiesWithoutSharingOwnersOrData(PsiPlayerPropertiesTest.java:13)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="officialForgeEnvironmentIsReady()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.445"/>
+  <testcase name="rejectsMissingAndWrongTypedRegistration()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.467">
+    <failure message="org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:70)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:41)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.rejectsMissingAndWrongTypedRegistration(PsiPlayerPropertiesTest.java:14)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="ownerCustomDataIsMutableLazyAndTracksStateSetterWhilePublicGetterIsIsolated()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.004">
+    <failure message="org.opentest4j.AssertionFailedError: expected: net.minecraft.nbt.NBTTagCompound@7a65a360&lt;{}&gt; but was: net.minecraft.nbt.NBTTagCompound@30a7653e&lt;{}&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: net.minecraft.nbt.NBTTagCompound@7a65a360&lt;{}&gt; but was: net.minecraft.nbt.NBTTagCompound@30a7653e&lt;{}&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertSame.failNotSame(AssertSame.java:50)
+	at org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:35)
+	at org.junit.jupiter.api.AssertSame.assertSame(AssertSame.java:30)
+	at org.junit.jupiter.api.Assertions.assertSame(Assertions.java:2860)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.ownerCustomDataIsMutableLazyAndTracksStateSetterWhilePublicGetterIsIsolated(PsiPlayerPropertiesTest.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <testcase name="legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.004">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;50&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;50&gt; but was: &lt;0&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest.legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput(PsiPlayerPropertiesTest.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

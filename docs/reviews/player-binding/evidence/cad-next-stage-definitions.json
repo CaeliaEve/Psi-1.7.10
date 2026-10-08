@@ -1,0 +1,330 @@
+{
+  "scope": "Read-only next-stage input, no CAD implementation or acceptance",
+  "generated_definition_count": 36,
+  "types": {
+    "assembly": 6,
+    "battery": 3,
+    "dye": 17,
+    "core": 5,
+    "socket": 5
+  },
+  "records": [
+    {
+      "id": "psi:cad_assembly_creative",
+      "type": "assembly",
+      "model": "psi:item/cad_creative",
+      "stats": {
+        "efficiency": -1,
+        "potency": -1
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_creative.json",
+      "sha256": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f"
+    },
+    {
+      "id": "psi:cad_assembly_ebony_psimetal",
+      "type": "assembly",
+      "model": "psi:item/cad_ebony_psimetal",
+      "stats": {
+        "efficiency": 90,
+        "potency": 350
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_ebony_psimetal.json",
+      "sha256": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14"
+    },
+    {
+      "id": "psi:cad_assembly_gold",
+      "type": "assembly",
+      "model": "psi:item/cad_gold",
+      "stats": {
+        "efficiency": 75,
+        "potency": 175
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_gold.json",
+      "sha256": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490"
+    },
+    {
+      "id": "psi:cad_assembly_iron",
+      "type": "assembly",
+      "model": "psi:item/cad_iron",
+      "stats": {
+        "efficiency": 70,
+        "potency": 100
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_iron.json",
+      "sha256": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d"
+    },
+    {
+      "id": "psi:cad_assembly_ivory_psimetal",
+      "type": "assembly",
+      "model": "psi:item/cad_ivory_psimetal",
+      "stats": {
+        "efficiency": 95,
+        "potency": 320
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_ivory_psimetal.json",
+      "sha256": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18"
+    },
+    {
+      "id": "psi:cad_assembly_psimetal",
+      "type": "assembly",
+      "model": "psi:item/cad_psimetal",
+      "stats": {
+        "efficiency": 85,
+        "potency": 250
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_assembly_psimetal.json",
+      "sha256": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d"
+    },
+    {
+      "id": "psi:cad_battery_basic",
+      "type": "battery",
+      "stats": {
+        "overflow": 100
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_battery_basic.json",
+      "sha256": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba"
+    },
+    {
+      "id": "psi:cad_battery_extended",
+      "type": "battery",
+      "stats": {
+        "overflow": 200
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_battery_extended.json",
+      "sha256": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8"
+    },
+    {
+      "id": "psi:cad_battery_ultradense",
+      "type": "battery",
+      "stats": {
+        "overflow": 400
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_battery_ultradense.json",
+      "sha256": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520"
+    },
+    {
+      "id": "psi:cad_colorizer_black",
+      "type": "dye",
+      "color": "#000000",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_black.json",
+      "sha256": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7"
+    },
+    {
+      "id": "psi:cad_colorizer_blue",
+      "type": "dye",
+      "color": "#0000FF",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_blue.json",
+      "sha256": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961"
+    },
+    {
+      "id": "psi:cad_colorizer_brown",
+      "type": "dye",
+      "color": "#8B4513",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_brown.json",
+      "sha256": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9"
+    },
+    {
+      "id": "psi:cad_colorizer_cyan",
+      "type": "dye",
+      "color": "#00FFFF",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_cyan.json",
+      "sha256": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803"
+    },
+    {
+      "id": "psi:cad_colorizer_empty",
+      "type": "dye",
+      "color": "#080808",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_empty.json",
+      "sha256": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463"
+    },
+    {
+      "id": "psi:cad_colorizer_gray",
+      "type": "dye",
+      "color": "#808080",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_gray.json",
+      "sha256": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be"
+    },
+    {
+      "id": "psi:cad_colorizer_green",
+      "type": "dye",
+      "color": "#00FF00",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_green.json",
+      "sha256": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8"
+    },
+    {
+      "id": "psi:cad_colorizer_light_blue",
+      "type": "dye",
+      "color": "#9AC0CD",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_light_blue.json",
+      "sha256": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0"
+    },
+    {
+      "id": "psi:cad_colorizer_light_gray",
+      "type": "dye",
+      "color": "#D3D3D3",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_light_gray.json",
+      "sha256": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1"
+    },
+    {
+      "id": "psi:cad_colorizer_lime",
+      "type": "dye",
+      "color": "#BFFF00",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_lime.json",
+      "sha256": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe"
+    },
+    {
+      "id": "psi:cad_colorizer_magenta",
+      "type": "dye",
+      "color": "#FF00FF",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_magenta.json",
+      "sha256": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3"
+    },
+    {
+      "id": "psi:cad_colorizer_orange",
+      "type": "dye",
+      "color": "#FF681F",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_orange.json",
+      "sha256": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a"
+    },
+    {
+      "id": "psi:cad_colorizer_pink",
+      "type": "dye",
+      "color": "#FF69B4",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_pink.json",
+      "sha256": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30"
+    },
+    {
+      "id": "psi:cad_colorizer_purple",
+      "type": "dye",
+      "color": "#A020F0",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_purple.json",
+      "sha256": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c"
+    },
+    {
+      "id": "psi:cad_colorizer_red",
+      "type": "dye",
+      "color": "#FF0000",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_red.json",
+      "sha256": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab"
+    },
+    {
+      "id": "psi:cad_colorizer_white",
+      "type": "dye",
+      "color": "#FFFFFF",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_white.json",
+      "sha256": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619"
+    },
+    {
+      "id": "psi:cad_colorizer_yellow",
+      "type": "dye",
+      "color": "#FFFF00",
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_colorizer_yellow.json",
+      "sha256": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2"
+    },
+    {
+      "id": "psi:cad_core_basic",
+      "type": "core",
+      "stats": {
+        "complexity": 14,
+        "projection": 1
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_core_basic.json",
+      "sha256": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3"
+    },
+    {
+      "id": "psi:cad_core_conductive",
+      "type": "core",
+      "stats": {
+        "complexity": 20,
+        "projection": 4
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_core_conductive.json",
+      "sha256": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38"
+    },
+    {
+      "id": "psi:cad_core_hyperclocked",
+      "type": "core",
+      "stats": {
+        "complexity": 36,
+        "projection": 6
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_core_hyperclocked.json",
+      "sha256": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2"
+    },
+    {
+      "id": "psi:cad_core_overclocked",
+      "type": "core",
+      "stats": {
+        "complexity": 24,
+        "projection": 3
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_core_overclocked.json",
+      "sha256": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1"
+    },
+    {
+      "id": "psi:cad_core_radiative",
+      "type": "core",
+      "stats": {
+        "complexity": 30,
+        "projection": 7
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_core_radiative.json",
+      "sha256": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e"
+    },
+    {
+      "id": "psi:cad_socket_basic",
+      "type": "socket",
+      "stats": {
+        "bandwidth": 5,
+        "saved_vectors": 7,
+        "sockets": 4
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_socket_basic.json",
+      "sha256": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697"
+    },
+    {
+      "id": "psi:cad_socket_huge",
+      "type": "socket",
+      "stats": {
+        "bandwidth": 8,
+        "saved_vectors": 21,
+        "sockets": 12
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_socket_huge.json",
+      "sha256": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2"
+    },
+    {
+      "id": "psi:cad_socket_large",
+      "type": "socket",
+      "stats": {
+        "bandwidth": 6,
+        "saved_vectors": 14,
+        "sockets": 8
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_socket_large.json",
+      "sha256": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77"
+    },
+    {
+      "id": "psi:cad_socket_signaling",
+      "type": "socket",
+      "stats": {
+        "bandwidth": 7,
+        "saved_vectors": 14,
+        "sockets": 6
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_socket_signaling.json",
+      "sha256": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1"
+    },
+    {
+      "id": "psi:cad_socket_transmissive",
+      "type": "socket",
+      "stats": {
+        "bandwidth": 9,
+        "saved_vectors": 18,
+        "sockets": 10
+      },
+      "source": "E:\\codex\\Psi-master\\Xplat\\src\\generated\\resources\\data\\psi\\psi\\cad_component\\cad_socket_transmissive.json",
+      "sha256": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda"
+    }
+  ]
+}
