@@ -49,10 +49,14 @@ public final class PlayerPsiState {
     }
 
     public NBTTagCompound customData() {
+        return (NBTTagCompound) customDataForOwner().copy();
+    }
+
+    NBTTagCompound customDataForOwner() {
         if (customData == null) {
             customData = new NBTTagCompound();
         }
-        return (NBTTagCompound) customData.copy();
+        return customData;
     }
 
     public void customData(NBTTagCompound tag) {

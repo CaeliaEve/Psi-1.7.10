@@ -1,0 +1,70 @@
+package vazkii.psi.common.legacy.player;
+
+import java.io.File;
+import java.util.UUID;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.profiler.Profiler;
+import net.minecraft.util.IChatComponent;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldProviderSurface;
+import net.minecraft.world.WorldSettings;
+import net.minecraft.world.WorldType;
+import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraft.world.gen.ChunkProviderFlat;
+import net.minecraft.world.storage.SaveHandler;
+
+import com.mojang.authlib.GameProfile;
+
+final class LegacyPlayerFixture {
+
+    static World world(File directory) {
+        return new FixtureWorld(directory);
+    }
+
+    static EntityPlayer player(World world, String name) {
+        return new FixturePlayer(world, name);
+    }
+
+    private static final class FixtureWorld extends World {
+
+        FixtureWorld(File directory) {
+            super(
+                new SaveHandler(directory, "world", false),
+                "world",
+                new WorldSettings(1L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.DEFAULT),
+                new WorldProviderSurface(),
+                new Profiler());
+        }
+
+        protected IChunkProvider createChunkProvider() {
+            return new ChunkProviderFlat(this, 1L, false, null);
+        }
+
+        protected int func_152379_p() {
+            return 0;
+        }
+
+        public Entity getEntityByID(int id) {
+            return null;
+        }
+    }
+
+    private static final class FixturePlayer extends EntityPlayer {
+
+        FixturePlayer(World world, String name) {
+            super(world, new GameProfile(UUID.randomUUID(), name));
+        }
+
+        public void addChatMessage(IChatComponent message) {}
+
+        public boolean canCommandSenderUseCommand(int permissionLevel, String command) {
+            return false;
+        }
+
+        public net.minecraft.util.ChunkCoordinates getPlayerCoordinates() {
+            return new net.minecraft.util.ChunkCoordinates(0, 64, 0);
+        }
+    }
+}
