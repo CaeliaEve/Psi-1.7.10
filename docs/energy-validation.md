@@ -94,6 +94,11 @@ these fixtures do not comprehensively characterize integer extremes, malformed
 snapshots or arbitrary callback returns. Definitions and all extension events
 remain full-content acceptance gates.
 
+The subsequent [CAD checkpoint](cad-validation.md) implements 36 static definitions,
+actual CAD ItemStack batteries and Forge stat/default-creative/addon events.
+It does not yet apply these numeric player helpers to world hurt, cancellable
+player recovery or synchronization. The source ordering gate above remains open.
+
 Client, dedicated-server, multiplayer, actual casting, HUD/GUI and Angelica/Iris/
 SDL rendering have not been run. The target remains all **173 components and all
 current content** in [approved design](approved-design.md); the existing compiler

@@ -1,0 +1,308 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+
+> Task :compileInjectedInterfacesJava NO-SOURCE
+> Task :extractDependencyATs SKIPPED
+> Task :generateForgeSrgMappings SKIPPED
+> Task :downloadVanillaJars SKIPPED
+> Task :mergeVanillaSidedJars SKIPPED
+> Task :deobfuscateMergedJarToSrg SKIPPED
+> Task :downloadFernflower SKIPPED
+> Task :decompileSrgJar SKIPPED
+> Task :cleanupDecompSrgJar SKIPPED
+> Task :patchDecompiledJar SKIPPED
+> Task :applyJST SKIPPED
+> Task :remapDecompiledJar SKIPPED
+> Task :decompressDecompiledSources UP-TO-DATE
+> Task :processInjectedInterfacesResources NO-SOURCE
+> Task :injectedInterfacesClasses UP-TO-DATE
+> Task :compilePatchedMcJava UP-TO-DATE
+> Task :processPatchedMcResources UP-TO-DATE
+> Task :patchedMcClasses UP-TO-DATE
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :injectTags UP-TO-DATE
+> Task :compileInjectedTagsJava NO-SOURCE
+> Task :extractNatives2 UP-TO-DATE
+> Task :createMcLauncherFiles UP-TO-DATE
+> Task :compileMcLauncherJava UP-TO-DATE
+> Task :processInjectedTagsResources NO-SOURCE
+> Task :injectedTagsClasses UP-TO-DATE
+> Task :processMcLauncherResources NO-SOURCE
+> Task :mcLauncherClasses UP-TO-DATE
+> Task :validateLombokForJava25 SKIPPED
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :compileTestJava FAILED
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:14: 错误: 程序包vazkii.psi.common.item不存在
+import vazkii.psi.common.item.ItemCAD;
+                             ^
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:16: 错误: 找不到符号
+import vazkii.psi.common.item.base.ModCADItem;
+                                  ^
+  符号:   类 ModCADItem
+  位置: 程序包 vazkii.psi.common.item.base
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:22: 错误: 找不到符号
+    static ICAD api(ItemStack stack) { return (ICAD) stack.getItem(); }
+           ^
+  符号:   类 ICAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:119: 错误: 找不到符号
+        @SubscribeEvent(priority = EventPriority.HIGHEST) public void onStat(CADStatEvent event) {
+                                                                             ^
+  符号:   类 CADStatEvent
+  位置: 类 Probe
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:125: 错误: 找不到符号
+        @SubscribeEvent(priority = EventPriority.LOWEST) public void onStat(CADStatEvent event) { if (event.getStat() == EnumCADStat.OVERFLOW) { assertEquals(-1, event.getStatValue()); event.setStatValue(80); } }
+                                                                            ^
+  符号:   类 CADStatEvent
+  位置: 类 Override
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:21: 错误: 找不到符号
+    static ItemStack cad() { return ItemCAD.makeCAD(component("cad_assembly_iron"), component("cad_battery_basic")); }
+                                    ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:22: 错误: 找不到符号
+    static ICAD api(ItemStack stack) { return (ICAD) stack.getItem(); }
+                                               ^
+  符号:   类 ICAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:33: 错误: 找不到符号
+        assertSame(ModCADItem.CAD, cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "cad"));
+                   ^
+  符号:   变量 ModCADItem
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:34: 错误: 找不到符号
+        assertEquals(1, new ItemStack(ModCADItem.CAD).getMaxStackSize());
+                                      ^
+  符号:   变量 ModCADItem
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:46: 错误: 找不到符号
+        ItemStack stack = ItemCAD.makeCAD(input, component("cad_battery_basic"));
+                          ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:47: 错误: 找不到符号
+        ICAD item = api(stack);
+        ^
+  符号:   类 ICAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:56: 错误: 找不到符号
+        ItemStack empty = ItemCAD.makeCAD();
+                          ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:57: 错误: 找不到符号
+        assertNotSame(empty, ItemCAD.makeCAD());
+                             ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:75: 错误: 找不到符号
+        ItemStack stack = cad(); ICAD item = api(stack);
+                                 ^
+  符号:   类 ICAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:88: 错误: 找不到符号
+        ItemStack zero = ItemCAD.makeCAD(); raw(zero, 150); assertEquals(0, item.getStoredPsi(zero)); assertEquals(7, item.consumePsi(zero, 7)); assertEquals(0, raw(zero));
+                         ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:92: 错误: 找不到符号
+        ItemStack creative = ItemCAD.makeCAD(component("cad_assembly_creative")); raw(creative, 150); before = (NBTTagCompound) creative.getTagCompound().copy();
+                             ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:97: 错误: 找不到符号
+        ItemStack stack = cad(); ICAD item = api(stack);
+                                 ^
+  符号:   类 ICAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:98: 错误: 找不到符号
+        CADStatEvent event = new CADStatEvent(EnumCADStat.OVERFLOW, stack, component("cad_battery_basic"), 100);
+        ^
+  符号:   类 CADStatEvent
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:98: 错误: 找不到符号
+        CADStatEvent event = new CADStatEvent(EnumCADStat.OVERFLOW, stack, component("cad_battery_basic"), 100);
+                                 ^
+  符号:   类 CADStatEvent
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:99: 错误: 无法将类 EntityConstructing中的构造器 EntityConstructing应用到给定类型;
+        assertFalse(event.isCancelable()); assertNotSame(new EntityConstructing().getListenerList(), event.getListenerList());
+                                                         ^
+  需要: Entity
+  找到:    没有参数
+  原因: 实际参数列表和形式参数列表长度不同
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:100: 错误: 找不到符号
+        try (DataInputStream stream = new DataInputStream(CADStatEvent.class.getResourceAsStream("CADStatEvent.class"))) {
+                                                          ^
+  符号:   类 CADStatEvent
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:103: 错误: 找不到符号
+        assertTrue(CADStatEvent.class.getProtectionDomain().getCodeSource().getLocation().toString().contains("downgradeMainClasses/main"));
+                   ^
+  符号:   类 CADStatEvent
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:107: 错误: 找不到符号
+        ItemStack empty = ItemCAD.makeCAD(); assertEquals(0, item.getStatValue(empty, EnumCADStat.OVERFLOW)); assertFalse(empty.hasTagCompound());
+                          ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:108: 错误: 找不到符号
+        ItemStack creative = ItemCAD.makeCAD(component("cad_assembly_creative"));
+                             ^
+  符号:   变量 ItemCAD
+  位置: 类 LegacyCADItemScenarios
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:114: 错误: 找不到符号
+        System.out.println("CAD_EVENT_EVIDENCE major=52 source=" + CADStatEvent.class.getProtectionDomain().getCodeSource().getLocation() + " distinctListenerList=true probePosts=" + probe.calls);
+                                                                   ^
+  符号:   类 CADStatEvent
+  位置: 类 LegacyCADItemScenarios
+25 个错误
+
+[Incubating] Problems report is available at: file:///E:/codex/Psi-1.7.10/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:99: 错误: 无法将类 EntityConstructing中的构造器 EntityConstructing应用到给定类型;
+          assertFalse(event.isCancelable()); assertNotSame(new EntityConstructing().getListenerList(), event.getListenerList());
+                                                           ^
+    需要: Entity
+    找到:    没有参数
+    原因: 实际参数列表和形式参数列表长度不同
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:16: 错误: 找不到符号
+  import vazkii.psi.common.item.base.ModCADItem;
+                                    ^
+    符号:   类 ModCADItem
+    位置: 程序包 vazkii.psi.common.item.base
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:22: 错误: 找不到符号
+      static ICAD api(ItemStack stack) { return (ICAD) stack.getItem(); }
+             ^
+    符号:   类 ICAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:119: 错误: 找不到符号
+          @SubscribeEvent(priority = EventPriority.HIGHEST) public void onStat(CADStatEvent event) {
+                                                                               ^
+    符号:   类 CADStatEvent
+    位置: 类 Probe
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:125: 错误: 找不到符号
+          @SubscribeEvent(priority = EventPriority.LOWEST) public void onStat(CADStatEvent event) { if (event.getStat() == EnumCADStat.OVERFLOW) { assertEquals(-1, event.getStatValue()); event.setStatValue(80); } }
+                                                                              ^
+    符号:   类 CADStatEvent
+    位置: 类 Override
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:21: 错误: 找不到符号
+      static ItemStack cad() { return ItemCAD.makeCAD(component("cad_assembly_iron"), component("cad_battery_basic")); }
+                                      ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:22: 错误: 找不到符号
+      static ICAD api(ItemStack stack) { return (ICAD) stack.getItem(); }
+                                                 ^
+    符号:   类 ICAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:33: 错误: 找不到符号
+          assertSame(ModCADItem.CAD, cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "cad"));
+                     ^
+    符号:   变量 ModCADItem
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:34: 错误: 找不到符号
+          assertEquals(1, new ItemStack(ModCADItem.CAD).getMaxStackSize());
+                                        ^
+    符号:   变量 ModCADItem
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:46: 错误: 找不到符号
+          ItemStack stack = ItemCAD.makeCAD(input, component("cad_battery_basic"));
+                            ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:47: 错误: 找不到符号
+          ICAD item = api(stack);
+          ^
+    符号:   类 ICAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:56: 错误: 找不到符号
+          ItemStack empty = ItemCAD.makeCAD();
+                            ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:57: 错误: 找不到符号
+          assertNotSame(empty, ItemCAD.makeCAD());
+                               ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:75: 错误: 找不到符号
+          ItemStack stack = cad(); ICAD item = api(stack);
+                                   ^
+    符号:   类 ICAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:88: 错误: 找不到符号
+          ItemStack zero = ItemCAD.makeCAD(); raw(zero, 150); assertEquals(0, item.getStoredPsi(zero)); assertEquals(7, item.consumePsi(zero, 7)); assertEquals(0, raw(zero));
+                           ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:92: 错误: 找不到符号
+          ItemStack creative = ItemCAD.makeCAD(component("cad_assembly_creative")); raw(creative, 150); before = (NBTTagCompound) creative.getTagCompound().copy();
+                               ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:97: 错误: 找不到符号
+          ItemStack stack = cad(); ICAD item = api(stack);
+                                   ^
+    符号:   类 ICAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:98: 错误: 找不到符号
+          CADStatEvent event = new CADStatEvent(EnumCADStat.OVERFLOW, stack, component("cad_battery_basic"), 100);
+          ^
+    符号:   类 CADStatEvent
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:98: 错误: 找不到符号
+          CADStatEvent event = new CADStatEvent(EnumCADStat.OVERFLOW, stack, component("cad_battery_basic"), 100);
+                                   ^
+    符号:   类 CADStatEvent
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:100: 错误: 找不到符号
+          try (DataInputStream stream = new DataInputStream(CADStatEvent.class.getResourceAsStream("CADStatEvent.class"))) {
+                                                            ^
+    符号:   类 CADStatEvent
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:103: 错误: 找不到符号
+          assertTrue(CADStatEvent.class.getProtectionDomain().getCodeSource().getLocation().toString().contains("downgradeMainClasses/main"));
+                     ^
+    符号:   类 CADStatEvent
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:107: 错误: 找不到符号
+          ItemStack empty = ItemCAD.makeCAD(); assertEquals(0, item.getStatValue(empty, EnumCADStat.OVERFLOW)); assertFalse(empty.hasTagCompound());
+                            ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:108: 错误: 找不到符号
+          ItemStack creative = ItemCAD.makeCAD(component("cad_assembly_creative"));
+                               ^
+    符号:   变量 ItemCAD
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:114: 错误: 找不到符号
+          System.out.println("CAD_EVENT_EVIDENCE major=52 source=" + CADStatEvent.class.getProtectionDomain().getCodeSource().getLocation() + " distinctListenerList=true probePosts=" + probe.calls);
+                                                                     ^
+    符号:   类 CADStatEvent
+    位置: 类 LegacyCADItemScenarios
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCADItemScenarios.java:14: 错误: 程序包vazkii.psi.common.item不存在
+  import vazkii.psi.common.item.ItemCAD;
+                               ^
+  25 个错误
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 8s
+10 actionable tasks: 1 executed, 9 up-to-date

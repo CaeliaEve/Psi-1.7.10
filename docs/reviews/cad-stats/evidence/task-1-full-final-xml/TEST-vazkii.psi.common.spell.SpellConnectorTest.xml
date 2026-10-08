@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellConnectorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-08T00:54:57.253Z" hostname="DESKTOP-FPCJMPF" time="0.01">
+  <properties/>
+  <testcase name="crossConnectorLegalSecondChannelOnSameWalkIsNotALoopAndCountsOnce()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="ordinaryRedirectionCycleFailsWhenSamePieceAndIncomingSideRepeat()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="redirectedNumbersFeedRealSumBeforeDebug()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="crossConnectorRoutesBothChannelsInAllFourOrientationsAndCountsOnceAcrossEntries()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="crossConnectorChecksAllRequiredParametersBeforeChannelSelection()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="ordinaryConnectorOffFailsAtConnectorBeforeRemapping()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="ordinaryConnectorRedirectsInAllFourDirections()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.002"/>
+  <testcase name="crossConnectorWithoutMatchingOutputChannelFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="fullOrdinaryParameterNameWinsOverHistoricAlias()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="ordinaryConnectorMatchesDirectAndDoubleRedirectedOutput()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="crossFullParameterNamesWinOverAllHistoricAliases()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="crossConnectorRepeatedSecondChannelFailsAsRedirectionLoop()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="crossConnectorCountsOnceAcrossTwoParametersOfOneConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <testcase name="enabledRedirectToEmptyOrOutsideFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="redirectedNumberInputStillChecksFinalEvaluationType()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.0"/>
+  <testcase name="crossConnectorRejectsEveryPairOfDuplicateEnabledSides()" classname="vazkii.psi.common.spell.SpellConnectorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

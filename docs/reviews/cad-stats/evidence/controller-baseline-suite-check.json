@@ -1,0 +1,16 @@
+{
+  "original_suites": 14,
+  "original_test_counts_preserved": {
+    "tests": 145,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "current_tests": {
+    "tests": 154,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "all_original_suite_counts_match": true
+}

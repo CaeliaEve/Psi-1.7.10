@@ -1,0 +1,8 @@
+{
+  "api/PsiAPI.java": "91c1bd5da184855aab8b770c571fc65e647ecf43da423c07892a7ee472ba8041",
+  "common/core/handler/PlayerData.java": "9106a0497b2cfb6ad70101f01d89f44aa6323bd120e0b38afc7ce5ced0334bc0",
+  "common/core/handler/PlayerDataHandler.java": "2608d5e1d09537b0ba8ad9fc8ebac84e6d1bc2c5a30c3ce3754fe62ecd9a682d",
+  "common/item/ItemCAD.java": "a56e653d7c8de3e94eef83da6af05c9978f57672f1776707d9a1d7fcac7b6ac8",
+  "common/core/handler/capability/CADData.java": "6aa351c62901d85a242719b474d8e1a9d4b05c026476379a4bbee5d20727f572",
+  "common/item/data/CADDataValue.java": "8972941f8c1e6bb52e3cff7450693ba400b8292596ade2bfa3ab9709fa0adb62"
+}

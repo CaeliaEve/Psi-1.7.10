@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.cad.CADComponentRegistryTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-08T00:48:11.274Z" hostname="DESKTOP-FPCJMPF" time="0.03">
+  <properties/>
+  <testcase name="staticRegistryIsAvailable()" classname="vazkii.psi.common.legacy.cad.CADComponentRegistryTest" time="0.019">
+    <failure message="java.lang.AssertionError: Missing CADComponentRegistry" type="java.lang.AssertionError">java.lang.AssertionError: Missing CADComponentRegistry
+	at vazkii.psi.common.legacy.cad.CADComponentRegistryTest.staticRegistryIsAvailable(CADComponentRegistryTest.java:5)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassNotFoundException: vazkii.psi.common.legacy.cad.CADComponentRegistry
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:580)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at java.base/java.lang.Class.forName(Class.java:458)
+	... 4 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

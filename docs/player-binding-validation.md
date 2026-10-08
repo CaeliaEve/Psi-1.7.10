@@ -65,15 +65,17 @@ Vanilla Bootstrap runs with null active mod context, matching GameData's native
 `minecraft` prefix; MinecraftDummyContainer metadata is not changed. Real
 LoadController/DummyModContainer test context then owns listener registration.
 These test-only metadata steps do not reproduce a full FML game load sequence.
-Ordinary native JDK25 Psi fixture/classes are excluded from ASM5 transformation;
-future custom Psi Event subclasses require an explicit Java8/official-transformer
-path and cannot silently inherit this whole-package exclusion.
+At the player-binding checkpoint, ordinary native JDK25 Psi fixture/classes were
+excluded from ASM5 transformation. The subsequent [CAD checkpoint](cad-validation.md)
+replaced this with fresh Java8 production/release8 fixtures and no Psi transformer
+exclusions, including a real custom CADStatEvent/official-transformer path.
 
 ## Remaining integration
 
-Actual CAD stacks/components/stats, creative-stat listener, battery/efficiency,
-cancellable regeneration event, tick/hurt ordering and packets remain the next
-integration gate. FML login/respawn/dimension sync uses its separate real bus;
+Actual CAD stacks/static components/stats, the creative listener and battery now
+pass the subsequent [CAD checkpoint](cad-validation.md). Cost/efficiency processing,
+cancellable regeneration, tick/hurt ordering and packets remain integration gates.
+FML login/respawn/dimension sync uses its separate real bus;
 this gate registers no empty FML handler. Real saves reopened by a game, client,
 dedicated-server, two-client multiplayer, casting and rendering have not run.
 

@@ -1,0 +1,13 @@
+{
+  "artifact": "E:\\codex\\Psi-1.7.10\\build\\libs\\psi-1.7.10-0.1.0-foundation.jar",
+  "sha256": "e0f72828b1937b3a9ef5f4add34067acb28b064737173ec4f740a458366cc1db",
+  "base_classes": 50,
+  "all_base_major": 52,
+  "CADStatEvent_major": 52,
+  "common_CAD_classes_without_client_references": 14,
+  "original_JSONs_byte_identical": 36,
+  "tests": 154,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

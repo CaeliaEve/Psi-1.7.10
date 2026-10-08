@@ -3,6 +3,12 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Latest accepted checkpoint: real CAD static components, stat events and batteries.
+The full build from absent production/downgrade outputs executed 154 tests with
+zero failures/errors/skips; all 50 runtime base classes are Java8. Both tasks and
+the overall review passed with no Critical/Important findings. See
+[CAD validation](cad-validation.md) for scope, provenance and remaining gates.
+
 | Foundation task | Status |
 | --- | --- |
 | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
@@ -105,3 +111,19 @@ passed at 54a1751; the final full offline build executed 145 tests with no
 failures/errors/skips and 36 Java 8 base classes. The overall player binding review
 passed with no Critical/Important findings and no repair wave. Raw evidence and
 remaining CAD/tick/hurt/sync/game-launch gates are in player-binding-validation.md.
+
+CAD task 1 registers the 36 static definitions/components with their original
+resource bytes and adds immutable definitions, atomic replacement and
+definition-first addon lookup. CAD task 2 registers the actual CAD and identity
+slots, legacy component NBT reading, source battery calculations and a real
+Forge CADStatEvent with creative/default/addon listeners. The shared fixtures
+now load fresh Java8 production and release8 scenarios without Psi transformer
+exclusions. All 145 original test counts remain; the 9 added tests bring the
+total to 154 across 17 suites. Independent task and overall review passed.
+Task 2's initial TDD deviation and corrective RED/GREEN restart remain explicitly
+recorded, along with inherited toolchain warnings. Evidence is archived in
+docs/reviews/cad-stats; no game launch or Angelica rendering is claimed.
+
+Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
+CAD time/memory/bullets, cost/casting, actual player regeneration/hurt/tick and
+network synchronization remain open. Spell behavior coverage is still 5 of 173.

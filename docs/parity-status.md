@@ -1,8 +1,8 @@
 # Psi 1.7.10 behavior parity status
 
-The current legacy foundation supports real NBT documents, isolated compilation and
-execution, and five source-derived component behaviors. This is unit/artifact
-verification; CAD use and in-game spell casting are not implemented.
+The legacy backport supports real NBT documents, isolated compilation/execution,
+five source-derived component behaviors and registered CAD component/stat/battery
+storage. This is unit/artifact verification; in-game spell casting is not implemented.
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
 | --- | --- | --- |
@@ -58,8 +58,15 @@ shared dimension transfer/rebinding are covered by real Forge fixtures. The fina
 build ran 145 tests with no failures/errors/skips; see
 [player binding validation](player-binding-validation.md).
 
-Forge cancellable regen events, real CAD ItemStacks, world hurt and network
-synchronization remain the next integration gate.
+Real CAD ItemStacks now have identity slots, legacy component reads, source battery
+behavior and a real Forge stat/default-creative/addon event chain. All 36 static
+definitions/component items are registered and original resource bytes are retained.
+Both tasks and the overall CAD review passed; the final build from absent production
+outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
+See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
+Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components). CAD
+time/memory/bullets, cost/casting, Forge cancellable regen/tick, world hurt and
+network synchronization remain integration gates.
 No game, client, dedicated-server, multiplayer or rendering verification follows
 from these isolated calculations. Component coverage remains five of 173.
 
