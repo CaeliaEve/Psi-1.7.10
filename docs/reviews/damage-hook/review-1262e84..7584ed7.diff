@@ -1,0 +1,1740 @@
+# Review package: 1262e8476138af2e3c1a527c766e24bab5f07ae9..HEAD
+
+## Commits
+7584ed7 docs: record independent native damage hook verification
+f3d9807 feat: deduct Psi after native player damage mitigation
+44f6621 docs: plan precise incoming player damage energy hook
+
+## Files changed
+ build.gradle.kts                                   |   4 +
+ docs/damage-hook-validation.md                     | 201 +++++++++
+ docs/parity-status.md                              |   5 +-
+ docs/progress.md                                   |  25 +-
+ .../plans/2026-10-08-psi-legacy-damage-hook.md     | 173 +++++++
+ gradle.lockfile                                    |  14 +-
+ gradle.properties                                  |   4 +-
+ gradle/verification-metadata.xml                   |  68 +++
+ .../common/legacy/loading/PsiEarlyMixinLoader.java |  48 ++
+ .../psi/common/legacy/player/PsiDamageHook.java    |  18 +
+ .../vazkii/psi/mixins/EntityPlayerDamageMixin.java |  28 ++
+ src/main/resources/mixins.psi.json                 |  12 +
+ .../legacy/player/LegacyDamageHookBootstrap.java   |  80 ++++
+ .../legacy/player/LegacyDamageHookMatrix.java      | 500 +++++++++++++++++++++
+ .../legacy/player/LegacyDamageHookScenarios.java   |  22 +
+ .../legacy/player/LegacyForgeFixtureLauncher.java  |  60 +++
+ .../legacy/player/LegacyForgeFixtureRuntime.java   |   4 +
+ .../legacy/player/ManifestPsiDamageHookTest.java   |  19 +
+ .../common/legacy/player/PsiDamageHookTest.java    |  19 +
+ 19 files changed, 1290 insertions(+), 14 deletions(-)
+
+## Diff
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 2391cee..5f2195c 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -41,20 +41,24 @@ val compileLegacyForgeFixtures = tasks.register<JavaCompile>("compileLegacyForge
+     classpath = sourceSets["test"].compileClasspath + files(tasks.named<JavaCompile>("compileJava").flatMap { it.destinationDirectory })
+     destinationDirectory.set(layout.buildDirectory.dir("classes/java/legacyForgeFixtures"))
+     options.release.set(8)
+     options.compilerArgs.add("-Xlint:-options")
+ }
+ 
+ tasks.withType<Test>().configureEach {
+     dependsOn(tasks.named("downgradeMainClasses"), compileLegacyForgeFixtures)
+     systemProperty("psi.fixture.main", layout.buildDirectory.dir("tmp/downgradeMainClasses/main").get().asFile.absolutePath)
+     systemProperty("psi.fixture.classes", compileLegacyForgeFixtures.get().destinationDirectory.get().asFile.absolutePath)
++    // The actual fixture classes use MCP names; keep the production SRG refmap and remap it for PREINIT.
++    systemProperty("psi.fixture.srgToMcp",
++        tasks.named<com.gtnewhorizons.retrofuturagradle.mcp.GenSrgMappingsTask>("generateForgeSrgMappings")
++            .get().srgToMcp.get().asFile.absolutePath)
+     useJUnitPlatform()
+     // JVMDG 1.3.5 snapshots only existing input directories when registering
+     // outputs; on the first clean build this makes the convention skip tests.
+     // Use compiler output providers and the native build JDK for unit tests.
+     val compiledTests = tasks.named<JavaCompile>("compileTestJava").flatMap { it.destinationDirectory }
+     val compiledMain = tasks.named<JavaCompile>("compileJava").flatMap { it.destinationDirectory }
+     testClassesDirs = files(compiledTests)
+     classpath = files(compiledTests, compiledMain) + sourceSets["test"].runtimeClasspath
+     javaLauncher.set(javaToolchains.launcherFor {
+         languageVersion.set(JavaLanguageVersion.of(25))
+diff --git a/docs/damage-hook-validation.md b/docs/damage-hook-validation.md
+new file mode 100644
+index 0000000..3ce2c7f
+--- /dev/null
++++ b/docs/damage-hook-validation.md
+@@ -0,0 +1,201 @@
++# Native player damage energy hook
++
++This stage connects the existing energy runtime to Forge 1.7.10's actual
++`EntityPlayer.damageEntity`, after Forge hurt modifiers, blocking, special/vanilla
++armor, resistance and enchantments, and before absorption. It does not alter the
++native damage argument, health, armor wear, cancellation or immunity. The bridge
++only queries existing IEEP data and requires its bound owner to be the damaged
++player. Missing/foreign properties and transferred previous owners are ignored.
++No armor DAMAGE/ON_FIRE event, casting or rendering feature is added.
++
++## Actual transformation and development mapping
++
++`usesMixins=true` enables the convention's UniMixins annotation processor and
++SRG refmap generation. `coreModClass` names `PsiEarlyMixinLoader`, which implements
++both IFMLLoadingPlugin and IEarlyMixinLoader. Its native early-loader callback
++supplies the single `EntityPlayerDamageMixin`, also present in the static list in
++`mixins.psi.json`, in PREINIT. All transformer/setup/access-transformer entries
++are empty. There is no separate mixin plugin or source set.
++
++The static list matters when the manifest's `MixinConfigs` entry is discovered
++first. UniMixins' early-loader Config.create overload creates a separate object,
++while Mixins.registerConfiguration deduplicates by config name. An empty static
++list let the manifest config win without a hook. `red-manifest-first-32`
++reproduces native health 16 but energy 1000; adding the same unique mixin to the
++static list fixes it. `green-both-registration-orders-34` runs the complete
++matrix in two separate test JVMs, with either early registration or actual
++MixinTweaker `--mixin` registration first. Each produces one charge and one owner
++packet per attack; the manifest entry and early-loader entry both remain.
++
++The controlled fixture uses official LaunchClassLoader, MixinTweaker, Proxy,
++MixinExtrasCore and GTNHMixinsCore. It installs Forge's relauncher class-loader
++boundary and the FML logging/version/coremod-list prerequisites before dependency
++manifest discovery. Constructor/start, early-loader registration, acceptOptions
++and injectIntoClassLoader remain distinct steps. Dependency configs are retained.
++No transform counter, config selection or injection count is reset or disabled.
++
++The generated production refmap maps `damageEntity` to `func_70665_d` and
++`getAbsorptionAmount` to `func_110139_bj`. RFG's test classes have MCP names.
++The fixture therefore uses RFG's actual `GenSrgMappingsTask.srgToMcp` output and
++the bundled official FMLLegacyDevRemapper in PREINIT. The platform only adds that
++development remapper to DEFAULT. Production remapping remains enabled.
++
++Exported transformed EntityPlayer bytecode shows `applyPotionDamageCalculations`,
++then `fload_2` passed to the injected handler, immediately before the first
++`getAbsorptionAmount`. Require/expect/allow are each 1. The empty-handler RED
++has the same injected invocation and an empty handler, with expected 600 versus
++actual 1000; it is distinct from earlier hook-absent failures.
++
++## Native expectations and transport
++
++All server cases enter native `attackEntityFrom`; neither attack nor
++damageEntity is overridden. Expectations are literals worked from the native
++source, not the production deduction calculator. The capacity is 5000 unless
++explicitly changed, so deduction is the positive integer truncation of
++`5000 * 0.02 * reducedFloat`, capped at currently available energy.
++
++| Case | Native reduced damage | Expected energy / health |
++| --- | --- | --- |
++| Ordinary 4 | 4 | 1000→600 / 20→16 |
++| Blocking 4 | (1+4)/2 = 2.5 | 750 / 17.5 |
++| Diamond chestplate | 4×(1−8/25) = 2.72f | 728 / 17.28; wear 1 |
++| Special armor ratio .375 | 4×.625 = 2.5 | 750 / 17.5; wear 1 |
++| Special armor ratio 1 | 0 | unchanged; wear 4; no cooldown/save/packet |
++| Resistance I | float(4×20)/25 = 3.2f | 680 / 16.8 |
++| Leather boots, resistance I, Protection I | 3.84f→3.072f→2.94912f | 706 / 17.05088; wear 1 |
++| Absorption 3 / 5 | 4 before absorption | 600 / 19 or 20; absorption 0 or 1 |
++| Hurt listener 4→6, then blocking | (1+6)/2 = 3.5 | 650 / 16.5 |
++| Current 3, damage 4, CAD battery 10 | payment capped to 3 | 0 / 16; battery remains 10 |
++| Live total capacity 2500 | 4, capacity factor 50 | 800 / 16 |
++
++Protection I has a pre-random protection modifier of 1; the native randomized
++expression has `nextInt(1)` and therefore deterministically yields 1. Each potion
++and enchantment operation retains native float rounding; the final 2.94912f
++truncates to 294 energy. Absorption never reduces the energy charge. Canceled/
++zero hurt, creative damage immunity, zero energy and damage .001f preserve
++cooldown and snapshots and produce no energy packet. Missing/foreign properties
++preserve native health changes. Native `clonePlayer(old,true)` supplies the
++transferred-owner case and must not rebind or charge its new owner.
++
++The fixture opens native NetworkManager, NetHandlerPlayServer and NetworkDispatcher
++with the real SimpleNetworkWrapper outbound pipeline and registered codec.
++It decodes actual FMLProxyPacket bytes: discriminator 1, previous/current energy,
++cooldown 20 and shatter true, with no overflow/duplicate packet. All other
++players' channels stay empty. Native potion setup packets are explicitly
++consumed and verified before damage; energy packets are never substituted.
++
++An outer deduction of 100 from 20 prepares energy 0/cooldown 7 before the native
++`psi_overload` LivingHurt listener. The listener observes no saved state or packet,
++and overflow false, then sets energy 3/cooldown 9. The installed incoming hook
++deducts those 3 with cooldown 20 and shatter true. Native health becomes 19.36,
++with one hurt event and these actual owner packets in order:
++
++1. deduction 3→0, cooldown 20, shatter true;
++2. overflow true;
++3. outer deduction 20→0, cooldown 20, shatter false.
++
++The final snapshot is energy 0, cooldown 20, overflow true; there is no recursive
++overload. Earlier hook-free overload fixtures retain their independent API scope.
++
++## Evidence and limits
++
++Raw runs live locally under
++`.superpowers/sdd/2026-10-08-psi-legacy-damage-hook/evidence`.
++`recovery-startup-16` is the actual injected empty-handler RED;
++`green-native-basic-17` restores the bridge; `green-native-matrix-20` covers the
++complete native matrix. Mutation runs 21–24 fail respectively for injection at
++HEAD (750/600), injection after absorption (600/900), removed ownership guard
++(1000/600), and sync=false (missing native owner packet). Restored final
++verification and artifact results are recorded in the stage report.
++
++Each new run preserves command/environment/exit, output, XML and related source/
++build/config snapshots; newer runs also preserve transformed bytecode, javap and
++hashes. Those Minecraft binaries and generated dependency configs remain local.
++The original overwritten `red-01` output cannot be reconstructed and is not
++counted as evidence. Runs 14/15 are startup diagnostics, not behavioral RED;
++18/19 are fixture setup failures (a real potion setup packet and a nonpublic
++event listener), not production regressions.
++
++These are controlled native fixtures, not launched client/server/multiplayer
++acceptance. Remote `attackEntityFrom` is rejected by native 1.7.10 with no state
++change. A separate approved fixture entry reflectively invokes the transformed,
++unmodified native `EntityPlayer.damageEntity` in a remote world: local energy
++600/cooldown 20 and health 16, with no server snapshot or packet. It does not call
++the injected callback or claim a normal client attack performs local deduction.
++
++MixinServiceLaunchWrapper logs `doInit() called during a tweak constructor`
++because its heuristic expects a particular `Launch.launch` stack frame/line.
++This fixture calls actual MixinTweaker.acceptOptions directly and has no such
++game-launch frame. This diagnostic remains visible. Earlier FML side/version/
++coremod-list errors have been fixed. Missing optional Fernflower decompilation
++and native Netty direct-buffer warnings remain; javap verifies exported bytecode.
++Full game launch, production obfuscated loading, multiplayer and Angelica GL
++acceptance remain open. Spell/component/message coverage counts do not increase.
++
++## Native bootstrap libraries
++
++The fixed GTNHLib 0.11.52 and GTNHExtLib 1.0.5 manifests both request fastutil
++8.5.18, JOML 1.10.8 and Brigadier 1.0.18. Their Java17 manifests request JVM
++Downgrader Java API 1.3.5 and 2.0.1 respectively; the native dependency loader
++selects 2.0.1-downgraded-17. This is the existing fixed platform's native selection,
++not a change to Gradle's approved platform versions. The added runtime URLs and
++already-loaded representative class code sources are recorded separately.
++Only deploader and fastutil representatives were actually observed loaded from
++the added cache; API/JOML/Brigadier URL addition is not claimed as class use.
++
++Gradle locking/strict verification does not cover this native cache. The native
++loader supports repository sidecar checksums in sha512/sha256/sha1/md5 order,
++rejects a mismatching checksum, but permits missing checksum data with a warning;
++its manifests do not embed an expected hash. Recorded SHA-256 hashes establish
++the observed bytes and are not claimed as a separate upstream trust anchor.
++The extracted declarations, loader bytecode and measured file hashes are in
++`evidence/runtime-dependency-audit`. Gradle offline mode does not disable native
++bootstrap's own library resolution.
++
++The fixture now assigns and restores Launch.minecraftHome, putting native config
++and libraries inside the JUnit TempDir. Evidence runs preserve them before
++cleanup. Earlier root `config/`, `falsepattern/` and `.mixin.out/` files remain
++local, documented and unstaged; no generated runtime config or binary is shipped.
++
++Final implementation verification `full-test-build-manifest-fixed-35` ran
++`test --rerun build --offline --no-daemon --max-workers=1` successfully:
++174 tests in 22 suites, zero failures/errors/skips, and all 172 previous test
++names/counts retained. Both registration-order suites logged one Psi mixin
++application and ran 22 damaged-player cases (23 constructed players including
++the untouched transfer destination). The runtime JAR has 72 Java8 base classes,
++one config/refmap pair and the early-loader/Tweaker/manifest discovery entries.
++All 36 CAD resource bytes and 18 reference hashes match the controller baseline.
++The independent task specification/quality review passed with no Critical or
++Important findings. Two Minor output-quality observations remain: the fixture
++tweak-constructor heuristic diagnostic and optional/inherited platform noise.
++Whole-stage review remains pending.
++
++## Controller verification
++
++On October 28, 2026 the controller independently ran `spotlessApply clean`,
++confirmed that main/downgraded/fixture classes and the runtime JAR were absent,
++then ran `test --rerun build --offline --no-daemon --max-workers=1` successfully.
++Actual XML records 174 tests in 22 suites, zero failures/errors/skips; every
++preceding test name/count remains. Each registration-order suite logs one Psi
++mixin application and 23 constructed players, covering 22 damaged-player cases.
++
++The resulting JAR has 72 base classes at major52. The 70 common/API/entry/loading/
++mixin classes contain no direct Minecraft client, LWJGL or Angelica GLStateManager
++symbols. All 36 CAD definitions match source, disk, JAR and HEAD bytes; all 18
++reference source hashes remain unchanged. Production files match implementation
++HEAD `f3d9807a27686c35233488f46a423373c58db1fe` through Git clean filters.
++Both production SRG refmap targets, the sole PREINIT mixin and the manifest's
++core-plugin/tweaker/config entries were inspected. Previous Gradle configuration
++versions remain fixed.
++
++Controller-built runtime JAR SHA-256:
++`005bf631ac6497305e741a4fc6ac78a93bdc00963496df655d3c5bc95a0586bd`.
++The earlier full35 artifact has its separate identity in the implementation
++report; these hashes identify their respective builds, not a reproducibility claim.
++
++Generated root configuration, native caches and exported Minecraft bytecode were
++moved intact into the ignored stage workspace, with checked absolute paths and a
++size/hash inventory. They are not shipped. Raw commands, XML, artifact checks,
++source snapshots and reviews will be archived after whole-stage review; native
++binary evidence remains local. This establishes neither a game launch nor full
++content parity. Spell coverage remains 5/173, CAD components 36/38, messages 3/16.
+diff --git a/docs/parity-status.md b/docs/parity-status.md
+index a8751c7..f204004 100644
+--- a/docs/parity-status.md
++++ b/docs/parity-status.md
+@@ -82,21 +82,24 @@ SimpleNetworkWrapper channel psi implements 3 of 16 baseline messages: full
+ state, deduction and overflow. Actual registered codecs/handlers, native owner
+ channels and real FML lifecycle/tick events are tested. Client network handlers
+ snapshot into a connection FIFO; START ticks apply it, first-login data waits for
+ the player, and stale handlers cannot erase new-connection messages. Source
+ energy interpolation and 20-tick deduction animation state are nonpersistent.
+ 
+ All three task reviews and the overall review passed without Critical/Important
+ findings. The clean full build ran 172 tests in 20 suites with no failures/errors/
+ skips, retaining all prior cases. All69 base classes are Java8; 36 resources retain
+ their source byte hashes. See [energy runtime validation](energy-runtime-validation.md).
+-The precise post-reduction/pre-absorption incoming-damage hook remains uninstalled.
++The precise post-reduction/pre-absorption incoming-damage hook is installed and
++covered through transformed native player methods, both config registration
++orders, real armor/hurt events, native owner packets and nested overload.
++See [damage hook validation](damage-hook-validation.md); launched-game acceptance remains open.
+ Actual client singleton ticking, game/server launch, reconnect/multiplayer and
+ Angelica rendering still require launched-game acceptance.
+ 
+ ## Remaining acceptance
+ 
+ The final acceptance scope remains all **173 components and all current content**.
+ Five isolated behaviors do not establish a complete port. Remaining
+ components, world/caster adapters, CAD checks, energy/multipliers, prediction, delay,
+ error handlers, permissions and live player/config/unlock adapters remain absent.
+ There has been no client or dedicated-server launch verification for this chain.
+diff --git a/docs/progress.md b/docs/progress.md
+index 26c2152..9a14505 100644
+--- a/docs/progress.md
++++ b/docs/progress.md
+@@ -1,22 +1,24 @@
+ # Backport progress
+ 
+ The full approved target remains the Psi 110 content baseline in
+ `approved-design.md` and `source-inventory.json`.
+ 
+-Latest accepted checkpoint: real player/CAD energy application and three
+-Forge client synchronization messages. The full build from absent production/
+-downgrade outputs executed 172 tests in 20 suites with zero failures/errors/skips;
+-all 69 runtime base classes are Java8. All three task reviews and the overall
+-review passed with no Critical/Important findings. See
+-[energy runtime validation](energy-runtime-validation.md) for scope, provenance
+-and remaining gates. The preceding CAD checkpoint remains in
++Latest implemented checkpoint: precise native player damage deduction after
++mitigation and before absorption, with real owner synchronization and overload
++ordering. Independent clean/full verification executed 174 tests in 22 suites
++with zero failures/errors/skips, retaining all 172 preceding tests. All 72 base
++runtime classes are Java8. The task specification/quality review passed without
++Critical/Important findings; whole-stage review is the remaining review gate.
++See [damage hook validation](damage-hook-validation.md) for evidence and limits.
++The preceding checkpoints remain in
++[energy runtime validation](energy-runtime-validation.md) and
+ [CAD validation](cad-validation.md).
+ 
+ | Foundation task | Status |
+ | --- | --- |
+ | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
+ | 2: piece/spell documents and real Forge NBT codec | Implemented, strictly verified and independently reviewed |
+ | 3: grid transforms | Implemented, strictly verified and independently reviewed |
+ 
+ Task 1 has two real red assertions before implementation, two passing tests,
+ a strict dependency-verified build, and Java 8 bytecode/processed metadata
+@@ -132,13 +134,20 @@ phase before overload damage. Task 2 adds real cancellable regeneration, native
+ overload damage with source listener/sync/save ordering, and server snapshots.
+ Task 3 adds actual registered Forge codecs and owner transport, connection-scoped
+ client queues, FML END regeneration and login/respawn/dimension synchronization.
+ Nonpersistent view state preserves source interpolation and deduction animations.
+ All preceding test names/counts remain. Native logging heap-root diagnosis led to
+ test-class process isolation without increasing heap or weakening assertions.
+ Task 2's historical TDD reconstruction limit and Task 3's failed setup/style runs
+ are retained in the validation record rather than counted as passing evidence.
+ 
+ Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
+-CAD time/memory/bullets, cost/casting, the precise incoming-damage hook, actual
++CAD time/memory/bullets, cost/casting, actual
+ game/client/server/multiplayer/Angelica rendering acceptance and remaining
+ messages/content remain open. Spell behavior coverage is still 5 of 173.
++
++The native player incoming-damage hook now deducts after real Forge mitigation
++and before absorption, with owner identity guards, native owner transport and
++nested overload ordering covered in controlled fixtures. Both early-first and
++manifest-first config discovery are exercised in separate JVMs. This stage adds
++two tests while retaining all 172 prior cases; game launch remains unaccepted.
++See damage-hook-validation.md and the stage report for raw verification details.
+diff --git a/docs/superpowers/plans/2026-10-08-psi-legacy-damage-hook.md b/docs/superpowers/plans/2026-10-08-psi-legacy-damage-hook.md
+new file mode 100644
+index 0000000..89653e0
+--- /dev/null
++++ b/docs/superpowers/plans/2026-10-08-psi-legacy-damage-hook.md
+@@ -0,0 +1,173 @@
++# 精确受伤扣能实现计划
++
++> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development 逐任务实现此计划。步骤使用复选框（`- [ ]`）语法来跟踪进度。
++
++**目标：** 让原生 Forge 1.7.10 玩家伤害流程在减伤后、吸收前按现代 Psi 行为扣能、保存并向正确玩家同步。
++
++**架构：** 在 EntityPlayer.damageEntity 首次读取吸收量前注入窄 Mixin，把当时的伤害参数交给既有 PsiEnergyRuntime.damage。桥接只查询已经注册且绑定当前玩家的属性，不创建、重绑或转移属性。通过真实 UniMixins/LaunchWrapper 变换原生 EntityPlayer 后运行集成测试。
++
++**技术栈：** Forge 10.13.4.1614、GTNH conventions 2.0.27、UniMixins 0.3.1、Java 8 成品、JDK 25 构建、JUnit 5。
++
++## 全局约束
++
++- 工程 E:/codex/Psi-1.7.10，分支 port/legacy-foundation；已批准路线 A、完整移植、Angelica 必需依赖。
++- 保留现有 172 个测试的名称和数量；原有无 Mixin fixtures 只验证独立 API，新的伤害集成必须实际安装钩子。
++- 不更改参考 Psi/Angelica 源，不重编码 36 个 CAD JSON，不升级平台依赖，不关闭或放宽 dependency verification/locking。
++- 保留 forkEvery=1、maxParallelForks=1、16m/128m 测试 heap；不删除原生 Log4j hooks/FML streams，不扩大 heap。
++- 成品基础 Psi 类全部 major52；common/API/entry/loading/mixin 不直接引用 client、LWJGL 或 Angelica GLStateManager。
++- 钩子只处理玩家，不改变原生伤害值、健康损失、吸收、盔甲磨损、取消或 invulnerability 流程。
++- 扣能取 Forge hurt modifiers、blocking、普通/特殊盔甲、药水/附魔减伤之后、absorption 之前的浮点伤害，沿用 double 0.02、当前玩家能量限额、cd20、sync=true、shatter=true。
++- 属性缺失、类型不符或 boundPlayer() != 当前受伤玩家时早退，不 attach/init/rebind，不误扣转移后的宿主。
++- 客户端沿用本地扣能语义，不发送服务器包、不写服务器持久快照。
++- 不实现空的盔甲 DAMAGE/ON_FIRE 事件、施法、GUI、渲染或其他术式；完整移植尚未完成。
++- 不推送、合并或发布，不把受控 fixtures 称为实际客户端/专服/多人验收。
++
++## 文件职责
++
++- 创建 src/main/java/vazkii/psi/mixins/EntityPlayerDamageMixin.java：唯一精确伤害注入。
++- 创建 src/main/java/vazkii/psi/common/legacy/player/PsiDamageHook.java：属性身份门控及既有运行时/网络调用。
++- 创建 src/main/java/vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.java：FML/UniMixins early loader，确保 EntityPlayer 首次加载前注册。
++- 创建 src/main/resources/mixins.psi.json：required=true、JAVA_8、生产 refmap、明确注入数量；early loader 与配置共同保证两侧安装。
++- 修改 gradle.properties：usesMixins=true、mixinsPackage=mixins、coreModClass=common.legacy.loading.PsiEarlyMixinLoader；其余平台版本保持。
++- 必要时修改 build.gradle.kts、gradle.lockfile、gradle/verification-metadata.xml：annotation processor/refmap 与确有需要的新依赖；基于实际解析校验。
++- 创建 src/test/java/vazkii/psi/common/legacy/player/PsiDamageHookTest.java：外层 JUnit 行为入口。
++- 创建 LegacyDamageHookBootstrap.java（release8）：在目标首次加载前启动真实 UniMixins，使用生产 early loader/config/refmap。
++- 创建 LegacyDamageHookScenarios.java：原生伤害、减伤、身份和过载顺序。
++- 创建 LegacyDamageHookNetworkScenarios.java：实际 SimpleNetworkWrapper/Forge 通道到所属玩家的编码载荷。
++- 修改 LegacyForgeFixtureLauncher.java：增加显式 runWithDamageHook 入口，保留既有 run 入口；共同 URL 收集仅做必要复用。
++- 修改 LegacyForgeFixtureRuntime.java：新增 damage-hook- 场景路由；不改既有场景语义。
++- 仅必要时提取原 LegacyEnergyNetworkScenarios 的原生网络测试 helper 到独立 release8 fixture；不重构生产网络。
++- 更新 docs/damage-hook-validation.md、docs/progress.md、docs/parity-status.md：最终验收事实和边界。
++
++## 验证环境
++
++```powershell
++$env:JAVA_HOME='E:/codex/.tools/java/jdk-25.0.2'
++$env:PATH="$env:JAVA_HOME/bin;$env:PATH"
++$env:JAVA_TOOL_OPTIONS='-Xms8m -Xmx64m -XX:+UseSerialGC'
++```
++
++每次 RED/GREEN 保存完整命令、环境、exit、输出、XML，以及当次全部相关源码/config/build 文件快照至本计划 workspace/evidence。编译错误、缺类或启动失败不是行为 RED。
++
++## 任务 1：原生减伤后受伤扣能与真实启动链
++
++**文件：** 上述生产钩子、early loader、Mixin/config/build、fixtures/tests、阶段文档。生产文件约束从本任务与全局约束一起读取，不读取整段历史。
++
++### 已验证接口与源顺序
++
++```java
++PsiEnergyRuntime.damage(PsiPlayerProperties properties, float amount, PlayerPsiSync sync);
++NetworkPlayerPsiSync.INSTANCE;
++PsiPlayerProperties.KEY;
++properties.boundPlayer();
++```
++
++PsiPlayerProperties.get(player) 是纯查询，缺失或错误类型会抛 IllegalStateException；桥接可先查询 player.getExtendedProperties(KEY) 并检查类型/owner，不能借 attach 容错。
++
++现代参考：Fabric/src/main/java/vazkii/psi/fabric/mixin/MixinLivingEntityDamage.java 与 Xplat 的 PlayerDataHandler.onEntityDamage/PlayerData.damage。旧平台的权威源：build/rfg/minecraft-src/java/net/minecraft/entity/player/EntityPlayer.java、EntityLivingBase.java、net/minecraftforge/common/ISpecialArmor.java。
++
++原生 EntityPlayer.damageEntity 调用顺序：ForgeHooks.onLivingHurt → 非 unblockable 的 blocking → ArmorProperties.ApplyArmor → applyPotionDamageCalculations → 保存减伤后 float → 首次 getAbsorptionAmount → 吸收与健康。玩家覆写此方法，不能仅注入 EntityLivingBase。
++
++### 步骤
++
++- [x] **1. 先写原生行为测试与启动 fixture。** 测试通过实际 attackEntityFrom 进入原生 EntityPlayer.damageEntity；不覆写 attackEntityFrom/damageEntity，不合成事件替代原生伤害，不直接调用注入 callback。Mixin 启动必须在 fixture/runtime/EntityPlayer 首次加载之前发生。
++
++```java
++// 示例核心断言；fixture 创建真实 WorldServer 和原生 EntityPlayerMP。
++properties.state().availablePsi(1000);
++player.setHealth(20F);
++assertTrue(player.attackEntityFrom(new DamageSource("psi_test"), 4F));
++assertEquals(600, properties.state().availablePsi());
++assertEquals(16F, player.getHealth());
++assertEquals(20, properties.state().regenCooldown());
++assertEquals(600, player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG)
++    .getCompoundTag("PsiData").getInteger("availablePsi"));
++```
++
++示例 NBT 字段必须从既有 PlayerPsiState.write 的实际 schema 核对后使用。测试 expected 由原生源手算字面值，不调用生产扣能计算器推导 expected。
++
++- [x] **2. 完成最小启动脚手架并取得真正 assertion RED。** 可以先放空桥接/无行为注入签名让正式 Mixin 启动成功；先有测试且保存此源码状态。记录处理器、生成 JSON/refmap、manifest、early loader、Proxy 的真实链。普通类 annotation、手动 callback、仅检查 JSON 不算安装验证。
++
++```powershell
++./gradlew.bat test --tests '*PsiDamageHookTest' --rerun --offline --no-daemon --max-workers=1
++```
++
++核心 RED 预期：正确安装的原生流程仍保留 1000，而测试要求 600；健康仍为 16。若平台启动失败，独立保存诊断，先修启动再取得此 RED。使用必要新构件时允许联网正常更新精确锁/校验，不升级旧构件；ASM-debug-all 5.0.4 是 conventions 开启 Mixin 时的真实请求，不能随意替换。
++
++- [x] **3. 实现最小生产钩子。** 注入参数读取的是同一方法已经被减伤覆盖的 float，明确 require=1、expect=1、allow=1；最终以变换后实际方法证明参数与位置正确。
++
++```java
++@Mixin(EntityPlayer.class)
++public abstract class EntityPlayerDamageMixin {
++    @Inject(method = "damageEntity(Lnet/minecraft/util/DamageSource;F)V",
++        at = @At(value = "INVOKE", target =
++            "Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F", ordinal = 0),
++        require = 1, expect = 1, allow = 1)
++    private void psi$damage(DamageSource source, float amount, CallbackInfo ci) {
++        PsiDamageHook.onPlayerDamage((EntityPlayer) (Object) this, amount);
++    }
++}
++```
++
++```java
++public static void onPlayerDamage(EntityPlayer player, float amount) {
++    IExtendedEntityProperties registered = player.getExtendedProperties(PsiPlayerProperties.KEY);
++    if (!(registered instanceof PsiPlayerProperties)) return;
++    PsiPlayerProperties properties = (PsiPlayerProperties) registered;
++    if (properties.boundPlayer() != player) return;
++    PsiEnergyRuntime.damage(properties, amount, NetworkPlayerPsiSync.INSTANCE);
++}
++```
++
++Mixin 和桥接引用保持 Java8/两侧安全；不加载 client 类。early loader 实现 IFMLLoadingPlugin 与 IEarlyMixinLoader，返回该生产 config 与唯一 mixin 名，空 transformer/setup/accessTransformer 项。不要引入无用途的 plugin 或独立 Mixin source set。核对 conventions 配置和 UniMixins 的实际 early prepare 行为并记录。
++
++- [x] **4. 按 TDD 补齐精确时机与身份场景。** 每个新测试先写清它能抓的现实破坏；在绿灯后需要用聚焦变异验证的，保存变异源码和失败输出。原生 source 手工核对盔甲/药水/附魔浮点截断期望，报告中给计算过程。
++
++必需可观察行为矩阵：
++
++| 场景 | 必需断言 |
++| --- | --- |
++| 普通 damage4，总量5000，当前1000 | 扣400→600；health20→16；cd20；持久快照 |
++| blocking damage4 | reduced2.5；扣250→750；health17.5 |
++| 普通盔甲 | 使用真实 ItemArmor；按减伤值扣能；健康和真实 stack 磨损保持 |
++| ISpecialArmor | 使用具体原生 armor fixture；非简单 vanilla armor 点数；扣减伤值、磨损；完全抵消时不扣不设cd不发包 |
++| resistance/enchantment | 真实 PotionEffect 与真实 enchant NBT；固定随机种子（如原生附魔机制需要）；手算 reduced 浮点和截断；避免测试 getter 自己 |
++| absorption | damage4/absorption3 仍扣400，health19/absorption0；全吸收也扣能 |
++| hurt modifier/cancel | 真实 MinecraftForge.EVENT_BUS listener 修改 event amount；按修改后再减伤；cancel/amount0 不扣不设cd不发包 |
++| invulnerability | 原生 player.attackEntityFrom 返回 false；不扣不保存不发包 |
++| 能量限额/CAD | current3/damage4 只扣3；不消耗电池、不递归过载；0与扣能舍入为0保持状态 |
++| 缺/错误属性、旧宿主 | 真实无属性/foreign IEEP/转移后的旧玩家伤害不创建属性，不重绑，不改新宿主状态；原生健康变化照常 |
++| 客户端 | remote 世界的原生玩家伤害本地能量变化符合现代语义；不写服务器 snapshot、不发服务器包 |
++| 实际 owner 网络 | 使用真实 SimpleNetworkWrapper/FML outbound/native handlers，解码 deduction：1000→600、cd20、shatter=true；无 overflow；另一个玩家无包 |
++| 过载及事件顺序 | 实际 PsiEnergyRuntime.deduct 触发 native psi_overload；在 LivingHurt listener 中可观察 prepare后 state；listener 将能量改3时原生 incoming hook 合法扣这3，再完成 outer overflow/send/save；明确实际嵌套包顺序，最终持久状态，无无限递归 |
++
++已有无钩子 overload fixtures 继续作为既有 API 测试；新增 overload integration 必须真的安装钩子，不能为了沿用旧3/9预期而隐藏钩子。测试分组限于新 fixtures，不膨胀原793行网络 fixture。
++
++- [x] **5. 运行 targeted GREEN 后完整回归和 build。** 保存最新源码快照与 XML。无需每次编辑完整回归；提交前一次完整。格式化配置必须继续适配当前纯 Java 工程。
++
++```powershell
++./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1
++./gradlew.bat test --tests '*PsiDamageHookTest' --rerun --offline --no-daemon --max-workers=1
++./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1
++```
++
++对比基线 XML 保留全部172测试。检查成品 Mixin/refmap/manifest 的生产映射与 early discovery 入口；保留实际变换后的 EntityPlayer 输出作为本地二进制证据及 hash，不将其与 Minecraft 类提交进仓库。
++
++- [x] **6. 自审、文档与提交。** 报告细分：RED/GREEN行为证据、Mixin启动与配置链、原生计算期望、过载顺序、新构件变动、测试数量、成品验证边界。仅改进度中已实际通过部分；173术式/36组件/3消息计数不因此虚增。
++
++```powershell
++git add gradle.properties build.gradle.kts gradle.lockfile gradle/verification-metadata.xml src docs/damage-hook-validation.md docs/progress.md docs/parity-status.md
++git commit -m 'feat: deduct Psi after native player damage mitigation'
++```
++
++只暂存真实改动及文本，不添加导出的 Minecraft class、jar或heap dump。将报告写入 task-1-report.md；回传 DONE/DONE_WITH_CONCERNS/NEEDS_CONTEXT/BLOCKED、提交、测试一句话与疑虑。
++
++## 控制者验收与收尾
++
++- [x] 从 dispatch BASE 到实现 HEAD 生成 diff 包，独立任务规格/质量审查。
++- [ ] 修复发现必须交实现者，聚焦验证、修复 diff 与定向复审。
++- [x] 独立执行 spotlessApply clean；确认 production/downgrade 输出不存在，再 test --rerun build。
++- [x] 核对 major52、common/client隔离、36资源 source/disk/JAR/HEAD 原字节、现代参考源未变、config/refmap/manifest、172测试保留。
++- [ ] 整体审查本阶段全部变化及跨阶段能量/network边界，处理承重发现。
++- [ ] 归档本计划原始文本证据与 SHA-256 manifest，验证 staged/HEAD Git blob；二进制保持本地并记录hash。保留旧工作区和有唯一二进制证据的新工作区。
++- [ ] 记录最终jar hash、审查结论和仍未验收的实际游戏路径，不称完整移植已完成。
+diff --git a/gradle.lockfile b/gradle.lockfile
+index 92e58a1..d9825c0 100644
+--- a/gradle.lockfile
++++ b/gradle.lockfile
+@@ -1,34 +1,37 @@
+ # This is a Gradle generated file for dependency locking.
+ # Manual edits can break the build and are not advised.
+ # This file is expected to be part of source control.
+ com.diffplug.durian:durian-swt.os:4.3.1=spotless896273001
+ com.github.GTNewHorizons:Angelica:2.2.29=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,obfuscatedRuntimeClasspath,reobfJarConfiguration,reobfJarInputConfiguration,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ com.github.GTNewHorizons:GTNHExtLib:1.0.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,obfuscatedRuntimeClasspath,reobfJarConfiguration,reobfJarInputConfiguration,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ com.github.GTNewHorizons:GTNHLib:0.11.52=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,obfuscatedRuntimeClasspath,reobfJarConfiguration,reobfJarInputConfiguration,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ com.github.GTNewHorizons:Hodgepodge:2.7.153=java17Dependencies
+ com.github.GTNewHorizons:jabel-stubs:1.0.0=compileClasspath
+ com.github.GTNewHorizons:lwjgl3ify:3.0.20=java17Dependencies,java17PatchDependencies
++com.google.code.findbugs:jsr305:1.3.9=annotationProcessor
+ com.google.code.findbugs:jsr305:2.0.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.google.code.findbugs:jsr305:3.0.2=checkstyle,spotless865488016
+-com.google.code.gson:gson:2.13.2=java17Dependencies
++com.google.code.gson:gson:2.13.2=annotationProcessor,java17Dependencies
+ com.google.code.gson:gson:2.2.4=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.google.errorprone:error_prone_annotations:2.21.1=spotless865488016
+-com.google.errorprone:error_prone_annotations:2.41.0=java17Dependencies
++com.google.errorprone:error_prone_annotations:2.41.0=annotationProcessor,java17Dependencies
+ com.google.errorprone:error_prone_annotations:2.47.0=checkstyle
+ com.google.googlejavaformat:google-java-format:1.28.0=spotless865488016
+ com.google.guava:failureaccess:1.0.1=spotless865488016
+ com.google.guava:failureaccess:1.0.3=checkstyle
+ com.google.guava:guava:17.0=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
++com.google.guava:guava:24.1.1-jre=annotationProcessor
+ com.google.guava:guava:32.1.3-jre=spotless865488016
+ com.google.guava:guava:33.6.0-jre=checkstyle
+ com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava=checkstyle,spotless865488016
++com.google.j2objc:j2objc-annotations:1.1=annotationProcessor
+ com.google.j2objc:j2objc-annotations:3.1=checkstyle
+ com.ibm.icu:icu4j-core-mojang:51.2=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.mojang:authlib:1.5.21=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.mojang:brigadier:1.0.18=compileClasspath,ideVirtualMainCompileClasspath,testCompileClasspath
+ com.mojang:netty:1.8.8=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.mojang:realms:1.3.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.paulscode:codecjorbis:20101023=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.paulscode:codecwav:20101023=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.paulscode:libraryjavasound:20101123=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ com.paulscode:librarylwjglopenal:20100824=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+@@ -37,21 +40,21 @@ com.puppycrawl.tools:checkstyle:13.5.0=checkstyle
+ com.typesafe.akka:akka-actor_2.11:2.3.3=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ com.typesafe:config:1.2.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ commons-beanutils:commons-beanutils:1.11.0=checkstyle
+ commons-codec:commons-codec:1.11=checkstyle
+ commons-codec:commons-codec:1.9=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ commons-collections:commons-collections:3.2.2=checkstyle
+ commons-io:commons-io:2.4=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ commons-logging:commons-logging:1.1.3=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ dev.equo.ide:solstice:1.8.1=spotless896273001
+ info.picocli:picocli:4.7.7=checkstyle
+-io.github.legacymoddingmc:unimixins:0.3.1=ideVirtualMainRuntimeClasspath,java17Dependencies,obfuscatedRuntimeClasspath,reobfJarConfiguration,reobfJarInputConfiguration,runtimeClasspath,testRuntimeClasspath
++io.github.legacymoddingmc:unimixins:0.3.1=annotationProcessor,compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,obfuscatedRuntimeClasspath,reobfJarConfiguration,reobfJarInputConfiguration,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ io.netty:netty-all:4.0.10.Final=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ it.unimi.dsi:fastutil:8.5.18=compileClasspath,ideVirtualMainCompileClasspath,testCompileClasspath
+ java3d:vecmath:1.3.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ lzma:lzma:0.0.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ me.eigenraven.java8unsupported:java-8-unsupported-shim:1.0.0=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ net.java.jinput:jinput-platform:2.0.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ net.java.jinput:jinput:2.0.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ net.java.jutils:jutils:1.0.0=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ net.minecraft:launchwrapper:1.12=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ net.minecraftforge:forge:1.7.10-10.13.4.1614-1.7.10=forgeUniversal
+@@ -68,21 +71,23 @@ org.apache.httpcomponents:httpclient:4.5.13=checkstyle
+ org.apache.httpcomponents:httpcore:4.3.2=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ org.apache.httpcomponents:httpcore:4.4.14=checkstyle
+ org.apache.logging.log4j:log4j-api:2.0-beta9-fixed=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ org.apache.logging.log4j:log4j-core:2.0-beta9-fixed=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ org.apache.maven.doxia:doxia-core:1.12.0=checkstyle
+ org.apache.maven.doxia:doxia-logging-api:1.12.0=checkstyle
+ org.apache.maven.doxia:doxia-module-xdoc:1.12.0=checkstyle
+ org.apache.maven.doxia:doxia-sink-api:1.12.0=checkstyle
+ org.apache.xbean:xbean-reflect:3.7=checkstyle
+ org.apiguardian:apiguardian-api:1.1.2=testCompileClasspath
++org.checkerframework:checker-compat-qual:2.0.0=annotationProcessor
+ org.checkerframework:checker-qual:3.37.0=spotless865488016
++org.codehaus.mojo:animal-sniffer-annotations:1.14=annotationProcessor
+ org.codehaus.plexus:plexus-classworlds:2.6.0=checkstyle
+ org.codehaus.plexus:plexus-component-annotations:2.1.0=checkstyle
+ org.codehaus.plexus:plexus-container-default:2.1.0=checkstyle
+ org.codehaus.plexus:plexus-utils:3.3.0=checkstyle
+ org.eclipse.jdt:org.eclipse.jdt.core:3.25.0=spotless896273001
+ org.eclipse.platform:org.eclipse.core.commands:3.9.800=spotless896273001
+ org.eclipse.platform:org.eclipse.core.contenttype:3.7.900=spotless896273001
+ org.eclipse.platform:org.eclipse.core.expressions:3.7.100=spotless896273001
+ org.eclipse.platform:org.eclipse.core.filesystem:1.7.700=spotless896273001
+ org.eclipse.platform:org.eclipse.core.jobs:3.10.1100=spotless896273001
+@@ -122,20 +127,21 @@ org.lwjgl:lwjgl-opengl:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl-sdl:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl-spng:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl-stb:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl-tinyfd:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl-zstd:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.lwjgl:lwjgl:3.4.2-SNAPSHOT=lwjgl3Classpath
+ org.opentest4j:opentest4j:1.3.0=testCompileClasspath,testRuntimeClasspath
+ org.ow2.asm:asm-analysis:9.9.1=testRuntimeClasspath
+ org.ow2.asm:asm-commons:9.9.1=testRuntimeClasspath
+ org.ow2.asm:asm-debug-all:5.0.3=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
++org.ow2.asm:asm-debug-all:5.0.4=annotationProcessor
+ org.ow2.asm:asm-tree:9.9.1=testRuntimeClasspath
+ org.ow2.asm:asm-util:9.9.1=testRuntimeClasspath
+ org.ow2.asm:asm:9.9.1=testRuntimeClasspath
+ org.reflections:reflections:0.10.2=checkstyle
+ org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang:scala-actors-migration_2.11:1.1.0=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang:scala-compiler:2.11.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang:scala-library:2.11.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang:scala-parser-combinators_2.11:1.0.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+@@ -143,11 +149,11 @@ org.scala-lang:scala-reflect:2.11.5=compileClasspath,ideVirtualMainCompileClassp
+ org.scala-lang:scala-swing_2.11:1.0.1=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.scala-lang:scala-xml_2.11:1.0.2=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
+ org.slf4j:slf4j-simple:2.0.18=checkstyle
+ org.xmlresolver:xmlresolver:5.3.3=checkstyle
+ tv.twitch:twitch-external-platform:4.5=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ tv.twitch:twitch-platform:5.16=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ tv.twitch:twitch:5.16=compileClasspath,ideVirtualMainCompileClasspath,ideVirtualMainRuntimeClasspath,java17Dependencies,patchedMinecraft,runtimeClasspath,testCompileClasspath,testRuntimeClasspath,vanilla_minecraft
+ xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:1.3.5=ideVirtualMainCompileClasspath,testCompileClasspath
+ xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:1.3.6=compileClasspath,testRuntimeClasspath
+ xyz.wagyourtail.jvmdowngrader:jvmdowngrader:1.3.6=testRuntimeClasspath
+-empty=annotationProcessor,apiAnnotationProcessor,apiCompileClasspath,apiRuntimeClasspath,ideVirtualMainAnnotationProcessor,injectedInterfacesAnnotationProcessor,injectedInterfacesCompileClasspath,injectedInterfacesRuntimeClasspath,injectedTagsAnnotationProcessor,injectedTagsCompileClasspath,injectedTagsRuntimeClasspath,mcLauncherAnnotationProcessor,mcLauncherCompileClasspath,mcLauncherRuntimeClasspath,patchedMcAnnotationProcessor,patchedMcCompileClasspath,patchedMcRuntimeClasspath,testAnnotationProcessor
++empty=apiAnnotationProcessor,apiCompileClasspath,apiRuntimeClasspath,ideVirtualMainAnnotationProcessor,injectedInterfacesAnnotationProcessor,injectedInterfacesCompileClasspath,injectedInterfacesRuntimeClasspath,injectedTagsAnnotationProcessor,injectedTagsCompileClasspath,injectedTagsRuntimeClasspath,mcLauncherAnnotationProcessor,mcLauncherCompileClasspath,mcLauncherRuntimeClasspath,patchedMcAnnotationProcessor,patchedMcCompileClasspath,patchedMcRuntimeClasspath,testAnnotationProcessor
+diff --git a/gradle.properties b/gradle.properties
+index 493df85..cb8e2de 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -14,21 +14,23 @@ developmentEnvironmentUserName = Developer
+ enableModernJavaSyntax = jvmDowngrader
+ downgradeTargetVersion = 8
+ jvmDowngraderMultiReleaseVersions = 21,25
+ jvmDowngraderStubsProvider = gtnhlib
+ enableGenericInjection = true
+ generateGradleTokenClass =
+ gradleTokenVersion =
+ replaceGradleTokenInFile =
+ apiPackage =
+ accessTransformersFile =
+-usesMixins = false
++usesMixins = true
++mixinsPackage = mixins
++coreModClass = common.legacy.loading.PsiEarlyMixinLoader
+ usesMixinDebug = false
+ containsMixinsAndOrCoreModOnly = false
+ forceEnableMixins = false
+ usesShadowedDependencies = false
+ includeWellKnownRepositories = true
+ usesMavenPublishing = false
+ org.gradle.configuration-cache = false
+ org.gradle.parallel = false
+ org.gradle.workers.max = 1
+ org.gradle.jvmargs = -Xms32m -Xmx384m -XX:+UseSerialGC
+diff --git a/gradle/verification-metadata.xml b/gradle/verification-metadata.xml
+index 7588a9d..bf08e96 100644
+--- a/gradle/verification-metadata.xml
++++ b/gradle/verification-metadata.xml
+@@ -167,20 +167,23 @@
+             <sha256 value="f8597e76cb50e9bb117b12a9bb5540153911716546dfc076084f4547e69f56c5" origin="Generated by Gradle"/>
+          </artifact>
+          <artifact name="plugin-5.7.1.module">
+             <sha256 value="a1e9f8d3d58440090eb300e2b3533d126a51a2d344602a808437e165d927cdfa" origin="Generated by Gradle"/>
+          </artifact>
+       </component>
+       <component group="com.google.code.findbugs" name="jsr305" version="1.3.9">
+          <artifact name="jsr305-1.3.9.pom">
+             <sha256 value="feab9191311c3d7aeef2b66d6064afc80d3d1d52d980fb07ae43c78c987ba93a" origin="Generated by Gradle"/>
+          </artifact>
++         <artifact name="jsr305-1.3.9.jar">
++            <sha256 value="905721a0eea90a81534abb7ee6ef4ea2e5e645fa1def0a5cd88402df1b46c9ed" origin="Gradle verified local dependency cache"/>
++         </artifact>
+       </component>
+       <component group="com.google.code.findbugs" name="jsr305" version="2.0.1">
+          <artifact name="jsr305-2.0.1.jar">
+             <sha256 value="1e7f53fa5b8b5c807e986ba335665da03f18d660802d8bf061823089d1bee468" origin="Generated by Gradle"/>
+          </artifact>
+          <artifact name="jsr305-2.0.1.pom">
+             <sha256 value="02c12c3c2ae12dd475219ff691c82a4d9ea21f44bc594a181295bf6d43dcfbb0" origin="Generated by Gradle"/>
+          </artifact>
+       </component>
+       <component group="com.google.code.findbugs" name="jsr305" version="3.0.2">
+@@ -2599,12 +2602,77 @@
+          <artifact name="jst-cli-bundle-1.0.67.jar">
+             <sha256 value="8cd44c8319078349ec533048f8f223c297e77d503233bc8abc8a77fb84d39f49" origin="Verified against Maven Central SHA-256"/>
+          </artifact>
+          <artifact name="jst-cli-bundle-1.0.67.module">
+             <sha256 value="564e80d259f4b65a8b8c844dfd344a583ba39a7ecf1242dfd974ee1ace3f542e" origin="Verified against Maven Central SHA-256"/>
+          </artifact>
+          <artifact name="jst-cli-bundle-1.0.67.pom">
+             <sha256 value="25033666c1de5d408a40e2d403915262030acb4eb7af4e0a4910adb33629f531" origin="Computed from resolved artifact"/>
+          </artifact>
+       </component>
++      <component group="org.codehaus.mojo" name="animal-sniffer-annotations" version="1.14">
++         <artifact name="animal-sniffer-annotations-1.14.pom">
++            <sha256 value="1879f19a05991e3ed95910b96689333396b0c467a215dc4d1f90018404b72a26" origin="Gradle verified local dependency cache"/>
++         </artifact>
++         <artifact name="animal-sniffer-annotations-1.14.jar">
++            <sha256 value="2068320bd6bad744c3673ab048f67e30bef8f518996fa380033556600669905d" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.codehaus.mojo" name="animal-sniffer-parent" version="1.14">
++         <artifact name="animal-sniffer-parent-1.14.pom">
++            <sha256 value="f51550a06b1410bd4962cb0e71df0b921a60a7ef47bfa9c4825a14be72316eea" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.ow2.asm" name="asm-debug-all" version="5.0.4">
++         <artifact name="asm-debug-all-5.0.4.pom">
++            <sha256 value="62efbf37e5068a8708541ae0a4da3d1140f4d711d30e4366445cb96ce13cc79e" origin="Gradle verified local dependency cache"/>
++         </artifact>
++         <artifact name="asm-debug-all-5.0.4.jar">
++            <sha256 value="2341a72bba5e38c1028a332c11607e1706c13fa600fee6fb546b9a1708418097" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.ow2.asm" name="asm-parent" version="5.0.4">
++         <artifact name="asm-parent-5.0.4.pom">
++            <sha256 value="fdf05b9df226573b331a7e5df01135e527dcc07c71626445732bd04379aa4a72" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.checkerframework" name="checker-compat-qual" version="2.0.0">
++         <artifact name="checker-compat-qual-2.0.0.pom">
++            <sha256 value="38a154d751dabff3f02c038b6850b197ca861f9a553b9064a30a327fd8928c6d" origin="Gradle verified local dependency cache"/>
++         </artifact>
++         <artifact name="checker-compat-qual-2.0.0.jar">
++            <sha256 value="a40b2ce6d8551e5b90b1bf637064303f32944d61b52ab2014e38699df573941b" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.codehaus" name="codehaus-parent" version="4">
++         <artifact name="codehaus-parent-4.pom">
++            <sha256 value="6b87237de8c2e1740cf80627c7f3ce3e15de1930bb250c55a1eca94fa3e014df" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="com.google.guava" name="guava" version="24.1.1-jre">
++         <artifact name="guava-24.1.1-jre.pom">
++            <sha256 value="43b26719ad96f9644ab7e255c822c37946d308a4df36c9f0b82924ab7e0bfd4b" origin="Gradle verified local dependency cache"/>
++         </artifact>
++         <artifact name="guava-24.1.1-jre.jar">
++            <sha256 value="490c16878c7a2c22e136728ad473c4190b21b82b46e261ba84ad2e4a5c28fbcf" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="com.google.guava" name="guava-parent" version="24.1.1-jre">
++         <artifact name="guava-parent-24.1.1-jre.pom">
++            <sha256 value="251ac48cd298b279fdcd2553c3243cfd6d5909ab83b6c33919aad2d2fc08eefe" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="com.google.j2objc" name="j2objc-annotations" version="1.1">
++         <artifact name="j2objc-annotations-1.1.pom">
++            <sha256 value="f0c98c571e93a7cb4dd18df0fa308f0963e7a0620ac2d4244e61e709d03ad6be" origin="Gradle verified local dependency cache"/>
++         </artifact>
++         <artifact name="j2objc-annotations-1.1.jar">
++            <sha256 value="2994a7eb78f2710bd3d3bfb639b2c94e219cedac0d4d084d516e78c16dddecf6" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
++      <component group="org.codehaus.mojo" name="mojo-parent" version="34">
++         <artifact name="mojo-parent-34.pom">
++            <sha256 value="3e395d6fbc43c09a3774cac8694ce527398305ea3fd5492d80e25af27d382a9c" origin="Gradle verified local dependency cache"/>
++         </artifact>
++      </component>
+    </components>
+ </verification-metadata>
+diff --git a/src/main/java/vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.java b/src/main/java/vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.java
+new file mode 100644
+index 0000000..a708fb3
+--- /dev/null
++++ b/src/main/java/vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.java
+@@ -0,0 +1,48 @@
++package vazkii.psi.common.legacy.loading;
++
++import java.util.Collections;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++
++import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
++
++import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
++
++@IFMLLoadingPlugin.Name("PsiEarlyMixinLoader")
++@IFMLLoadingPlugin.MCVersion("1.7.10")
++public final class PsiEarlyMixinLoader implements IFMLLoadingPlugin, IEarlyMixinLoader {
++
++    @Override
++    public String getMixinConfig() {
++        return "mixins.psi.json";
++    }
++
++    @Override
++    public List<String> getMixins(Set<String> loadedCoreMods) {
++        return Collections.singletonList("EntityPlayerDamageMixin");
++    }
++
++    @Override
++    public String[] getASMTransformerClass() {
++        return new String[0];
++    }
++
++    @Override
++    public String getModContainerClass() {
++        return null;
++    }
++
++    @Override
++    public String getSetupClass() {
++        return null;
++    }
++
++    @Override
++    public void injectData(Map<String, Object> data) {}
++
++    @Override
++    public String getAccessTransformerClass() {
++        return null;
++    }
++}
+diff --git a/src/main/java/vazkii/psi/common/legacy/player/PsiDamageHook.java b/src/main/java/vazkii/psi/common/legacy/player/PsiDamageHook.java
+new file mode 100644
+index 0000000..8226aa5
+--- /dev/null
++++ b/src/main/java/vazkii/psi/common/legacy/player/PsiDamageHook.java
+@@ -0,0 +1,18 @@
++package vazkii.psi.common.legacy.player;
++
++import net.minecraft.entity.player.EntityPlayer;
++import net.minecraftforge.common.IExtendedEntityProperties;
++
++/** Bridges native player mitigation to the established energy runtime without changing ownership. */
++public final class PsiDamageHook {
++
++    private PsiDamageHook() {}
++
++    public static void onPlayerDamage(EntityPlayer player, float amount) {
++        IExtendedEntityProperties registered = player.getExtendedProperties(PsiPlayerProperties.KEY);
++        if (!(registered instanceof PsiPlayerProperties)) return;
++        PsiPlayerProperties properties = (PsiPlayerProperties) registered;
++        if (properties.boundPlayer() != player) return;
++        PsiEnergyRuntime.damage(properties, amount, NetworkPlayerPsiSync.INSTANCE);
++    }
++}
+diff --git a/src/main/java/vazkii/psi/mixins/EntityPlayerDamageMixin.java b/src/main/java/vazkii/psi/mixins/EntityPlayerDamageMixin.java
+new file mode 100644
+index 0000000..63805b6
+--- /dev/null
++++ b/src/main/java/vazkii/psi/mixins/EntityPlayerDamageMixin.java
+@@ -0,0 +1,28 @@
++package vazkii.psi.mixins;
++
++import net.minecraft.entity.player.EntityPlayer;
++import net.minecraft.util.DamageSource;
++
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
++import org.spongepowered.asm.mixin.injection.Inject;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++
++import vazkii.psi.common.legacy.player.PsiDamageHook;
++
++@Mixin(EntityPlayer.class)
++public abstract class EntityPlayerDamageMixin {
++
++    @Inject(
++        method = "damageEntity(Lnet/minecraft/util/DamageSource;F)V",
++        at = @At(
++            value = "INVOKE",
++            target = "Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F",
++            ordinal = 0),
++        require = 1,
++        expect = 1,
++        allow = 1)
++    private void psi$damage(DamageSource source, float amount, CallbackInfo ci) {
++        PsiDamageHook.onPlayerDamage((EntityPlayer) (Object) this, amount);
++    }
++}
+diff --git a/src/main/resources/mixins.psi.json b/src/main/resources/mixins.psi.json
+new file mode 100644
+index 0000000..0b76522
+--- /dev/null
++++ b/src/main/resources/mixins.psi.json
+@@ -0,0 +1,12 @@
++{
++  "required": true,
++  "minVersion": "0.8",
++  "package": "vazkii.psi.mixins",
++  "refmap": "mixins.psi.refmap.json",
++  "compatibilityLevel": "JAVA_8",
++  "target": "@env(PREINIT)",
++  "mixins": ["EntityPlayerDamageMixin"],
++  "injectors": {
++    "defaultRequire": 1
++  }
++}
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookBootstrap.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookBootstrap.java
+new file mode 100644
+index 0000000..74fc45c
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookBootstrap.java
+@@ -0,0 +1,80 @@
++package vazkii.psi.common.legacy.player;
++
++import java.io.File;
++import java.lang.reflect.Constructor;
++import java.lang.reflect.Field;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.Map;
++
++import net.minecraft.launchwrapper.Launch;
++import net.minecraft.launchwrapper.LaunchClassLoader;
++
++import org.spongepowered.asm.launch.MixinTweaker;
++import org.spongepowered.asm.mixin.Mixins;
++
++import com.gtnewhorizon.gtnhmixins.core.GTNHMixinsCore;
++
++import cpw.mods.fml.relauncher.FMLRelaunchLog;
++import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
++import cpw.mods.fml.relauncher.Side;
++import vazkii.psi.common.legacy.loading.PsiEarlyMixinLoader;
++
++/** Installs the same early config in a fresh official LaunchClassLoader before EntityPlayer loads. */
++public final class LegacyDamageHookBootstrap {
++
++    public static void install(LaunchClassLoader loader, File directory, boolean manifestFirst) throws Exception {
++        setFml("side", Side.SERVER);
++        setFml("minecraftHome", directory);
++        java.lang.reflect.Method build = cpw.mods.fml.relauncher.FMLInjectionData.class
++            .getDeclaredMethod("build", File.class, LaunchClassLoader.class);
++        build.setAccessible(true);
++        build.invoke(null, directory, loader);
++        Field side = cpw.mods.fml.relauncher.FMLLaunchHandler.class.getDeclaredField("side");
++        side.setAccessible(true);
++        side.set(null, Side.SERVER);
++        System.setProperty("mixin.env.remapRefMap", "true");
++        System.setProperty("mixin.env.refMapRemappingFile", System.getProperty("psi.fixture.srgToMcp"));
++        Launch.blackboard.put("Tweaks", new ArrayList<Object>());
++        Launch.blackboard.put("TweakClasses", new ArrayList<String>());
++        System.setProperty("mixin.debug.export", "true");
++        System.setProperty("mixin.debug.export.filter", "net.minecraft.entity.player.EntityPlayer");
++        System.setProperty("mixin.debug.verbose", "true");
++        PsiEarlyMixinLoader early = new PsiEarlyMixinLoader();
++        // GTNHMixinsCore consumes IEarlyMixinLoader from Forge's wrapped coremod list.
++        Class<?> wrapper = loader.loadClass("cpw.mods.fml.relauncher.CoreModManager$FMLPluginWrapper");
++        Constructor<?> constructor = wrapper
++            .getDeclaredConstructor(String.class, IFMLLoadingPlugin.class, File.class, int.class, String[].class);
++        constructor.setAccessible(true);
++        Object wrapped = constructor.newInstance("Psi", early, directory, 0, new String[0]);
++        Map<String, Object> data = new HashMap<String, Object>();
++        data.put("runtimeDeobfuscationEnabled", Boolean.FALSE);
++        data.put("coremodList", Collections.singletonList(wrapped));
++        // Native handleLaunch creates this list before Mixin scans dependency coremod manifests.
++        Field plugins = cpw.mods.fml.relauncher.CoreModManager.class.getDeclaredField("loadPlugins");
++        plugins.setAccessible(true);
++        plugins.set(null, new ArrayList<Object>());
++        MixinTweaker tweaker = new MixinTweaker();
++        org.spongepowered.asm.mixin.MixinEnvironment env = org.spongepowered.asm.mixin.MixinEnvironment
++            .getCurrentEnvironment();
++        // The platform installs this official dev remapper in DEFAULT; early configs use PREINIT.
++        env.getRemappers()
++            .add(new org.spongepowered.asm.obfuscation.FMLLegacyDevRemapper(env));
++        new io.github.legacymoddingmc.unimixins.mixinextras.MixinExtrasCore();
++        if (manifestFirst) tweaker
++            .acceptOptions(java.util.Arrays.asList("--mixin", "mixins.psi.json"), directory, directory, "psi-fixture");
++        new GTNHMixinsCore().injectData(data);
++        if (!manifestFirst) tweaker.acceptOptions(Collections.<String>emptyList(), directory, directory, "psi-fixture");
++        tweaker.injectIntoClassLoader(loader);
++        System.out.println("PSI_EARLY_MIXINS " + early.getMixins(Collections.<String>emptySet()));
++        System.out.println("PSI_MIXIN_CONFIGS " + Mixins.getConfigs());
++        System.out.println("PSI_TRANSFORMERS " + loader.getTransformers());
++    }
++
++    private static void setFml(String name, Object value) throws Exception {
++        Field field = FMLRelaunchLog.class.getDeclaredField(name);
++        field.setAccessible(true);
++        field.set(null, value);
++    }
++}
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookMatrix.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookMatrix.java
+new file mode 100644
+index 0000000..ee0d685
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookMatrix.java
+@@ -0,0 +1,500 @@
++package vazkii.psi.common.legacy.player;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.io.File;
++import java.lang.reflect.Field;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++
++import net.minecraft.entity.Entity;
++import net.minecraft.entity.EntityLivingBase;
++import net.minecraft.entity.player.EntityPlayer;
++import net.minecraft.entity.player.EntityPlayerMP;
++import net.minecraft.init.Items;
++import net.minecraft.item.Item;
++import net.minecraft.item.ItemStack;
++import net.minecraft.nbt.NBTTagCompound;
++import net.minecraft.potion.Potion;
++import net.minecraft.potion.PotionEffect;
++import net.minecraft.util.DamageSource;
++import net.minecraft.world.World;
++import net.minecraft.world.WorldServer;
++import net.minecraftforge.common.IExtendedEntityProperties;
++import net.minecraftforge.common.ISpecialArmor;
++import net.minecraftforge.common.MinecraftForge;
++import net.minecraftforge.event.entity.living.LivingHurtEvent;
++
++import com.mojang.authlib.GameProfile;
++
++import cpw.mods.fml.common.eventhandler.SubscribeEvent;
++import cpw.mods.fml.common.network.internal.FMLProxyPacket;
++import io.netty.buffer.ByteBuf;
++import io.netty.channel.embedded.EmbeddedChannel;
++
++/** Literal expectations through native damage, armor, Forge events and owner transport. */
++public final class LegacyDamageHookMatrix {
++
++    public static void run(File directory) throws Exception {
++        try (Context context = new Context(directory)) {
++            context.fresh("basic_owner_network")
++                .hit(4F, 600, 16F);
++            mitigation(context);
++            gates(context);
++            identities(context);
++            client(context);
++            overload(context);
++        }
++    }
++
++    private static DamageSource source() {
++        return new DamageSource("psi_matrix");
++    }
++
++    private static void mitigation(Context c) throws Exception {
++        // Catches reading incoming rather than already mitigated damage.
++        Case blocking = c.fresh("blocking");
++        ItemStack sword = new ItemStack(Items.iron_sword);
++        blocking.player.setItemInUse(sword, 72000);
++        assertTrue(blocking.player.isBlocking());
++        blocking.hit(4F, 750, 17.5F);
++
++        Case armor = c.fresh("vanilla_armor");
++        ItemStack chest = new ItemStack(Items.diamond_chestplate);
++        armor.player.inventory.armorInventory[2] = chest;
++        armor.hit(4F, 728, 17.28F);
++        assertSame(chest, armor.player.inventory.armorInventory[2]);
++        assertEquals(1, chest.getItemDamage());
++
++        Case special = c.fresh("special_armor");
++        ItemStack custom = new ItemStack(new SpecialArmor(0.375));
++        special.player.inventory.armorInventory[0] = custom;
++        special.hit(4F, 750, 17.5F);
++        assertEquals(1, custom.getItemDamage());
++
++        Case complete = c.fresh("special_absorbs_all");
++        ItemStack all = new ItemStack(new SpecialArmor(1));
++        complete.player.inventory.armorInventory[0] = all;
++        assertTrue(complete.player.attackEntityFrom(source(), 4F));
++        complete.unchanged(20F);
++        assertEquals(4, all.getItemDamage());
++
++        Case resistance = c.fresh("resistance");
++        resistance.player.addPotionEffect(new PotionEffect(Potion.resistance.id, 100, 0));
++        assertTrue(
++            resistance.channel.readOutbound() instanceof net.minecraft.network.play.server.S1DPacketEntityEffect);
++        assertNull(resistance.channel.readOutbound());
++        resistance.hit(4F, 680, 16.8F);
++
++        Case enchantment = c.fresh("armor_resistance_enchantment");
++        ItemStack boots = new ItemStack(Items.leather_boots);
++        boots.addEnchantment(net.minecraft.enchantment.Enchantment.protection, 1);
++        enchantment.player.inventory.armorInventory[0] = boots;
++        enchantment.player.addPotionEffect(new PotionEffect(Potion.resistance.id, 100, 0));
++        assertTrue(
++            enchantment.channel.readOutbound() instanceof net.minecraft.network.play.server.S1DPacketEntityEffect);
++        assertNull(enchantment.channel.readOutbound());
++        enchantment.hit(4F, 706, 17.05088F);
++        assertEquals(1, boots.getItemDamage());
++
++        // Catches injecting after absorption rather than before it, including full absorption.
++        Case absorption = c.fresh("partial_absorption");
++        absorption.player.setAbsorptionAmount(3F);
++        absorption.hit(4F, 600, 19F);
++        assertEquals(0F, absorption.player.getAbsorptionAmount());
++        Case fullyAbsorbed = c.fresh("full_absorption");
++        fullyAbsorbed.player.setAbsorptionAmount(5F);
++        fullyAbsorbed.hit(4F, 600, 20F);
++        assertEquals(1F, fullyAbsorbed.player.getAbsorptionAmount());
++
++        // Catches bypassing the real hurt modifier or applying it after blocking.
++        Case modified = c.fresh("hurt_modifier_then_blocking");
++        modified.player.setItemInUse(new ItemStack(Items.iron_sword), 72000);
++        HurtListener listener = new HurtListener(modified.player, 6F, false);
++        MinecraftForge.EVENT_BUS.register(listener);
++        try {
++            modified.hit(4F, 650, 16.5F);
++            assertEquals(1, listener.calls);
++        } finally {
++            MinecraftForge.EVENT_BUS.unregister(listener);
++        }
++    }
++
++    private static void gates(Context c) throws Exception {
++        // Catches charging canceled/zero events, immunity, or rounded-zero deductions.
++        for (boolean cancel : new boolean[] { true, false }) {
++            Case test = c.fresh(cancel ? "canceled" : "zero_hurt");
++            HurtListener listener = new HurtListener(test.player, 0, cancel);
++            MinecraftForge.EVENT_BUS.register(listener);
++            try {
++                assertTrue(test.player.attackEntityFrom(source(), 4F));
++                assertEquals(1, listener.calls);
++                test.unchanged(20F);
++            } finally {
++                MinecraftForge.EVENT_BUS.unregister(listener);
++            }
++        }
++        Case immune = c.fresh("invulnerable");
++        immune.player.capabilities.disableDamage = true;
++        assertFalse(immune.player.attackEntityFrom(source(), 4F));
++        immune.unchanged(20F);
++
++        Case rounded = c.fresh("rounded_zero");
++        assertTrue(rounded.player.attackEntityFrom(source(), 0.001F));
++        rounded.unchanged(19.999F);
++        Case empty = c.fresh("empty_energy");
++        empty.data.state()
++            .availablePsi(0);
++        assertTrue(empty.player.attackEntityFrom(source(), 4F));
++        empty.unchanged(16F, 0);
++
++        // Catches charging the CAD, overdrawing current energy, or recursively overloading incoming damage.
++        Case capped = c.fresh("current_energy_cap");
++        ItemStack cad = LegacyCADItemScenarios.cad();
++        LegacyCADItemScenarios.raw(cad, 10);
++        capped.player.inventory.mainInventory[0] = cad;
++        capped.data.state()
++            .availablePsi(3);
++        capped.hit(4F, 0, 16F, 3);
++        assertEquals(10, LegacyCADItemScenarios.raw(cad));
++
++        // Catches hard-coding total capacity instead of reading the player's live attribute.
++        Case capacity = c.fresh("live_capacity");
++        capacity.player.getEntityAttribute(PsiPlayerAttributes.TOTAL_PSI)
++            .setBaseValue(2500);
++        capacity.hit(4F, 800, 16F);
++    }
++
++    @SuppressWarnings("unchecked")
++    private static Map<String, IExtendedEntityProperties> properties(EntityPlayer player) throws Exception {
++        Field field = Entity.class.getDeclaredField("extendedProperties");
++        field.setAccessible(true);
++        return (Map<String, IExtendedEntityProperties>) field.get(player);
++    }
++
++    private static void identities(Context c) throws Exception {
++        // Catches attach-on-read, unsafe casts, and rebinding an already transferred owner's properties.
++        Case absent = c.fresh("missing_properties");
++        properties(absent.player).remove(PsiPlayerProperties.KEY);
++        assertTrue(absent.player.attackEntityFrom(source(), 4F));
++        assertNull(absent.player.getExtendedProperties(PsiPlayerProperties.KEY));
++        absent.unchanged(16F);
++
++        Case wrong = c.fresh("foreign_properties");
++        properties(wrong.player).remove(PsiPlayerProperties.KEY);
++        IExtendedEntityProperties foreign = new ForeignProperties();
++        wrong.player.registerExtendedProperties(PsiPlayerProperties.KEY, foreign);
++        assertTrue(wrong.player.attackEntityFrom(source(), 4F));
++        assertSame(foreign, wrong.player.getExtendedProperties(PsiPlayerProperties.KEY));
++        wrong.unchanged(16F);
++
++        Case old = c.fresh("old_owner");
++        Case fresh = c.fresh("transferred_owner");
++        fresh.player.clonePlayer(old.player, true);
++        assertSame(old.data, PsiPlayerProperties.get(fresh.player));
++        assertTrue(old.player.attackEntityFrom(source(), 4F));
++        assertSame(fresh.player, old.data.boundPlayer());
++        old.unchanged(16F);
++        assertEquals(20F, fresh.player.getHealth());
++        assertFalse(
++            fresh.player.getEntityData()
++                .hasKey(EntityPlayer.PERSISTED_NBT_TAG));
++        assertNull(fresh.channel.readOutbound());
++    }
++
++    private static void overload(Context c) throws Exception {
++        // Catches suppressing the installed incoming hook during overload, or moving prepare/send/save across hurt.
++        final Case test = c.fresh("nested_overload");
++        test.data.state()
++            .availablePsi(20);
++        final List<String> events = new ArrayList<String>();
++        OverloadListener listener = new OverloadListener(test, events);
++        MinecraftForge.EVENT_BUS.register(listener);
++        try {
++            PsiEnergyRuntime.deduct(test.data, 100, 7, true, false, false, NetworkPlayerPsiSync.INSTANCE);
++            assertEquals(1, events.size());
++            assertEquals(19.36F, test.player.getHealth(), 0.00001F);
++            assertEquals(
++                0,
++                test.data.state()
++                    .availablePsi());
++            assertEquals(
++                20,
++                test.data.state()
++                    .regenCooldown());
++            assertTrue(
++                test.data.state()
++                    .overflowed());
++            deduction(test.channel, 3, 0, 20, true);
++            FMLProxyPacket overflow = (FMLProxyPacket) test.channel.readOutbound();
++            assertNotNull(overflow);
++            try {
++                assertEquals(
++                    2,
++                    overflow.payload()
++                        .readUnsignedByte());
++                assertTrue(
++                    overflow.payload()
++                        .readBoolean());
++                assertEquals(
++                    0,
++                    overflow.payload()
++                        .readableBytes());
++            } finally {
++                overflow.payload()
++                    .release();
++            }
++            deduction(test.channel, 20, 0, 20, false);
++            assertNull(test.channel.readOutbound());
++            NBTTagCompound saved = saved(test.player);
++            assertEquals(0, saved.getInteger("availablePsi"));
++            assertEquals(20, saved.getInteger("regenCd"));
++            assertTrue(saved.getBoolean("overflowed"));
++        } finally {
++            MinecraftForge.EVENT_BUS.unregister(listener);
++        }
++    }
++
++    private static void client(Context c) throws Exception {
++        // Catches server persistence/network side effects leaking into local native mitigation.
++        Case test = c.fresh("remote_native_damage");
++        World world = test.player.worldObj;
++        world.isRemote = true;
++        try {
++            assertFalse(test.player.attackEntityFrom(source(), 4F));
++            test.unchanged(20F);
++            java.lang.reflect.Method damage = EntityPlayer.class
++                .getDeclaredMethod("damageEntity", DamageSource.class, float.class);
++            damage.setAccessible(true);
++            damage.invoke(test.player, source(), 4F);
++            assertEquals(
++                600,
++                test.data.state()
++                    .availablePsi());
++            assertEquals(
++                20,
++                test.data.state()
++                    .regenCooldown());
++            assertEquals(16F, test.player.getHealth());
++            assertFalse(
++                test.player.getEntityData()
++                    .hasKey(EntityPlayer.PERSISTED_NBT_TAG));
++            assertNull(test.channel.readOutbound());
++        } finally {
++            world.isRemote = false;
++        }
++    }
++
++    static NBTTagCompound saved(EntityPlayer player) {
++        return player.getEntityData()
++            .getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG)
++            .getCompoundTag("PsiData");
++    }
++
++    private static void deduction(EmbeddedChannel channel, int previous, int current, int cooldown, boolean shatter) {
++        FMLProxyPacket packet = (FMLProxyPacket) channel.readOutbound();
++        assertNotNull(packet, "deduction must traverse native owner transport");
++        try {
++            ByteBuf wire = packet.payload();
++            assertEquals(1, wire.readUnsignedByte());
++            assertEquals(previous, wire.readInt());
++            assertEquals(current, wire.readInt());
++            assertEquals(cooldown, wire.readInt());
++            assertEquals(shatter, wire.readBoolean());
++            assertEquals(0, wire.readableBytes());
++        } finally {
++            packet.payload()
++                .release();
++        }
++    }
++
++    private static final class Context implements AutoCloseable {
++
++        final EntityPlayerMP first;
++        final List<Case> cases = new ArrayList<Case>();
++
++        Context(File directory) {
++            first = LegacyEnergyServerFixture.player(directory);
++        }
++
++        Case fresh(String name) throws Exception {
++            System.out.println("DAMAGE_CASE " + name);
++            EntityPlayerMP player = cases.isEmpty() ? first
++                : new EntityPlayerMP(
++                    first.mcServer,
++                    (WorldServer) first.worldObj,
++                    new GameProfile(UUID.randomUUID(), name),
++                    new net.minecraft.server.management.ItemInWorldManager(first.worldObj));
++            Field protection = EntityPlayerMP.class.getDeclaredField("field_147101_bU");
++            protection.setAccessible(true);
++            protection.setInt(player, 0);
++            Case result = new Case(player);
++            cases.add(result);
++            return result;
++        }
++
++        public void close() {
++            for (Case test : cases) {
++                assertNull(test.channel.readOutbound(), "another player's damage must not send this owner a packet");
++                test.channel.finish();
++            }
++        }
++    }
++
++    private static final class Case {
++
++        final EntityPlayerMP player;
++        final PsiPlayerProperties data;
++        final EmbeddedChannel channel;
++
++        Case(EntityPlayerMP player) throws Exception {
++            this.player = player;
++            data = PsiPlayerProperties.get(player);
++            data.state()
++                .availablePsi(1000);
++            player.setHealth(20F);
++            channel = LegacyEnergyNetworkScenarios.transport(player);
++        }
++
++        void hit(float amount, int energy, float health) {
++            hit(amount, energy, health, 1000);
++        }
++
++        void hit(float amount, int energy, float health, int previous) {
++            assertTrue(player.attackEntityFrom(source(), amount));
++            assertEquals(health, player.getHealth(), 0.00001F);
++            assertEquals(
++                energy,
++                data.state()
++                    .availablePsi());
++            assertEquals(
++                20,
++                data.state()
++                    .regenCooldown());
++            assertFalse(
++                data.state()
++                    .overflowed());
++            assertEquals(energy, saved(player).getInteger("availablePsi"));
++            assertEquals(20, saved(player).getInteger("regenCd"));
++            deduction(channel, previous, energy, 20, true);
++            assertNull(channel.readOutbound(), "incoming damage must not produce overflow or duplicate deduction");
++        }
++
++        void unchanged(float health) {
++            unchanged(health, 1000);
++        }
++
++        void unchanged(float health, int energy) {
++            assertEquals(
++                energy,
++                data.state()
++                    .availablePsi());
++            assertEquals(
++                0,
++                data.state()
++                    .regenCooldown());
++            assertFalse(
++                data.state()
++                    .overflowed());
++            assertEquals(health, player.getHealth(), 0.00001F);
++            assertFalse(
++                player.getEntityData()
++                    .hasKey(EntityPlayer.PERSISTED_NBT_TAG));
++            assertNull(channel.readOutbound());
++        }
++    }
++
++    public static final class OverloadListener {
++
++        final Case test;
++        final List<String> events;
++
++        OverloadListener(Case test, List<String> events) {
++            this.test = test;
++            this.events = events;
++        }
++
++        @SubscribeEvent
++        public void hurt(LivingHurtEvent event) {
++            if (event.entityLiving != test.player) return;
++            events.add("hurt");
++            assertEquals("psi_overload", event.source.damageType);
++            assertEquals(0.64F, event.ammount);
++            assertEquals(
++                0,
++                test.data.state()
++                    .availablePsi());
++            assertEquals(
++                7,
++                test.data.state()
++                    .regenCooldown());
++            assertFalse(
++                test.data.state()
++                    .overflowed());
++            assertFalse(
++                test.player.getEntityData()
++                    .hasKey(EntityPlayer.PERSISTED_NBT_TAG));
++            assertNull(test.channel.readOutbound());
++            test.data.state()
++                .availablePsi(3);
++            test.data.state()
++                .regenCooldown(9);
++        }
++    }
++
++    public static final class HurtListener {
++
++        final EntityPlayer target;
++        final float amount;
++        final boolean cancel;
++        int calls;
++
++        HurtListener(EntityPlayer target, float amount, boolean cancel) {
++            this.target = target;
++            this.amount = amount;
++            this.cancel = cancel;
++        }
++
++        @SubscribeEvent
++        public void hurt(LivingHurtEvent event) {
++            if (event.entityLiving != target) return;
++            calls++;
++            event.ammount = amount;
++            event.setCanceled(cancel);
++        }
++    }
++
++    private static final class SpecialArmor extends Item implements ISpecialArmor {
++
++        final double ratio;
++
++        SpecialArmor(double ratio) {
++            this.ratio = ratio;
++            setMaxDamage(100);
++        }
++
++        public ArmorProperties getProperties(EntityLivingBase entity, ItemStack stack, DamageSource source,
++            double damage, int slot) {
++            return new ArmorProperties(1, ratio, 10000);
++        }
++
++        public int getArmorDisplay(EntityPlayer player, ItemStack stack, int slot) {
++            return 0;
++        }
++
++        public void damageArmor(EntityLivingBase entity, ItemStack stack, DamageSource source, int damage, int slot) {
++            stack.damageItem(damage, entity);
++        }
++    }
++
++    private static final class ForeignProperties implements IExtendedEntityProperties {
++
++        public void saveNBTData(NBTTagCompound tag) {}
++
++        public void loadNBTData(NBTTagCompound tag) {}
++
++        public void init(Entity entity, World world) {}
++    }
++}
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookScenarios.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookScenarios.java
+new file mode 100644
+index 0000000..a78ecec
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyDamageHookScenarios.java
+@@ -0,0 +1,22 @@
++package vazkii.psi.common.legacy.player;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.io.File;
++
++/** Assertions run in the LaunchClassLoader after native Forge bootstrap. */
++public final class LegacyDamageHookScenarios {
++
++    public static void run(String scenario, File directory) throws Exception {
++        new vazkii.psi.Psi().preInit(
++            new cpw.mods.fml.common.event.FMLPreInitializationEvent(
++                new cpw.mods.fml.common.discovery.ASMDataTable(),
++                directory));
++        try {
++            LegacyDamageHookMatrix.run(directory);
++        } finally {
++            net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
++            LegacyEnergyServerFixture.cleanup();
++        }
++    }
++}
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureLauncher.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureLauncher.java
+index 8ff7fcb..0ae77cc 100644
+--- a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureLauncher.java
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureLauncher.java
+@@ -10,20 +10,21 @@ import java.util.Set;
+ 
+ import net.minecraft.launchwrapper.Launch;
+ import net.minecraft.launchwrapper.LaunchClassLoader;
+ 
+ final class LegacyForgeFixtureLauncher {
+ 
+     static void run(String scenario, File directory) throws Throwable {
+         ClassLoader context = Thread.currentThread()
+             .getContextClassLoader();
+         LaunchClassLoader original = Launch.classLoader;
++        File originalHome = Launch.minecraftHome;
+         Map<String, Object> blackboard = Launch.blackboard;
+         Set<URL> urls = new LinkedHashSet<>();
+         urls.add(
+             new File(System.getProperty("psi.fixture.classes")).toURI()
+                 .toURL());
+         urls.add(
+             new File(System.getProperty("psi.fixture.main")).toURI()
+                 .toURL());
+         for (ClassLoader loader = LegacyForgeFixtureLauncher.class.getClassLoader(); loader
+             != null; loader = loader.getParent()) {
+@@ -51,31 +52,90 @@ final class LegacyForgeFixtureLauncher {
+             URL source = type.getProtectionDomain()
+                 .getCodeSource()
+                 .getLocation();
+             if (!urls.contains(source)) {
+                 throw new IllegalStateException("Missing runtime code source: " + source);
+             }
+         }
+         try (LaunchClassLoader runtime = new LaunchClassLoader(urls.toArray(new URL[0]))) {
+             runtime.addClassLoaderExclusion("org.junit.");
+             runtime.addClassLoaderExclusion("org.opentest4j.");
++            if (scenario.startsWith("damage-hook-")) {
++                runtime.addClassLoaderExclusion("org.spongepowered.asm.");
++                runtime.addClassLoaderExclusion("cpw.mods.fml.relauncher.");
++                runtime.addClassLoaderExclusion("net.minecraftforge.classloading.");
++            }
+             // All child-loaded Psi production and fixtures are Java8. No Psi transformer exclusions.
+             Launch.classLoader = runtime;
+             Launch.blackboard = new java.util.HashMap<>();
+             Thread.currentThread()
+                 .setContextClassLoader(runtime);
+             runtime.registerTransformer("cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer");
++            if (scenario.startsWith("damage-hook-")) {
++                Launch.minecraftHome = directory;
++                // Bootstrap and register the production early config before the runtime loads EntityPlayer.
++                runtime.loadClass("vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap")
++                    .getMethod("install", LaunchClassLoader.class, File.class, boolean.class)
++                    .invoke(null, runtime, directory, scenario.equals("damage-hook-manifest-first"));
++            }
+             try {
+                 runtime.loadClass("vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime")
+                     .getMethod("run", String.class, File.class)
+                     .invoke(null, scenario, directory);
++                if (scenario.startsWith("damage-hook-")) {
++                    System.out.println("PSI_NATIVE_CLASSPATH " + runtime.getSources());
++                    recordLoadedNativeLibraries(runtime);
++                    preserveNativeEnvironment(directory);
++                }
+             } catch (InvocationTargetException exception) {
+                 throw exception.getCause();
+             }
+         } finally {
+             Launch.classLoader = original;
++            Launch.minecraftHome = originalHome;
+             Launch.blackboard = blackboard;
+             Thread.currentThread()
+                 .setContextClassLoader(context);
+         }
+     }
++
++    @SuppressWarnings("unchecked")
++    private static void recordLoadedNativeLibraries(LaunchClassLoader loader) throws Exception {
++        java.lang.reflect.Field field = LaunchClassLoader.class.getDeclaredField("cachedClasses");
++        field.setAccessible(true);
++        Map<String, Class<?>> loaded = (Map<String, Class<?>>) field.get(loader);
++        Map<String, String> origins = new java.util.TreeMap<>();
++        for (Class<?> type : loaded.values()) {
++            java.security.CodeSource source = type.getProtectionDomain()
++                .getCodeSource();
++            if (source != null && source.getLocation()
++                .toString()
++                .contains("/falsepattern/")) {
++                origins.putIfAbsent(
++                    source.getLocation()
++                        .toString(),
++                    type.getName());
++            }
++        }
++        System.out.println("PSI_ALREADY_LOADED_NATIVE_LIBRARIES " + origins);
++    }
++
++    private static void preserveNativeEnvironment(File directory) throws Exception {
++        String evidence = System.getenv("PSI_DAMAGE_EVIDENCE");
++        if (evidence == null) return;
++        java.nio.file.Path destination = new File(evidence, "native-runtime").toPath()
++            .resolve(directory.getName());
++        for (String name : new String[] { "config", "falsepattern" }) {
++            java.nio.file.Path source = new File(directory, name).toPath();
++            if (!java.nio.file.Files.exists(source)) continue;
++            try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.walk(source)) {
++                for (java.nio.file.Path path : files.filter(java.nio.file.Files::isRegularFile)
++                    .toList()) {
++                    java.nio.file.Path copy = destination.resolve(name)
++                        .resolve(source.relativize(path));
++                    java.nio.file.Files.createDirectories(copy.getParent());
++                    java.nio.file.Files.copy(path, copy);
++                }
++            }
++        }
++    }
+ }
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+index e534a6f..cd86df8 100644
+--- a/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+@@ -49,20 +49,24 @@ public final class LegacyForgeFixtureRuntime {
+         assertFalse(net.minecraft.block.Block.blockRegistry.containsKey("Minecraft:fire"));
+         set(loader, "modController", controller);
+         ModMetadata metadata = new ModMetadata();
+         metadata.modId = "psi";
+         metadata.name = "Psi fixture";
+         metadata.version = "1";
+         set(controller, "activeContainer", new DummyModContainer(metadata));
+         // FML normally injects this side boundary before preInit; the fresh fixture is a dedicated server.
+         vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
+         if (scenario.equals("environment")) return;
++        if (scenario.startsWith("damage-hook-")) {
++            LegacyDamageHookScenarios.run(scenario, directory);
++            return;
++        }
+         if (scenario.startsWith("energy-network-")) {
+             LegacyEnergyNetworkScenarios.run(scenario, directory);
+             return;
+         }
+         if (scenario.startsWith("energy-runtime-")) {
+             LegacyEnergyRuntimeScenarios.run(scenario, directory);
+             return;
+         }
+         if (scenario.startsWith("energy-selection-")) {
+             LegacyEnergySelectionScenarios.run(scenario, directory);
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/ManifestPsiDamageHookTest.java b/src/test/java/vazkii/psi/common/legacy/player/ManifestPsiDamageHookTest.java
+new file mode 100644
+index 0000000..064aa41
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/legacy/player/ManifestPsiDamageHookTest.java
+@@ -0,0 +1,19 @@
++package vazkii.psi.common.legacy.player;
++
++import java.nio.file.Path;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.io.TempDir;
++
++/** Separate process: the manifest may register the config before the early coremod does. */
++class ManifestPsiDamageHookTest {
++
++    @TempDir
++    Path directory;
++
++    @Test
++    void manifestFirstRegistrationStillInstallsExactlyOneNativeDamageHook() throws Throwable {
++        // Catches an empty manifest config winning name deduplication over the populated early config.
++        LegacyForgeFixtureLauncher.run("damage-hook-manifest-first", directory.toFile());
++    }
++}
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/PsiDamageHookTest.java b/src/test/java/vazkii/psi/common/legacy/player/PsiDamageHookTest.java
+new file mode 100644
+index 0000000..c375465
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/legacy/player/PsiDamageHookTest.java
+@@ -0,0 +1,19 @@
++package vazkii.psi.common.legacy.player;
++
++import java.nio.file.Path;
++
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.io.TempDir;
++
++/** Native player attack through the production Mixin startup path. */
++class PsiDamageHookTest {
++
++    @TempDir
++    Path directory;
++
++    @Test
++    void nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState() throws Throwable {
++        // Catches a missing Mixin, an injection in the wrong method, or missing server persistence.
++        LegacyForgeFixtureLauncher.run("damage-hook-basic", directory.toFile());
++    }
++}

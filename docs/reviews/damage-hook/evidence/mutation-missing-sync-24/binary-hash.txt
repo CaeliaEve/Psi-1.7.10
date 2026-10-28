@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : A64A2E5F5D4A8ADA6DDEB5C099E2B9BB37363AD597D12A8C340B9F6AE3987D05
+Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\mutation-missing-sync-24\EntityPlayer.transformed.class
+

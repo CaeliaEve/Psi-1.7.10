@@ -165,9 +165,9 @@ git commit -m 'feat: deduct Psi after native player damage mitigation'
 ## 控制者验收与收尾
 
 - [x] 从 dispatch BASE 到实现 HEAD 生成 diff 包，独立任务规格/质量审查。
-- [ ] 修复发现必须交实现者，聚焦验证、修复 diff 与定向复审。
+- [x] 修复发现必须交实现者，聚焦验证、修复 diff 与定向复审。
 - [x] 独立执行 spotlessApply clean；确认 production/downgrade 输出不存在，再 test --rerun build。
 - [x] 核对 major52、common/client隔离、36资源 source/disk/JAR/HEAD 原字节、现代参考源未变、config/refmap/manifest、172测试保留。
-- [ ] 整体审查本阶段全部变化及跨阶段能量/network边界，处理承重发现。
-- [ ] 归档本计划原始文本证据与 SHA-256 manifest，验证 staged/HEAD Git blob；二进制保持本地并记录hash。保留旧工作区和有唯一二进制证据的新工作区。
-- [ ] 记录最终jar hash、审查结论和仍未验收的实际游戏路径，不称完整移植已完成。
+- [x] 整体审查本阶段全部变化及跨阶段能量/network边界，处理承重发现。
+- [x] 归档本计划原始文本证据与 SHA-256 manifest，验证 staged/HEAD Git blob；二进制保持本地并记录hash。保留旧工作区和有唯一二进制证据的新工作区。
+- [x] 记录最终jar hash、审查结论和仍未验收的实际游戏路径，不称完整移植已完成。

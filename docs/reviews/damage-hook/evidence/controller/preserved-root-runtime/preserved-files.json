@@ -1,0 +1,47 @@
+[
+  {
+    "path": ".mixin.out\\class\\net\\minecraft\\entity\\player\\EntityPlayer.class",
+    "size": 60430,
+    "sha256": "384CF5C0CC1DCC738D9735A1BA1196FB38284BB274CF4F226B9B01549C300B19"
+  },
+  {
+    "path": "config\\falsepatternlib-early.json",
+    "size": 69,
+    "sha256": "319E81BE94DA37114B477797A88F0B9998CCACA3CA22B80EB31D39C0A5D25A22"
+  },
+  {
+    "path": "config\\gtnhlib.cfg",
+    "size": 3613,
+    "sha256": "BC8469AD9D086DD242DA391ADAAE0C78D1409497F86F9720B4E6DB5FFA9D13E6"
+  },
+  {
+    "path": "config\\unimixins.properties",
+    "size": 568,
+    "sha256": "D0B91DF4F9FC689F63A93C0B10ABDF05964303D10020B1DB9DD8D8EAA886003B"
+  },
+  {
+    "path": "falsepattern\\com.mojang-brigadier-1.0.18.jar",
+    "size": 77116,
+    "sha256": "EDC4926AA4B49010F6E7AC46EFD623FB38F9517344D26F6251D79A26A9738C0B"
+  },
+  {
+    "path": "falsepattern\\fplib_deploader.jar",
+    "size": 78531,
+    "sha256": "272234BFCA7A9C7B75ECBCF90AD6DD0FB63DD3D7CB45011061387558D317CAE4"
+  },
+  {
+    "path": "falsepattern\\it.unimi.dsi-fastutil-8.5.18.jar",
+    "size": 23965563,
+    "sha256": "9094AE67D01D0AD246F886F11AD557FC2E79C72CBF3FEED83E1512A8AE90A74A"
+  },
+  {
+    "path": "falsepattern\\org.joml-joml-1.10.8.jar",
+    "size": 778846,
+    "sha256": "BF19510145178DF82CD3BD37EDD514C13F411531EC5545299FD3ABCBC98FE7C2"
+  },
+  {
+    "path": "falsepattern\\xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-2.0.1-downgraded-17.jar",
+    "size": 1568968,
+    "sha256": "CB759D51DBD78B2EF6954357BA904ECBEBF5B374BC77BF4E367FECC4984A8D12"
+  }
+]

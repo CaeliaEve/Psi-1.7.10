@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "vazkii/psi/mixins/EntityPlayerDamageMixin": {
+      "Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F": "Lnet/minecraft/entity/player/EntityPlayer;func_110139_bj()F",
+      "damageEntity(Lnet/minecraft/util/DamageSource;F)V": "Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "vazkii/psi/mixins/EntityPlayerDamageMixin": {
+        "Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F": "Lnet/minecraft/entity/player/EntityPlayer;func_110139_bj()F",
+        "damageEntity(Lnet/minecraft/util/DamageSource;F)V": "Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V"
+      }
+    }
+  }
+}

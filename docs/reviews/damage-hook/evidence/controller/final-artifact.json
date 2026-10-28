@@ -1,0 +1,1832 @@
+{
+  "head": "f3d9807a27686c35233488f46a423373c58db1fe",
+  "counts": {
+    "suites": 22,
+    "tests": 174,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "classname": "vazkii.psi.ModContractTest",
+      "name": "commonProxyRejectsClientEnergyPackets()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.ModContractTest",
+      "name": "dedicatedServerLoadsAndInitializesTheEntryWithoutClientClasses()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.ModContractTest",
+      "name": "forgeDiscoversPsiWithItsRequiredLegacyDependencies()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "name": "acceptsSignedStatsOptionalModelAndOpaqueColors()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "name": "builtinDefinitionsPreserveAllStaticInputs()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "name": "constructorRejectsCrossTypeAndMissingDyeColor()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "name": "definitionsAndReplacementOwnTheirMaps()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.cad.CADComponentRegistryTest",
+      "name": "rejectsMalformedTypedInputs()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.ManifestPsiDamageHookTest",
+      "name": "manifestFirstRegistrationStillInstallsExactlyOneNativeDamageHook()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "copiesOwnIndependentEnergyCustomDataAndRootExtensions()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "customDataSetterAndGetterAreIsolatedAndInitializeTheSaveTag()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "freshSaveHasOriginalAnchorDefaultsAndLazyCustomData()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "missingAndWrongTypedEnergyUseOriginalNbtGetterSemanticsAndReplacePriorState()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "newPlayerStartsWithoutEnergyCooldownOrOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "readAndWriteDeepCopyRootNestedCompoundsAndLists()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PlayerPsiStateTest",
+      "name": "roundTripPreservesAnchorsCustomDataAndRootExtensionsWhileUpdatingEnergy()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADComponentsTest",
+      "name": "actualPreInitRegistersStaticComponents()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADSelectionTest",
+      "name": "duplicateCadSlotsAreRejectedEvenWhenTheyShareIdentity()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADSelectionTest",
+      "name": "emptyInvalidAndOrdinaryStacksAreIgnored()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADSelectionTest",
+      "name": "uniqueCadIncludesEveryInventorySlotWithoutMutatingStack()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADTest",
+      "name": "batteryUsesSourceSignedArithmeticAndIndependentNbt()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADTest",
+      "name": "forgeEventsAreTransformedAndCreativeStatsRemainEditable()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiCADTest",
+      "name": "slotsStoreOnlyIdentityAndReadsDoNotMutate()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiDamageHookTest",
+      "name": "nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "absentCadLeavesTheWholeDeficitForOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "damageDeductionNeverReturnsNegativeEnergy()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "damageDeductionPreservesDoubleLiteralPromotion()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "damageDeductionTruncatesSourceFormulaAndCapsAtAvailableEnergy()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "emptyButPresentCadStillReceivesTheBatteryRequest()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "infiniteStoredBatteryShortCircuitsEveryMutation()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "loopingOverflowKeepsLongerCooldownAndUsesLoopDamage()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "normalOverflowConsumesPlayerThenBatteryAndRaisesCooldown()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "prepareAppliesEnergyAndBatteryBeforeHurtWithoutSettingOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "prepareRetainsExistingOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "prepareShatterConsumesWithoutDamageOrNewOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "publicDeductStillSetsOverflowWithThePreHurtFixture()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "repeatedOverflowStillReportsTheOverflowBranch()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "shatterConsumesBatteryWithoutCreatingOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "shatterRetainsExistingOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "sufficientBatteryLeavesItsRemainderAndPreservesExistingOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "sufficientPlayerDoesNotConsumeBattery()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyDeductionTest",
+      "name": "zeroAndNegativeDeductionRetainSourceArithmetic()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "decodedMessagesApplySourceViewAndAnimationRules()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "fmlLifecycleSendsFullStateOnTheNativeOwnerChannel()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "inboxAppliesOnlyOnDrainAndIsolatesConnections()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "nativeOwnerTransportCarriesAllThreePackets()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "preInitRegistersExactlyOneEndTickAndFullLifecycleSync()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "registeredClientHandlersEnqueueActualDecodedMessages()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyNetworkTest",
+      "name": "registeredCodecPreservesDiscriminatorsWireValuesAndSnapshots()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest",
+      "name": "cancellableRegenerationPreservesSourceAllocationAndCooldownOrdering()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest",
+      "name": "damagePersistenceAndDeductionHonorOwnerSideAndCadBoundaries()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest",
+      "name": "realOverloadHurtRetainsOrderedLiveStateAndLoopcastingSemantics()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+      "name": "constructorRegistersRealAttributesWithoutFillingEnergy()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+      "name": "deathCloneDeepCopiesState()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+      "name": "dimensionCloneTransfersOwnershipWithoutLookupRebinding()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest",
+      "name": "keepInventoryDeathCloneDeepCopiesState()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "bindsRealPlayersAndCopiesWithoutSharingOwnersOrData()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "officialForgeEnvironmentIsReady()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "ownerCustomDataIsMutableLazyAndTracksStateSetterWhilePublicGetterIsIsolated()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest",
+      "name": "rejectsMissingAndWrongTypedRegistration()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "cadFirstHandlesSingleOddAndExhaustedRegenPoints()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "cadLimitZeroDisablesBatteryAndRestoresPlayerAllocation()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "cooldownOneRegeneratesInTheSameTick()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "cooldownTwoPreventsRegenerationUntilExplicitlyReleased()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "exactPlayerDeficitLeavesNoPointToHealOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "healingConsumesOnePointBeforePlayerFirstCadAllocation()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "inputSnapshotRemainsUnchangedByModifiers()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "laterNonzeroCooldownRetainsAlreadyCalculatedResults()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "modifiersRecalculateInsteadOfAccumulatingPreviousResults()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "negativePreviousCooldownBecomesZero()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "negativeRateProducesNoPositiveRegenAndRetainsSourceCost()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "playerFirstUsesRemainingPointsForCad()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "playerLimitReallocatesFromTheOriginalSnapshot()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.player.PsiRegenerationTest",
+      "name": "sparePointsHealOverflowEvenWhenNeitherReserveCanStoreMore()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "allCopyBoundariesIsolateDocumentsAndTags()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "duplicateCoordinatesAndMoreThanEightyOneEntriesAreRejected()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "invalidOrAbsentValidityReturnsNull()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "legacyCoordinatesDataAndKeySurviveInCurrentShape()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "malformedEntryFieldsAreRejectedWithFieldNames()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "malformedParameterDirectionsAreRejectedOnRead()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "malformedRootFieldsAreRejectedWithFieldNames()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "modWithoutVersionSurvivesRoundTrip()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "nonCompoundListElementsAreRejected()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "pieceConstructionAndInsertionCopyTheirInput()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "roundTripPreservesUnknownPieceAndNestedData()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellDocumentCodecTest",
+      "name": "writingMalformedPublicPieceDataIsRejectedBeforeOutput()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "emptyShiftIsFalseAndOccupiedZeroShiftIsTrue()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "invalidMirrorTypeLeavesAllCellsUnchanged()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "invalidRotateDirectionLeavesAllCellsUnchanged()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "invalidShiftParameterLeavesAllCellsUnchanged()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "mirrorChangesTopBottomAndRestoresOriginalOnSecondApplication()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "rotateFalseMovesUnknownPieceAndAllDirectionsThenInverseRestores()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "shiftChecksBoundsAndDryRunBeforeApplyingWithoutChangingDirections()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "shiftRejectsIntOverflowAndPartialMovement()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "shiftReportsLaterInvalidParameterDespiteEarlierOutOfBoundsPiece()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.legacy.spell.SpellGridTransformsTest",
+      "name": "transformsClassExists()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "codecRoundTripExecutesRealNumberSumDebugWithSourceMetadata()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "debugKeepsOriginalFiniteNumberSubtypeString()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "debugPreservesSourceIntegerDecimalNegativeZeroAndLargeNumberLabels()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "debugStringifiesTextAndNullAnyTargets()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "emptyOverlongInvalidAndMissingConstantsFallBackToZero()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "nonfiniteRealConstantFailsWhenAnyTargetConsumesIt()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "nonfiniteRealConstantFailsWhenSumConsumesIt()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "numberSupportsFiveCharactersAndNegativeZero()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "realCompiledSpellCopiesDocumentAndSeparatesResultsAndStopState()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "registryLeavesOtherComponentsUnknownAndSupportsLegacyAliases()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "requiredSumNumbersAndDebugTargetCannotBeOff()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.BasicSpellPiecesTest",
+      "name": "sumIncludesEnabledThirdNumber()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "abbreviatedParameterFallsBackWithoutMutatingDocument()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "abbreviatedRegistrationAlsoRejectsCanonicalDuplicates()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "absentParameterDefaultsToOff()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "aliasesResolveToTheRegisteredBehavior()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "anyAcceptsActualSourceTypes()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "constantRequirementRejectsOperatorWithMatchingType()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "documentIdUsesLegacyPriorityWithoutRewritingTags()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "duplicateRegistrationCannotReplaceBehavior()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "emptyLegacyKeyStillTakesPriorityOverModernKey()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "fullParameterNameWinsOverAbbreviation()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "modernDocumentIdResolvesRegisteredThirdPartyBehavior()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.PieceRegistryTest",
+      "name": "numberAcceptsDoubleAndRejectsString()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "allFiveMetadataContributionsCountEachReachableCellOnce()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "availabilityChecksWholeGridInSourceReverseScanOrder()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "constantOnlySpellHasNoTricks()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "constantRequirementRejectsMatchingOperator()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "disabledUnreferencedPieceIsCheckedByCanonicalId()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "emptySpellHasNoTricks()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "emptyTargetFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "entryOutputUsesSourceRowThenColumnOrderIncludingModifier()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "independentSiblingDependenciesExecuteBeforeTheirConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "lockedUnreferencedPieceFails()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "modifierAloneIsAnExecutionEntry()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "negativeCostFailsAfterBuildingTheExecutionGraph()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "negativePotencyFailsAfterBuildingTheExecutionGraph()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "nullSpellFails()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "outsideGridTargetFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "reachableOperatorCycleFailsWithoutStackOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "requiredOffParameterFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "sharedActionMoveAlsoRevisitsItsDependencies()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "sharedDependencyExecutesOnceBeforeBothEntries()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "structuralErrorPrecedesMissingName()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "twoParametersOnSameEnabledSideFail()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "unknownUnreferencedPieceFailsWithoutRewritingDocument()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "unnamedValidSpellFailsAfterStructure()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellCompilerTest",
+      "name": "wrongEvaluationTypeFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorChecksAllRequiredParametersBeforeChannelSelection()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorCountsOnceAcrossTwoParametersOfOneConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorLegalSecondChannelOnSameWalkIsNotALoopAndCountsOnce()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorRejectsEveryPairOfDuplicateEnabledSides()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorRepeatedSecondChannelFailsAsRedirectionLoop()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorRoutesBothChannelsInAllFourOrientationsAndCountsOnceAcrossEntries()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossConnectorWithoutMatchingOutputChannelFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "crossFullParameterNamesWinOverAllHistoricAliases()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "enabledRedirectToEmptyOrOutsideFailsAtConsumer()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "fullOrdinaryParameterNameWinsOverHistoricAlias()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "ordinaryConnectorMatchesDirectAndDoubleRedirectedOutput()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "ordinaryConnectorOffFailsAtConnectorBeforeRemapping()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "ordinaryConnectorRedirectsInAllFourDirections()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "ordinaryRedirectionCycleFailsWhenSamePieceAndIncomingSideRepeat()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "redirectedNumberInputStillChecksFinalEvaluationType()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellConnectorTest",
+      "name": "redirectedNumbersFeedRealSumBeforeDebug()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "compiledActionsAreIsolatedFromLaterDocumentAndCompilerChanges()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "nonfiniteValuesOfEveryNumberSubtypeFailEvenForAnyParameter()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "optionalOffParametersReturnNullWithoutSameSideFailure()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "repeatedExecutionsUseIndependentResultsAndDebugSinks()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "runtimeErrorsPropagateAndCompiledSpellCanBeReused()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellExecutionTest",
+      "name": "stopSkipsRemainingActionsAndDoesNotLeakToNextExecution()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "bandwidthMeasuresAllOccupiedCellsAndResetsForEmptyGrid()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "bandwidthOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "complexityOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "costOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "potencyOverflow()",
+      "count": 1
+    },
+    {
+      "classname": "vazkii.psi.common.spell.SpellMetadataTest",
+      "name": "projectionOverflow()",
+      "count": 1
+    }
+  ],
+  "predecessor_tests_preserved": 172,
+  "runtime_classes": [
+    {
+      "path": "vazkii/psi/Psi.class",
+      "major": 52,
+      "sha256": "599c910c170f59adcded1ddde37e9fc3320aa1aaea78602552eff7f97472e98a"
+    },
+    {
+      "path": "vazkii/psi/api/PsiAPI.class",
+      "major": 52,
+      "sha256": "ee0017bb125e142589e900e756fd3ccfa4d072bba3a6c11290d87c250bd49460"
+    },
+    {
+      "path": "vazkii/psi/api/cad/CADComponentDefinition.class",
+      "major": 52,
+      "sha256": "89e8f4c343c3c91e01f04164ec3b9c320866249cd2b1f81b1b6434e5b280e56a"
+    },
+    {
+      "path": "vazkii/psi/api/cad/CADComponentLookup.class",
+      "major": 52,
+      "sha256": "ada94c5d496dff36df8b09586c5f934b30da05c585ac88bddb8b7de2c8bd01c0"
+    },
+    {
+      "path": "vazkii/psi/api/cad/CADStatEvent.class",
+      "major": 52,
+      "sha256": "7af2e1707727bfa6d3633f1432524a4f3938a921b8e33b55f4392a740babe199"
+    },
+    {
+      "path": "vazkii/psi/api/cad/EnumCADComponent.class",
+      "major": 52,
+      "sha256": "2d8c3a33d487a280d3eb9be3f0dbb62ecc4746076cf340c204e9d5c327ee507a"
+    },
+    {
+      "path": "vazkii/psi/api/cad/EnumCADStat.class",
+      "major": 52,
+      "sha256": "457e86fcc34d1acde3ea815ef917eaba7a4b09d51961cd0a148566831a37ad98"
+    },
+    {
+      "path": "vazkii/psi/api/cad/ICAD.class",
+      "major": 52,
+      "sha256": "fed5347be697e3fa69ee2ffeb917a3fef5edd2c8c3531b1a0d1407dd2b7677c3"
+    },
+    {
+      "path": "vazkii/psi/api/cad/ICADComponent.class",
+      "major": 52,
+      "sha256": "fa8f3271a65f8403b92a4e04af3e6b22460bc8e04c798a442a5ddd968aa75376"
+    },
+    {
+      "path": "vazkii/psi/api/cad/RegenPsiEvent.class",
+      "major": 52,
+      "sha256": "96a7e6788593dfc476d1f2feae7e63bc622729618b5ed44471b808b3942d51ac"
+    },
+    {
+      "path": "vazkii/psi/client/ClientEnergyInbox.class",
+      "major": 52,
+      "sha256": "3a8f8b86f1b3851127cde28277de8705452de53b72ee4f5431da4de0622a49ee"
+    },
+    {
+      "path": "vazkii/psi/client/ClientProxy.class",
+      "major": 52,
+      "sha256": "06a49e61bd4849ab72e39053895a7aa863cb76dc957afd651c790731ceee932b"
+    },
+    {
+      "path": "vazkii/psi/common/CommonProxy.class",
+      "major": 52,
+      "sha256": "4a4464c5061f95d48fcbc6072a1cd337eeecc2c2891c6ea48b8d97489d3d5430"
+    },
+    {
+      "path": "vazkii/psi/common/item/ItemCAD.class",
+      "major": 52,
+      "sha256": "be1c095f48a9a75b53be6e607485f4d10e5973896df02343b2693952740976e9"
+    },
+    {
+      "path": "vazkii/psi/common/item/base/ModCADComponents.class",
+      "major": 52,
+      "sha256": "fd41f7a1449c53c76afcbf46ba4cfc77b8faa7c98f9e5da537353cc308314bdc"
+    },
+    {
+      "path": "vazkii/psi/common/item/base/ModCADItem.class",
+      "major": 52,
+      "sha256": "5a8b895bcc2fcddf0f55b41ae0e4b3f0142ed28ff9f490391ccda0988d99c24a"
+    },
+    {
+      "path": "vazkii/psi/common/item/component/DefaultStats$1.class",
+      "major": 52,
+      "sha256": "34cca2060df5dcba910f13ef07c071a43cf8c1e219f7bf5bbfc3a29a75e41f6f"
+    },
+    {
+      "path": "vazkii/psi/common/item/component/DefaultStats.class",
+      "major": 52,
+      "sha256": "bde056c273d3f503360d64748982f132d67dc953341ce51cd281d44acf404597"
+    },
+    {
+      "path": "vazkii/psi/common/item/component/ItemCADComponent.class",
+      "major": 52,
+      "sha256": "520366b81ff51edd8668042638a0b79a2f8a8298fe67088e08319521dda19ca2"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/cad/CADComponentRegistry.class",
+      "major": 52,
+      "sha256": "c3eebcc6b9be9c49bc72345412fcfb4d9f251692de20f3ebf82cb2fe65738057"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.class",
+      "major": 52,
+      "sha256": "90ff4fd9a3ffad5900b5955c6eb04ab89aa24675d73458e65185ed32378728fd"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/NetworkPlayerPsiSync.class",
+      "major": 52,
+      "sha256": "f633e3c18983d008eeb21819aac76cbcea4f81c2205109175aad07ff93b4ec46"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PlayerPsiState.class",
+      "major": 52,
+      "sha256": "2d3510ef2797d3320cf9e750f3534d1d2cc9f05209cf077fac4494e65985d6c8"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PlayerPsiSync.class",
+      "major": 52,
+      "sha256": "188a3bb3bca2e25e17b98df57953cc335c42cc6c41eb339a64ec5709627a9aa3"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiDamageHook.class",
+      "major": 52,
+      "sha256": "fa78135f3a3fb1e84c1fa33eb793a89cca9583f4a72d206bf55d413e81403c9b"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiEnergyDeduction$Result.class",
+      "major": 52,
+      "sha256": "94b2a17b5d41e57ef133a4e8e011aa5056ba916c80aa8c075d93b97854bc1f8e"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiEnergyDeduction.class",
+      "major": 52,
+      "sha256": "185a03856491e89857d0003ec53f5f6735fafed3a4109d902a746795a5e853e6"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiEnergyRuntime.class",
+      "major": 52,
+      "sha256": "f52f3e0443cc8c35af10fc7480a793271596de451e74917041e89fb939f310bf"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerAttributes.class",
+      "major": 52,
+      "sha256": "1d38bc68cf9ad5cdd0910a71aa985363a687c9d051e95e2ec2707dacc3a5065e"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerEnergyView$Deduction.class",
+      "major": 52,
+      "sha256": "5531df476b270fb1cbe890ebb37d9920879fa7ed646d6bfaf983d9a40bdbc308"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerEnergyView.class",
+      "major": 52,
+      "sha256": "98ed80c58825bd3cf3cc04c9ddd998d50c8b9f04d0be88e76aa21a0250bb1db9"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerGameplay.class",
+      "major": 52,
+      "sha256": "e438ae0f7f07b04b2100c5b220929373639e98aa04047bca3a5b2a3f038e9503"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerLifecycle.class",
+      "major": 52,
+      "sha256": "fc3eef84ec5fc5f08318646a62232e7eb3df7611be4a8c15dd471c847eefef06"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiPlayerProperties.class",
+      "major": 52,
+      "sha256": "4d4f0c59bd35765d388808bf0f944d5be43e615b05afc37362a6301ec96a38ed"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/player/PsiRegeneration.class",
+      "major": 52,
+      "sha256": "884a3de057fa8b448583c5cfcbd5987adda51b222c0ceac7e5266ae9af29ab14"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/spell/PieceDocument.class",
+      "major": 52,
+      "sha256": "c80affe3496078f84a6487ce46bfef4b303223c673e07a0ff860efdf1882acd1"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/spell/SpellDocument.class",
+      "major": 52,
+      "sha256": "35dcceb4e0e0dd5ee44b364a0287499d7116f0a45c854fa58fae5e0b391db05d"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/spell/SpellDocumentCodec.class",
+      "major": 52,
+      "sha256": "6e00f262ea71983a8d78d2026c918d2708ee1df86f01fd4e80f985937f3a075b"
+    },
+    {
+      "path": "vazkii/psi/common/legacy/spell/SpellGridTransforms.class",
+      "major": 52,
+      "sha256": "d43e6f2924ed11430f1931170d0c25d6fdfda28ee76f8caf0490e6665740f3ed"
+    },
+    {
+      "path": "vazkii/psi/common/network/PsiNetwork$DeductionHandler.class",
+      "major": 52,
+      "sha256": "462987332fcc01bb8967431927bd856788ec6a50bcaccf7ef1f7266695346e1c"
+    },
+    {
+      "path": "vazkii/psi/common/network/PsiNetwork$FullHandler.class",
+      "major": 52,
+      "sha256": "d753a75186fced6b099b4e07b4ac7b4198d78b6a12af21f3ce0b8df6562d7a5f"
+    },
+    {
+      "path": "vazkii/psi/common/network/PsiNetwork$OverflowHandler.class",
+      "major": 52,
+      "sha256": "3bf411605f1fadfd6031393063f2b5d42f8b967a82d9fa2cf2cbc9ae896e6b0c"
+    },
+    {
+      "path": "vazkii/psi/common/network/PsiNetwork.class",
+      "major": 52,
+      "sha256": "22c4be2021141f67bfd76b6f86d2689cebc8deb8c4d6647a35ae9633b30dff54"
+    },
+    {
+      "path": "vazkii/psi/common/network/message/EnergyMessage.class",
+      "major": 52,
+      "sha256": "c3b4a55cca7f6c76bc67a026207ba250f34db190434b48db1edd98841eabf500"
+    },
+    {
+      "path": "vazkii/psi/common/network/message/MessageDataSync.class",
+      "major": 52,
+      "sha256": "223a20befcfbff03f054b4ab644cdddc3b055b60555baa305fdb72902b12e0ff"
+    },
+    {
+      "path": "vazkii/psi/common/network/message/MessageDeductPsi.class",
+      "major": 52,
+      "sha256": "4c2b074510aff119a88ce4224952fcd31dbd35386e021231c763a670246334eb"
+    },
+    {
+      "path": "vazkii/psi/common/network/message/MessagePsiOverflow.class",
+      "major": 52,
+      "sha256": "068636bbdc632230d405ae6ff25ed2f3d5b1b13d919704081579070be2c347eb"
+    },
+    {
+      "path": "vazkii/psi/common/spell/CompiledSpell$Action.class",
+      "major": 52,
+      "sha256": "aea882f5c3bebe745998ba1a099f4353f23a8445e0c761f921b2de66428bf648"
+    },
+    {
+      "path": "vazkii/psi/common/spell/CompiledSpell.class",
+      "major": 52,
+      "sha256": "acd8f70b8e6d78c1a4125e6eaae95cec44c9adb46809a4fe36a34662029d573b"
+    },
+    {
+      "path": "vazkii/psi/common/spell/PieceBehavior$Execution.class",
+      "major": 52,
+      "sha256": "0c0fe3127300d7c277312ffe4efd779c53aff4e0bfd45b26fa1af4cc3f72e511"
+    },
+    {
+      "path": "vazkii/psi/common/spell/PieceBehavior$Kind.class",
+      "major": 52,
+      "sha256": "47ce2f12f24629157d941a7a2122bc9ac5dcba9787b719de1afefd396d40114b"
+    },
+    {
+      "path": "vazkii/psi/common/spell/PieceBehavior.class",
+      "major": 52,
+      "sha256": "73ddf15b1896665cf66b914bf935ae2c5d79f54569b087fa36dbcf0f8b2b0ffd"
+    },
+    {
+      "path": "vazkii/psi/common/spell/PieceRedirector.class",
+      "major": 52,
+      "sha256": "029cf015fd4dae2133e2852466a8a4b28ead4db58eb0c44c3ff30229e6c4f213"
+    },
+    {
+      "path": "vazkii/psi/common/spell/PieceRegistry.class",
+      "major": 52,
+      "sha256": "2fcd578dece192660ffd6a7b710eea6be101ec253645270d6bbb28c1d93b8880"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellCompilationException.class",
+      "major": 52,
+      "sha256": "2980edd46f532651b706e45eb25f67b8967d292a357ccc580745b6f3b1e0803d"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellCompiler$1.class",
+      "major": 52,
+      "sha256": "85f99b8e87ac7f2e5c5911ef47a017c6a6773a549cdc9dae21bbfeaa24816be7"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellCompiler$Availability.class",
+      "major": 52,
+      "sha256": "a93f89f6015bf097b2866176b12b0e4b8ea0cee1b9461f8cf4b355da9fe70aad"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellCompiler.class",
+      "major": 52,
+      "sha256": "9461473cc580c2b3b1865a5ee01f255b562debf02c8ba8c016257ef5c60d45e5"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellExecutionContext.class",
+      "major": 52,
+      "sha256": "a958a107324cbd92cbacdfb7add3ea8effa2ac36588e9b91c0237e0bacb1c39b"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellMetadata.class",
+      "major": 52,
+      "sha256": "0ed9861dc623cfbd4315b2b47693d0b7af1b81f1bef91e63f9e50aeb6d219a5f"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellParameter$Any.class",
+      "major": 52,
+      "sha256": "7186e30c341b067d07a32716c17348208985768b843f44b597918a5b6e143be0"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellParameter$Side.class",
+      "major": 52,
+      "sha256": "46fe863076af49217fa543bffeb3fee1d6abb66bca49bebec4ac93e9d3686c5f"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellParameter.class",
+      "major": 52,
+      "sha256": "1b496071a131c392ab7765e1bb1a405bd58ad9e4c3156f32e9006edfd118f284"
+    },
+    {
+      "path": "vazkii/psi/common/spell/SpellRuntimeException.class",
+      "major": 52,
+      "sha256": "a869b2c53e6f27b8a175f40e452445338448682f4236e07ebb741eb87019c72e"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$Connector.class",
+      "major": 52,
+      "sha256": "95da7805e7523db948d5cb057002be002e728dc4d90b94948a2ab68a2cb16eb3"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$ConstantNumber.class",
+      "major": 52,
+      "sha256": "4f3800068ac8fad32b13e43cf8f23291285ef187bf5a1ae2361b3b879ad6db1b"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$CrossConnector.class",
+      "major": 52,
+      "sha256": "39b462f9c6b04de8e1a30baa6e7692de0b3d2057d1f5a47e6c3585e546b6662a"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$Debug.class",
+      "major": 52,
+      "sha256": "247ed920c18386c75ed6dd338fe083da14262e079a296443c7d9199da5f832e2"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$Redirector.class",
+      "major": 52,
+      "sha256": "228849b47f599f868e7fd92c8206dc0b6e667ae066f6dcac334bededd0fe89a9"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces$Sum.class",
+      "major": 52,
+      "sha256": "46188215f883ba58bffaad0aef497aac991a0b2da990aec6c660a9bdc9bd1d99"
+    },
+    {
+      "path": "vazkii/psi/common/spell/base/BasicSpellPieces.class",
+      "major": 52,
+      "sha256": "019d07b7086018f5f68b314ec93cdc8da85acb2c835412d9f0fcd33f59bd452d"
+    },
+    {
+      "path": "vazkii/psi/mixins/EntityPlayerDamageMixin.class",
+      "major": 52,
+      "sha256": "3f9a3f09ca40722ae5e9ea781414bbe8494d888eaee9a938874693d20741bebd"
+    }
+  ],
+  "common_side_safe_count": 70,
+  "reference_count": 18,
+  "cad_resources_preserved": 36,
+  "jar_sha256": "005bf631ac6497305e741a4fc6ac78a93bdc00963496df655d3c5bc95a0586bd",
+  "metadata": {
+    "META-INF/MANIFEST.MF": "Manifest-Version: 1.0\r\nFMLCorePluginContainsFMLMod: true\r\nFMLCorePlugin: vazkii.psi.common.legacy.loading.PsiEarlyMixinLoader\r\nTweakClass: org.spongepowered.asm.launch.MixinTweaker\r\nMixinConfigs: mixins.psi.json\r\nForceLoadAsMod: true\r\nJvmDowngrader-Version: 1.3.5\r\nMulti-Release: true\r\n\r\n",
+    "mixins.psi.json": "{\r\n  \"required\": true,\r\n  \"minVersion\": \"0.8\",\r\n  \"package\": \"vazkii.psi.mixins\",\r\n  \"refmap\": \"mixins.psi.refmap.json\",\r\n  \"compatibilityLevel\": \"JAVA_8\",\r\n  \"target\": \"@env(PREINIT)\",\r\n  \"mixins\": [\"EntityPlayerDamageMixin\"],\r\n  \"injectors\": {\r\n    \"defaultRequire\": 1\r\n  }\r\n}\r\n",
+    "mixins.psi.refmap.json": "{\n  \"mappings\": {\n    \"vazkii/psi/mixins/EntityPlayerDamageMixin\": {\n      \"Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F\": \"Lnet/minecraft/entity/player/EntityPlayer;func_110139_bj()F\",\n      \"damageEntity(Lnet/minecraft/util/DamageSource;F)V\": \"Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V\"\n    }\n  },\n  \"data\": {\n    \"searge\": {\n      \"vazkii/psi/mixins/EntityPlayerDamageMixin\": {\n        \"Lnet/minecraft/entity/player/EntityPlayer;getAbsorptionAmount()F\": \"Lnet/minecraft/entity/player/EntityPlayer;func_110139_bj()F\",\n        \"damageEntity(Lnet/minecraft/util/DamageSource;F)V\": \"Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V\"\n      }\n    }\n  }\n}"
+  },
+  "production_identity": [
+    {
+      "path": "build.gradle.kts",
+      "checkout_sha256": "2d2a70e1d13bb15d7478c948c47260acf3c13ba50c3523e29443c83264517ad1",
+      "head_sha256": "34afc84a65660eb2495fd2c764f7e8ff1aa08b3db8cc758e47ea372bdb946152",
+      "clean_blob_oid": "5f2195c4a1c87470066add8ce31145afa30d61ca"
+    },
+    {
+      "path": "gradle.lockfile",
+      "checkout_sha256": "b8bfc041bed460ea75bc8ac573f40dab39ada7d7aa8477de155a57d6942dfd1f",
+      "head_sha256": "0b0e45c44e289fd47fb31e1d86f03129c253eac8e5b086c43d1814f18bb832ac",
+      "clean_blob_oid": "d9825c0b238973a4a50279794efa8e82781415c6"
+    },
+    {
+      "path": "gradle.properties",
+      "checkout_sha256": "6d250912642e4becc12309464736112434a1de916e77b75c7ef443dac44da511",
+      "head_sha256": "6d250912642e4becc12309464736112434a1de916e77b75c7ef443dac44da511",
+      "clean_blob_oid": "cb8e2deb6ba6d48f7b603c7b55c141ea06893083"
+    },
+    {
+      "path": "gradle/verification-metadata.xml",
+      "checkout_sha256": "7ea3524337ef3582bb92317a7937be4d98352e6879509fba5842e7664b3d45b6",
+      "head_sha256": "a23fbb41b32f6850077289494fb00f9ac7b30b2a8fa5c197d61c4d2b88a13c5b",
+      "clean_blob_oid": "bf08e9687ca6ff4257905c8c586f2dd5b917f02e"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/Psi.java",
+      "checkout_sha256": "02f8f45dcd86e947f8a0348ef083406545a7957278a98ae5202f3a6fb335d239",
+      "head_sha256": "d9cbe9837ec17f8fdf0a330642706b579268bebc19057d3a61f4719615b6c866",
+      "clean_blob_oid": "06adbcc6fbe8a8fc796d3b3e3d1940e972892635"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/PsiAPI.java",
+      "checkout_sha256": "1e6f140e749a52afeb280a21f40d52d24edb3a2e8e97c506ec5083ea07f90ba7",
+      "head_sha256": "0cf9f5d872405795e23121903f5e2abb9207a86da2a12aa2ef27e55b960f3bf0",
+      "clean_blob_oid": "8190261a54bad42ed07b81d77d5cd2ca5257511b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/CADComponentDefinition.java",
+      "checkout_sha256": "d583de2763e1704758ac314394467afe0ad47ba44a3a80639c6aa9e7955596ff",
+      "head_sha256": "ba3a0a757a7296ef2e55ee884e43bb11b8796efaea4f4363abcfee645fdbd882",
+      "clean_blob_oid": "bb158e9288be1340c719d1510d0d9f8c391f5c3b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/CADComponentLookup.java",
+      "checkout_sha256": "f176b7ba11606553da9fb63f81e33cfb3c1b4f7133b7367d7c6f39008ab5f4e5",
+      "head_sha256": "74799157d2a967a5a859840286f49b2f54d4ccfffcc7bb8e60621d575e8581b2",
+      "clean_blob_oid": "82931db45c6a2a1a48288d7152e968bf68cd6db5"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/CADStatEvent.java",
+      "checkout_sha256": "e19c585936ad1754c65500d9fa95adac594a241d2b0b9e538da88fbefdc7cc85",
+      "head_sha256": "8026fa0e88d46f605b0b9675d889ea79a2b2674c189ae91f96e320046d8ccbaa",
+      "clean_blob_oid": "0d747ea45a5cf7946e1179cf2ca4d4eea55c9fac"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/EnumCADComponent.java",
+      "checkout_sha256": "020c3dbb7b7824d6391a3f04625b3066fa9cecf5b0a657136a442c025730c5a8",
+      "head_sha256": "a787ee6fd84dce7074e6fc052867abae6bd4a31c6107bee97a6b3e486b499263",
+      "clean_blob_oid": "d6cfa4f6e70415532778a3dc829460f4d4934a4d"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/EnumCADStat.java",
+      "checkout_sha256": "dc5b78649616a7a0cffd3118f76d9a0370926106e1494fee8708553a2113cf0e",
+      "head_sha256": "47a1b294d49592f7ba38b9b4a9969fee124ad30eca68f71fbf24d2e41fea5e3f",
+      "clean_blob_oid": "c58f90e58c79f586b389450836ea22e714b0944b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICAD.java",
+      "checkout_sha256": "b8c04eb7129880828d09e6fa0e3b27c01a0595aff487dd192e721889165651f1",
+      "head_sha256": "54fa07acbdcf0787463a75919ba9ba4db9746cca9dc83ad56114cb73e2020024",
+      "clean_blob_oid": "09ac3165828c0f600501a2c639757905ccc3ae30"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICADComponent.java",
+      "checkout_sha256": "a975079bca69fef4904f304bb54df89007ecb76d5ca555d5ea8e0e311e59dc9a",
+      "head_sha256": "37b33db708bc564565b155c4956b2b0902bfd926a91474056d7a3fcbdbe29780",
+      "clean_blob_oid": "02fb236a4163d342cba8fbe73fe662d7128deced"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/RegenPsiEvent.java",
+      "checkout_sha256": "ef8910809cf06ca7d08364cc8c9ac8046777d11213edd8d181d9da68be620876",
+      "head_sha256": "7afc87fa75b91c4b4713d1a6a40eabc6a2bd9ecbe0c91242a6177d5b474ad74c",
+      "clean_blob_oid": "ceff07418307fa9da3637e737e7d5e579cf9b82a"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/client/ClientEnergyInbox.java",
+      "checkout_sha256": "cfc6d37d7eb8cd6ce545fb18a438babfa41cd1ae410d023d05ba5a79e7ce2340",
+      "head_sha256": "4089ec02c063e89c6c3ae42cd79a86cce1d8c29849c3c7f694d21bd578ae1cfb",
+      "clean_blob_oid": "7e9e2397f8073328ce32ca2b5e03c6cd423ee299"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/client/ClientProxy.java",
+      "checkout_sha256": "4880ec64dc172348ed078b211435549f0f62c1c4b7ea10ac86dbe99a5559398e",
+      "head_sha256": "14b133779cc51d994dd1af90eedb2c36fc4dd690a665c1d36516e1db407f2809",
+      "clean_blob_oid": "7cc3bc12e98696abaf176c9aa607308317b4d61a"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/CommonProxy.java",
+      "checkout_sha256": "bc5ae3cef85842790c05459035cc866892cd56ae6e1f17df66d72022afe31fd8",
+      "head_sha256": "15c8d956fd2b8984b19f5d41fad5989976422c1509f758c01545a008103b4c1f",
+      "clean_blob_oid": "88471e76e25cda0317b8c0424eb5a8fbd3c328fe"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/ItemCAD.java",
+      "checkout_sha256": "9d3c5a8f8f35a7748eb9a3c2bc912277eab3426000dce87f60ea20cb19e5c92e",
+      "head_sha256": "a8b1f61e7b5e666bbbc71bcbc8837575f840f66ee3494742d53518d5c4f15736",
+      "clean_blob_oid": "b42133ef45a4612e393ce19279170813fc674d51"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/base/ModCADComponents.java",
+      "checkout_sha256": "5d31a5e57ec2291dd1cf603047b3b0adac7a5a2b7e8a755a400118552332341d",
+      "head_sha256": "060719d91c5f7b0430826a0b58637082837e3f27bf71fd727359484cd28e204b",
+      "clean_blob_oid": "d4f6262bcc4ab8597b0ded05c5b64e02e6bca98a"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/base/ModCADItem.java",
+      "checkout_sha256": "3f5f82d49dd5fbc02dae1ce178c291dca27fd9154bec343af1e41f712c40e213",
+      "head_sha256": "7d04d805ccc0c7789b0aa0721e69aa96bc269eec75289a55d8518cde5a476a90",
+      "clean_blob_oid": "c68805d5db2289c763f70e7ed3fc71477cf74293"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/component/DefaultStats.java",
+      "checkout_sha256": "73940e1f9702a30d74444823b75ed10c35a719a3dacce1b6864890daa585019c",
+      "head_sha256": "34734c5320dc730cc73fec3b0488271b817ada12301064fe61835c0e1ff43db6",
+      "clean_blob_oid": "a633e802b401097fd1b75cbc725b9816ea50211b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/component/ItemCADComponent.java",
+      "checkout_sha256": "f009b41e6e1891e359cde46aa77f45b9cca6946d3fc7f1dc6b718cc3d3898ae7",
+      "head_sha256": "cf19eeaac2d4161ba1a3599507c22063cf74d73db25f3c1d09c587bc5f8f25ef",
+      "clean_blob_oid": "948ec13b26a04fcdb2ed648be88f56a129d1129e"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/cad/CADComponentRegistry.java",
+      "checkout_sha256": "74d1b9e009a07df6ae1c23d2e9878bb90a0c9ce0089e8bef65b67d52245543b9",
+      "head_sha256": "41fd45df76f470941a4b4bf1c445c5a6a61df9effe14dda88b7150e8e11cdb7c",
+      "clean_blob_oid": "29eb3cbef958034c8e1d9c219511b53fcab729bd"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/loading/PsiEarlyMixinLoader.java",
+      "checkout_sha256": "93d6173d62cb3cf790782389891b6869a4b12aa92d6d095ba0d4a1dfb734d2d1",
+      "head_sha256": "3dfa78886ec62929ec11b811042943aaf2685da49d486ea58e0b02daddd3e8d7",
+      "clean_blob_oid": "a708fb34a75aef5b0194875374155b3dde2c8baf"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/NetworkPlayerPsiSync.java",
+      "checkout_sha256": "63e2f76c108ead4840158d1a42998e74200c0ba4e4ffad6bd17e1f827d6f997a",
+      "head_sha256": "a2b1072d6062b69eecd2ee3a65a4a11b21ebee6dee1439ce452ec9699cc8d96d",
+      "clean_blob_oid": "2b5f6d091dfb0ff3c8324bd09615689f1493e2b6"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PlayerPsiState.java",
+      "checkout_sha256": "91d5171e171ddf3c08abec7834df860e65f14490aa0e8664608a161f89115c85",
+      "head_sha256": "6ae63387b20710ae90bfc2d62c0084a76034e0c8112bbc0ee977018fe61ceed7",
+      "clean_blob_oid": "fecf01f4e9282855fe2c5f87d3b5dd24b89a2e6c"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PlayerPsiSync.java",
+      "checkout_sha256": "82d599aae272151f2fd1ba497e549185ee4d60771ad11000ce9a95d37a055ab5",
+      "head_sha256": "40298897c027346d41ad53dedf84899475f5f67cc78ff8e4d11b7306467b5ffd",
+      "clean_blob_oid": "534b5864a89d5da4a71cd9f223a398996156b7d4"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiDamageHook.java",
+      "checkout_sha256": "064d34c7e56142d4bd3e1734668bb6d844a81d90f88dc2d9919f65abfe153135",
+      "head_sha256": "296b7ad7438c0e3808328551bf6109190d5988585af1bc0c23d34a9c081d84a0",
+      "clean_blob_oid": "8226aa5d284857a0fab09d671ec12dd6440fca29"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiEnergyDeduction.java",
+      "checkout_sha256": "7700ee0a1b8406ef6991d25fe66b0a3ec43928725b229c09e5caddf43ede0710",
+      "head_sha256": "a22f0263976ab89cf638a46f896c3bd1cd09d8eb1c30c6a3e11b045c6f30f2cf",
+      "clean_blob_oid": "2b1815868dd66d7816757b2631a436cc78d21430"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiEnergyRuntime.java",
+      "checkout_sha256": "20178328ea86453f607b59bfe91c7e397f8868bd9ee47627b0db192b90f08801",
+      "head_sha256": "397696c964e0969e2836327baf0f1ba0d79f4470dbe9e2e7332c44db078d70c6",
+      "clean_blob_oid": "668a3782fdb4e7d7c4daf26942a48043a027d550"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerAttributes.java",
+      "checkout_sha256": "1ee79b89e46c0583a0019b04c423f78088cca2082bb91025cdea3b4af2ca535c",
+      "head_sha256": "e7fe62d9490b3ba6eb1bc6fb91e8ea94a0a94d8748ff0442ebec34702e469857",
+      "clean_blob_oid": "865db8c64bab70c41f8f35f5ef666ced418cf821"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerEnergyView.java",
+      "checkout_sha256": "42874733ac8fb93c0c5a918a198d0bd73d339fce7a29d4cdc55f0b7c3ee84400",
+      "head_sha256": "96637d250821344194b8a398cc7a42542851d620df680c80856c3fc1ae182731",
+      "clean_blob_oid": "695cba08380de22084fd4779e0691182b55d9087"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerGameplay.java",
+      "checkout_sha256": "a497d139ddacd9e005d6bf3b4fe318488e2c9be6b7de3349ebf8cffc10c48e42",
+      "head_sha256": "e3d109128232dad5cc52c37fdf72efa767f7a34242b5d7223eca94b4dc912739",
+      "clean_blob_oid": "ab3dd91ba89d2baafc3856cb22dab70f2e8f50d1"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerLifecycle.java",
+      "checkout_sha256": "f060e852b18285548eb47fd747044550ee9c67e98692e9a271a17695d5c5cd41",
+      "head_sha256": "53467d333efb60a414f65c5aac9a6f0234cdf01acd2519650b0a68418a0b07e8",
+      "clean_blob_oid": "e31695de523310a0a62e49a5c5687d16a9ccbe87"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerProperties.java",
+      "checkout_sha256": "6a5b6abeec6375fcff11d59eeb674388f5fdccd3dcd14be4c158fd918647d6c0",
+      "head_sha256": "b1f2c81655af89ce7b341b83332c575154884f3ebcca943e7a0b49464291a30f",
+      "clean_blob_oid": "c823db70ce9fe535dc6227eba17d8aef754528ac"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiRegeneration.java",
+      "checkout_sha256": "12cc44ae4ca890a3c2a243122ec85b1d066c57c26e21bf117c32f0df3aa513ca",
+      "head_sha256": "94105f6c385e41361495ca003cc2217101b631da3b0463e41bf7a18671691167",
+      "clean_blob_oid": "db3fae8d068df4c07f0557d8e8d3a05100595bad"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/spell/PieceDocument.java",
+      "checkout_sha256": "cc10d55c71ef4a2b08c8d8b99e6390bf7f90c9831e3b2dd1a3c14a20ab189cfb",
+      "head_sha256": "e7eba2dabf84eb9d0dfa89b6f76d57050c5bb8403de97cd905a5007a17ace8ba",
+      "clean_blob_oid": "5f040fdc7ad36f99e7315958e5e630fe05c84c1f"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/spell/SpellDocument.java",
+      "checkout_sha256": "9a0a56d4ca06b1cef1c91f2d68e82e93583196c89ee82f403c6e1cae6086a18d",
+      "head_sha256": "1539c6e672f61f8e9e5053e950ef89ab1a80e4a06e102187713e410fe111975f",
+      "clean_blob_oid": "62fe655c4201650a5829348adb0d47bdd1f96df8"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/spell/SpellDocumentCodec.java",
+      "checkout_sha256": "1309f515365afcb1a6cc0260481021ea83992b37d788fea55be2320eaeed5413",
+      "head_sha256": "f7bd2db4660433400582fb87bcd52ca6ad072c3365c07293616d0d5b8c7be10d",
+      "clean_blob_oid": "0605b7feb75e50753621da3e16bc324107507510"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/spell/SpellGridTransforms.java",
+      "checkout_sha256": "02b6bdb7156bd7c80179192cdeae8526ca0d991fca00451591e1e11a8fb00b8b",
+      "head_sha256": "fe36cb8958254cea1d4bce6799263f5bf5923446073bf879a891a91d1cb1ee05",
+      "clean_blob_oid": "93109bdb78ed0b1bd6285fc38a5d43b993e1b085"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/network/PsiNetwork.java",
+      "checkout_sha256": "f612b518c3cc07d3ddaff8d894c3f2b14393b60ac959c8fd0aa90a4918c04b7b",
+      "head_sha256": "bf8880b4c7b408d96489c00862033c3c9e17bf9db740c385a9bad66fb9afea02",
+      "clean_blob_oid": "4fc2ba49d71a32c0f3b6c69d51be04e23cbecd2e"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/network/message/EnergyMessage.java",
+      "checkout_sha256": "e39e6fda5fa7362565a15ee104c5b1f48b8db42eba9be68981a0de4aa40e418d",
+      "head_sha256": "5ef7efbcb19f4abf54cdd561278c7ceacaf53a6e6714434bed4dd2a667e72065",
+      "clean_blob_oid": "4f83583eae128e8be9e998ba885a280d6cd35c25"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/network/message/MessageDataSync.java",
+      "checkout_sha256": "a19adbc511a21d3c4c5f076f377b0e10e97226e363fe63dc9f6d754374039510",
+      "head_sha256": "b17559234f56875d1feadf30169a7a5251ae298972a2bd6e6a99fa494bb234c4",
+      "clean_blob_oid": "f6013f666c16e6580d90d063f99d22d6d33126b1"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/network/message/MessageDeductPsi.java",
+      "checkout_sha256": "e6ba15be2fcffe9c1ea314d027974e3cb4941cbb64daf630db78a5fe68d4cc45",
+      "head_sha256": "af03a08874d0f58188cb5f00ee0b763e31a5cfe45cc2e6e70543c8bd5c09c6f0",
+      "clean_blob_oid": "cdd993cea125f68c698007f6ba59ced57323eb66"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/network/message/MessagePsiOverflow.java",
+      "checkout_sha256": "25e932f80a14734dbb468222a746d445a02bb853d5c7d3fabb3bc156233be007",
+      "head_sha256": "a5e4d11e949414c8a12386d02acf4117877b2dc0a95f816dbeb80f7c65d69622",
+      "clean_blob_oid": "b7a03b5536f51c5888c2a1118728d3b97886ca68"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/CompiledSpell.java",
+      "checkout_sha256": "dd1ac9d5b2ba04d87c610dff51993a843399a8c45896f436ee294e7449710a3c",
+      "head_sha256": "f87ed0bf90a9f236baa39feb809baf8122dbd42771dcadb9ce37af636bd76a0e",
+      "clean_blob_oid": "86a1a70586e2a5cf55d18f20f9d72d7be91f945c"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/PieceBehavior.java",
+      "checkout_sha256": "727a972d0b378f0a1a3b46aec4b63328e68a208478d700a88d63294f8bf6ba2a",
+      "head_sha256": "e08aeb5dc458d38cb0d8f5a5c8c82a6870cf4b9e9bdccdbabb2162661b3cd8e8",
+      "clean_blob_oid": "510dcf3f09b42dc1ccfa11c5bb64b4842a043fc5"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/PieceRedirector.java",
+      "checkout_sha256": "3b473cb47103feac3d38924ef5c49616fb33f7383fddb1ffb799ce1c0df1a7ea",
+      "head_sha256": "ee2556bde87a8a2f6fb99a83c235031ca66a31e422968e161ed9b44ac56d9b22",
+      "clean_blob_oid": "806d19ba1144dbf3591d22b371547506cd93e14e"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/PieceRegistry.java",
+      "checkout_sha256": "3190b6cfda6b5853881f4ac51742a3e863e61280c9f8d4645e6ee826fcf959ab",
+      "head_sha256": "6b44682d9a7bd9620a7f2ee6678d94dd2bf452846b1472e7772143f88cd511ca",
+      "clean_blob_oid": "d0fe2e0eb3892102e882f902878cae11603e1e20"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellCompilationException.java",
+      "checkout_sha256": "8005bffd52b788edb8cf92064a8271fed9ea5d224e15ab923c3ce27155a65a74",
+      "head_sha256": "b6aa26fc8f7107986b00ce0f2ad8fd6642aa4ea51a0a93ade23bcbe43561ca67",
+      "clean_blob_oid": "cbbee4c2079858187cbe1dd0a68f4a3a26c1e33c"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellCompiler.java",
+      "checkout_sha256": "60e42b21c063c067d53a0ad377bb7402212f4411333195d955bc0916af7a1c44",
+      "head_sha256": "95987dd877b64d70ae67222da433d0e3120441ce406197446cfcb0868a211694",
+      "clean_blob_oid": "451dba450d3b4de85b63dd4a242f5273330e2572"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java",
+      "checkout_sha256": "962ed737f768661942a453c19cb6b37e69cb67625d672b569076d01ac104ed24",
+      "head_sha256": "b54ac942f71ddaef03a793734494aaff1c87a3e059be7c9df758c14350c06d53",
+      "clean_blob_oid": "85071e5a6b84c1c06c58453305b810dd99142b00"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellMetadata.java",
+      "checkout_sha256": "ff888f094267b4d2635e5895400962d39874e72cd6a45b2d9179605d3e56827a",
+      "head_sha256": "a383a427d36cd04b6b27379782b288d71bc1e2205ade57d830c59a3e79eb648a",
+      "clean_blob_oid": "d1a46b3ca5f16433eec08c49869ab40df01f9bb5"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellParameter.java",
+      "checkout_sha256": "c32e8030cc1adaba4fb37ea28118e0ac79f77a70b63aa859137959f453121c16",
+      "head_sha256": "f4e78d57fc07eb68adccf8f1d1a8c60a3114e700a573719fdc0a76696427fa73",
+      "clean_blob_oid": "5620d17803d220e0fc621fc906681b2e6d8f8a6d"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java",
+      "checkout_sha256": "1f453435c87b7ae7b9f0ea23af65886026c15b4f1b3a5f9cb8977e5bef655d4a",
+      "head_sha256": "9acc7b29dab7b0267d6d26f61095bac9cb5d9d8872bf49af6935ca27722ed3b3",
+      "clean_blob_oid": "652bff4369346d570e90952ae99055a2050b8166"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java",
+      "checkout_sha256": "6759093bb641fdb1abb6e7459049c37ddb602e64e1c0a90f8f447748d3c557c3",
+      "head_sha256": "0825e1f7d70a1e7e56e8cd1aba3627e0176740babebc5f51a44d68e4192f76ff",
+      "clean_blob_oid": "4f8557a1d646c676e11efd0b1982f6774c222ae6"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/mixins/EntityPlayerDamageMixin.java",
+      "checkout_sha256": "04a8f0e2f6fa112d3d20e311e5bee500a2dd34cd3c7a3002637fed386a6eb42a",
+      "head_sha256": "1ff7e2eb621f2ddcf387f5543040ce47170510572a2ecc59341746b02780a208",
+      "clean_blob_oid": "63805b611c9aecae123b853d2397b7d68afb1ae0"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/builtin.txt",
+      "checkout_sha256": "5cf15e7877613ba81b2f740eca54917cb617e126bdc4ac4fd3b45534020e3a1c",
+      "head_sha256": "7fc113987e06db02f3b04d3db9fd164b3509387b14d6c215732edc9f46ab2e64",
+      "clean_blob_oid": "413143bfc5981b3c0d0496d63036a0f7a56798a9"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_creative.json",
+      "checkout_sha256": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f",
+      "head_sha256": "8152a829b38c4c6831db9a1c7f1e59e26bc880c21ccbd5f0f68e7965de0cca9f",
+      "clean_blob_oid": "989e817842ca25368469ede739b6cdd2b536fd9b"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_ebony_psimetal.json",
+      "checkout_sha256": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14",
+      "head_sha256": "fc8aa7e63cd7d45a2a6d08b9117d372b4616b948bf65b01261444edd669d6d14",
+      "clean_blob_oid": "74ffe6a495b974020aa46785dc1fe8765b62e5f0"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_gold.json",
+      "checkout_sha256": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490",
+      "head_sha256": "0642f3acce7a67417bd57b82cabec66a82fc8dbe92983fef21b1a6ddf4148490",
+      "clean_blob_oid": "cf063ee575dcc01ec4ac5fdbee0f772052ea2019"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_iron.json",
+      "checkout_sha256": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d",
+      "head_sha256": "1276a1bfe8d7f53953fafe934755430826a03f4479b2136738dd41cdaf4b2a1d",
+      "clean_blob_oid": "6301439bbd0ce675afdbd309021ed06c8afbacd8"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_ivory_psimetal.json",
+      "checkout_sha256": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18",
+      "head_sha256": "98ec8a6c7a65b2b18c5d390936327242d5106f93c1d300a1df01d1f29a9acb18",
+      "clean_blob_oid": "e1866128382137a5b41311e170091e54301804df"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_assembly_psimetal.json",
+      "checkout_sha256": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d",
+      "head_sha256": "28919a71c2c18ed8d2f94da68b112f5cdd52a94a185160f077837ba583adb69d",
+      "clean_blob_oid": "38d8c36f25450481887b491159dd5854698b693b"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_battery_basic.json",
+      "checkout_sha256": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba",
+      "head_sha256": "c2316eb9168a37b3a1b98b2725af4e4e826556e28fadc22e9e86691c8d0b39ba",
+      "clean_blob_oid": "96fe40ec4011e7886dd6a08ed8caa3fb969b38e3"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_battery_extended.json",
+      "checkout_sha256": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8",
+      "head_sha256": "0f56ca4474f93fd857219e931fe95eaf4f0000f05b15a2ec96e9eb31a5f8acc8",
+      "clean_blob_oid": "5a59b834ae1a0034637663c3129acb307c085771"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_battery_ultradense.json",
+      "checkout_sha256": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520",
+      "head_sha256": "0e9f7cad04b469a4c1a22d62cb8008026e82755c7aba2ecc68739d01430ba520",
+      "clean_blob_oid": "19875afaed73d35e0d4c2fd34b449f2debaf5775"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_black.json",
+      "checkout_sha256": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7",
+      "head_sha256": "812d444e7be4219052b6f0c8536282a4d034c9111cb247bff1589c47a3819dd7",
+      "clean_blob_oid": "d3d5cfc6f098bf951affce985f35a6ef6527d541"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_blue.json",
+      "checkout_sha256": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961",
+      "head_sha256": "87449c282d63f46454dd860af2e52f62ea7c179afdfcee0dcb142331b89ee961",
+      "clean_blob_oid": "1b0e6de9b7e57f68d5a507a66be5719276ea44b7"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_brown.json",
+      "checkout_sha256": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9",
+      "head_sha256": "335ec64999962b770ba1f915e72ff2fdbc1b9976d14039963e49e98d6f0dc6f9",
+      "clean_blob_oid": "edfbc7272616c951082ce72cbdfbc6395654c1c5"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_cyan.json",
+      "checkout_sha256": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803",
+      "head_sha256": "d6181f8139e171b00c092de2c711cbfc63b64eca0faa39d037497cd9d6467803",
+      "clean_blob_oid": "eb85b8f627a7bc446e79627c51dd43fa39a7e159"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_empty.json",
+      "checkout_sha256": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463",
+      "head_sha256": "86aaba059d2f1995b734de867570330b4bac4f98dbfaa8da166f6f8ba1108463",
+      "clean_blob_oid": "7a0a34e770d86584000bb081454b4df99f77cc62"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_gray.json",
+      "checkout_sha256": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be",
+      "head_sha256": "27a0c12cc08e7b7a7de0d5e66e098e61e8508ec2c6a3eec5d84366361c4ff7be",
+      "clean_blob_oid": "3fe7f30fa4cd6433ed483ec220e7691f15c3989d"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_green.json",
+      "checkout_sha256": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8",
+      "head_sha256": "648bb016bd78c7b0eb1877649935ec7d4725a32c630b127a79ab60cd507650d8",
+      "clean_blob_oid": "690ec08dbf42e74bec9bc1ed91bc34cee26e28eb"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_light_blue.json",
+      "checkout_sha256": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0",
+      "head_sha256": "b5a635c25d5a36a8db00fcac519848c931aabe420aea1b2a95ac963556cc9fb0",
+      "clean_blob_oid": "b623ddb12e23fc1c0c935f91f86f41975c4603e7"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_light_gray.json",
+      "checkout_sha256": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1",
+      "head_sha256": "8fd353e01e345ecd4ddc216fb0bf1533963fb34424523136c1f0251cb3c548e1",
+      "clean_blob_oid": "695ee26084b94123eff37b10cb5452fc81242e07"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_lime.json",
+      "checkout_sha256": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe",
+      "head_sha256": "0d547d8e9a3cc63920dee847bb701bffca9530ae381a82f0e8bf811908daefbe",
+      "clean_blob_oid": "7a2cf1c229e459fbefdebfbfc16375068cfe3ded"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_magenta.json",
+      "checkout_sha256": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3",
+      "head_sha256": "4769648b4fdffa110f587eefaebd637adb6281dc872987f4ed451b15a11e70b3",
+      "clean_blob_oid": "526ec23c02a873b22b93ca688e54acc1e10b68df"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_orange.json",
+      "checkout_sha256": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a",
+      "head_sha256": "de8d08e4fa3b0a2f2b4a8f7bc925e12e76a93f29e127489c9bb9f4428786b16a",
+      "clean_blob_oid": "cf32d1f56d8c4629f310b6428fca762ecb3dc723"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_pink.json",
+      "checkout_sha256": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30",
+      "head_sha256": "9d0aa213f142ae73cafa51c29d00d358a0df6ce4f440c14b9ab9854ae489fe30",
+      "clean_blob_oid": "10d3623e63e218ca0b88b76fde1b726db083d93f"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_purple.json",
+      "checkout_sha256": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c",
+      "head_sha256": "d390fa2ab0c3c6b6533fd6ca22883e4efed421f581f9f46dd81dfe31438d4b3c",
+      "clean_blob_oid": "01d4eb3ff54c8a830304c38628f209eb5411c5e0"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_red.json",
+      "checkout_sha256": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab",
+      "head_sha256": "f2640148910ce5430efc26bf0e5cc2a1306327b70bdfc735f0e8da680fb912ab",
+      "clean_blob_oid": "48263580bc6a1615e39de612eb79b5fb37aba7bc"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_white.json",
+      "checkout_sha256": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619",
+      "head_sha256": "ecfa13f7c7a7dd07fe86101677e492ae1de89d0894659de0c8aea060fa325619",
+      "clean_blob_oid": "75efbaa4d30dd5b0c6c4a144546110b177e9b286"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_colorizer_yellow.json",
+      "checkout_sha256": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2",
+      "head_sha256": "778a68fffea86648774be04242f62930c763b2a1daec64303c0b2f66922428f2",
+      "clean_blob_oid": "f203eccc23fce21194d8ebee945a92ea0622628e"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_core_basic.json",
+      "checkout_sha256": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3",
+      "head_sha256": "b0d0321515ebf1b1d26dc8f3325aa53570402001eedcfe565432a24389e33fe3",
+      "clean_blob_oid": "16e22e6c5d329e421c256e9971923e10e704feeb"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_core_conductive.json",
+      "checkout_sha256": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38",
+      "head_sha256": "4b19878e31c036510507f626b5a52ae682257072adc9cd17797ecf9567c85d38",
+      "clean_blob_oid": "e13eb53b8a4efdacc66072955b951a98f31b75c0"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_core_hyperclocked.json",
+      "checkout_sha256": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2",
+      "head_sha256": "6c04d041ae29aa6ec5c137b343bdc6c7ec441425f106244c3c6e79bce02fe0f2",
+      "clean_blob_oid": "718ac99ef574778daa9e762d278d032fa1778e83"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_core_overclocked.json",
+      "checkout_sha256": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1",
+      "head_sha256": "99181a898f9b97326bb99abfab2d8bbbad5d94679cb06f645b3a1ee2656026a1",
+      "clean_blob_oid": "be33516ceb47382a6c55c1214b4f6aef6eed7736"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_core_radiative.json",
+      "checkout_sha256": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e",
+      "head_sha256": "e94bf474915fdc7e72098bf60ee6b76c743b28ac78dce9d3c3d9b24fa5fab35e",
+      "clean_blob_oid": "7321afc7d5da30ac8f72cb675915f0ec65a48d2e"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_socket_basic.json",
+      "checkout_sha256": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697",
+      "head_sha256": "db16ef3100a59e9661a71735ef291890c5d3e810c8bfe1c52c80d467004fc697",
+      "clean_blob_oid": "dfacd54c04e3fafe8a42048177a20062291a9152"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_socket_huge.json",
+      "checkout_sha256": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2",
+      "head_sha256": "c1f6cc294b907cc4c58f41c14cb3731da00fa69d8955e60a5275d06fa25d18a2",
+      "clean_blob_oid": "ee9015a5dc231f70f061c11ab73662a1a37e9282"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_socket_large.json",
+      "checkout_sha256": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77",
+      "head_sha256": "491d3e09005610c63cb7efcb4a3ee1cb92fba24fb925fcecacd548707bfb5c77",
+      "clean_blob_oid": "1ad0110bf72cd879dd025d9f866d247533f68b4c"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_socket_signaling.json",
+      "checkout_sha256": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1",
+      "head_sha256": "7e6ee3b08dc814d4975a02557e15a8e300edfbd9bcb176e6c549534b861297d1",
+      "clean_blob_oid": "b71c3682ebf4e9b8d278e7b52ecf749645eb3544"
+    },
+    {
+      "path": "src/main/resources/data/psi/psi/cad_component/cad_socket_transmissive.json",
+      "checkout_sha256": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda",
+      "head_sha256": "da0c996e4f6eeb37ff5544a9764016d1404172f4dadf2e9c3592d3433e616dda",
+      "clean_blob_oid": "7082427f254511f06cd451392d9d37a6a9f01438"
+    },
+    {
+      "path": "src/main/resources/mcmod.info",
+      "checkout_sha256": "de9b7b74095e9fe5dd4506b7ba686f7b9753ea0081eb3c54825eb8ef985ccdae",
+      "head_sha256": "de9b7b74095e9fe5dd4506b7ba686f7b9753ea0081eb3c54825eb8ef985ccdae",
+      "clean_blob_oid": "3cb80b0a1f8d32ffa607900f05f8af73ab583fad"
+    },
+    {
+      "path": "src/main/resources/mixins.psi.json",
+      "checkout_sha256": "059439e94ed79a5419b108ce186cbc83d290214dd557a7596b18b57fa6b6a9b2",
+      "head_sha256": "076977cb8ef5999feba0037fbc2aa8a518827c7d6c3dc36889612778e52f7f53",
+      "clean_blob_oid": "0b765224d43bd6c34429b88024b48eb0ba32de36"
+    }
+  ]
+}

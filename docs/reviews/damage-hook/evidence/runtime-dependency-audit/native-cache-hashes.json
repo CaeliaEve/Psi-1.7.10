@@ -1,0 +1,42 @@
+[
+  {
+    "file": "config\\falsepatternlib-early.json",
+    "size": 69,
+    "sha256": "319e81be94da37114b477797a88f0b9998ccaca3ca22b80eb31d39c0a5d25a22"
+  },
+  {
+    "file": "config\\gtnhlib.cfg",
+    "size": 3613,
+    "sha256": "bc8469ad9d086dd242da391adaae0c78d1409497f86f9720b4e6db5ffa9d13e6"
+  },
+  {
+    "file": "config\\unimixins.properties",
+    "size": 568,
+    "sha256": "d0b91df4f9fc689f63a93c0b10abdf05964303d10020b1db9dd8d8eaa886003b"
+  },
+  {
+    "file": "falsepattern\\com.mojang-brigadier-1.0.18.jar",
+    "size": 77116,
+    "sha256": "edc4926aa4b49010f6e7ac46efd623fb38f9517344d26f6251d79a26a9738c0b"
+  },
+  {
+    "file": "falsepattern\\fplib_deploader.jar",
+    "size": 78531,
+    "sha256": "272234bfca7a9c7b75ecbcf90ad6dd0fb63dd3d7cb45011061387558d317cae4"
+  },
+  {
+    "file": "falsepattern\\it.unimi.dsi-fastutil-8.5.18.jar",
+    "size": 23965563,
+    "sha256": "9094ae67d01d0ad246f886f11ad557fc2e79c72cbf3feed83e1512a8ae90a74a"
+  },
+  {
+    "file": "falsepattern\\org.joml-joml-1.10.8.jar",
+    "size": 778846,
+    "sha256": "bf19510145178df82cd3bd37edd514c13f411531ec5545299fd3abcbc98fe7c2"
+  },
+  {
+    "file": "falsepattern\\xyz.wagyourtail.jvmdowngrader-jvmdowngrader-java-api-2.0.1-downgraded-17.jar",
+    "size": 1568968,
+    "sha256": "cb759d51dbd78b2ef6954357ba904ecbebf5b374bc77bf4e367fecc4984a8d12"
+  }
+]

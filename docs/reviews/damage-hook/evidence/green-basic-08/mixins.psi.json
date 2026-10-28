@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "vazkii.psi.mixins",
+  "refmap": "mixins.psi.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "EntityPlayerDamageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

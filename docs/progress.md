@@ -3,12 +3,12 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Latest implemented checkpoint: precise native player damage deduction after
+Latest accepted checkpoint: precise native player damage deduction after
 mitigation and before absorption, with real owner synchronization and overload
 ordering. Independent clean/full verification executed 174 tests in 22 suites
 with zero failures/errors/skips, retaining all 172 preceding tests. All 72 base
-runtime classes are Java8. The task specification/quality review passed without
-Critical/Important findings; whole-stage review is the remaining review gate.
+runtime classes are Java8. Task and whole-stage reviews passed without
+Critical/Important findings; two nonblocking output-quality observations remain.
 See [damage hook validation](damage-hook-validation.md) for evidence and limits.
 The preceding checkpoints remain in
 [energy runtime validation](energy-runtime-validation.md) and

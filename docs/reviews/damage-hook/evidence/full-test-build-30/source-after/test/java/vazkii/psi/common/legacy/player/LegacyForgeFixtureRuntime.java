@@ -1,0 +1,180 @@
+package vazkii.psi.common.legacy.player;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Bootstrap;
+import net.minecraft.launchwrapper.LaunchClassLoader;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+import net.minecraftforge.common.IExtendedEntityProperties;
+import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
+import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
+
+import cpw.mods.fml.common.DummyModContainer;
+import cpw.mods.fml.common.LoadController;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModMetadata;
+import cpw.mods.fml.relauncher.FMLInjectionData;
+
+public final class LegacyForgeFixtureRuntime {
+
+    public static void run(String scenario, File directory) throws Exception {
+        assertSame(
+            LegacyForgeFixtureRuntime.class.getClassLoader(),
+            cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer.class.getClassLoader());
+        EntityConstructing constructing = EntityConstructing.class.getConstructor()
+            .newInstance();
+        Clone clone = Clone.class.getConstructor()
+            .newInstance();
+        assertNotSame(
+            constructing.getListenerList(),
+            clone.getListenerList(),
+            "Official event transformation required");
+        Method build = FMLInjectionData.class.getDeclaredMethod("build", File.class, LaunchClassLoader.class);
+        build.setAccessible(true);
+        build.invoke(null, directory, LegacyForgeFixtureRuntime.class.getClassLoader());
+        Loader.injectData(FMLInjectionData.data());
+        Loader loader = Loader.instance();
+        LoadController controller = new LoadController(loader);
+        // Vanilla bootstraps before FML installs its controller; null chooses minecraft: keys.
+        set(loader, "modController", null);
+        Bootstrap.func_151354_b();
+        assertNotNull(net.minecraft.init.Blocks.fire);
+        assertSame(net.minecraft.init.Blocks.fire, net.minecraft.block.Block.blockRegistry.getObject("minecraft:fire"));
+        assertFalse(net.minecraft.block.Block.blockRegistry.containsKey("Minecraft:fire"));
+        set(loader, "modController", controller);
+        ModMetadata metadata = new ModMetadata();
+        metadata.modId = "psi";
+        metadata.name = "Psi fixture";
+        metadata.version = "1";
+        set(controller, "activeContainer", new DummyModContainer(metadata));
+        // FML normally injects this side boundary before preInit; the fresh fixture is a dedicated server.
+        vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
+        if (scenario.equals("environment")) return;
+        if (scenario.startsWith("damage-hook-")) {
+            LegacyDamageHookScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("energy-network-")) {
+            LegacyEnergyNetworkScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("energy-runtime-")) {
+            LegacyEnergyRuntimeScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("energy-selection-")) {
+            LegacyEnergySelectionScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("cad-") && !scenario.startsWith("cad-components-")) {
+            LegacyCADItemScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("cad-components-")) {
+            LegacyCADScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("lifecycle-")) {
+            LegacyLifecycleScenarios.run(scenario, directory);
+            return;
+        }
+        World world = LegacyPlayerFixture.world(directory);
+        EntityPlayer oldPlayer = LegacyPlayerFixture.player(world, "old");
+        EntityPlayer newPlayer = LegacyPlayerFixture.player(world, "new");
+        if (scenario.equals("owners")) {
+            PsiPlayerProperties oldData = PsiPlayerProperties.attach(oldPlayer);
+            assertSame(oldData, PsiPlayerProperties.attach(oldPlayer));
+            assertSame(oldData, PsiPlayerProperties.get(oldPlayer));
+            assertSame(oldPlayer, oldData.boundPlayer());
+            oldData.state()
+                .availablePsi(100);
+            NBTTagCompound nested = new NBTTagCompound();
+            nested.setInteger("addon", 8);
+            oldData.getCustomData()
+                .setTag("nested", nested);
+            oldData.init(oldPlayer, world);
+            assertEquals(
+                100,
+                oldData.state()
+                    .availablePsi());
+            assertEquals(
+                8,
+                oldData.getCustomData()
+                    .getCompoundTag("nested")
+                    .getInteger("addon"));
+            PsiPlayerProperties newData = PsiPlayerProperties.attach(newPlayer);
+            newData.copyFrom(oldData);
+            assertEquals(
+                oldData.state()
+                    .write(),
+                newData.state()
+                    .write());
+            assertSame(newPlayer, newData.boundPlayer());
+            assertEquals(
+                100,
+                newData.state()
+                    .availablePsi());
+            newData.state()
+                .availablePsi(50);
+            newData.getCustomData()
+                .getCompoundTag("nested")
+                .setInteger("addon", 9);
+            assertEquals(
+                100,
+                oldData.state()
+                    .availablePsi());
+            assertEquals(
+                8,
+                oldData.getCustomData()
+                    .getCompoundTag("nested")
+                    .getInteger("addon"));
+            oldData.state()
+                .availablePsi(200);
+            oldData.getCustomData()
+                .getCompoundTag("nested")
+                .setInteger("addon", 7);
+            assertEquals(
+                50,
+                newData.state()
+                    .availablePsi());
+            assertEquals(
+                9,
+                newData.getCustomData()
+                    .getCompoundTag("nested")
+                    .getInteger("addon"));
+            oldData.init(newPlayer, world);
+            assertSame(oldData, PsiPlayerProperties.get(oldPlayer));
+            assertSame(newPlayer, oldData.boundPlayer(), "get must never rebind shared properties");
+            assertThrows(IllegalArgumentException.class, () -> oldData.init(null, world));
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> oldData.init(new net.minecraft.entity.item.EntityItem(world), world));
+        } else if (scenario.equals("collision")) {
+            assertThrows(IllegalStateException.class, () -> PsiPlayerProperties.get(oldPlayer));
+            oldPlayer.registerExtendedProperties(PsiPlayerProperties.KEY, new IExtendedEntityProperties() {
+
+                public void init(net.minecraft.entity.Entity entity, World ownerWorld) {}
+
+                public void saveNBTData(NBTTagCompound tag) {}
+
+                public void loadNBTData(NBTTagCompound tag) {}
+            });
+            assertThrows(IllegalStateException.class, () -> PsiPlayerProperties.get(oldPlayer));
+            assertThrows(IllegalStateException.class, () -> PsiPlayerProperties.attach(oldPlayer));
+            assertNull(oldPlayer.getExtendedProperties(PsiPlayerProperties.KEY + "1"));
+        } else throw new IllegalArgumentException(scenario);
+    }
+
+    private static void set(Object target, String name, Object value) throws Exception {
+        Field field = target.getClass()
+            .getDeclaredField(name);
+        field.setAccessible(true);
+        field.set(target, value);
+    }
+}

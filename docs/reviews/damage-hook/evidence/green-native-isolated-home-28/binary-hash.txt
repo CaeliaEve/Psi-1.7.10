@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 345F8BC322149C8E48A38CE96E12069FF2362269286BC65D99143B8B71893CD4
+Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\green-native-isolated-home-28\EntityPlayer.transformed.class
+

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellCompilerTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-10-28T03:45:16.968Z" hostname="DESKTOP-FPCJMPF" time="0.702">
+  <properties/>
+  <testcase name="constantOnlySpellHasNoTricks()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.669"/>
+  <testcase name="sharedActionMoveAlsoRevisitsItsDependencies()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.002"/>
+  <testcase name="disabledUnreferencedPieceIsCheckedByCanonicalId()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="availabilityChecksWholeGridInSourceReverseScanOrder()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="entryOutputUsesSourceRowThenColumnOrderIncludingModifier()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="unknownUnreferencedPieceFailsWithoutRewritingDocument()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="constantRequirementRejectsMatchingOperator()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="sharedDependencyExecutesOnceBeforeBothEntries()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="negativeCostFailsAfterBuildingTheExecutionGraph()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="requiredOffParameterFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="wrongEvaluationTypeFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="unnamedValidSpellFailsAfterStructure()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="independentSiblingDependenciesExecuteBeforeTheirConsumer()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="structuralErrorPrecedesMissingName()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="lockedUnreferencedPieceFails()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="outsideGridTargetFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="nullSpellFails()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="emptyTargetFailsAtConsumer()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <testcase name="reachableOperatorCycleFailsWithoutStackOverflow()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="twoParametersOnSameEnabledSideFail()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="negativePotencyFailsAfterBuildingTheExecutionGraph()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="allFiveMetadataContributionsCountEachReachableCellOnce()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.001"/>
+  <testcase name="modifierAloneIsAnExecutionEntry()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.002"/>
+  <testcase name="emptySpellHasNoTricks()" classname="vazkii.psi.common.spell.SpellCompilerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

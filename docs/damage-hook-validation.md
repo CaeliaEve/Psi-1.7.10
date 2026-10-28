@@ -165,10 +165,11 @@ application and ran 22 damaged-player cases (23 constructed players including
 the untouched transfer destination). The runtime JAR has 72 Java8 base classes,
 one config/refmap pair and the early-loader/Tweaker/manifest discovery entries.
 All 36 CAD resource bytes and 18 reference hashes match the controller baseline.
-The independent task specification/quality review passed with no Critical or
-Important findings. Two Minor output-quality observations remain: the fixture
-tweak-constructor heuristic diagnostic and optional/inherited platform noise.
-Whole-stage review remains pending.
+The independent [task specification/quality review](reviews/damage-hook/task-1-review.md)
+and [whole-stage review](reviews/damage-hook/overall-review.md) passed with no
+Critical or Important findings. Two nonblocking Minor output-quality observations
+remain: the fixture tweak-constructor heuristic diagnostic and optional/inherited
+platform noise.
 
 ## Controller verification
 
@@ -196,6 +197,8 @@ report; these hashes identify their respective builds, not a reproducibility cla
 Generated root configuration, native caches and exported Minecraft bytecode were
 moved intact into the ignored stage workspace, with checked absolute paths and a
 size/hash inventory. They are not shipped. Raw commands, XML, artifact checks,
-source snapshots and reviews will be archived after whole-stage review; native
-binary evidence remains local. This establishes neither a game launch nor full
+source snapshots and reviews are retained in the
+[text evidence archive](reviews/damage-hook/manifest.json); its SHA-256 manifest
+is checked against actual staged and HEAD Git blobs. Native binary evidence
+remains local. This establishes neither a game launch nor full
 content parity. Spell coverage remains 5/173, CAD components 36/38, messages 3/16.

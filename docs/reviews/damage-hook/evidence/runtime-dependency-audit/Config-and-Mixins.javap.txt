@@ -1,0 +1,478 @@
+Compiled from "Config.java"
+public class org.spongepowered.asm.mixin.transformer.Config {
+  private static final org.spongepowered.asm.logging.ILogger logger;
+
+  private static final java.util.Map<java.lang.String, org.spongepowered.asm.mixin.transformer.Config> allConfigs;
+
+  private final java.lang.String name;
+
+  private final org.spongepowered.asm.mixin.transformer.MixinConfig config;
+
+  public org.spongepowered.asm.mixin.transformer.Config(org.spongepowered.asm.mixin.transformer.MixinConfig);
+    Code:
+         0: aload_0
+         1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: invokevirtual #25                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.getName:()Ljava/lang/String;
+         9: putfield      #27                 // Field name:Ljava/lang/String;
+        12: aload_0
+        13: aload_1
+        14: putfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+        17: return
+
+  public java.lang.String getName();
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field name:Ljava/lang/String;
+         4: areturn
+
+  org.spongepowered.asm.mixin.transformer.MixinConfig get();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: areturn
+
+  public boolean isVisited();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: invokevirtual #37                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.isVisited:()Z
+         7: ireturn
+
+  public org.spongepowered.asm.mixin.extensibility.IMixinConfig getConfig();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: areturn
+
+  public org.spongepowered.asm.mixin.MixinEnvironment getEnvironment();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: invokevirtual #43                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.getEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+         7: areturn
+
+  public org.spongepowered.asm.mixin.transformer.Config getParent();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: invokevirtual #47                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.getParent:()Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         7: astore_1
+         8: aload_1
+         9: ifnull        19
+        12: aload_1
+        13: invokevirtual #50                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.getHandle:()Lorg/spongepowered/asm/mixin/transformer/Config;
+        16: goto          20
+        19: aconst_null
+        20: areturn
+
+  public java.lang.String toString();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field config:Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+         4: invokevirtual #54                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.toString:()Ljava/lang/String;
+         7: areturn
+
+  public boolean equals(java.lang.Object);
+    Code:
+         0: aload_1
+         1: instanceof    #2                  // class org/spongepowered/asm/mixin/transformer/Config
+         4: ifeq          28
+         7: aload_0
+         8: getfield      #27                 // Field name:Ljava/lang/String;
+        11: aload_1
+        12: checkcast     #2                  // class org/spongepowered/asm/mixin/transformer/Config
+        15: getfield      #27                 // Field name:Ljava/lang/String;
+        18: invokevirtual #60                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        21: ifeq          28
+        24: iconst_1
+        25: goto          29
+        28: iconst_0
+        29: ireturn
+
+  public int hashCode();
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field name:Ljava/lang/String;
+         4: invokevirtual #66                 // Method java/lang/String.hashCode:()I
+         7: ireturn
+
+  public static org.spongepowered.asm.mixin.transformer.Config create(java.lang.String, org.spongepowered.asm.mixin.MixinEnvironment);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokestatic  #72                 // Method create:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)Lorg/spongepowered/asm/mixin/transformer/Config;
+         6: areturn
+
+  public static org.spongepowered.asm.mixin.transformer.Config create(java.lang.String, org.spongepowered.asm.mixin.MixinEnvironment, org.spongepowered.asm.mixin.extensibility.IMixinConfigSource);
+    Code:
+         0: getstatic     #81                 // Field allConfigs:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #86,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #2                  // class org/spongepowered/asm/mixin/transformer/Config
+        12: astore_3
+        13: aload_3
+        14: ifnull        19
+        17: aload_3
+        18: areturn
+        19: aload_0
+        20: aload_1
+        21: aload_2
+        22: invokestatic  #87                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.create:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)Lorg/spongepowered/asm/mixin/transformer/Config;
+        25: astore_3
+        26: aload_3
+        27: ifnull        44
+        30: getstatic     #81                 // Field allConfigs:Ljava/util/Map;
+        33: aload_3
+        34: invokevirtual #88                 // Method getName:()Ljava/lang/String;
+        37: aload_3
+        38: invokeinterface #92,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        43: pop
+        44: goto          78
+        47: astore        4
+        49: new           #94                 // class org/spongepowered/asm/launch/MixinInitialisationError
+        52: dup
+        53: new           #96                 // class java/lang/StringBuilder
+        56: dup
+        57: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+        60: ldc           #99                 // String Error initialising mixin config
+        62: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: aload_0
+        66: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        69: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        72: aload         4
+        74: invokespecial #107                // Method org/spongepowered/asm/launch/MixinInitialisationError."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        77: athrow
+        78: aload_3
+        79: ifnonnull     84
+        82: aconst_null
+        83: areturn
+        84: aload_3
+        85: invokevirtual #113                // Method get:()Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+        88: invokevirtual #116                // Method org/spongepowered/asm/mixin/transformer/MixinConfig.getParentName:()Ljava/lang/String;
+        91: astore        4
+        93: aload         4
+        95: invokestatic  #122                // Method org/spongepowered/include/com/google/common/base/Strings.isNullOrEmpty:(Ljava/lang/String;)Z
+        98: ifne          201
+       101: aload         4
+       103: aload_1
+       104: aload_2
+       105: invokestatic  #72                 // Method create:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)Lorg/spongepowered/asm/mixin/transformer/Config;
+       108: astore        5
+       110: aload         5
+       112: ifnull        129
+       115: aload_3
+       116: invokevirtual #113                // Method get:()Lorg/spongepowered/asm/mixin/transformer/MixinConfig;
+       119: aload         5
+       121: invokevirtual #126                // Method org/spongepowered/asm/mixin/transformer/MixinConfig.assignParent:(Lorg/spongepowered/asm/mixin/transformer/Config;)Z
+       124: ifne          129
+       127: aconst_null
+       128: astore_3
+       129: goto          173
+       132: astore        6
+       134: new           #94                 // class org/spongepowered/asm/launch/MixinInitialisationError
+       137: dup
+       138: new           #96                 // class java/lang/StringBuilder
+       141: dup
+       142: invokespecial #97                 // Method java/lang/StringBuilder."<init>":()V
+       145: ldc           #128                // String Error initialising parent mixin config
+       147: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       150: aload         4
+       152: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       155: ldc           #130                // String  of
+       157: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       160: aload_0
+       161: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       164: invokevirtual #104                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       167: aload         6
+       169: invokespecial #107                // Method org/spongepowered/asm/launch/MixinInitialisationError."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       172: athrow
+       173: aload         5
+       175: ifnonnull     201
+       178: getstatic     #132                // Field logger:Lorg/spongepowered/asm/logging/ILogger;
+       181: ldc           #134                // String Error encountered initialising mixin config {0}: The parent {1} could not be read.
+       183: iconst_2
+       184: anewarray     #4                  // class java/lang/Object
+       187: dup
+       188: iconst_0
+       189: aload_0
+       190: aastore
+       191: dup
+       192: iconst_1
+       193: aload         4
+       195: aastore
+       196: invokeinterface #140,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       201: aload_3
+       202: areturn
+      Exception table:
+         from    to  target type
+            19    44    47   Class java/lang/Exception
+           101   129   132   Class java/lang/Throwable
+
+  public static org.spongepowered.asm.mixin.transformer.Config create(java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinConfigSource);
+    Code:
+         0: aload_0
+         1: invokestatic  #151                // Method org/spongepowered/asm/mixin/MixinEnvironment.getDefaultEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+         4: aload_1
+         5: invokestatic  #87                 // Method org/spongepowered/asm/mixin/transformer/MixinConfig.create:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)Lorg/spongepowered/asm/mixin/transformer/Config;
+         8: areturn
+
+  static {};
+    Code:
+         0: invokestatic  #158                // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #160                // String mixin
+         5: invokeinterface #166,  2          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: putstatic     #132                // Field logger:Lorg/spongepowered/asm/logging/ILogger;
+        13: new           #168                // class java/util/HashMap
+        16: dup
+        17: invokespecial #169                // Method java/util/HashMap."<init>":()V
+        20: putstatic     #81                 // Field allConfigs:Ljava/util/Map;
+        23: return
+}
+Compiled from "Mixins.java"
+public final class org.spongepowered.asm.mixin.Mixins {
+  private static final org.spongepowered.asm.logging.ILogger logger;
+
+  private static final org.spongepowered.asm.launch.GlobalProperties$Keys CONFIGS_KEY;
+
+  private static final java.util.Set<java.lang.String> errorHandlers;
+
+  private static final java.util.Set<java.lang.String> registeredConfigs;
+
+  private org.spongepowered.asm.mixin.Mixins();
+    Code:
+         0: aload_0
+         1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void addConfigurations(java.lang.String...);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: invokestatic  #29                 // Method addConfigurations:([Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)V
+         5: return
+
+  public static void addConfigurations(java.lang.String[], org.spongepowered.asm.mixin.extensibility.IMixinConfigSource);
+    Code:
+         0: invokestatic  #37                 // Method org/spongepowered/asm/mixin/MixinEnvironment.getDefaultEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+         3: astore_2
+         4: aload_0
+         5: astore_3
+         6: aload_3
+         7: arraylength
+         8: istore        4
+        10: iconst_0
+        11: istore        5
+        13: iload         5
+        15: iload         4
+        17: if_icmpge     39
+        20: aload_3
+        21: iload         5
+        23: aaload
+        24: astore        6
+        26: aload         6
+        28: aload_2
+        29: aload_1
+        30: invokestatic  #44                 // Method createConfiguration:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)V
+        33: iinc          5, 1
+        36: goto          13
+        39: return
+
+  public static void addConfiguration(java.lang.String);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: checkcast     #39                 // class org/spongepowered/asm/mixin/extensibility/IMixinConfigSource
+         5: invokestatic  #55                 // Method addConfiguration:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)V
+         8: return
+
+  public static void addConfiguration(java.lang.String, org.spongepowered.asm.mixin.extensibility.IMixinConfigSource);
+    Code:
+         0: aload_0
+         1: invokestatic  #37                 // Method org/spongepowered/asm/mixin/MixinEnvironment.getDefaultEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+         4: aload_1
+         5: invokestatic  #44                 // Method createConfiguration:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)V
+         8: return
+
+  static void addConfiguration(java.lang.String, org.spongepowered.asm.mixin.MixinEnvironment);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokestatic  #44                 // Method createConfiguration:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)V
+         6: return
+
+  private static void createConfiguration(java.lang.String, org.spongepowered.asm.mixin.MixinEnvironment, org.spongepowered.asm.mixin.extensibility.IMixinConfigSource);
+    Code:
+         0: aconst_null
+         1: astore_3
+         2: aload_0
+         3: aload_1
+         4: aload_2
+         5: invokestatic  #65                 // Method org/spongepowered/asm/mixin/transformer/Config.create:(Ljava/lang/String;Lorg/spongepowered/asm/mixin/MixinEnvironment;Lorg/spongepowered/asm/mixin/extensibility/IMixinConfigSource;)Lorg/spongepowered/asm/mixin/transformer/Config;
+         8: astore_3
+         9: goto          72
+        12: astore        4
+        14: getstatic     #69                 // Field logger:Lorg/spongepowered/asm/logging/ILogger;
+        17: new           #71                 // class java/lang/StringBuilder
+        20: dup
+        21: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+        24: ldc           #74                 // String Error encountered reading mixin config
+        26: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: aload_0
+        30: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: ldc           #80                 // String :
+        35: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        38: aload         4
+        40: invokevirtual #84                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        43: invokevirtual #90                 // Method java/lang/Class.getName:()Ljava/lang/String;
+        46: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        49: ldc           #92                 // String
+        51: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        54: aload         4
+        56: invokevirtual #95                 // Method java/lang/Exception.getMessage:()Ljava/lang/String;
+        59: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        62: invokevirtual #98                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        65: aload         4
+        67: invokeinterface #104,  3          // InterfaceMethod org/spongepowered/asm/logging/ILogger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        72: aload_3
+        73: invokestatic  #108                // Method registerConfiguration:(Lorg/spongepowered/asm/mixin/transformer/Config;)V
+        76: return
+      Exception table:
+         from    to  target type
+             2     9    12   Class java/lang/Exception
+
+  private static void registerConfiguration(org.spongepowered.asm.mixin.transformer.Config);
+    Code:
+         0: aload_0
+         1: ifnull        19
+         4: getstatic     #114                // Field registeredConfigs:Ljava/util/Set;
+         7: aload_0
+         8: invokevirtual #115                // Method org/spongepowered/asm/mixin/transformer/Config.getName:()Ljava/lang/String;
+        11: invokeinterface #121,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        16: ifeq          20
+        19: return
+        20: aload_0
+        21: invokevirtual #124                // Method org/spongepowered/asm/mixin/transformer/Config.getEnvironment:()Lorg/spongepowered/asm/mixin/MixinEnvironment;
+        24: astore_1
+        25: aload_1
+        26: ifnull        37
+        29: aload_1
+        30: aload_0
+        31: invokevirtual #115                // Method org/spongepowered/asm/mixin/transformer/Config.getName:()Ljava/lang/String;
+        34: invokevirtual #127                // Method org/spongepowered/asm/mixin/MixinEnvironment.registerConfig:(Ljava/lang/String;)V
+        37: invokestatic  #131                // Method getConfigs:()Ljava/util/Set;
+        40: aload_0
+        41: invokeinterface #134,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        46: pop
+        47: getstatic     #114                // Field registeredConfigs:Ljava/util/Set;
+        50: aload_0
+        51: invokevirtual #115                // Method org/spongepowered/asm/mixin/transformer/Config.getName:()Ljava/lang/String;
+        54: invokeinterface #134,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        59: pop
+        60: aload_0
+        61: invokevirtual #138                // Method org/spongepowered/asm/mixin/transformer/Config.getParent:()Lorg/spongepowered/asm/mixin/transformer/Config;
+        64: astore_2
+        65: aload_2
+        66: ifnull        73
+        69: aload_2
+        70: invokestatic  #108                // Method registerConfiguration:(Lorg/spongepowered/asm/mixin/transformer/Config;)V
+        73: return
+
+  public static int getUnvisitedCount();
+    Code:
+         0: iconst_0
+         1: istore_0
+         2: invokestatic  #131                // Method getConfigs:()Ljava/util/Set;
+         5: invokeinterface #146,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        10: astore_1
+        11: aload_1
+        12: invokeinterface #152,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        17: ifeq          43
+        20: aload_1
+        21: invokeinterface #156,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        26: checkcast     #61                 // class org/spongepowered/asm/mixin/transformer/Config
+        29: astore_2
+        30: aload_2
+        31: invokevirtual #159                // Method org/spongepowered/asm/mixin/transformer/Config.isVisited:()Z
+        34: ifne          40
+        37: iinc          0, 1
+        40: goto          11
+        43: iload_0
+        44: ireturn
+
+  public static java.util.Set<org.spongepowered.asm.mixin.transformer.Config> getConfigs();
+    Code:
+         0: getstatic     #164                // Field CONFIGS_KEY:Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+         3: invokestatic  #168                // Method org/spongepowered/asm/launch/GlobalProperties.get:(Lorg/spongepowered/asm/launch/GlobalProperties$Keys;)Ljava/lang/Object;
+         6: checkcast     #117                // class java/util/Set
+         9: astore_0
+        10: aload_0
+        11: ifnonnull     29
+        14: new           #170                // class java/util/LinkedHashSet
+        17: dup
+        18: invokespecial #171                // Method java/util/LinkedHashSet."<init>":()V
+        21: astore_0
+        22: getstatic     #164                // Field CONFIGS_KEY:Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+        25: aload_0
+        26: invokestatic  #175                // Method org/spongepowered/asm/launch/GlobalProperties.put:(Lorg/spongepowered/asm/launch/GlobalProperties$Keys;Ljava/lang/Object;)V
+        29: aload_0
+        30: areturn
+
+  public static java.util.Set<org.spongepowered.asm.mixin.extensibility.IMixinInfo> getMixinsForClass(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokestatic  #186                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.fromCache:(Ljava/lang/String;)Lorg/spongepowered/asm/mixin/transformer/ClassInfo;
+         4: astore_1
+         5: aload_1
+         6: ifnull        14
+         9: aload_1
+        10: invokevirtual #189                // Method org/spongepowered/asm/mixin/transformer/ClassInfo.getAppliedMixins:()Ljava/util/Set;
+        13: areturn
+        14: invokestatic  #194                // Method java/util/Collections.emptySet:()Ljava/util/Set;
+        17: areturn
+
+  public static void registerErrorHandlerClass(java.lang.String);
+    Code:
+         0: aload_0
+         1: ifnull        14
+         4: getstatic     #200                // Field errorHandlers:Ljava/util/Set;
+         7: aload_0
+         8: invokeinterface #134,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        13: pop
+        14: return
+
+  public static java.util.Set<java.lang.String> getErrorHandlerClasses();
+    Code:
+         0: getstatic     #200                // Field errorHandlers:Ljava/util/Set;
+         3: invokestatic  #207                // Method java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;
+         6: areturn
+
+  static {};
+    Code:
+         0: invokestatic  #214                // Method org/spongepowered/asm/service/MixinService.getService:()Lorg/spongepowered/asm/service/IMixinService;
+         3: ldc           #216                // String mixin
+         5: invokeinterface #222,  2          // InterfaceMethod org/spongepowered/asm/service/IMixinService.getLogger:(Ljava/lang/String;)Lorg/spongepowered/asm/logging/ILogger;
+        10: putstatic     #69                 // Field logger:Lorg/spongepowered/asm/logging/ILogger;
+        13: new           #71                 // class java/lang/StringBuilder
+        16: dup
+        17: invokespecial #72                 // Method java/lang/StringBuilder."<init>":()V
+        20: getstatic     #225                // Field org/spongepowered/asm/launch/GlobalProperties$Keys.CONFIGS:Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+        23: invokevirtual #228                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        26: ldc           #230                // String .queue
+        28: invokevirtual #78                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: invokevirtual #98                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        34: invokestatic  #234                // Method org/spongepowered/asm/launch/GlobalProperties$Keys.of:(Ljava/lang/String;)Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+        37: putstatic     #164                // Field CONFIGS_KEY:Lorg/spongepowered/asm/launch/GlobalProperties$Keys;
+        40: new           #170                // class java/util/LinkedHashSet
+        43: dup
+        44: invokespecial #171                // Method java/util/LinkedHashSet."<init>":()V
+        47: putstatic     #200                // Field errorHandlers:Ljava/util/Set;
+        50: new           #236                // class java/util/HashSet
+        53: dup
+        54: invokespecial #237                // Method java/util/HashSet."<init>":()V
+        57: putstatic     #114                // Field registeredConfigs:Ljava/util/Set;
+        60: return
+}

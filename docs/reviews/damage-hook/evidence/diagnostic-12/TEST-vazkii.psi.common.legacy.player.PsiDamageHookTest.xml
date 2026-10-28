@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiDamageHookTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-08T11:26:53.408Z" hostname="DESKTOP-FPCJMPF" time="0.747">
+  <properties/>
+  <testcase name="nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState()" classname="vazkii.psi.common.legacy.player.PsiDamageHookTest" time="0.737">
+    <failure message="org.spongepowered.asm.mixin.throwables.MixinException: Environment conflict, mismatched versions or you didn't call MixinBootstrap.init()" type="org.spongepowered.asm.mixin.throwables.MixinException">org.spongepowered.asm.mixin.throwables.MixinException: Environment conflict, mismatched versions or you didn't call MixinBootstrap.init()
+	at org.spongepowered.asm.mixin.MixinEnvironment.&lt;init&gt;(MixinEnvironment.java:1386)
+	at org.spongepowered.asm.mixin.MixinEnvironment$Phase.getEnvironment(MixinEnvironment.java:153)
+	at org.spongepowered.asm.mixin.MixinEnvironment.getEnvironment(MixinEnvironment.java:1800)
+	at org.spongepowered.asm.mixin.MixinEnvironment.getDefaultEnvironment(MixinEnvironment.java:1809)
+	at org.spongepowered.asm.mixin.Mixins.addConfiguration(Mixins.java:108)
+	at org.spongepowered.asm.mixin.Mixins.addConfiguration(Mixins.java:98)
+	at vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap.install(LegacyDamageHookBootstrap.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:71)
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

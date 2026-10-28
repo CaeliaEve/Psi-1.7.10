@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiDamageHookTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-08T11:25:09.665Z" hostname="DESKTOP-FPCJMPF" time="1.026">
+  <properties/>
+  <testcase name="nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState()" classname="vazkii.psi.common.legacy.player.PsiDamageHookTest" time="1.013">
+    <failure message="java.lang.ExceptionInInitializerError" type="java.lang.ExceptionInInitializerError">java.lang.ExceptionInInitializerError
+	at com.gtnewhorizon.gtnhmixins.core.GTNHMixinsCore.getLoadedCoremods(GTNHMixinsCore.java:86)
+	at com.gtnewhorizon.gtnhmixins.core.GTNHMixinsCore.injectData(GTNHMixinsCore.java:100)
+	at vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap.install(LegacyDamageHookBootstrap.java:43)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:71)
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.NullPointerException: Cannot invoke &quot;String.toLowerCase(java.util.Locale)&quot; because &quot;version&quot; is null
+	at cpw.mods.fml.common.versioning.ComparableVersion.parseVersion(ComparableVersion.java:383)
+	at cpw.mods.fml.common.versioning.ComparableVersion.&lt;init&gt;(ComparableVersion.java:374)
+	at io.github.legacymoddingmc.unimixins.gtnhmixins.repackage.common.abstraction.ComparableVersion$ComparableVersionOld.&lt;init&gt;(ComparableVersion.java:26)
+	at io.github.legacymoddingmc.unimixins.gtnhmixins.repackage.common.abstraction.ComparableVersion.&lt;init&gt;(ComparableVersion.java:8)
+	at com.gtnewhorizon.gtnhmixins.Reflection.&lt;clinit&gt;(Reflection.java:23)
+	... 10 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[[19:25:10] [Test worker/INFO]: Searching coremodList for IEarlyMixinLoaders
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

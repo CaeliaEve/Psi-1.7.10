@@ -1,0 +1,3284 @@
+Compiled from "DependencyLoaderImpl.java"
+public class com.falsepattern.deploader.DependencyLoaderImpl {
+  private static final java.lang.String[] CHECKSUM_TYPES;
+
+  private static final java.util.Set<java.nio.file.Path> alreadyScannedSources;
+
+  private static final java.util.Map<java.lang.String, com.falsepattern.deploader.version.Version> loadedLibraries;
+
+  private static final java.util.Map<java.lang.String, java.lang.String> loadedLibraryMods;
+
+  private static final java.util.Map<java.lang.String, com.falsepattern.deploader.version.Version> loadedModIds;
+
+  private static final java.util.Map<java.lang.String, java.lang.String> loadedModIdMods;
+
+  private static final java.util.Set<java.lang.String> remoteMavenRepositories;
+
+  private static final java.util.Set<java.lang.String> localMavenRepositories;
+
+  public static final org.apache.logging.log4j.Logger LOG;
+
+  private static final java.util.concurrent.ExecutorService executor;
+
+  private static final java.nio.file.Path libDir;
+
+  private static final java.nio.file.Path modsDir;
+
+  private static final java.nio.file.Path tempDir;
+
+  private static final java.util.concurrent.atomic.AtomicBoolean needReboot;
+
+  private static final java.util.Set<java.lang.String> downloadedMods;
+
+  private static final java.util.Set<java.lang.String> downloadFailed;
+
+  private static final java.util.regex.Pattern VERSION_PATTERN;
+
+  private static boolean initialScan;
+
+  private static final java.util.List<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask> baseTasks;
+
+  public com.falsepattern.deploader.DependencyLoaderImpl();
+    Code:
+         0: aload_0
+         1: invokespecial #102                // Method java/lang/Object."<init>":()V
+         4: return
+
+  private static void ensureExists(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: anewarray     #110                // class java/nio/file/LinkOption
+         5: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+         8: ifne          70
+        11: aload_0
+        12: iconst_0
+        13: anewarray     #118                // class java/nio/file/attribute/FileAttribute
+        16: invokestatic  #122                // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+        19: pop
+        20: goto          70
+        23: astore_1
+        24: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        27: ldc           #126                // String Failed to create directory {}
+        29: iconst_1
+        30: anewarray     #4                  // class java/lang/Object
+        33: dup
+        34: iconst_0
+        35: aload_0
+        36: aastore
+        37: invokeinterface #132,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;[Ljava/lang/Object;)V
+        42: new           #134                // class java/lang/RuntimeException
+        45: dup
+        46: new           #136                // class java/lang/StringBuilder
+        49: dup
+        50: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        53: ldc           #139                // String Failed to create directory
+        55: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        58: aload_0
+        59: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        62: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        65: aload_1
+        66: invokespecial #153                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        69: athrow
+        70: return
+      Exception table:
+         from    to  target type
+            11    20    23   Class java/io/IOException
+
+  public static void addMavenRepo(java.lang.String);
+    Code:
+         0: getstatic     #160                // Field remoteMavenRepositories:Ljava/util/Set;
+         3: aload_0
+         4: invokeinterface #166,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+         9: pop
+        10: return
+
+  private static java.lang.String bytesToHex(byte[]);
+    Code:
+         0: new           #136                // class java/lang/StringBuilder
+         3: dup
+         4: iconst_2
+         5: aload_0
+         6: arraylength
+         7: imul
+         8: invokespecial #173                // Method java/lang/StringBuilder."<init>":(I)V
+        11: astore_1
+        12: aload_0
+        13: astore_2
+        14: aload_2
+        15: arraylength
+        16: istore_3
+        17: iconst_0
+        18: istore        4
+        20: iload         4
+        22: iload_3
+        23: if_icmpge     72
+        26: aload_2
+        27: iload         4
+        29: baload
+        30: istore        5
+        32: sipush        255
+        35: iload         5
+        37: iand
+        38: invokestatic  #181                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+        41: astore        6
+        43: aload         6
+        45: invokevirtual #187                // Method java/lang/String.length:()I
+        48: iconst_1
+        49: if_icmpne     59
+        52: aload_1
+        53: bipush        48
+        55: invokevirtual #190                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+        58: pop
+        59: aload_1
+        60: aload         6
+        62: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: pop
+        66: iinc          4, 1
+        69: goto          20
+        72: aload_1
+        73: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        76: areturn
+
+  private static java.lang.String digest(java.lang.String, byte[]);
+    Code:
+         0: aload_0
+         1: invokestatic  #206                // Method java/security/MessageDigest.getInstance:(Ljava/lang/String;)Ljava/security/MessageDigest;
+         4: aload_1
+         5: invokevirtual #209                // Method java/security/MessageDigest.digest:([B)[B
+         8: invokestatic  #211                // Method bytesToHex:([B)Ljava/lang/String;
+        11: areturn
+        12: astore_2
+        13: aload_2
+        14: athrow
+      Exception table:
+         from    to  target type
+             0    11    12   Class java/lang/Throwable
+
+  private static java.lang.String hash(java.lang.String, java.nio.file.Path);
+    Code:
+         0: aload_1
+         1: invokestatic  #220                // Method java/nio/file/Files.readAllBytes:(Ljava/nio/file/Path;)[B
+         4: astore_2
+         5: aload_0
+         6: astore_3
+         7: iconst_m1
+         8: istore        4
+        10: aload_3
+        11: invokevirtual #223                // Method java/lang/String.hashCode:()I
+        14: lookupswitch  { // 4
+
+              -903629273: 86
+
+              -903626518: 101
+
+                  107902: 56
+
+                 3528965: 71
+                 default: 113
+            }
+        56: aload_3
+        57: ldc           #225                // String md5
+        59: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        62: ifeq          113
+        65: iconst_0
+        66: istore        4
+        68: goto          113
+        71: aload_3
+        72: ldc           #230                // String sha1
+        74: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        77: ifeq          113
+        80: iconst_1
+        81: istore        4
+        83: goto          113
+        86: aload_3
+        87: ldc           #232                // String sha256
+        89: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        92: ifeq          113
+        95: iconst_2
+        96: istore        4
+        98: goto          113
+       101: aload_3
+       102: ldc           #234                // String sha512
+       104: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       107: ifeq          113
+       110: iconst_3
+       111: istore        4
+       113: iload         4
+       115: tableswitch   { // 0 to 3
+
+                       0: 144
+
+                       1: 150
+
+                       2: 156
+
+                       3: 162
+                 default: 165
+            }
+       144: ldc           #236                // String MD5
+       146: astore_0
+       147: goto          165
+       150: ldc           #238                // String SHA-1
+       152: astore_0
+       153: goto          165
+       156: ldc           #240                // String SHA-256
+       158: astore_0
+       159: goto          165
+       162: ldc           #242                // String SHA-512
+       164: astore_0
+       165: aload_0
+       166: aload_2
+       167: invokestatic  #244                // Method digest:(Ljava/lang/String;[B)Ljava/lang/String;
+       170: areturn
+       171: astore_2
+       172: aload_2
+       173: athrow
+      Exception table:
+         from    to  target type
+             0   170   171   Class java/lang/Throwable
+
+  private static void checkedDelete(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: invokestatic  #251                // Method java/nio/file/Files.delete:(Ljava/nio/file/Path;)V
+         4: goto          54
+         7: astore_1
+         8: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        11: ldc           #253                // String Failed to delete file {}
+        13: iconst_1
+        14: anewarray     #4                  // class java/lang/Object
+        17: dup
+        18: iconst_0
+        19: aload_0
+        20: aastore
+        21: invokeinterface #132,  3          // InterfaceMethod org/apache/logging/log4j/Logger.fatal:(Ljava/lang/String;[Ljava/lang/Object;)V
+        26: new           #134                // class java/lang/RuntimeException
+        29: dup
+        30: new           #136                // class java/lang/StringBuilder
+        33: dup
+        34: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        37: ldc           #255                // String Failed to delete file
+        39: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: aload_0
+        43: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        46: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        49: aload_1
+        50: invokespecial #153                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        53: athrow
+        54: return
+      Exception table:
+         from    to  target type
+             0     4     7   Class java/io/IOException
+
+  private static synchronized void addToClasspath(java.net.URL);
+    Code:
+         0: aload_0
+         1: invokestatic  #264                // Method com/falsepattern/deploader/LowLevelCallMultiplexer.addURLToClassPath:(Ljava/net/URL;)V
+         4: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+         7: ldc_w         #266                // String Injected file {} into classpath!
+        10: iconst_1
+        11: anewarray     #4                  // class java/lang/Object
+        14: dup
+        15: iconst_0
+        16: aload_0
+        17: aastore
+        18: invokeinterface #269,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+        23: goto          56
+        26: astore_1
+        27: new           #134                // class java/lang/RuntimeException
+        30: dup
+        31: new           #136                // class java/lang/StringBuilder
+        34: dup
+        35: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        38: ldc_w         #271                // String Failed to add library to classpath:
+        41: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        44: aload_0
+        45: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        48: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        51: aload_1
+        52: invokespecial #153                // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        55: athrow
+        56: return
+      Exception table:
+         from    to  target type
+             0    23    26   Class java/lang/Exception
+
+  private static void download(java.io.InputStream, java.nio.file.Path, java.util.function.Consumer<java.lang.Integer>);
+    Code:
+         0: aload_1
+         1: iconst_0
+         2: anewarray     #110                // class java/nio/file/LinkOption
+         5: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+         8: ifeq          12
+        11: return
+        12: aload_0
+        13: new           #278                // class java/io/BufferedOutputStream
+        16: dup
+        17: aload_1
+        18: iconst_0
+        19: anewarray     #280                // class java/nio/file/OpenOption
+        22: invokestatic  #284                // Method java/nio/file/Files.newOutputStream:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+        25: invokespecial #287                // Method java/io/BufferedOutputStream."<init>":(Ljava/io/OutputStream;)V
+        28: aload_2
+        29: invokestatic  #293                // Method com/falsepattern/deploader/Internet.transferAndClose:(Ljava/io/InputStream;Ljava/io/OutputStream;Ljava/util/function/Consumer;)V
+        32: goto          38
+        35: astore_3
+        36: aload_3
+        37: athrow
+        38: return
+      Exception table:
+         from    to  target type
+             0    11    35   Class java/lang/Throwable
+            12    32    35   Class java/lang/Throwable
+
+  public static void loadLibraries(com.falsepattern.deploader.Library...);
+    Code:
+         0: aload_0
+         1: invokestatic  #305                // Method loadLibrariesAsync:([Lcom/falsepattern/deploader/Library;)Ljava/util/concurrent/CompletableFuture;
+         4: invokevirtual #311                // Method java/util/concurrent/CompletableFuture.join:()Ljava/lang/Object;
+         7: pop
+         8: return
+
+  public static java.util.concurrent.CompletableFuture<java.lang.Void> loadLibrariesAsync(com.falsepattern.deploader.Library...);
+    Code:
+         0: new           #316                // class java/util/ArrayList
+         3: dup
+         4: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: astore_2
+        10: aload_2
+        11: arraylength
+        12: istore_3
+        13: iconst_0
+        14: istore        4
+        16: iload         4
+        18: iload_3
+        19: if_icmpge     108
+        22: aload_2
+        23: iload         4
+        25: aaload
+        26: astore        5
+        28: new           #9                  // class com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask
+        31: dup
+        32: aload         5
+        34: getfield      #323                // Field com/falsepattern/deploader/Library.loadingModId:Ljava/lang/String;
+        37: aload         5
+        39: getfield      #326                // Field com/falsepattern/deploader/Library.groupId:Ljava/lang/String;
+        42: aload         5
+        44: getfield      #329                // Field com/falsepattern/deploader/Library.artifactId:Ljava/lang/String;
+        47: aload         5
+        49: getfield      #333                // Field com/falsepattern/deploader/Library.minVersion:Lcom/falsepattern/deploader/version/Version;
+        52: aload         5
+        54: getfield      #336                // Field com/falsepattern/deploader/Library.maxVersion:Lcom/falsepattern/deploader/version/Version;
+        57: aload         5
+        59: getfield      #339                // Field com/falsepattern/deploader/Library.preferredVersion:Lcom/falsepattern/deploader/version/Version;
+        62: aload         5
+        64: getfield      #342                // Field com/falsepattern/deploader/Library.regularSuffix:Ljava/lang/String;
+        67: aload         5
+        69: getfield      #345                // Field com/falsepattern/deploader/Library.devSuffix:Ljava/lang/String;
+        72: iconst_0
+        73: aconst_null
+        74: invokespecial #348                // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/falsepattern/deploader/version/Version;Lcom/falsepattern/deploader/version/Version;Lcom/falsepattern/deploader/version/Version;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+        77: astore        6
+        79: aload_1
+        80: aload         6
+        82: dup
+        83: invokevirtual #352                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        86: pop
+        87: invokedynamic #371,  0            // InvokeDynamic #0:get:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/util/function/Supplier;
+        92: getstatic     #373                // Field executor:Ljava/util/concurrent/ExecutorService;
+        95: invokestatic  #377                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+        98: invokevirtual #378                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+       101: pop
+       102: iinc          4, 1
+       105: goto          16
+       108: aload_1
+       109: iconst_0
+       110: anewarray     #307                // class java/util/concurrent/CompletableFuture
+       113: invokevirtual #382                // Method java/util/ArrayList.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+       116: checkcast     #384                // class "[Ljava/util/concurrent/CompletableFuture;"
+       119: invokestatic  #388                // Method java/util/concurrent/CompletableFuture.allOf:([Ljava/util/concurrent/CompletableFuture;)Ljava/util/concurrent/CompletableFuture;
+       122: aload_1
+       123: invokedynamic #401,  0            // InvokeDynamic #1:accept:(Ljava/util/ArrayList;)Ljava/util/function/Consumer;
+       128: invokevirtual #405                // Method java/util/concurrent/CompletableFuture.thenAccept:(Ljava/util/function/Consumer;)Ljava/util/concurrent/CompletableFuture;
+       131: areturn
+
+  private static void readMCMod(java.io.InputStream, java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #420                // Method com/falsepattern/deploader/MetadataCollection.from:(Ljava/io/InputStream;Ljava/lang/String;)Lcom/falsepattern/deploader/MetadataCollection;
+         5: astore_2
+         6: aload_2
+         7: getfield      #424                // Field com/falsepattern/deploader/MetadataCollection.modList:[Lcom/falsepattern/deploader/ModMetadata;
+        10: astore_3
+        11: aload_3
+        12: arraylength
+        13: istore        4
+        15: iconst_0
+        16: istore        5
+        18: iload         5
+        20: iload         4
+        22: if_icmpge     108
+        25: aload_3
+        26: iload         5
+        28: aaload
+        29: astore        6
+        31: aload         6
+        33: getfield      #432                // Field com/falsepattern/deploader/ModMetadata.modId:Ljava/lang/String;
+        36: astore        7
+        38: aload         7
+        40: ifnull        102
+        43: aload         6
+        45: getfield      #435                // Field com/falsepattern/deploader/ModMetadata.version:Ljava/lang/String;
+        48: astore        8
+        50: aload         8
+        52: ifnull        65
+        55: aload         8
+        57: invokestatic  #441                // Method com/falsepattern/deploader/version/Version.parse:(Ljava/lang/String;)Lcom/falsepattern/deploader/version/Version;
+        60: astore        9
+        62: goto          77
+        65: new           #443                // class com/falsepattern/deploader/version/RawVersion
+        68: dup
+        69: ldc_w         #445                // String unknown
+        72: invokespecial #447                // Method com/falsepattern/deploader/version/RawVersion."<init>":(Ljava/lang/String;)V
+        75: astore        9
+        77: getstatic     #449                // Field loadedModIds:Ljava/util/Map;
+        80: aload         7
+        82: aload         9
+        84: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        89: pop
+        90: getstatic     #455                // Field loadedModIdMods:Ljava/util/Map;
+        93: aload         7
+        95: aload_1
+        96: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       101: pop
+       102: iinc          5, 1
+       105: goto          18
+       108: goto          112
+       111: astore_2
+       112: goto          118
+       115: astore_2
+       116: aload_2
+       117: athrow
+       118: return
+      Exception table:
+         from    to  target type
+             0   108   111   Class java/lang/Throwable
+             0   112   115   Class java/lang/Throwable
+
+  private static boolean scanForDepSpecs(java.net.URL, java.util.List<java.net.URL>, java.util.List<java.net.URL>);
+    Code:
+         0: aload_0
+         1: invokevirtual #475                // Method java/net/URL.getProtocol:()Ljava/lang/String;
+         4: ldc_w         #476                // String file
+         7: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        10: ifne          15
+        13: iconst_0
+        14: ireturn
+        15: aload_0
+        16: invokevirtual #479                // Method java/net/URL.getFile:()Ljava/lang/String;
+        19: astore_3
+        20: aload_0
+        21: invokevirtual #483                // Method java/net/URL.toURI:()Ljava/net/URI;
+        24: invokestatic  #488                // Method java/nio/file/Paths.get:(Ljava/net/URI;)Ljava/nio/file/Path;
+        27: astore        4
+        29: goto          72
+        32: astore        5
+        34: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        37: new           #136                // class java/lang/StringBuilder
+        40: dup
+        41: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        44: ldc_w         #492                // String Could not scan URL
+        47: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: aload_0
+        51: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        54: ldc_w         #494                // String  for dependencies
+        57: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        60: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        63: aload         5
+        65: invokeinterface #497,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        70: iconst_0
+        71: ireturn
+        72: getstatic     #499                // Field alreadyScannedSources:Ljava/util/Set;
+        75: aload         4
+        77: invokeinterface #502,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        82: ifeq          87
+        85: iconst_1
+        86: ireturn
+        87: getstatic     #499                // Field alreadyScannedSources:Ljava/util/Set;
+        90: aload         4
+        92: invokeinterface #166,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+        97: pop
+        98: iconst_0
+        99: istore        5
+       101: aload_3
+       102: ldc_w         #504                // String .jar
+       105: invokevirtual #508                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       108: ifeq          605
+       111: new           #510                // class java/io/BufferedInputStream
+       114: dup
+       115: aload_0
+       116: invokevirtual #514                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+       119: ldc_w         #515                // int 65536
+       122: invokespecial #518                // Method java/io/BufferedInputStream."<init>":(Ljava/io/InputStream;I)V
+       125: astore        6
+       127: aconst_null
+       128: astore        7
+       130: new           #520                // class java/util/jar/JarInputStream
+       133: dup
+       134: aload         6
+       136: iconst_0
+       137: invokespecial #523                // Method java/util/jar/JarInputStream."<init>":(Ljava/io/InputStream;Z)V
+       140: astore        8
+       142: aconst_null
+       143: astore        9
+       145: aload         8
+       147: invokevirtual #527                // Method java/util/jar/JarInputStream.getNextEntry:()Ljava/util/zip/ZipEntry;
+       150: dup
+       151: astore        10
+       153: ifnull        401
+       156: aload         10
+       158: invokevirtual #532                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+       161: astore        11
+       163: aload         11
+       165: ldc_w         #534                // String mcmod.info
+       168: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       171: ifeq          183
+       174: aload         8
+       176: aload_0
+       177: invokevirtual #535                // Method java/net/URL.toString:()Ljava/lang/String;
+       180: invokestatic  #537                // Method readMCMod:(Ljava/io/InputStream;Ljava/lang/String;)V
+       183: aload         11
+       185: ldc_w         #539                // String META-INF/
+       188: invokevirtual #542                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+       191: ifne          197
+       194: goto          145
+       197: aload         11
+       199: ldc_w         #544                // String .json
+       202: invokevirtual #508                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+       205: ifeq          306
+       208: aload         11
+       210: ldc_w         #546                // String META-INF/\\w+.json
+       213: invokevirtual #549                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+       216: ifeq          306
+       219: aload_1
+       220: new           #472                // class java/net/URL
+       223: dup
+       224: new           #136                // class java/lang/StringBuilder
+       227: dup
+       228: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       231: ldc_w         #551                // String jar:
+       234: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       237: aload_0
+       238: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       241: ldc_w         #553                // String !/
+       244: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       247: aload         10
+       249: invokevirtual #532                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+       252: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       255: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       258: invokespecial #554                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+       261: invokeinterface #555,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       266: pop
+       267: iconst_1
+       268: istore        5
+       270: goto          398
+       273: astore        12
+       275: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       278: ldc_w         #557                // String Failed to add json source {} to dependency source list: {}
+       281: iconst_2
+       282: anewarray     #4                  // class java/lang/Object
+       285: dup
+       286: iconst_0
+       287: aload         10
+       289: invokevirtual #532                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+       292: aastore
+       293: dup
+       294: iconst_1
+       295: aload         12
+       297: aastore
+       298: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       303: goto          398
+       306: aload         11
+       308: ldc_w         #561                // String META-INF/falsepatternlib_repo/
+       311: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       314: ifeq          398
+       317: aload_2
+       318: new           #472                // class java/net/URL
+       321: dup
+       322: new           #136                // class java/lang/StringBuilder
+       325: dup
+       326: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       329: ldc_w         #551                // String jar:
+       332: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       335: aload_0
+       336: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       339: ldc_w         #553                // String !/
+       342: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       345: aload         10
+       347: invokevirtual #532                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+       350: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       353: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       356: invokespecial #554                // Method java/net/URL."<init>":(Ljava/lang/String;)V
+       359: invokeinterface #555,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       364: pop
+       365: goto          398
+       368: astore        12
+       370: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       373: ldc_w         #563                // String Failed to add jar-in-jar repo {}: {}
+       376: iconst_2
+       377: anewarray     #4                  // class java/lang/Object
+       380: dup
+       381: iconst_0
+       382: aload         10
+       384: invokevirtual #532                // Method java/util/zip/ZipEntry.getName:()Ljava/lang/String;
+       387: aastore
+       388: dup
+       389: iconst_1
+       390: aload         12
+       392: aastore
+       393: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       398: goto          145
+       401: aload         8
+       403: ifnull        488
+       406: aload         9
+       408: ifnull        431
+       411: aload         8
+       413: invokevirtual #566                // Method java/util/jar/JarInputStream.close:()V
+       416: goto          488
+       419: astore        10
+       421: aload         9
+       423: aload         10
+       425: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       428: goto          488
+       431: aload         8
+       433: invokevirtual #566                // Method java/util/jar/JarInputStream.close:()V
+       436: goto          488
+       439: astore        10
+       441: aload         10
+       443: astore        9
+       445: aload         10
+       447: athrow
+       448: astore        13
+       450: aload         8
+       452: ifnull        485
+       455: aload         9
+       457: ifnull        480
+       460: aload         8
+       462: invokevirtual #566                // Method java/util/jar/JarInputStream.close:()V
+       465: goto          485
+       468: astore        14
+       470: aload         9
+       472: aload         14
+       474: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       477: goto          485
+       480: aload         8
+       482: invokevirtual #566                // Method java/util/jar/JarInputStream.close:()V
+       485: aload         13
+       487: athrow
+       488: aload         6
+       490: ifnull        575
+       493: aload         7
+       495: ifnull        518
+       498: aload         6
+       500: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       503: goto          575
+       506: astore        8
+       508: aload         7
+       510: aload         8
+       512: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       515: goto          575
+       518: aload         6
+       520: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       523: goto          575
+       526: astore        8
+       528: aload         8
+       530: astore        7
+       532: aload         8
+       534: athrow
+       535: astore        15
+       537: aload         6
+       539: ifnull        572
+       542: aload         7
+       544: ifnull        567
+       547: aload         6
+       549: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       552: goto          572
+       555: astore        16
+       557: aload         7
+       559: aload         16
+       561: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       564: goto          572
+       567: aload         6
+       569: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       572: aload         15
+       574: athrow
+       575: goto          849
+       578: astore        6
+       580: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       583: ldc_w         #573                // String Failed to open jar file {}
+       586: iconst_1
+       587: anewarray     #4                  // class java/lang/Object
+       590: dup
+       591: iconst_0
+       592: aload_0
+       593: invokevirtual #576                // Method java/net/URL.getPath:()Ljava/lang/String;
+       596: aastore
+       597: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       602: goto          849
+       605: aload         4
+       607: iconst_0
+       608: anewarray     #110                // class java/nio/file/LinkOption
+       611: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       614: ifeq          629
+       617: aload         4
+       619: iconst_0
+       620: anewarray     #110                // class java/nio/file/LinkOption
+       623: invokestatic  #579                // Method java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       626: ifne          650
+       629: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       632: ldc_w         #581                // String Skipping non-directory, nor jar source: {}
+       635: iconst_1
+       636: anewarray     #4                  // class java/lang/Object
+       639: dup
+       640: iconst_0
+       641: aload_0
+       642: aastore
+       643: invokeinterface #584,  3          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+       648: iconst_0
+       649: ireturn
+       650: aload         4
+       652: ldc_w         #586                // String META-INF
+       655: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+       660: astore        6
+       662: aload         6
+       664: iconst_0
+       665: anewarray     #110                // class java/nio/file/LinkOption
+       668: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       671: ifeq          686
+       674: aload         6
+       676: iconst_0
+       677: anewarray     #110                // class java/nio/file/LinkOption
+       680: invokestatic  #579                // Method java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       683: ifne          688
+       686: iconst_0
+       687: ireturn
+       688: aload         6
+       690: invokestatic  #594                // Method java/nio/file/Files.list:(Ljava/nio/file/Path;)Ljava/util/stream/Stream;
+       693: astore        7
+       695: aconst_null
+       696: astore        8
+       698: aload         7
+       700: iconst_0
+       701: invokestatic  #600                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+       704: aload_1
+       705: aload_2
+       706: invokedynamic #612,  0            // InvokeDynamic #2:apply:(Ljava/util/List;Ljava/util/List;)Ljava/util/function/BiFunction;
+       711: invokedynamic #621,  0            // InvokeDynamic #3:apply:()Ljava/util/function/BinaryOperator;
+       716: invokeinterface #627,  4          // InterfaceMethod java/util/stream/Stream.reduce:(Ljava/lang/Object;Ljava/util/function/BiFunction;Ljava/util/function/BinaryOperator;)Ljava/lang/Object;
+       721: checkcast     #596                // class java/lang/Boolean
+       724: invokevirtual #631                // Method java/lang/Boolean.booleanValue:()Z
+       727: istore        5
+       729: aload         7
+       731: ifnull        824
+       734: aload         8
+       736: ifnull        761
+       739: aload         7
+       741: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       746: goto          824
+       749: astore        9
+       751: aload         8
+       753: aload         9
+       755: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       758: goto          824
+       761: aload         7
+       763: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       768: goto          824
+       771: astore        9
+       773: aload         9
+       775: astore        8
+       777: aload         9
+       779: athrow
+       780: astore        17
+       782: aload         7
+       784: ifnull        821
+       787: aload         8
+       789: ifnull        814
+       792: aload         7
+       794: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       799: goto          821
+       802: astore        18
+       804: aload         8
+       806: aload         18
+       808: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       811: goto          821
+       814: aload         7
+       816: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       821: aload         17
+       823: athrow
+       824: goto          849
+       827: astore        7
+       829: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       832: ldc_w         #634                // String Failed to open directory {}
+       835: iconst_1
+       836: anewarray     #4                  // class java/lang/Object
+       839: dup
+       840: iconst_0
+       841: aload         6
+       843: aastore
+       844: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       849: iload         5
+       851: ireturn
+      Exception table:
+         from    to  target type
+            20    29    32   Class java/net/URISyntaxException
+           219   270   273   Class java/net/MalformedURLException
+           317   365   368   Class java/net/MalformedURLException
+           411   416   419   Class java/lang/Throwable
+           145   401   439   Class java/lang/Throwable
+           145   401   448   any
+           460   465   468   Class java/lang/Throwable
+           439   450   448   any
+           498   503   506   Class java/lang/Throwable
+           130   488   526   Class java/lang/Throwable
+           130   488   535   any
+           547   552   555   Class java/lang/Throwable
+           526   537   535   any
+           111   575   578   Class java/io/IOException
+           739   746   749   Class java/lang/Throwable
+           698   729   771   Class java/lang/Throwable
+           698   729   780   any
+           792   799   802   Class java/lang/Throwable
+           771   782   780   any
+           688   824   827   Class java/io/IOException
+
+  private static java.util.stream.Stream<java.net.URL> grabSourceCandidatesFromFolder(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: anewarray     #110                // class java/nio/file/LinkOption
+         5: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+         8: ifeq          22
+        11: aload_0
+        12: iconst_0
+        13: anewarray     #110                // class java/nio/file/LinkOption
+        16: invokestatic  #579                // Method java/nio/file/Files.isDirectory:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+        19: ifne          26
+        22: invokestatic  #659                // InterfaceMethod java/util/stream/Stream.empty:()Ljava/util/stream/Stream;
+        25: areturn
+        26: aload_0
+        27: invokestatic  #594                // Method java/nio/file/Files.list:(Ljava/nio/file/Path;)Ljava/util/stream/Stream;
+        30: astore_2
+        31: aconst_null
+        32: astore_3
+        33: aload_2
+        34: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+        37: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        42: checkcast     #162                // class java/util/Set
+        45: invokeinterface #672,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+        50: astore_1
+        51: aload_2
+        52: ifnull        135
+        55: aload_3
+        56: ifnull        79
+        59: aload_2
+        60: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+        65: goto          135
+        68: astore        4
+        70: aload_3
+        71: aload         4
+        73: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        76: goto          135
+        79: aload_2
+        80: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+        85: goto          135
+        88: astore        4
+        90: aload         4
+        92: astore_3
+        93: aload         4
+        95: athrow
+        96: astore        5
+        98: aload_2
+        99: ifnull        132
+       102: aload_3
+       103: ifnull        126
+       106: aload_2
+       107: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       112: goto          132
+       115: astore        6
+       117: aload_3
+       118: aload         6
+       120: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       123: goto          132
+       126: aload_2
+       127: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       132: aload         5
+       134: athrow
+       135: goto          143
+       138: astore_2
+       139: invokestatic  #659                // InterfaceMethod java/util/stream/Stream.empty:()Ljava/util/stream/Stream;
+       142: areturn
+       143: aload_1
+       144: invokedynamic #683,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+       149: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       154: invokedynamic #700,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+       159: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       164: areturn
+      Exception table:
+         from    to  target type
+            59    65    68   Class java/lang/Throwable
+            33    51    88   Class java/lang/Throwable
+            33    51    96   any
+           106   112   115   Class java/lang/Throwable
+            88    98    96   any
+            26   135   138   Class java/io/IOException
+
+  public static void executeDependencyLoading();
+    Code:
+         0: getstatic     #710                // Field initialScan:Z
+         3: ifne          28
+         6: iconst_1
+         7: putstatic     #710                // Field initialScan:Z
+        10: invokestatic  #714                // Method scanDeps:()Ljava/util/Set;
+        13: astore_0
+        14: aload_0
+        15: ifnull        28
+        18: getstatic     #716                // Field baseTasks:Ljava/util/List;
+        21: aload_0
+        22: invokeinterface #720,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        27: pop
+        28: getstatic     #716                // Field baseTasks:Ljava/util/List;
+        31: iconst_0
+        32: invokestatic  #724                // Method executeArtifactLoading:(Ljava/util/List;Z)Ljava/util/Set;
+        35: astore_0
+        36: aload_0
+        37: ifnull        61
+        40: getstatic     #716                // Field baseTasks:Ljava/util/List;
+        43: aload_0
+        44: invokeinterface #720,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+        49: pop
+        50: getstatic     #716                // Field baseTasks:Ljava/util/List;
+        53: iconst_0
+        54: invokestatic  #724                // Method executeArtifactLoading:(Ljava/util/List;Z)Ljava/util/Set;
+        57: astore_0
+        58: goto          36
+        61: getstatic     #726                // Field needReboot:Ljava/util/concurrent/atomic/AtomicBoolean;
+        64: invokevirtual #730                // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+        67: ifeq          220
+        70: new           #136                // class java/lang/StringBuilder
+        73: dup
+        74: ldc_w         #732                // String One or more minecraft mods which have been loaded by the FP DepLoader require a game restart to fully install.
+        77: invokespecial #733                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+        80: astore_1
+        81: getstatic     #735                // Field downloadedMods:Ljava/util/Set;
+        84: invokeinterface #738,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+        89: ifne          142
+        92: aload_1
+        93: ldc_w         #740                // String \nDownloaded mods:
+        96: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: pop
+       100: getstatic     #735                // Field downloadedMods:Ljava/util/Set;
+       103: invokeinterface #744,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       108: astore_2
+       109: aload_2
+       110: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       115: ifeq          142
+       118: aload_2
+       119: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       124: checkcast     #183                // class java/lang/String
+       127: astore_3
+       128: aload_1
+       129: bipush        10
+       131: invokevirtual #190                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       134: aload_3
+       135: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       138: pop
+       139: goto          109
+       142: aload_1
+       143: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       146: astore_2
+       147: getstatic     #757                // Field org/apache/commons/lang3/SystemUtils.IS_OS_MAC:Z
+       150: ifne          185
+       153: aconst_null
+       154: new           #136                // class java/lang/StringBuilder
+       157: dup
+       158: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       161: aload_2
+       162: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       165: ldc_w         #759                // String \n\nThe game will exit when you close this prompt.
+       168: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       171: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       174: ldc_w         #761                // String Mod Dependency Download notice
+       177: iconst_2
+       178: invokestatic  #767                // Method javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V
+       181: goto          185
+       184: astore_3
+       185: iconst_0
+       186: istore_3
+       187: iload_3
+       188: bipush        8
+       190: if_icmpge     208
+       193: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       196: aload_2
+       197: invokeinterface #769,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+       202: iinc          3, 1
+       205: goto          187
+       208: invokestatic  #774                // Method cpw/mods/fml/fpdeploader/SystemExitBypassHelper.exit:()V
+       211: new           #27                 // class com/falsepattern/deploader/DependencyLoaderImpl$ModDependencyDownloaded
+       214: dup
+       215: aload_2
+       216: invokespecial #775                // Method com/falsepattern/deploader/DependencyLoaderImpl$ModDependencyDownloaded."<init>":(Ljava/lang/String;)V
+       219: athrow
+       220: return
+      Exception table:
+         from    to  target type
+           153   181   184   Class java/lang/Exception
+
+  private static java.util.Set<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask> scanDeps();
+    Code:
+         0: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+         3: ldc_w         #785                // String Discovering dependency source candidates...
+         6: invokeinterface #787,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+        11: getstatic     #792                // Field com/falsepattern/deploader/Bootstrap.MINECRAFT_HOME_PATH:Ljava/nio/file/Path;
+        14: ldc_w         #794                // String mods
+        17: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+        22: astore_0
+        23: aload_0
+        24: ldc_w         #796                // String 1.7.10
+        27: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+        32: astore_1
+        33: iconst_3
+        34: anewarray     #623                // class java/util/stream/Stream
+        37: dup
+        38: iconst_0
+        39: invokestatic  #800                // Method com/falsepattern/deploader/LowLevelCallMultiplexer.getClassPathSources:()Ljava/util/List;
+        42: invokeinterface #801,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        47: aastore
+        48: dup
+        49: iconst_1
+        50: aload_0
+        51: invokestatic  #803                // Method grabSourceCandidatesFromFolder:(Ljava/nio/file/Path;)Ljava/util/stream/Stream;
+        54: aastore
+        55: dup
+        56: iconst_2
+        57: aload_1
+        58: invokestatic  #803                // Method grabSourceCandidatesFromFolder:(Ljava/nio/file/Path;)Ljava/util/stream/Stream;
+        61: aastore
+        62: invokestatic  #807                // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        65: invokedynamic #814,  0            // InvokeDynamic #6:apply:()Ljava/util/function/Function;
+        70: invokeinterface #817,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        75: invokestatic  #820                // Method scanDeps:(Ljava/util/stream/Stream;)Ljava/util/Set;
+        78: areturn
+
+  private static java.util.Set<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask> scanDeps(java.util.stream.Stream<java.net.URL>);
+    Code:
+         0: invokestatic  #828                // Method java/lang/System.currentTimeMillis:()J
+         3: lstore_1
+         4: new           #830                // class java/util/HashSet
+         7: dup
+         8: invokespecial #831                // Method java/util/HashSet."<init>":()V
+        11: astore_3
+        12: getstatic     #833                // Field tempDir:Ljava/nio/file/Path;
+        15: ldc_w         #835                // String .depscan_cache
+        18: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+        23: astore        4
+        25: aload         4
+        27: iconst_0
+        28: anewarray     #110                // class java/nio/file/LinkOption
+        31: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+        34: ifeq          65
+        37: aload_3
+        38: aload         4
+        40: invokestatic  #839                // Method java/nio/file/Files.readAllLines:(Ljava/nio/file/Path;)Ljava/util/List;
+        43: invokevirtual #840                // Method java/util/HashSet.addAll:(Ljava/util/Collection;)Z
+        46: pop
+        47: goto          65
+        50: astore        5
+        52: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        55: ldc_w         #842                // String Could not read dependency scanner cache
+        58: aload         5
+        60: invokeinterface #497,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        65: aload_0
+        66: invokedynamic #700,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+        71: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        76: aload_3
+        77: invokedynamic #850,  0            // InvokeDynamic #7:test:(Ljava/util/HashSet;)Ljava/util/function/Predicate;
+        82: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        87: invokestatic  #853                // Method java/util/stream/Collectors.toList:()Ljava/util/stream/Collector;
+        90: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        95: checkcast     #490                // class java/util/List
+        98: astore        5
+       100: new           #316                // class java/util/ArrayList
+       103: dup
+       104: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+       107: astore        6
+       109: new           #316                // class java/util/ArrayList
+       112: dup
+       113: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+       116: astore        7
+       118: aload         5
+       120: invokeinterface #854,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       125: astore        8
+       127: aload         8
+       129: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       134: ifeq          174
+       137: aload         8
+       139: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       144: checkcast     #472                // class java/net/URL
+       147: astore        9
+       149: aload         9
+       151: aload         6
+       153: aload         7
+       155: invokestatic  #856                // Method scanForDepSpecs:(Ljava/net/URL;Ljava/util/List;Ljava/util/List;)Z
+       158: ifne          171
+       161: aload_3
+       162: aload         9
+       164: invokevirtual #535                // Method java/net/URL.toString:()Ljava/lang/String;
+       167: invokevirtual #857                // Method java/util/HashSet.add:(Ljava/lang/Object;)Z
+       170: pop
+       171: goto          127
+       174: aload         4
+       176: iconst_0
+       177: anewarray     #280                // class java/nio/file/OpenOption
+       180: invokestatic  #861                // Method java/nio/file/Files.newBufferedWriter:(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/BufferedWriter;
+       183: astore        8
+       185: aconst_null
+       186: astore        9
+       188: aload_3
+       189: invokevirtual #862                // Method java/util/HashSet.iterator:()Ljava/util/Iterator;
+       192: astore        10
+       194: aload         10
+       196: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       201: ifeq          233
+       204: aload         10
+       206: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       211: checkcast     #183                // class java/lang/String
+       214: astore        11
+       216: aload         8
+       218: aload         11
+       220: invokevirtual #867                // Method java/io/BufferedWriter.append:(Ljava/lang/CharSequence;)Ljava/io/Writer;
+       223: invokestatic  #870                // Method java/lang/System.lineSeparator:()Ljava/lang/String;
+       226: invokevirtual #873                // Method java/io/Writer.append:(Ljava/lang/CharSequence;)Ljava/io/Writer;
+       229: pop
+       230: goto          194
+       233: aload         8
+       235: ifnull        320
+       238: aload         9
+       240: ifnull        263
+       243: aload         8
+       245: invokevirtual #874                // Method java/io/BufferedWriter.close:()V
+       248: goto          320
+       251: astore        10
+       253: aload         9
+       255: aload         10
+       257: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       260: goto          320
+       263: aload         8
+       265: invokevirtual #874                // Method java/io/BufferedWriter.close:()V
+       268: goto          320
+       271: astore        10
+       273: aload         10
+       275: astore        9
+       277: aload         10
+       279: athrow
+       280: astore        12
+       282: aload         8
+       284: ifnull        317
+       287: aload         9
+       289: ifnull        312
+       292: aload         8
+       294: invokevirtual #874                // Method java/io/BufferedWriter.close:()V
+       297: goto          317
+       300: astore        13
+       302: aload         9
+       304: aload         13
+       306: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       309: goto          317
+       312: aload         8
+       314: invokevirtual #874                // Method java/io/BufferedWriter.close:()V
+       317: aload         12
+       319: athrow
+       320: goto          338
+       323: astore        8
+       325: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       328: ldc_w         #876                // String Could not write dependency scanner cache
+       331: aload         8
+       333: invokeinterface #497,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       338: invokestatic  #879                // Method com/falsepattern/deploader/LowLevelCallMultiplexer.javaMajorVersion:()I
+       341: istore        8
+       343: aload         6
+       345: invokevirtual #880                // Method java/util/ArrayList.stream:()Ljava/util/stream/Stream;
+       348: iload         8
+       350: invokedynamic #890,  0            // InvokeDynamic #8:apply:(I)Ljava/util/function/Function;
+       355: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       360: invokedynamic #893,  0            // InvokeDynamic #9:test:()Ljava/util/function/Predicate;
+       365: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       370: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+       373: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       378: checkcast     #162                // class java/util/Set
+       381: astore        9
+       383: invokestatic  #828                // Method java/lang/System.currentTimeMillis:()J
+       386: lstore        10
+       388: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       391: ldc_w         #895                // String Discovered {} dependency source candidates in {}ms
+       394: iconst_2
+       395: anewarray     #4                  // class java/lang/Object
+       398: dup
+       399: iconst_0
+       400: aload         9
+       402: invokeinterface #898,  1          // InterfaceMethod java/util/Set.size:()I
+       407: invokestatic  #901                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       410: aastore
+       411: dup
+       412: iconst_1
+       413: lload         10
+       415: lload_1
+       416: lsub
+       417: invokestatic  #906                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       420: aastore
+       421: invokeinterface #269,  3          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+       426: getstatic     #160                // Field remoteMavenRepositories:Ljava/util/Set;
+       429: aload         9
+       431: invokeinterface #672,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+       436: invokedynamic #913,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+       441: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       446: invokedynamic #916,  0            // InvokeDynamic #11:test:()Ljava/util/function/Predicate;
+       451: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+       456: invokedynamic #923,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+       461: invokeinterface #817,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       466: invokedynamic #930,  0            // InvokeDynamic #13:apply:()Ljava/util/function/Function;
+       471: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       476: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+       479: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       484: checkcast     #918                // class java/util/Collection
+       487: invokeinterface #931,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+       492: pop
+       493: getstatic     #933                // Field localMavenRepositories:Ljava/util/Set;
+       496: aload         7
+       498: invokevirtual #880                // Method java/util/ArrayList.stream:()Ljava/util/stream/Stream;
+       501: invokedynamic #937,  0            // InvokeDynamic #14:apply:()Ljava/util/function/Function;
+       506: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       511: invokedynamic #942,  0            // InvokeDynamic #15:apply:()Ljava/util/function/Function;
+       516: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       521: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+       524: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+       529: checkcast     #918                // class java/util/Collection
+       532: invokeinterface #931,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+       537: pop
+       538: aload         9
+       540: invokeinterface #744,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       545: astore        12
+       547: aload         12
+       549: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       554: ifeq          973
+       557: aload         12
+       559: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       564: checkcast     #41                 // class com/falsepattern/deploader/DepRoot
+       567: astore        13
+       569: aload         13
+       571: invokevirtual #945                // Method com/falsepattern/deploader/DepRoot.bundledArtifacts:()Ljava/util/List;
+       574: astore        14
+       576: aload         14
+       578: ifnonnull     584
+       581: goto          547
+       584: aload         14
+       586: invokeinterface #854,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       591: astore        15
+       593: aload         15
+       595: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       600: ifeq          970
+       603: aload         15
+       605: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       610: checkcast     #39                 // class com/falsepattern/deploader/DepRoot$Dependency
+       613: astore        16
+       615: aload         16
+       617: invokevirtual #948                // Method com/falsepattern/deploader/DepRoot$Dependency.artifact:()Ljava/lang/String;
+       620: ldc_w         #950                // String :
+       623: invokevirtual #954                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+       626: astore        17
+       628: aload         17
+       630: arraylength
+       631: iconst_3
+       632: if_icmpge     658
+       635: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       638: ldc_w         #956                // String Invalid bundled artifact: {}
+       641: iconst_1
+       642: anewarray     #4                  // class java/lang/Object
+       645: dup
+       646: iconst_0
+       647: aload         13
+       649: aastore
+       650: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       655: goto          593
+       658: aload         17
+       660: iconst_0
+       661: aaload
+       662: astore        18
+       664: aload         17
+       666: iconst_1
+       667: aaload
+       668: astore        19
+       670: aload         17
+       672: iconst_2
+       673: aaload
+       674: invokestatic  #960                // Method parseVersion:(Ljava/lang/String;)Lcom/falsepattern/deploader/version/Version;
+       677: astore        20
+       679: aload         17
+       681: arraylength
+       682: iconst_3
+       683: if_icmple     693
+       686: aload         17
+       688: iconst_3
+       689: aaload
+       690: goto          694
+       693: aconst_null
+       694: astore        21
+       696: aload         21
+       698: ifnull        747
+       701: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       704: ldc_w         #962                // String Found bundled artifact: {}:{}:{}:{} from {}
+       707: iconst_5
+       708: anewarray     #4                  // class java/lang/Object
+       711: dup
+       712: iconst_0
+       713: aload         18
+       715: aastore
+       716: dup
+       717: iconst_1
+       718: aload         19
+       720: aastore
+       721: dup
+       722: iconst_2
+       723: aload         20
+       725: aastore
+       726: dup
+       727: iconst_3
+       728: aload         21
+       730: aastore
+       731: dup
+       732: iconst_4
+       733: aload         13
+       735: invokevirtual #964                // Method com/falsepattern/deploader/DepRoot.source:()Ljava/lang/String;
+       738: aastore
+       739: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       744: goto          785
+       747: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       750: ldc_w         #969                // String Found bundled artifact: {}:{}:{} from {}
+       753: iconst_4
+       754: anewarray     #4                  // class java/lang/Object
+       757: dup
+       758: iconst_0
+       759: aload         18
+       761: aastore
+       762: dup
+       763: iconst_1
+       764: aload         19
+       766: aastore
+       767: dup
+       768: iconst_2
+       769: aload         20
+       771: aastore
+       772: dup
+       773: iconst_3
+       774: aload         13
+       776: invokevirtual #964                // Method com/falsepattern/deploader/DepRoot.source:()Ljava/lang/String;
+       779: aastore
+       780: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       785: new           #136                // class java/lang/StringBuilder
+       788: dup
+       789: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       792: aload         18
+       794: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       797: ldc_w         #950                // String :
+       800: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       803: aload         19
+       805: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       808: ldc_w         #950                // String :
+       811: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       814: aload         21
+       816: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       819: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       822: astore        22
+       824: aload         13
+       826: invokevirtual #964                // Method com/falsepattern/deploader/DepRoot.source:()Ljava/lang/String;
+       829: astore        23
+       831: getstatic     #971                // Field loadedLibraries:Ljava/util/Map;
+       834: aload         22
+       836: invokeinterface #974,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       841: ifne          857
+       844: getstatic     #971                // Field loadedLibraries:Ljava/util/Map;
+       847: aload         22
+       849: aload         20
+       851: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       856: pop
+       857: getstatic     #976                // Field loadedLibraryMods:Ljava/util/Map;
+       860: aload         22
+       862: invokeinterface #974,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       867: ifne          883
+       870: getstatic     #976                // Field loadedLibraryMods:Ljava/util/Map;
+       873: aload         22
+       875: aload         23
+       877: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       882: pop
+       883: aload         16
+       885: invokevirtual #979                // Method com/falsepattern/deploader/DepRoot$Dependency.modid:()Ljava/lang/String;
+       888: astore        24
+       890: aload         24
+       892: ifnull        967
+       895: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       898: ldc_w         #981                // String With modid: {}
+       901: iconst_1
+       902: anewarray     #4                  // class java/lang/Object
+       905: dup
+       906: iconst_0
+       907: aload         24
+       909: aastore
+       910: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       915: getstatic     #449                // Field loadedModIds:Ljava/util/Map;
+       918: aload         24
+       920: invokeinterface #974,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       925: ifne          941
+       928: getstatic     #449                // Field loadedModIds:Ljava/util/Map;
+       931: aload         24
+       933: aload         20
+       935: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       940: pop
+       941: getstatic     #455                // Field loadedModIdMods:Ljava/util/Map;
+       944: aload         24
+       946: invokeinterface #974,  2          // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+       951: ifne          967
+       954: getstatic     #455                // Field loadedModIdMods:Ljava/util/Map;
+       957: aload         24
+       959: aload         23
+       961: invokeinterface #453,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       966: pop
+       967: goto          593
+       970: goto          547
+       973: aload         9
+       975: invokeinterface #672,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+       980: invokedynamic #988,  0            // InvokeDynamic #16:apply:()Ljava/util/function/Function;
+       985: invokeinterface #817,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+       990: invokedynamic #995,  0            // InvokeDynamic #17:test:()Ljava/util/function/Predicate;
+       995: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      1000: invokedynamic #1002,  0           // InvokeDynamic #18:apply:()Ljava/util/function/Function;
+      1005: invokeinterface #817,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      1010: invokedynamic #1009,  0           // InvokeDynamic #19:test:()Ljava/util/function/Predicate;
+      1015: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      1020: invokedynamic #1016,  0           // InvokeDynamic #20:apply:()Ljava/util/function/Function;
+      1025: invokeinterface #817,  2          // InterfaceMethod java/util/stream/Stream.flatMap:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      1030: invokedynamic #1023,  0           // InvokeDynamic #21:apply:()Ljava/util/function/Function;
+      1035: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      1040: invokedynamic #1026,  0           // InvokeDynamic #22:test:()Ljava/util/function/Predicate;
+      1045: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      1050: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+      1053: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+      1058: checkcast     #162                // class java/util/Set
+      1061: astore        12
+      1063: aload         12
+      1065: invokeinterface #738,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+      1070: ifeq          1075
+      1073: aconst_null
+      1074: areturn
+      1075: aload         12
+      1077: areturn
+      Exception table:
+         from    to  target type
+            37    47    50   Class java/io/IOException
+           243   248   251   Class java/lang/Throwable
+           188   233   271   Class java/lang/Throwable
+           188   233   280   any
+           292   297   300   Class java/lang/Throwable
+           271   282   280   any
+           174   320   323   Class java/io/IOException
+
+  private static java.util.stream.Stream<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedDep> concat(com.falsepattern.deploader.DependencyLoaderImpl$ScopedDep, java.util.stream.Stream<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedDep>, java.util.List<com.falsepattern.deploader.DepRoot$Dependency>, com.falsepattern.deploader.DependencyLoaderImpl$DependencySide);
+    Code:
+         0: aload_2
+         1: ifnull        38
+         4: aload_2
+         5: invokeinterface #801,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+        10: aload_0
+        11: aload_3
+        12: invokedynamic #1068,  0           // InvokeDynamic #23:apply:(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopedDep;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;)Ljava/util/function/Function;
+        17: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        22: astore        4
+        24: aload_1
+        25: ifnonnull     31
+        28: aload         4
+        30: areturn
+        31: aload_1
+        32: aload         4
+        34: invokestatic  #1071               // InterfaceMethod java/util/stream/Stream.concat:(Ljava/util/stream/Stream;Ljava/util/stream/Stream;)Ljava/util/stream/Stream;
+        37: areturn
+        38: aload_1
+        39: areturn
+
+  public static com.falsepattern.deploader.version.Version parseVersion(java.lang.String);
+    Code:
+         0: getstatic     #1081               // Field VERSION_PATTERN:Ljava/util/regex/Pattern;
+         3: aload_0
+         4: invokevirtual #1087               // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+         7: astore_1
+         8: aload_1
+         9: invokevirtual #1091               // Method java/util/regex/Matcher.matches:()Z
+        12: ifne          24
+        15: new           #443                // class com/falsepattern/deploader/version/RawVersion
+        18: dup
+        19: aload_0
+        20: invokespecial #447                // Method com/falsepattern/deploader/version/RawVersion."<init>":(Ljava/lang/String;)V
+        23: areturn
+        24: aload_1
+        25: iconst_1
+        26: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        29: invokestatic  #1098               // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        32: istore_2
+        33: aload_1
+        34: iconst_2
+        35: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        38: ifnonnull     45
+        41: iconst_m1
+        42: goto          53
+        45: aload_1
+        46: iconst_2
+        47: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        50: invokestatic  #1098               // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        53: istore_3
+        54: aload_1
+        55: iconst_3
+        56: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        59: ifnonnull     66
+        62: iconst_m1
+        63: goto          74
+        66: aload_1
+        67: iconst_3
+        68: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        71: invokestatic  #1098               // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        74: istore        4
+        76: aload_1
+        77: iconst_4
+        78: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        81: astore        5
+        83: aload_1
+        84: iconst_5
+        85: invokevirtual #1094               // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+        88: astore        6
+        90: new           #1100               // class com/falsepattern/deploader/version/SemanticVersion
+        93: dup
+        94: iload_2
+        95: iload_3
+        96: iload         4
+        98: aload         5
+       100: aload         6
+       102: invokespecial #1103               // Method com/falsepattern/deploader/version/SemanticVersion."<init>":(IIILjava/lang/String;Ljava/lang/String;)V
+       105: areturn
+       106: astore_1
+       107: new           #443                // class com/falsepattern/deploader/version/RawVersion
+       110: dup
+       111: aload_0
+       112: invokespecial #447                // Method com/falsepattern/deploader/version/RawVersion."<init>":(Ljava/lang/String;)V
+       115: areturn
+      Exception table:
+         from    to  target type
+             0    23   106   Class java/lang/Exception
+            24   105   106   Class java/lang/Exception
+
+  private static java.util.Set<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask> executeArtifactLoading(java.util.List<com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask>, boolean);
+    Code:
+         0: invokestatic  #1117               // Method com/falsepattern/deploader/DependencyLoaderImpl$SideAwareAssistant.current:()Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;
+         3: astore_2
+         4: aload_0
+         5: invokeinterface #854,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        10: astore_3
+        11: new           #1119               // class java/util/HashMap
+        14: dup
+        15: invokespecial #1120               // Method java/util/HashMap."<init>":()V
+        18: astore        4
+        20: aload_3
+        21: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        26: ifeq          198
+        29: aload_3
+        30: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        35: checkcast     #12                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedTask
+        38: astore        5
+        40: aload         5
+        42: getfield      #1124               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedTask.scopeSide:Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;
+        45: astore        6
+        47: aload_2
+        48: aload         6
+        50: invokevirtual #1127               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopeSide.contains:(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;)Z
+        53: ifne          59
+        56: goto          20
+        59: aload_3
+        60: invokeinterface #1130,  1         // InterfaceMethod java/util/Iterator.remove:()V
+        65: aload         5
+        67: getfield      #1132               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedTask.task:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;
+        70: astore        7
+        72: aload         7
+        74: invokevirtual #1135               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.getGroupArtifact:()Ljava/lang/String;
+        77: astore        8
+        79: aload         4
+        81: aload         8
+        83: invokevirtual #1136               // Method java/util/HashMap.containsKey:(Ljava/lang/Object;)Z
+        86: ifeq          185
+        89: aload         4
+        91: aload         8
+        93: invokevirtual #1138               // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        96: checkcast     #9                  // class com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask
+        99: astore        9
+       101: aload         7
+       103: invokestatic  #1142               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$000:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Lcom/falsepattern/deploader/version/Version;
+       106: aload         9
+       108: invokestatic  #1142               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$000:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Lcom/falsepattern/deploader/version/Version;
+       111: invokevirtual #1146               // Method com/falsepattern/deploader/version/Version.compareTo:(Ljava/lang/Object;)I
+       114: ifle          182
+       117: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       120: ldc_w         #1148               // String Replacing dependency {}:{} from {} with version {} from {}
+       123: iconst_5
+       124: anewarray     #4                  // class java/lang/Object
+       127: dup
+       128: iconst_0
+       129: aload         9
+       131: invokevirtual #1135               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.getGroupArtifact:()Ljava/lang/String;
+       134: aastore
+       135: dup
+       136: iconst_1
+       137: aload         9
+       139: invokestatic  #1142               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$000:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Lcom/falsepattern/deploader/version/Version;
+       142: aastore
+       143: dup
+       144: iconst_2
+       145: aload         9
+       147: invokestatic  #1152               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$100:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/lang/String;
+       150: aastore
+       151: dup
+       152: iconst_3
+       153: aload         7
+       155: invokestatic  #1142               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$000:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Lcom/falsepattern/deploader/version/Version;
+       158: aastore
+       159: dup
+       160: iconst_4
+       161: aload         7
+       163: invokestatic  #1152               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$100:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/lang/String;
+       166: aastore
+       167: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       172: aload         4
+       174: aload         8
+       176: aload         7
+       178: invokevirtual #1153               // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       181: pop
+       182: goto          195
+       185: aload         4
+       187: aload         8
+       189: aload         7
+       191: invokevirtual #1153               // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       194: pop
+       195: goto          20
+       198: aload         4
+       200: invokevirtual #1154               // Method java/util/HashMap.isEmpty:()Z
+       203: ifeq          208
+       206: aconst_null
+       207: areturn
+       208: new           #316                // class java/util/ArrayList
+       211: dup
+       212: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+       215: astore        5
+       217: iload_1
+       218: ifne          254
+       221: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       224: ldc_w         #1156               // String -----------------------------------------------------------
+       227: invokeinterface #1158,  2         // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       232: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       235: ldc_w         #1160               // String FalsePatternLib is downloading dependencies. Please wait...
+       238: invokeinterface #1158,  2         // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       243: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       246: ldc_w         #1156               // String -----------------------------------------------------------
+       249: invokeinterface #1158,  2         // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       254: aconst_null
+       255: astore        6
+       257: aconst_null
+       258: astore        7
+       260: aconst_null
+       261: astore        8
+       263: iload_1
+       264: ifeq          270
+       267: goto          551
+       270: getstatic     #757                // Field org/apache/commons/lang3/SystemUtils.IS_OS_MAC:Z
+       273: ifeq          290
+       276: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       279: ldc_w         #1166               // String MacOS detected, not creating progress window (your OS is buggy)
+       282: invokeinterface #1158,  2         // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       287: goto          551
+       290: invokestatic  #1171               // Method javax/swing/UIManager.getSystemLookAndFeelClassName:()Ljava/lang/String;
+       293: invokestatic  #1174               // Method javax/swing/UIManager.setLookAndFeel:(Ljava/lang/String;)V
+       296: goto          301
+       299: astore        9
+       301: new           #1162               // class javax/swing/JFrame
+       304: dup
+       305: ldc_w         #1176               // String Dependency Download
+       308: invokespecial #1177               // Method javax/swing/JFrame."<init>":(Ljava/lang/String;)V
+       311: astore        9
+       313: new           #1179               // class java/awt/GridBagConstraints
+       316: dup
+       317: invokespecial #1180               // Method java/awt/GridBagConstraints."<init>":()V
+       320: astore        10
+       322: aload         9
+       324: invokevirtual #1184               // Method javax/swing/JFrame.getContentPane:()Ljava/awt/Container;
+       327: new           #1186               // class java/awt/GridBagLayout
+       330: dup
+       331: invokespecial #1187               // Method java/awt/GridBagLayout."<init>":()V
+       334: invokevirtual #1193               // Method java/awt/Container.setLayout:(Ljava/awt/LayoutManager;)V
+       337: aload         10
+       339: iconst_0
+       340: putfield      #1196               // Field java/awt/GridBagConstraints.gridy:I
+       343: aload         10
+       345: iconst_0
+       346: putfield      #1199               // Field java/awt/GridBagConstraints.gridx:I
+       349: aload         10
+       351: iconst_1
+       352: putfield      #1202               // Field java/awt/GridBagConstraints.gridwidth:I
+       355: aload         10
+       357: iconst_1
+       358: putfield      #1205               // Field java/awt/GridBagConstraints.gridheight:I
+       361: aload         10
+       363: iconst_2
+       364: putfield      #1208               // Field java/awt/GridBagConstraints.fill:I
+       367: aload         9
+       369: new           #1210               // class javax/swing/JLabel
+       372: dup
+       373: ldc_w         #1212               // String Downloading additional jar files required by the modpack, please wait...
+       376: invokespecial #1213               // Method javax/swing/JLabel."<init>":(Ljava/lang/String;)V
+       379: aload         10
+       381: invokevirtual #1216               // Method javax/swing/JFrame.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+       384: aload         10
+       386: dup
+       387: getfield      #1196               // Field java/awt/GridBagConstraints.gridy:I
+       390: iconst_1
+       391: iadd
+       392: putfield      #1196               // Field java/awt/GridBagConstraints.gridy:I
+       395: new           #1164               // class javax/swing/JProgressBar
+       398: dup
+       399: invokespecial #1217               // Method javax/swing/JProgressBar."<init>":()V
+       402: astore        7
+       404: aload         7
+       406: iconst_1
+       407: invokevirtual #1221               // Method javax/swing/JProgressBar.setIndeterminate:(Z)V
+       410: aload         7
+       412: iconst_1
+       413: invokevirtual #1224               // Method javax/swing/JProgressBar.setStringPainted:(Z)V
+       416: aload         7
+       418: ldc_w         #1226               // String Waiting...
+       421: invokevirtual #1229               // Method javax/swing/JProgressBar.setString:(Ljava/lang/String;)V
+       424: aload         9
+       426: aload         7
+       428: aload         10
+       430: invokevirtual #1216               // Method javax/swing/JFrame.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+       433: aload         10
+       435: dup
+       436: getfield      #1196               // Field java/awt/GridBagConstraints.gridy:I
+       439: iconst_1
+       440: iadd
+       441: putfield      #1196               // Field java/awt/GridBagConstraints.gridy:I
+       444: new           #1164               // class javax/swing/JProgressBar
+       447: dup
+       448: invokespecial #1217               // Method javax/swing/JProgressBar."<init>":()V
+       451: astore        8
+       453: aload         8
+       455: iconst_1
+       456: invokevirtual #1221               // Method javax/swing/JProgressBar.setIndeterminate:(Z)V
+       459: aload         8
+       461: iconst_1
+       462: invokevirtual #1224               // Method javax/swing/JProgressBar.setStringPainted:(Z)V
+       465: aload         8
+       467: ldc_w         #1231               // String ...
+       470: invokevirtual #1229               // Method javax/swing/JProgressBar.setString:(Ljava/lang/String;)V
+       473: aload         9
+       475: aload         8
+       477: aload         10
+       479: invokevirtual #1216               // Method javax/swing/JFrame.add:(Ljava/awt/Component;Ljava/lang/Object;)V
+       482: aload         9
+       484: invokevirtual #1234               // Method javax/swing/JFrame.pack:()V
+       487: aload         9
+       489: iconst_0
+       490: invokevirtual #1237               // Method javax/swing/JFrame.setDefaultCloseOperation:(I)V
+       493: invokestatic  #1243               // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       496: invokevirtual #1247               // Method java/awt/Toolkit.getScreenSize:()Ljava/awt/Dimension;
+       499: astore        11
+       501: aload         9
+       503: aload         11
+       505: getfield      #1252               // Field java/awt/Dimension.width:I
+       508: iconst_2
+       509: idiv
+       510: aload         9
+       512: invokevirtual #1255               // Method javax/swing/JFrame.getSize:()Ljava/awt/Dimension;
+       515: getfield      #1252               // Field java/awt/Dimension.width:I
+       518: iconst_2
+       519: idiv
+       520: isub
+       521: aload         11
+       523: getfield      #1258               // Field java/awt/Dimension.height:I
+       526: iconst_2
+       527: idiv
+       528: aload         9
+       530: invokevirtual #1255               // Method javax/swing/JFrame.getSize:()Ljava/awt/Dimension;
+       533: getfield      #1258               // Field java/awt/Dimension.height:I
+       536: iconst_2
+       537: idiv
+       538: isub
+       539: invokevirtual #1262               // Method javax/swing/JFrame.setLocation:(II)V
+       542: aload         9
+       544: astore        6
+       546: goto          551
+       549: astore        9
+       551: aload         4
+       553: invokevirtual #1266               // Method java/util/HashMap.values:()Ljava/util/Collection;
+       556: invokeinterface #1267,  1         // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+       561: astore        9
+       563: aload         9
+       565: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       570: ifeq          612
+       573: aload         9
+       575: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       580: checkcast     #9                  // class com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask
+       583: astore        10
+       585: aload         5
+       587: aload         10
+       589: dup
+       590: invokevirtual #352                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       593: pop
+       594: invokedynamic #1272,  0           // InvokeDynamic #24:get:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/util/function/Supplier;
+       599: getstatic     #373                // Field executor:Ljava/util/concurrent/ExecutorService;
+       602: invokestatic  #377                // Method java/util/concurrent/CompletableFuture.supplyAsync:(Ljava/util/function/Supplier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
+       605: invokevirtual #378                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+       608: pop
+       609: goto          563
+       612: new           #728                // class java/util/concurrent/atomic/AtomicBoolean
+       615: dup
+       616: iconst_1
+       617: invokespecial #1274               // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+       620: astore        9
+       622: aload         6
+       624: ifnull        647
+       627: aload         9
+       629: aload         4
+       631: aload         7
+       633: aload         8
+       635: aload         6
+       637: invokestatic  #1278               // Method getVizThread:(Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/util/Map;Ljavax/swing/JProgressBar;Ljavax/swing/JProgressBar;Ljavax/swing/JFrame;)Ljava/lang/Thread;
+       640: astore        10
+       642: aload         10
+       644: invokevirtual #1282               // Method java/lang/Thread.start:()V
+       647: new           #316                // class java/util/ArrayList
+       650: dup
+       651: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+       654: astore        10
+       656: aconst_null
+       657: astore        11
+       659: aload         5
+       661: invokevirtual #1283               // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       664: astore        12
+       666: aload         12
+       668: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       673: ifeq          759
+       676: aload         12
+       678: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       683: checkcast     #307                // class java/util/concurrent/CompletableFuture
+       686: astore        13
+       688: aload         10
+       690: aload         13
+       692: invokevirtual #1285               // Method java/util/concurrent/CompletableFuture.get:()Ljava/lang/Object;
+       695: invokeinterface #555,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       700: pop
+       701: goto          756
+       704: astore        14
+       706: aload         11
+       708: ifnull        721
+       711: aload         11
+       713: aload         14
+       715: invokevirtual #1286               // Method java/lang/Error.addSuppressed:(Ljava/lang/Throwable;)V
+       718: goto          725
+       721: aload         14
+       723: astore        11
+       725: goto          756
+       728: astore        14
+       730: aload         11
+       732: ifnull        745
+       735: aload         11
+       737: aload         14
+       739: invokevirtual #1286               // Method java/lang/Error.addSuppressed:(Ljava/lang/Throwable;)V
+       742: goto          756
+       745: new           #1113               // class java/lang/Error
+       748: dup
+       749: aload         14
+       751: invokespecial #1288               // Method java/lang/Error."<init>":(Ljava/lang/Throwable;)V
+       754: astore        11
+       756: goto          666
+       759: aload         6
+       761: ifnull        789
+       764: aload         9
+       766: iconst_0
+       767: invokevirtual #1291               // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+       770: goto          789
+       773: astore        15
+       775: aload         6
+       777: ifnull        786
+       780: aload         9
+       782: iconst_0
+       783: invokevirtual #1291               // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+       786: aload         15
+       788: athrow
+       789: aload         11
+       791: ifnull        904
+       794: getstatic     #1293               // Field downloadFailed:Ljava/util/Set;
+       797: invokeinterface #738,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       802: ifeq          819
+       805: aconst_null
+       806: ldc_w         #1295               // String FP DepLoader has encountered an error while trying to download libraries.\nSee the log for more details.
+       809: ldc_w         #1297               // String Dependency download error
+       812: iconst_0
+       813: invokestatic  #767                // Method javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V
+       816: goto          901
+       819: new           #136                // class java/lang/StringBuilder
+       822: dup
+       823: ldc_w         #1299               // String FP DepLoader has encountered an error while trying to download the following libraries:
+       826: invokespecial #733                // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+       829: astore        12
+       831: getstatic     #1293               // Field downloadFailed:Ljava/util/Set;
+       834: invokeinterface #744,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       839: astore        13
+       841: aload         13
+       843: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       848: ifeq          879
+       851: aload         13
+       853: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       858: checkcast     #183                // class java/lang/String
+       861: astore        14
+       863: aload         12
+       865: bipush        10
+       867: invokevirtual #190                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       870: aload         14
+       872: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       875: pop
+       876: goto          841
+       879: aload         12
+       881: ldc_w         #1301               // String \n\nSee the log for more details.
+       884: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       887: pop
+       888: aconst_null
+       889: aload         12
+       891: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       894: ldc_w         #1297               // String Dependency download error
+       897: iconst_0
+       898: invokestatic  #767                // Method javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V
+       901: aload         11
+       903: athrow
+       904: aload         10
+       906: invokeinterface #1302,  1         // InterfaceMethod java/util/List.isEmpty:()Z
+       911: ifeq          916
+       914: aconst_null
+       915: areturn
+       916: aload         10
+       918: invokeinterface #801,  1          // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+       923: invokestatic  #820                // Method scanDeps:(Ljava/util/stream/Stream;)Ljava/util/Set;
+       926: areturn
+      Exception table:
+         from    to  target type
+           290   296   299   Class java/lang/Throwable
+           290   546   549   Class java/lang/Exception
+           688   701   704   Class java/lang/Error
+           688   701   728   Class java/lang/Throwable
+           659   759   773   any
+           773   775   773   any
+
+  private static java.lang.Thread getVizThread(java.util.concurrent.atomic.AtomicBoolean, java.util.Map<java.lang.String, com.falsepattern.deploader.DependencyLoaderImpl$DependencyLoadTask>, javax.swing.JProgressBar, javax.swing.JProgressBar, javax.swing.JFrame);
+    Code:
+         0: new           #1280               // class java/lang/Thread
+         3: dup
+         4: aload_0
+         5: aload         4
+         7: aload_2
+         8: aload_1
+         9: aload_3
+        10: invokedynamic #1346,  0           // InvokeDynamic #25:run:(Ljava/util/concurrent/atomic/AtomicBoolean;Ljavax/swing/JFrame;Ljavax/swing/JProgressBar;Ljava/util/Map;Ljavax/swing/JProgressBar;)Ljava/lang/Runnable;
+        15: invokespecial #1349               // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+        18: astore        5
+        20: aload         5
+        22: iconst_1
+        23: invokevirtual #1352               // Method java/lang/Thread.setDaemon:(Z)V
+        26: aload         5
+        28: ldc_w         #1354               // String FalsePatternLib Download Visualizer
+        31: invokevirtual #1357               // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+        34: aload         5
+        36: areturn
+
+  private static void lambda$getVizThread$21(java.util.concurrent.atomic.AtomicBoolean, javax.swing.JFrame, javax.swing.JProgressBar, java.util.Map, javax.swing.JProgressBar);
+    Code:
+         0: bipush        100
+         2: istore        5
+         4: aload_0
+         5: invokevirtual #730                // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+         8: ifeq          370
+        11: iload         5
+        13: ifle          22
+        16: iinc          5, -1
+        19: goto          35
+        22: iload         5
+        24: ifne          35
+        27: aload_1
+        28: iconst_1
+        29: invokevirtual #1366               // Method javax/swing/JFrame.setVisible:(Z)V
+        32: iconst_m1
+        33: istore        5
+        35: aload_2
+        36: iconst_0
+        37: invokevirtual #1221               // Method javax/swing/JProgressBar.setIndeterminate:(Z)V
+        40: aload_2
+        41: iconst_0
+        42: invokevirtual #1369               // Method javax/swing/JProgressBar.setMaximum:(I)V
+        45: aload_2
+        46: aload_3
+        47: invokeinterface #1370,  1         // InterfaceMethod java/util/Map.size:()I
+        52: bipush        100
+        54: imul
+        55: invokevirtual #1369               // Method javax/swing/JProgressBar.setMaximum:(I)V
+        58: iconst_0
+        59: istore        6
+        61: aload_3
+        62: invokeinterface #1370,  1         // InterfaceMethod java/util/Map.size:()I
+        67: istore        7
+        69: iconst_1
+        70: istore        8
+        72: aload_3
+        73: invokeinterface #1373,  1         // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        78: invokeinterface #744,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        83: astore        9
+        85: aload         9
+        87: invokeinterface #749,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        92: ifeq          297
+        95: aload         9
+        97: invokeinterface #752,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       102: checkcast     #44                 // class java/util/Map$Entry
+       105: astore        10
+       107: aload         10
+       109: invokeinterface #1376,  1         // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       114: checkcast     #9                  // class com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask
+       117: astore        11
+       119: aload         11
+       121: getfield      #1380               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.dlState:Ljava/util/concurrent/atomic/AtomicInteger;
+       124: invokevirtual #1384               // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+       127: istore        12
+       129: aload         11
+       131: getfield      #1388               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.contentLength:Ljava/util/concurrent/atomic/AtomicLong;
+       134: invokevirtual #1392               // Method java/util/concurrent/atomic/AtomicLong.get:()J
+       137: lstore        13
+       139: aload         11
+       141: getfield      #1395               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.downloaded:Ljava/util/concurrent/atomic/AtomicLong;
+       144: invokevirtual #1392               // Method java/util/concurrent/atomic/AtomicLong.get:()J
+       147: lstore        15
+       149: iload         12
+       151: lookupswitch  { // 2
+
+                       0: 176
+
+                       1: 179
+                 default: 288
+            }
+       176: goto          294
+       179: lload         13
+       181: ldc2_w        #1396               // long -1l
+       184: lcmp
+       185: ifne          193
+       188: lload         15
+       190: goto          195
+       193: lload         13
+       195: lstore        17
+       197: lload         17
+       199: lconst_0
+       200: lcmp
+       201: ifgt          207
+       204: lconst_1
+       205: lstore        17
+       207: lconst_0
+       208: ldc2_w        #1398               // long 100l
+       211: lload         15
+       213: ldc2_w        #1398               // long 100l
+       216: lmul
+       217: lload         17
+       219: ldiv
+       220: invokestatic  #1405               // Method java/lang/Math.min:(JJ)J
+       223: invokestatic  #1408               // Method java/lang/Math.max:(JJ)J
+       226: l2i
+       227: istore        19
+       229: iload         6
+       231: iload         19
+       233: iadd
+       234: istore        6
+       236: iload         8
+       238: ifeq          294
+       241: iconst_0
+       242: istore        8
+       244: aload         4
+       246: iconst_0
+       247: invokevirtual #1221               // Method javax/swing/JProgressBar.setIndeterminate:(Z)V
+       250: aload         4
+       252: aload         10
+       254: invokeinterface #1411,  1         // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       259: checkcast     #183                // class java/lang/String
+       262: invokevirtual #1229               // Method javax/swing/JProgressBar.setString:(Ljava/lang/String;)V
+       265: aload         4
+       267: iconst_0
+       268: invokevirtual #1414               // Method javax/swing/JProgressBar.setMinimum:(I)V
+       271: aload         4
+       273: bipush        100
+       275: invokevirtual #1369               // Method javax/swing/JProgressBar.setMaximum:(I)V
+       278: aload         4
+       280: iload         19
+       282: invokevirtual #1417               // Method javax/swing/JProgressBar.setValue:(I)V
+       285: goto          294
+       288: iinc          6, 100
+       291: iinc          7, -1
+       294: goto          85
+       297: iload         8
+       299: ifeq          316
+       302: aload         4
+       304: iconst_1
+       305: invokevirtual #1221               // Method javax/swing/JProgressBar.setIndeterminate:(Z)V
+       308: aload         4
+       310: ldc_w         #1231               // String ...
+       313: invokevirtual #1229               // Method javax/swing/JProgressBar.setString:(Ljava/lang/String;)V
+       316: aload_2
+       317: new           #136                // class java/lang/StringBuilder
+       320: dup
+       321: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       324: iload         7
+       326: invokevirtual #1420               // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       329: ldc_w         #1422               // String  files remaining...
+       332: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       335: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       338: invokevirtual #1229               // Method javax/swing/JProgressBar.setString:(Ljava/lang/String;)V
+       341: aload_2
+       342: iload         6
+       344: invokevirtual #1417               // Method javax/swing/JProgressBar.setValue:(I)V
+       347: aload_2
+       348: invokevirtual #1425               // Method javax/swing/JProgressBar.repaint:()V
+       351: aload         4
+       353: invokevirtual #1425               // Method javax/swing/JProgressBar.repaint:()V
+       356: ldc2_w        #1426               // long 10l
+       359: invokestatic  #1431               // Method java/lang/Thread.sleep:(J)V
+       362: goto          367
+       365: astore        9
+       367: goto          4
+       370: aload_1
+       371: invokevirtual #1434               // Method javax/swing/JFrame.dispose:()V
+       374: return
+      Exception table:
+         from    to  target type
+           356   362   365   Class java/lang/InterruptedException
+
+  private static java.net.URL lambda$executeArtifactLoading$20(com.falsepattern.deploader.DependencyLoaderImpl$DependencyLoadTask);
+    Code:
+         0: aload_0
+         1: invokestatic  #1450               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$1800:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/net/URL;
+         4: areturn
+
+  private static com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedDep lambda$concat$19(com.falsepattern.deploader.DependencyLoaderImpl$ScopedDep, com.falsepattern.deploader.DependencyLoaderImpl$DependencySide, com.falsepattern.deploader.DepRoot$Dependency);
+    Code:
+         0: new           #15                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep
+         3: dup
+         4: aload_0
+         5: getfield      #1453               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.source:Ljava/lang/String;
+         8: aload_0
+         9: getfield      #1455               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.mod:Z
+        12: new           #30                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopeSide
+        15: dup
+        16: aload_0
+        17: getfield      #1459               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.scope:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;
+        20: aload_1
+        21: invokespecial #1462               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopeSide."<init>":(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;)V
+        24: aload_2
+        25: invokespecial #1465               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep."<init>":(Ljava/lang/String;ZLcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;Lcom/falsepattern/deploader/DepRoot$Dependency;)V
+        28: areturn
+
+  private static com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedTask lambda$scanDeps$18(com.falsepattern.deploader.DependencyLoaderImpl$ScopedSidedDep);
+    Code:
+         0: aload_0
+         1: getfield      #1466               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep.source:Ljava/lang/String;
+         4: astore_1
+         5: aload_0
+         6: getfield      #1468               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep.scope:Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;
+         9: astore_2
+        10: aload_0
+        11: getfield      #1470               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep.dep:Lcom/falsepattern/deploader/DepRoot$Dependency;
+        14: astore_3
+        15: aload_3
+        16: invokevirtual #948                // Method com/falsepattern/deploader/DepRoot$Dependency.artifact:()Ljava/lang/String;
+        19: ldc_w         #950                // String :
+        22: invokevirtual #954                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        25: astore        4
+        27: aload         4
+        29: arraylength
+        30: iconst_3
+        31: if_icmpge     55
+        34: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        37: ldc_w         #1472               // String Invalid dependency: {}
+        40: iconst_1
+        41: anewarray     #4                  // class java/lang/Object
+        44: dup
+        45: iconst_0
+        46: aload_3
+        47: aastore
+        48: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+        53: aconst_null
+        54: areturn
+        55: aload         4
+        57: iconst_0
+        58: aaload
+        59: astore        5
+        61: aload         4
+        63: iconst_1
+        64: aaload
+        65: astore        6
+        67: aload         4
+        69: iconst_2
+        70: aaload
+        71: invokestatic  #960                // Method parseVersion:(Ljava/lang/String;)Lcom/falsepattern/deploader/version/Version;
+        74: astore        7
+        76: aload         4
+        78: arraylength
+        79: iconst_3
+        80: if_icmple     90
+        83: aload         4
+        85: iconst_3
+        86: aaload
+        87: goto          91
+        90: aconst_null
+        91: astore        8
+        93: aload         8
+        95: ifnull        140
+        98: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       101: ldc_w         #1474               // String Found dependency: {}:{}:{}:{} from {}
+       104: iconst_5
+       105: anewarray     #4                  // class java/lang/Object
+       108: dup
+       109: iconst_0
+       110: aload         5
+       112: aastore
+       113: dup
+       114: iconst_1
+       115: aload         6
+       117: aastore
+       118: dup
+       119: iconst_2
+       120: aload         7
+       122: aastore
+       123: dup
+       124: iconst_3
+       125: aload         8
+       127: aastore
+       128: dup
+       129: iconst_4
+       130: aload_1
+       131: aastore
+       132: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       137: goto          174
+       140: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       143: ldc_w         #1476               // String Found dependency: {}:{}:{} from {}
+       146: iconst_4
+       147: anewarray     #4                  // class java/lang/Object
+       150: dup
+       151: iconst_0
+       152: aload         5
+       154: aastore
+       155: dup
+       156: iconst_1
+       157: aload         6
+       159: aastore
+       160: dup
+       161: iconst_2
+       162: aload         7
+       164: aastore
+       165: dup
+       166: iconst_3
+       167: aload_1
+       168: aastore
+       169: invokeinterface #967,  3          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       174: new           #12                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedTask
+       177: dup
+       178: aload_2
+       179: new           #9                  // class com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask
+       182: dup
+       183: aload_1
+       184: aload         5
+       186: aload         6
+       188: aload         7
+       190: aconst_null
+       191: aload         7
+       193: aload         8
+       195: aload         8
+       197: aload_0
+       198: getfield      #1477               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedDep.mod:Z
+       201: aload_3
+       202: invokevirtual #979                // Method com/falsepattern/deploader/DepRoot$Dependency.modid:()Ljava/lang/String;
+       205: invokespecial #348                // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/falsepattern/deploader/version/Version;Lcom/falsepattern/deploader/version/Version;Lcom/falsepattern/deploader/version/Version;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+       208: invokespecial #1480               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopedSidedTask."<init>":(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopeSide;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)V
+       211: areturn
+
+  private static java.util.stream.Stream lambda$scanDeps$17(com.falsepattern.deploader.DependencyLoaderImpl$ScopedDep);
+    Code:
+         0: aconst_null
+         1: astore_1
+         2: aload_0
+         3: aload_1
+         4: aload_0
+         5: getfield      #1485               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.deps:Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+         8: invokevirtual #1488               // Method com/falsepattern/deploader/DepRoot$SidedDependencies.common:()Ljava/util/List;
+        11: getstatic     #1491               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencySide.COMMON:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;
+        14: invokestatic  #1493               // Method concat:(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopedDep;Ljava/util/stream/Stream;Ljava/util/List;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;)Ljava/util/stream/Stream;
+        17: astore_1
+        18: aload_0
+        19: aload_1
+        20: aload_0
+        21: getfield      #1485               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.deps:Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+        24: invokevirtual #1496               // Method com/falsepattern/deploader/DepRoot$SidedDependencies.client:()Ljava/util/List;
+        27: getstatic     #1499               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencySide.CLIENT:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;
+        30: invokestatic  #1493               // Method concat:(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopedDep;Ljava/util/stream/Stream;Ljava/util/List;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;)Ljava/util/stream/Stream;
+        33: astore_1
+        34: aload_0
+        35: aload_1
+        36: aload_0
+        37: getfield      #1485               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.deps:Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+        40: invokevirtual #1502               // Method com/falsepattern/deploader/DepRoot$SidedDependencies.server:()Ljava/util/List;
+        43: getstatic     #1505               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencySide.SERVER:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;
+        46: invokestatic  #1493               // Method concat:(Lcom/falsepattern/deploader/DependencyLoaderImpl$ScopedDep;Ljava/util/stream/Stream;Ljava/util/List;Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencySide;)Ljava/util/stream/Stream;
+        49: astore_1
+        50: aload_1
+        51: areturn
+
+  private static boolean lambda$scanDeps$16(com.falsepattern.deploader.DependencyLoaderImpl$ScopedDep);
+    Code:
+         0: aload_0
+         1: getfield      #1485               // Field com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep.deps:Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  private static java.util.stream.Stream lambda$scanDeps$15(com.falsepattern.deploader.DependencyLoaderImpl$SourcedDep);
+    Code:
+         0: iconst_3
+         1: anewarray     #18                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep
+         4: dup
+         5: iconst_0
+         6: new           #18                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep
+         9: dup
+        10: aload_0
+        11: getfield      #1507               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.source:Ljava/lang/String;
+        14: aload_0
+        15: getfield      #1508               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.mod:Z
+        18: getstatic     #1511               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyScope.ALWAYS:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;
+        21: aload_0
+        22: getfield      #1514               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.dep:Lcom/falsepattern/deploader/DepRoot$Dependencies;
+        25: invokevirtual #1518               // Method com/falsepattern/deploader/DepRoot$Dependencies.always:()Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+        28: invokespecial #1521               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep."<init>":(Ljava/lang/String;ZLcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;Lcom/falsepattern/deploader/DepRoot$SidedDependencies;)V
+        31: aastore
+        32: dup
+        33: iconst_1
+        34: new           #18                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep
+        37: dup
+        38: aload_0
+        39: getfield      #1507               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.source:Ljava/lang/String;
+        42: aload_0
+        43: getfield      #1508               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.mod:Z
+        46: getstatic     #1524               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyScope.DEV:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;
+        49: aload_0
+        50: getfield      #1514               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.dep:Lcom/falsepattern/deploader/DepRoot$Dependencies;
+        53: invokevirtual #1527               // Method com/falsepattern/deploader/DepRoot$Dependencies.dev:()Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+        56: invokespecial #1521               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep."<init>":(Ljava/lang/String;ZLcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;Lcom/falsepattern/deploader/DepRoot$SidedDependencies;)V
+        59: aastore
+        60: dup
+        61: iconst_2
+        62: new           #18                 // class com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep
+        65: dup
+        66: aload_0
+        67: getfield      #1507               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.source:Ljava/lang/String;
+        70: aload_0
+        71: getfield      #1508               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.mod:Z
+        74: getstatic     #1530               // Field com/falsepattern/deploader/DependencyLoaderImpl$DependencyScope.OBF:Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;
+        77: aload_0
+        78: getfield      #1514               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.dep:Lcom/falsepattern/deploader/DepRoot$Dependencies;
+        81: invokevirtual #1533               // Method com/falsepattern/deploader/DepRoot$Dependencies.obf:()Lcom/falsepattern/deploader/DepRoot$SidedDependencies;
+        84: invokespecial #1521               // Method com/falsepattern/deploader/DependencyLoaderImpl$ScopedDep."<init>":(Ljava/lang/String;ZLcom/falsepattern/deploader/DependencyLoaderImpl$DependencyScope;Lcom/falsepattern/deploader/DepRoot$SidedDependencies;)V
+        87: aastore
+        88: invokestatic  #807                // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        91: areturn
+
+  private static boolean lambda$scanDeps$14(com.falsepattern.deploader.DependencyLoaderImpl$SourcedDep);
+    Code:
+         0: aload_0
+         1: getfield      #1514               // Field com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep.dep:Lcom/falsepattern/deploader/DepRoot$Dependencies;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  private static java.util.stream.Stream lambda$scanDeps$13(com.falsepattern.deploader.DepRoot);
+    Code:
+         0: iconst_2
+         1: anewarray     #21                 // class com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep
+         4: dup
+         5: iconst_0
+         6: new           #21                 // class com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep
+         9: dup
+        10: aload_0
+        11: invokevirtual #964                // Method com/falsepattern/deploader/DepRoot.source:()Ljava/lang/String;
+        14: aload_0
+        15: invokevirtual #1538               // Method com/falsepattern/deploader/DepRoot.dependencies:()Lcom/falsepattern/deploader/DepRoot$Dependencies;
+        18: iconst_0
+        19: invokespecial #1541               // Method com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep."<init>":(Ljava/lang/String;Lcom/falsepattern/deploader/DepRoot$Dependencies;Z)V
+        22: aastore
+        23: dup
+        24: iconst_1
+        25: new           #21                 // class com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep
+        28: dup
+        29: aload_0
+        30: invokevirtual #964                // Method com/falsepattern/deploader/DepRoot.source:()Ljava/lang/String;
+        33: aload_0
+        34: invokevirtual #1544               // Method com/falsepattern/deploader/DepRoot.modDependencies:()Lcom/falsepattern/deploader/DepRoot$Dependencies;
+        37: iconst_1
+        38: invokespecial #1541               // Method com/falsepattern/deploader/DependencyLoaderImpl$SourcedDep."<init>":(Ljava/lang/String;Lcom/falsepattern/deploader/DepRoot$Dependencies;Z)V
+        41: aastore
+        42: invokestatic  #807                // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        45: areturn
+
+  private static java.lang.String lambda$scanDeps$12(java.lang.String);
+    Code:
+         0: aload_0
+         1: ldc_w         #1546               // String /
+         4: invokevirtual #508                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+         7: ifeq          14
+        10: aload_0
+        11: goto          34
+        14: new           #136                // class java/lang/StringBuilder
+        17: dup
+        18: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        21: aload_0
+        22: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: ldc_w         #1546               // String /
+        28: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        34: areturn
+
+  private static java.lang.String lambda$scanDeps$11(java.lang.String);
+    Code:
+         0: aload_0
+         1: ldc_w         #1546               // String /
+         4: invokevirtual #508                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+         7: ifeq          14
+        10: aload_0
+        11: goto          34
+        14: new           #136                // class java/lang/StringBuilder
+        17: dup
+        18: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        21: aload_0
+        22: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: ldc_w         #1546               // String /
+        28: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        34: areturn
+
+  private static com.falsepattern.deploader.DepRoot lambda$scanDeps$10(int, java.net.URL);
+    Code:
+         0: new           #510                // class java/io/BufferedInputStream
+         3: dup
+         4: aload_1
+         5: invokevirtual #514                // Method java/net/URL.openStream:()Ljava/io/InputStream;
+         8: invokespecial #1550               // Method java/io/BufferedInputStream."<init>":(Ljava/io/InputStream;)V
+        11: astore_2
+        12: aconst_null
+        13: astore_3
+        14: new           #1552               // class com/google/gson/JsonParser
+        17: dup
+        18: invokespecial #1553               // Method com/google/gson/JsonParser."<init>":()V
+        21: new           #1555               // class java/io/InputStreamReader
+        24: dup
+        25: aload_2
+        26: invokespecial #1556               // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;)V
+        29: invokevirtual #1559               // Method com/google/gson/JsonParser.parse:(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+        32: astore        4
+        34: aload         4
+        36: invokevirtual #1564               // Method com/google/gson/JsonElement.isJsonObject:()Z
+        39: ifne          78
+        42: aconst_null
+        43: astore        5
+        45: aload_2
+        46: ifnull        75
+        49: aload_3
+        50: ifnull        71
+        53: aload_2
+        54: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+        57: goto          75
+        60: astore        6
+        62: aload_3
+        63: aload         6
+        65: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+        68: goto          75
+        71: aload_2
+        72: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+        75: aload         5
+        77: areturn
+        78: aload         4
+        80: invokevirtual #1568               // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+        83: astore        5
+        85: aload         5
+        87: ldc_w         #1570               // String identifier
+        90: invokevirtual #1575               // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+        93: ifeq          116
+        96: aload         5
+        98: ldc_w         #1570               // String identifier
+       101: invokevirtual #1578               // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       104: invokevirtual #1581               // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+       107: ldc_w         #1583               // String falsepatternlib_dependencies
+       110: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       113: ifne          152
+       116: aconst_null
+       117: astore        6
+       119: aload_2
+       120: ifnull        149
+       123: aload_3
+       124: ifnull        145
+       127: aload_2
+       128: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       131: goto          149
+       134: astore        7
+       136: aload_3
+       137: aload         7
+       139: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       142: goto          149
+       145: aload_2
+       146: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       149: aload         6
+       151: areturn
+       152: new           #1585               // class com/google/gson/GsonBuilder
+       155: dup
+       156: invokespecial #1586               // Method com/google/gson/GsonBuilder."<init>":()V
+       159: astore        6
+       161: aload         6
+       163: invokevirtual #1590               // Method com/google/gson/GsonBuilder.excludeFieldsWithoutExposeAnnotation:()Lcom/google/gson/GsonBuilder;
+       166: pop
+       167: aload         6
+       169: new           #52                 // class com/falsepattern/deploader/DepRoot$Dependency$Adapter$Factory
+       172: dup
+       173: invokespecial #1591               // Method com/falsepattern/deploader/DepRoot$Dependency$Adapter$Factory."<init>":()V
+       176: invokevirtual #1595               // Method com/google/gson/GsonBuilder.registerTypeAdapterFactory:(Lcom/google/gson/TypeAdapterFactory;)Lcom/google/gson/GsonBuilder;
+       179: pop
+       180: aload         6
+       182: invokevirtual #1599               // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+       185: astore        7
+       187: aload         5
+       189: ldc_w         #1570               // String identifier
+       192: invokevirtual #1601               // Method com/google/gson/JsonObject.remove:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+       195: pop
+       196: aload         7
+       198: aload         5
+       200: ldc           #41                 // class com/falsepattern/deploader/DepRoot
+       202: invokevirtual #1607               // Method com/google/gson/Gson.fromJson:(Lcom/google/gson/JsonElement;Ljava/lang/Class;)Ljava/lang/Object;
+       205: checkcast     #41                 // class com/falsepattern/deploader/DepRoot
+       208: astore        8
+       210: aload         8
+       212: invokevirtual #1611               // Method com/falsepattern/deploader/DepRoot.minJava:()Ljava/lang/Integer;
+       215: astore        9
+       217: aload         8
+       219: invokevirtual #1614               // Method com/falsepattern/deploader/DepRoot.maxJava:()Ljava/lang/Integer;
+       222: astore        10
+       224: aload         9
+       226: ifnull        238
+       229: aload         9
+       231: invokevirtual #1617               // Method java/lang/Integer.intValue:()I
+       234: iload_0
+       235: if_icmpgt     252
+       238: aload         10
+       240: ifnull        288
+       243: aload         10
+       245: invokevirtual #1617               // Method java/lang/Integer.intValue:()I
+       248: iload_0
+       249: if_icmpge     288
+       252: aconst_null
+       253: astore        11
+       255: aload_2
+       256: ifnull        285
+       259: aload_3
+       260: ifnull        281
+       263: aload_2
+       264: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       267: goto          285
+       270: astore        12
+       272: aload_3
+       273: aload         12
+       275: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       278: goto          285
+       281: aload_2
+       282: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       285: aload         11
+       287: areturn
+       288: aload         8
+       290: aload_1
+       291: invokevirtual #535                // Method java/net/URL.toString:()Ljava/lang/String;
+       294: invokevirtual #1620               // Method com/falsepattern/deploader/DepRoot.source:(Ljava/lang/String;)Lcom/falsepattern/deploader/DepRoot;
+       297: pop
+       298: aload         8
+       300: astore        11
+       302: aload_2
+       303: ifnull        332
+       306: aload_3
+       307: ifnull        328
+       310: aload_2
+       311: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       314: goto          332
+       317: astore        12
+       319: aload_3
+       320: aload         12
+       322: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       325: goto          332
+       328: aload_2
+       329: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       332: aload         11
+       334: areturn
+       335: astore        4
+       337: aload         4
+       339: astore_3
+       340: aload         4
+       342: athrow
+       343: astore        13
+       345: aload_2
+       346: ifnull        375
+       349: aload_3
+       350: ifnull        371
+       353: aload_2
+       354: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       357: goto          375
+       360: astore        14
+       362: aload_3
+       363: aload         14
+       365: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       368: goto          375
+       371: aload_2
+       372: invokevirtual #571                // Method java/io/BufferedInputStream.close:()V
+       375: aload         13
+       377: athrow
+       378: astore_2
+       379: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       382: ldc_w         #1622               // String Failed to read json from source {}: {}
+       385: iconst_2
+       386: anewarray     #4                  // class java/lang/Object
+       389: dup
+       390: iconst_0
+       391: aload_1
+       392: aastore
+       393: dup
+       394: iconst_1
+       395: aload_2
+       396: aastore
+       397: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       402: aconst_null
+       403: areturn
+      Exception table:
+         from    to  target type
+            53    57    60   Class java/lang/Throwable
+           127   131   134   Class java/lang/Throwable
+           263   267   270   Class java/lang/Throwable
+           310   314   317   Class java/lang/Throwable
+            14    45   335   Class java/lang/Throwable
+            78   119   335   Class java/lang/Throwable
+           152   255   335   Class java/lang/Throwable
+           288   302   335   Class java/lang/Throwable
+            14    45   343   any
+            78   119   343   any
+           152   255   343   any
+           288   302   343   any
+           353   357   360   Class java/lang/Throwable
+           335   345   343   any
+             0    75   378   Class java/lang/Exception
+            78   149   378   Class java/lang/Exception
+           152   285   378   Class java/lang/Exception
+           288   332   378   Class java/lang/Exception
+           335   378   378   Class java/lang/Exception
+
+  private static boolean lambda$scanDeps$9(java.util.HashSet, java.net.URL);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #535                // Method java/net/URL.toString:()Ljava/lang/String;
+         5: invokevirtual #1635               // Method java/util/HashSet.contains:(Ljava/lang/Object;)Z
+         8: ifne          15
+        11: iconst_1
+        12: goto          16
+        15: iconst_0
+        16: ireturn
+
+  private static java.util.stream.Stream lambda$scanDeps$8(java.util.stream.Stream);
+    Code:
+         0: aload_0
+         1: areturn
+
+  private static java.net.URL lambda$grabSourceCandidatesFromFolder$7(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: invokeinterface #1638,  1         // InterfaceMethod java/nio/file/Path.toUri:()Ljava/net/URI;
+         6: invokevirtual #1643               // Method java/net/URI.toURL:()Ljava/net/URL;
+         9: areturn
+        10: astore_1
+        11: aconst_null
+        12: areturn
+      Exception table:
+         from    to  target type
+             0     9    10   Class java/net/MalformedURLException
+
+  private static java.lang.Boolean lambda$scanForDepSpecs$6(java.lang.Boolean, java.lang.Boolean);
+    Code:
+         0: aload_0
+         1: invokevirtual #631                // Method java/lang/Boolean.booleanValue:()Z
+         4: ifne          14
+         7: aload_1
+         8: invokevirtual #631                // Method java/lang/Boolean.booleanValue:()Z
+        11: ifeq          18
+        14: iconst_1
+        15: goto          19
+        18: iconst_0
+        19: invokestatic  #600                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        22: areturn
+
+  private static java.lang.Boolean lambda$scanForDepSpecs$5(java.util.List, java.util.List, java.lang.Boolean, java.nio.file.Path);
+    Code:
+         0: aload_3
+         1: invokeinterface #1649,  1         // InterfaceMethod java/nio/file/Path.getFileName:()Ljava/nio/file/Path;
+         6: invokeinterface #1650,  1         // InterfaceMethod java/nio/file/Path.toString:()Ljava/lang/String;
+        11: astore        4
+        13: aload         4
+        15: ldc_w         #544                // String .json
+        18: invokevirtual #508                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+        21: ifeq          79
+        24: aload_0
+        25: aload_3
+        26: invokeinterface #1638,  1         // InterfaceMethod java/nio/file/Path.toUri:()Ljava/net/URI;
+        31: invokevirtual #1643               // Method java/net/URI.toURL:()Ljava/net/URL;
+        34: invokeinterface #555,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        39: pop
+        40: iconst_1
+        41: invokestatic  #600                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        44: areturn
+        45: astore        5
+        47: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        50: ldc_w         #557                // String Failed to add json source {} to dependency source list: {}
+        53: iconst_2
+        54: anewarray     #4                  // class java/lang/Object
+        57: dup
+        58: iconst_0
+        59: aload_3
+        60: invokeinterface #1650,  1         // InterfaceMethod java/nio/file/Path.toString:()Ljava/lang/String;
+        65: aastore
+        66: dup
+        67: iconst_1
+        68: aload         5
+        70: aastore
+        71: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+        76: goto          140
+        79: aload         4
+        81: ldc_w         #1652               // String falsepatternlib_repo
+        84: invokevirtual #228                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        87: ifeq          140
+        90: aload_1
+        91: aload_3
+        92: invokeinterface #1638,  1         // InterfaceMethod java/nio/file/Path.toUri:()Ljava/net/URI;
+        97: invokevirtual #1643               // Method java/net/URI.toURL:()Ljava/net/URL;
+       100: invokeinterface #555,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       105: pop
+       106: goto          140
+       109: astore        5
+       111: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       114: ldc_w         #563                // String Failed to add jar-in-jar repo {}: {}
+       117: iconst_2
+       118: anewarray     #4                  // class java/lang/Object
+       121: dup
+       122: iconst_0
+       123: aload_3
+       124: invokeinterface #1650,  1         // InterfaceMethod java/nio/file/Path.toString:()Ljava/lang/String;
+       129: aastore
+       130: dup
+       131: iconst_1
+       132: aload         5
+       134: aastore
+       135: invokeinterface #559,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+       140: aload_2
+       141: areturn
+      Exception table:
+         from    to  target type
+            24    44    45   Class java/net/MalformedURLException
+            90   106   109   Class java/net/MalformedURLException
+
+  private static void lambda$loadLibrariesAsync$4(java.util.ArrayList, java.lang.Void);
+    Code:
+         0: aload_0
+         1: invokevirtual #880                // Method java/util/ArrayList.stream:()Ljava/util/stream/Stream;
+         4: invokedynamic #1660,  0           // InvokeDynamic #26:apply:()Ljava/util/function/Function;
+         9: invokeinterface #687,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        14: invokedynamic #700,  0            // InvokeDynamic #5:test:()Ljava/util/function/Predicate;
+        19: invokeinterface #704,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        24: invokestatic  #665                // Method java/util/stream/Collectors.toSet:()Ljava/util/stream/Collector;
+        27: invokeinterface #669,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+        32: checkcast     #162                // class java/util/Set
+        35: astore_2
+        36: aload_2
+        37: invokeinterface #738,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+        42: ifne          75
+        45: aload_2
+        46: invokeinterface #672,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+        51: invokestatic  #820                // Method scanDeps:(Ljava/util/stream/Stream;)Ljava/util/Set;
+        54: astore_3
+        55: aload_3
+        56: ifnull        75
+        59: new           #316                // class java/util/ArrayList
+        62: dup
+        63: aload_3
+        64: invokespecial #1663               // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        67: iconst_1
+        68: invokestatic  #724                // Method executeArtifactLoading:(Ljava/util/List;Z)Ljava/util/Set;
+        71: astore_3
+        72: goto          55
+        75: return
+
+  private static java.net.URL lambda$null$3(java.util.concurrent.CompletableFuture);
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: invokevirtual #1668               // Method java/util/concurrent/CompletableFuture.getNow:(Ljava/lang/Object;)Ljava/lang/Object;
+         5: checkcast     #472                // class java/net/URL
+         8: areturn
+
+  private static java.net.URL lambda$loadLibrariesAsync$2(com.falsepattern.deploader.DependencyLoaderImpl$DependencyLoadTask);
+    Code:
+         0: aload_0
+         1: invokestatic  #1450               // Method com/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask.access$1800:(Lcom/falsepattern/deploader/DependencyLoaderImpl$DependencyLoadTask;)Ljava/net/URL;
+         4: areturn
+
+  private static void lambda$static$1(java.nio.file.Path, java.nio.file.Path);
+    Code:
+         0: aload_1
+         1: getstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+         4: aload_0
+         5: aload_1
+         6: invokeinterface #1676,  2         // InterfaceMethod java/nio/file/Path.relativize:(Ljava/nio/file/Path;)Ljava/nio/file/Path;
+        11: invokeinterface #1678,  2         // InterfaceMethod java/nio/file/Path.resolve:(Ljava/nio/file/Path;)Ljava/nio/file/Path;
+        16: iconst_1
+        17: anewarray     #1680               // class java/nio/file/CopyOption
+        20: dup
+        21: iconst_0
+        22: getstatic     #1686               // Field java/nio/file/StandardCopyOption.REPLACE_EXISTING:Ljava/nio/file/StandardCopyOption;
+        25: aastore
+        26: invokestatic  #1690               // Method java/nio/file/Files.move:(Ljava/nio/file/Path;Ljava/nio/file/Path;[Ljava/nio/file/CopyOption;)Ljava/nio/file/Path;
+        29: pop
+        30: goto          116
+        33: astore_2
+        34: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        37: new           #136                // class java/lang/StringBuilder
+        40: dup
+        41: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        44: ldc_w         #1692               // String Failed to move file
+        47: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: aload_1
+        51: invokeinterface #1649,  1         // InterfaceMethod java/nio/file/Path.getFileName:()Ljava/nio/file/Path;
+        56: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        59: ldc_w         #1694               // String  to new dir! Deleting instead.
+        62: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        68: invokeinterface #769,  2          // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V
+        73: aload_1
+        74: invokestatic  #1698               // Method java/nio/file/Files.deleteIfExists:(Ljava/nio/file/Path;)Z
+        77: pop
+        78: goto          116
+        81: astore_3
+        82: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+        85: new           #136                // class java/lang/StringBuilder
+        88: dup
+        89: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+        92: ldc           #255                // String Failed to delete file
+        94: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        97: aload_1
+        98: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       101: ldc_w         #1700               // String !
+       104: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       107: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       110: aload_3
+       111: invokeinterface #1702,  3         // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       116: return
+      Exception table:
+         from    to  target type
+             0    30    33   Class java/io/IOException
+            73    78    81   Class java/io/IOException
+
+  private static java.lang.Thread lambda$static$0(java.lang.Runnable);
+    Code:
+         0: new           #1280               // class java/lang/Thread
+         3: dup
+         4: aload_0
+         5: invokespecial #1349               // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;)V
+         8: astore_1
+         9: aload_1
+        10: iconst_1
+        11: invokevirtual #1352               // Method java/lang/Thread.setDaemon:(Z)V
+        14: aload_1
+        15: ldc_w         #1708               // String Dependency Download Thread
+        18: invokevirtual #1357               // Method java/lang/Thread.setName:(Ljava/lang/String;)V
+        21: aload_1
+        22: areturn
+
+  static java.util.Map access$200();
+    Code:
+         0: getstatic     #971                // Field loadedLibraries:Ljava/util/Map;
+         3: areturn
+
+  static java.util.Map access$300();
+    Code:
+         0: getstatic     #449                // Field loadedModIds:Ljava/util/Map;
+         3: areturn
+
+  static java.util.Set access$400();
+    Code:
+         0: getstatic     #933                // Field localMavenRepositories:Ljava/util/Set;
+         3: areturn
+
+  static java.util.Set access$500();
+    Code:
+         0: getstatic     #160                // Field remoteMavenRepositories:Ljava/util/Set;
+         3: areturn
+
+  static java.util.Set access$600();
+    Code:
+         0: getstatic     #1293               // Field downloadFailed:Ljava/util/Set;
+         3: areturn
+
+  static java.util.Map access$700();
+    Code:
+         0: getstatic     #455                // Field loadedModIdMods:Ljava/util/Map;
+         3: areturn
+
+  static java.util.Map access$800();
+    Code:
+         0: getstatic     #976                // Field loadedLibraryMods:Ljava/util/Map;
+         3: areturn
+
+  static java.nio.file.Path access$900();
+    Code:
+         0: getstatic     #1722               // Field modsDir:Ljava/nio/file/Path;
+         3: areturn
+
+  static java.nio.file.Path access$1000();
+    Code:
+         0: getstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+         3: areturn
+
+  static void access$1100(java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: invokestatic  #1726               // Method checkedDelete:(Ljava/nio/file/Path;)V
+         4: return
+
+  static void access$1200(java.net.URL);
+    Code:
+         0: aload_0
+         1: invokestatic  #1730               // Method addToClasspath:(Ljava/net/URL;)V
+         4: return
+
+  static java.util.Set access$1300();
+    Code:
+         0: getstatic     #735                // Field downloadedMods:Ljava/util/Set;
+         3: areturn
+
+  static java.util.concurrent.atomic.AtomicBoolean access$1400();
+    Code:
+         0: getstatic     #726                // Field needReboot:Ljava/util/concurrent/atomic/AtomicBoolean;
+         3: areturn
+
+  static java.lang.String[] access$1500();
+    Code:
+         0: getstatic     #1737               // Field CHECKSUM_TYPES:[Ljava/lang/String;
+         3: areturn
+
+  static java.lang.String access$1600(java.lang.String, java.nio.file.Path);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #1740               // Method hash:(Ljava/lang/String;Ljava/nio/file/Path;)Ljava/lang/String;
+         5: areturn
+
+  static void access$1700(java.io.InputStream, java.nio.file.Path, java.util.function.Consumer);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokestatic  #1744               // Method download:(Ljava/io/InputStream;Ljava/nio/file/Path;Ljava/util/function/Consumer;)V
+         6: return
+
+  static {};
+    Code:
+         0: iconst_4
+         1: anewarray     #183                // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc           #234                // String sha512
+         8: aastore
+         9: dup
+        10: iconst_1
+        11: ldc           #232                // String sha256
+        13: aastore
+        14: dup
+        15: iconst_2
+        16: ldc           #230                // String sha1
+        18: aastore
+        19: dup
+        20: iconst_3
+        21: ldc           #225                // String md5
+        23: aastore
+        24: putstatic     #1737               // Field CHECKSUM_TYPES:[Ljava/lang/String;
+        27: new           #1748               // class io/netty/util/internal/ConcurrentSet
+        30: dup
+        31: invokespecial #1749               // Method io/netty/util/internal/ConcurrentSet."<init>":()V
+        34: putstatic     #499                // Field alreadyScannedSources:Ljava/util/Set;
+        37: new           #1751               // class java/util/concurrent/ConcurrentHashMap
+        40: dup
+        41: invokespecial #1752               // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        44: putstatic     #971                // Field loadedLibraries:Ljava/util/Map;
+        47: new           #1751               // class java/util/concurrent/ConcurrentHashMap
+        50: dup
+        51: invokespecial #1752               // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        54: putstatic     #976                // Field loadedLibraryMods:Ljava/util/Map;
+        57: new           #1751               // class java/util/concurrent/ConcurrentHashMap
+        60: dup
+        61: invokespecial #1752               // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        64: putstatic     #449                // Field loadedModIds:Ljava/util/Map;
+        67: new           #1751               // class java/util/concurrent/ConcurrentHashMap
+        70: dup
+        71: invokespecial #1752               // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+        74: putstatic     #455                // Field loadedModIdMods:Ljava/util/Map;
+        77: new           #1748               // class io/netty/util/internal/ConcurrentSet
+        80: dup
+        81: invokespecial #1749               // Method io/netty/util/internal/ConcurrentSet."<init>":()V
+        84: putstatic     #160                // Field remoteMavenRepositories:Ljava/util/Set;
+        87: new           #1748               // class io/netty/util/internal/ConcurrentSet
+        90: dup
+        91: invokespecial #1749               // Method io/netty/util/internal/ConcurrentSet."<init>":()V
+        94: putstatic     #933                // Field localMavenRepositories:Ljava/util/Set;
+        97: ldc_w         #1754               // String FalsePatternLib DepLoader
+       100: invokestatic  #1760               // Method org/apache/logging/log4j/LogManager.getLogger:(Ljava/lang/String;)Lorg/apache/logging/log4j/Logger;
+       103: putstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       106: new           #1762               // class java/util/concurrent/ThreadPoolExecutor
+       109: dup
+       110: iconst_0
+       111: iconst_4
+       112: ldc2_w        #1763               // long 60l
+       115: getstatic     #1770               // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+       118: new           #1772               // class java/util/concurrent/LinkedBlockingDeque
+       121: dup
+       122: invokespecial #1773               // Method java/util/concurrent/LinkedBlockingDeque."<init>":()V
+       125: invokedynamic #1781,  0           // InvokeDynamic #27:newThread:()Ljava/util/concurrent/ThreadFactory;
+       130: invokespecial #1784               // Method java/util/concurrent/ThreadPoolExecutor."<init>":(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;Ljava/util/concurrent/ThreadFactory;)V
+       133: putstatic     #373                // Field executor:Ljava/util/concurrent/ExecutorService;
+       136: new           #728                // class java/util/concurrent/atomic/AtomicBoolean
+       139: dup
+       140: iconst_0
+       141: invokespecial #1274               // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+       144: putstatic     #726                // Field needReboot:Ljava/util/concurrent/atomic/AtomicBoolean;
+       147: new           #1748               // class io/netty/util/internal/ConcurrentSet
+       150: dup
+       151: invokespecial #1749               // Method io/netty/util/internal/ConcurrentSet."<init>":()V
+       154: putstatic     #735                // Field downloadedMods:Ljava/util/Set;
+       157: new           #1748               // class io/netty/util/internal/ConcurrentSet
+       160: dup
+       161: invokespecial #1749               // Method io/netty/util/internal/ConcurrentSet."<init>":()V
+       164: putstatic     #1293               // Field downloadFailed:Ljava/util/Set;
+       167: ldc_w         #1786               // String minecraft.sharedDataDir
+       170: invokestatic  #1789               // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+       173: astore_1
+       174: aload_1
+       175: ifnonnull     185
+       178: ldc_w         #1791               // String MINECRAFT_SHARED_DATA_DIR
+       181: invokestatic  #1794               // Method java/lang/System.getenv:(Ljava/lang/String;)Ljava/lang/String;
+       184: astore_1
+       185: getstatic     #792                // Field com/falsepattern/deploader/Bootstrap.MINECRAFT_HOME_PATH:Ljava/nio/file/Path;
+       188: astore_2
+       189: aload_1
+       190: ifnonnull     198
+       193: aload_2
+       194: astore_0
+       195: goto          207
+       198: aload_1
+       199: iconst_0
+       200: anewarray     #183                // class java/lang/String
+       203: invokestatic  #1797               // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+       206: astore_0
+       207: aload_0
+       208: ldc_w         #1799               // String falsepattern
+       211: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+       216: putstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+       219: aload_2
+       220: ldc_w         #794                // String mods
+       223: iconst_1
+       224: anewarray     #183                // class java/lang/String
+       227: dup
+       228: iconst_0
+       229: ldc_w         #796                // String 1.7.10
+       232: aastore
+       233: invokestatic  #1797               // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+       236: invokeinterface #1678,  2         // InterfaceMethod java/nio/file/Path.resolve:(Ljava/nio/file/Path;)Ljava/nio/file/Path;
+       241: putstatic     #1722               // Field modsDir:Ljava/nio/file/Path;
+       244: aload_0
+       245: ldc_w         #1801               // String logs
+       248: iconst_1
+       249: anewarray     #183                // class java/lang/String
+       252: dup
+       253: iconst_0
+       254: ldc_w         #1803               // String falsepattern_tmp
+       257: aastore
+       258: invokestatic  #1797               // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+       261: invokeinterface #1678,  2         // InterfaceMethod java/nio/file/Path.resolve:(Ljava/nio/file/Path;)Ljava/nio/file/Path;
+       266: putstatic     #833                // Field tempDir:Ljava/nio/file/Path;
+       269: getstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+       272: invokestatic  #1805               // Method ensureExists:(Ljava/nio/file/Path;)V
+       275: getstatic     #1722               // Field modsDir:Ljava/nio/file/Path;
+       278: invokestatic  #1805               // Method ensureExists:(Ljava/nio/file/Path;)V
+       281: getstatic     #833                // Field tempDir:Ljava/nio/file/Path;
+       284: invokestatic  #1805               // Method ensureExists:(Ljava/nio/file/Path;)V
+       287: aload_0
+       288: ldc_w         #794                // String mods
+       291: iconst_1
+       292: anewarray     #183                // class java/lang/String
+       295: dup
+       296: iconst_0
+       297: ldc_w         #1799               // String falsepattern
+       300: aastore
+       301: invokestatic  #1797               // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+       304: invokeinterface #1678,  2         // InterfaceMethod java/nio/file/Path.resolve:(Ljava/nio/file/Path;)Ljava/nio/file/Path;
+       309: astore_3
+       310: aload_3
+       311: iconst_0
+       312: anewarray     #110                // class java/nio/file/LinkOption
+       315: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       318: ifeq          529
+       321: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       324: new           #136                // class java/lang/StringBuilder
+       327: dup
+       328: invokespecial #137                // Method java/lang/StringBuilder."<init>":()V
+       331: ldc_w         #1807               // String Migrating old library folder. From:
+       334: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       337: aload_3
+       338: invokeinterface #1810,  1         // InterfaceMethod java/nio/file/Path.toAbsolutePath:()Ljava/nio/file/Path;
+       343: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       346: ldc_w         #1812               // String , To:
+       349: invokevirtual #143                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       352: getstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+       355: invokeinterface #1810,  1         // InterfaceMethod java/nio/file/Path.toAbsolutePath:()Ljava/nio/file/Path;
+       360: invokevirtual #146                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       363: invokevirtual #150                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       366: invokeinterface #1158,  2         // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+       371: aload_3
+       372: invokestatic  #594                // Method java/nio/file/Files.list:(Ljava/nio/file/Path;)Ljava/util/stream/Stream;
+       375: astore        4
+       377: aconst_null
+       378: astore        5
+       380: aload         4
+       382: aload_3
+       383: invokedynamic #1819,  0           // InvokeDynamic #28:accept:(Ljava/nio/file/Path;)Ljava/util/function/Consumer;
+       388: invokeinterface #1823,  2         // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+       393: aload         4
+       395: ifnull        488
+       398: aload         5
+       400: ifnull        425
+       403: aload         4
+       405: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       410: goto          488
+       413: astore        6
+       415: aload         5
+       417: aload         6
+       419: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       422: goto          488
+       425: aload         4
+       427: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       432: goto          488
+       435: astore        6
+       437: aload         6
+       439: astore        5
+       441: aload         6
+       443: athrow
+       444: astore        7
+       446: aload         4
+       448: ifnull        485
+       451: aload         5
+       453: ifnull        478
+       456: aload         4
+       458: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       463: goto          485
+       466: astore        8
+       468: aload         5
+       470: aload         8
+       472: invokevirtual #570                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       475: goto          485
+       478: aload         4
+       480: invokeinterface #632,  1          // InterfaceMethod java/util/stream/Stream.close:()V
+       485: aload         7
+       487: athrow
+       488: goto          506
+       491: astore        4
+       493: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       496: ldc_w         #1825               // String Failed to iterate old library directory!
+       499: aload         4
+       501: invokeinterface #1702,  3         // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       506: aload_3
+       507: invokestatic  #1698               // Method java/nio/file/Files.deleteIfExists:(Ljava/nio/file/Path;)Z
+       510: pop
+       511: goto          529
+       514: astore        4
+       516: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       519: ldc_w         #1827               // String Failed to delete old library directory!
+       522: aload         4
+       524: invokeinterface #1702,  3         // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       529: getstatic     #1672               // Field libDir:Ljava/nio/file/Path;
+       532: ldc_w         #835                // String .depscan_cache
+       535: invokeinterface #590,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+       540: astore        4
+       542: aload         4
+       544: iconst_0
+       545: anewarray     #110                // class java/nio/file/LinkOption
+       548: invokestatic  #116                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+       551: ifeq          577
+       554: aload         4
+       556: invokestatic  #251                // Method java/nio/file/Files.delete:(Ljava/nio/file/Path;)V
+       559: goto          577
+       562: astore        5
+       564: getstatic     #124                // Field LOG:Lorg/apache/logging/log4j/Logger;
+       567: ldc_w         #1829               // String Failed to delete old depscan cache file!
+       570: aload         5
+       572: invokeinterface #1702,  3         // InterfaceMethod org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       577: ldc_w         #1831               // String (0|[1-9]\\d*)(?:\\.(0|[1-9]\\d*))?(?:\\.(0|[1-9]\\d*))?(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?
+       580: invokestatic  #1835               // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+       583: putstatic     #1081               // Field VERSION_PATTERN:Ljava/util/regex/Pattern;
+       586: iconst_0
+       587: putstatic     #710                // Field initialScan:Z
+       590: new           #316                // class java/util/ArrayList
+       593: dup
+       594: invokespecial #317                // Method java/util/ArrayList."<init>":()V
+       597: putstatic     #716                // Field baseTasks:Ljava/util/List;
+       600: return
+      Exception table:
+         from    to  target type
+           403   410   413   Class java/lang/Throwable
+           380   393   435   Class java/lang/Throwable
+           380   393   444   any
+           456   463   466   Class java/lang/Throwable
+           435   446   444   any
+           371   488   491   Class java/io/IOException
+           506   511   514   Class java/io/IOException
+           554   559   562   Class java/io/IOException
+}

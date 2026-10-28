@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-28T03:45:04.644Z" hostname="DESKTOP-FPCJMPF" time="3.032">
+  <properties/>
+  <testcase name="dimensionCloneTransfersOwnershipWithoutLookupRebinding()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="1.236"/>
+  <testcase name="constructorRegistersRealAttributesWithoutFillingEnergy()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.612"/>
+  <testcase name="deathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.593"/>
+  <testcase name="keepInventoryDeathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.577"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 28, 2026 11:45:05 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 28, 2026 11:45:06 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 28, 2026 11:45:06 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 28, 2026 11:45:07 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

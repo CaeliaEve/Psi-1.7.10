@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiDamageHookTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-28T03:00:10.047Z" hostname="DESKTOP-FPCJMPF" time="29.005">
+  <properties/>
+  <testcase name="nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState()" classname="vazkii.psi.common.legacy.player.PsiDamageHookTest" time="28.996">
+    <failure message="java.lang.NoClassDefFoundError: net/minecraft/entity/player/EntityPlayer" type="java.lang.NoClassDefFoundError">java.lang.NoClassDefFoundError: net/minecraft/entity/player/EntityPlayer
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3010)
+	at java.base/java.lang.Class.getMethodsRecursive(Class.java:3146)
+	at java.base/java.lang.Class.getMethod0(Class.java:3131)
+	at java.base/java.lang.Class.getMethod(Class.java:2164)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:79)
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.ClassNotFoundException: net.minecraft.entity.player.EntityPlayer
+	at net.minecraft.launchwrapper.LaunchClassLoader.findClass(LaunchClassLoader.java:191)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	... 10 more
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:380)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:237)
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClassBytes(MixinTransformer.java:202)
+	at org.spongepowered.asm.mixin.transformer.Proxy.transform(Proxy.java:72)
+	at net.minecraft.launchwrapper.LaunchClassLoader.runTransformers(LaunchClassLoader.java:279)
+	at net.minecraft.launchwrapper.LaunchClassLoader.findClass(LaunchClassLoader.java:176)
+	... 12 more
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [mixins.psi.json:EntityPlayerDamageMixin from mod (unknown)] from phase [PREINIT] in config [mixins.psi.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:685)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:636)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:367)
+	... 17 more
+Caused by: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @Inject annotation on psi$damage could not find any targets matching 'Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V' in net/minecraft/entity/player/EntityPlayer. Using refmap mixins.psi.refmap.json [INJECT_PREPARE Applicator Phase -&gt; mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -&gt; Prepare Injections -&gt; handler$zzb000$psi$damage(Lnet/minecraft/util/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -&gt; Parse -&gt;  -&gt; Validate Targets]
+	at org.spongepowered.asm.mixin.injection.selectors.TargetSelectors.validate(TargetSelectors.java:346)
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.readAnnotation(InjectionInfo.java:369)
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.&lt;init&gt;(InjectionInfo.java:340)
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.&lt;init&gt;(InjectionInfo.java:331)
+	at org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo.&lt;init&gt;(CallbackInjectionInfo.java:48)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo$InjectorEntry.create(InjectionInfo.java:196)
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.parse(InjectionInfo.java:664)
+	at org.spongepowered.asm.mixin.transformer.MixinTargetContext.prepareInjections(MixinTargetContext.java:1398)
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.prepareInjections(MixinApplicatorStandard.java:731)
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyMixin(MixinApplicatorStandard.java:315)
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:246)
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437)
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418)
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351)
+	... 17 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[[11:00:33] [Test worker/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/io.github.legacymoddingmc/unimixins/0.3.1/d31b8111844e4899d3d14caeedec1aae7e8a241b/unimixins-0.3.1-dev.jar Service=LaunchWrapper Env=UNKNOWN
+[11:00:33] [Test worker/INFO]: Attempting to load Fernflower decompiler (Threaded mode)
+[11:00:33] [Test worker/INFO]: Fernflower could not be loaded, exported classes will not be decompiled. NoClassDefFoundError: org/jetbrains/java/decompiler/main/extern/IResultSaver
+[11:00:33] [Test worker/DEBUG]: Injecting tracing printstreams for STDOUT/STDERR.
+[11:00:33] [Test worker/DEBUG]: Instantiating coremod class AllCore
+[11:00:33] [Test worker/INFO]: Preparing mixins for MixinEnvironment[PREINIT]
+[11:00:33] [Test worker/INFO]: MixinBootstrap Initializing...
+[11:00:33] [Test worker/INFO]: Compatibility level set to JAVA_8
+[11:00:33] [Test worker/INFO]: Checking for additional mixins for MixinEnvironment[PREINIT]
+[11:00:33] [Test worker/INFO]: Selecting config mixin.mixinbooterlegacy.json
+[11:00:33] [Test worker/INFO]: Preparing mixin.mixinbooterlegacy.json (1)
+[11:00:33] [Test worker/WARN]: Mixin environment was unable to detect the current side, sided mixins will not be applied
+[11:00:33] [Test worker/ERROR]: catching
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:116) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.injectCorePlugin(MixinPlatformAgentFMLLegacy.java:255) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.initFMLCoreMod(MixinPlatformAgentFMLLegacy.java:170) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.accept(MixinPlatformAgentFMLLegacy.java:156) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinContainer.<init>(MixinContainer.java:74) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.createContainerFor(MixinPlatformManager.java:150) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.addContainer(MixinPlatformManager.java:137) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.init(MixinPlatformManager.java:106) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.getPlatform(MixinBootstrap.java:118) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.start(MixinBootstrap.java:166) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinTweaker.<init>(MixinTweaker.java:46) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap.install(LegacyDamageHookBootstrap.java:44) [LegacyDamageHookBootstrap.class:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:75) [test/:?]
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17) [test/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88) [gradle-messaging-9.4.0.jar:9.4.0]
+	at jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source) [?:?]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
+Caused by: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "cpw.mods.fml.relauncher.FMLInjectionData.mccversion" is null
+	at cpw.mods.fml.relauncher.CoreModManager.loadCoreMod(CoreModManager.java:473) ~[patchedMc/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	... 104 more
+[11:00:34] [Test worker/DEBUG]: Instantiating coremod class AngelicaTweaker
+[11:00:34] [Test worker/ERROR]: catching
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:116) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.injectCorePlugin(MixinPlatformAgentFMLLegacy.java:255) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.initFMLCoreMod(MixinPlatformAgentFMLLegacy.java:170) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.accept(MixinPlatformAgentFMLLegacy.java:156) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinContainer.<init>(MixinContainer.java:74) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.createContainerFor(MixinPlatformManager.java:150) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.addContainer(MixinPlatformManager.java:137) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.scanForContainers(MixinPlatformManager.java:227) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.init(MixinPlatformManager.java:109) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.getPlatform(MixinBootstrap.java:118) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.start(MixinBootstrap.java:166) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinTweaker.<init>(MixinTweaker.java:46) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap.install(LegacyDamageHookBootstrap.java:44) [LegacyDamageHookBootstrap.class:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:75) [test/:?]
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17) [test/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88) [gradle-messaging-9.4.0.jar:9.4.0]
+	at jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source) [?:?]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
+Caused by: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "cpw.mods.fml.relauncher.FMLInjectionData.mccversion" is null
+	at cpw.mods.fml.relauncher.CoreModManager.loadCoreMod(CoreModManager.java:473) ~[patchedMc/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	... 105 more
+[11:00:34] [Test worker/DEBUG]: Instantiating coremod class GTNHLibCore
+[11:00:34] [Test worker/INFO]: [LetsEncryptHelper] Starting patcher
+[11:00:34] [Test worker/INFO]: [LetsEncryptHelper] Added certificates to trust store.
+[11:00:35] [Test worker/INFO]: Found dependency: it.unimi.dsi:fastutil:8.5.18 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps.json
+[11:00:35] [Test worker/INFO]: Found dependency: org.joml:joml:1.10.8 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps.json
+[11:00:35] [Test worker/INFO]: Found dependency: com.mojang:brigadier:1.0.18 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps.json
+[11:00:35] [Test worker/INFO]: Found dependency: xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1:downgraded-17 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps17.json
+[11:00:35] [Test worker/INFO]: Found dependency: xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:1.3.5:downgraded-17 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps17.json
+[11:00:35] [Test worker/INFO]: Found dependency: it.unimi.dsi:fastutil:8.5.18 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps.json
+[11:00:35] [Test worker/INFO]: Found dependency: org.joml:joml:1.10.8 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps.json
+[11:00:35] [Test worker/INFO]: Found dependency: com.mojang:brigadier:1.0.18 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps.json
+[11:00:35] [Test worker/INFO]: Replacing dependency xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:1.3.5 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps17.json with version 2.0.1 from jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps17.json
+[11:00:35] [Test worker/INFO]: -----------------------------------------------------------
+[11:00:35] [Test worker/INFO]: FalsePatternLib is downloading dependencies. Please wait...
+[11:00:35] [Test worker/INFO]: -----------------------------------------------------------
+[11:00:38] [Dependency Download Thread/INFO]: Adding library com.mojang:brigadier:1.0.18, requested by mod jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps.json
+[11:00:38] [Dependency Download Thread/INFO]: Adding library xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1-downgraded-17, requested by mod jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps17.json
+[11:00:38] [Dependency Download Thread/INFO]: Adding library it.unimi.dsi:fastutil:8.5.18, requested by mod jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHExtLib/1.0.5/d5d93067e5edbc8afa14d846e7adc1800c9242f9/GTNHExtLib-1.0.5.jar!/META-INF/gtnhextlib_deps.json
+[11:00:38] [Dependency Download Thread/INFO]: Adding library org.joml:joml:1.10.8, requested by mod jar:file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/com.github.GTNewHorizons/GTNHLib/0.11.52/67840d8b8edff73b918d4a5bb4396922b87b5dc0/GTNHLib-0.11.52-dev.jar!/META-INF/gtnhlib_deps.json
+[11:00:38] [Test worker/ERROR]: catching
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:116) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.injectCorePlugin(MixinPlatformAgentFMLLegacy.java:255) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.initFMLCoreMod(MixinPlatformAgentFMLLegacy.java:170) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformAgentFMLLegacy.accept(MixinPlatformAgentFMLLegacy.java:156) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinContainer.<init>(MixinContainer.java:74) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.createContainerFor(MixinPlatformManager.java:150) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.addContainer(MixinPlatformManager.java:137) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.scanForContainers(MixinPlatformManager.java:227) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.platform.MixinPlatformManager.init(MixinPlatformManager.java:109) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.getPlatform(MixinBootstrap.java:118) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinBootstrap.start(MixinBootstrap.java:166) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.launch.MixinTweaker.<init>(MixinTweaker.java:46) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap.install(LegacyDamageHookBootstrap.java:44) [LegacyDamageHookBootstrap.class:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:75) [test/:?]
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17) [test/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88) [gradle-messaging-9.4.0.jar:9.4.0]
+	at jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source) [?:?]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
+Caused by: java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "cpw.mods.fml.relauncher.FMLInjectionData.mccversion" is null
+	at cpw.mods.fml.relauncher.CoreModManager.loadCoreMod(CoreModManager.java:473) ~[patchedMc/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	... 105 more
+[11:00:38] [Test worker/INFO]: Instantiating MixinExtrasCore
+[11:00:38] [Test worker/INFO]: Searching coremodList for IEarlyMixinLoaders
+[11:00:38] [Test worker/INFO]: LoadedCoreMods [vazkii.psi.common.legacy.loading.PsiEarlyMixinLoader]
+[11:00:38] [Test worker/INFO]: Loading mixins from IEarlyMixinLoader [vazkii.psi.common.legacy.loading.PsiEarlyMixinLoader]
+[11:00:38] [Test worker/INFO]: Loading [mixins.psi.json] EntityPlayerDamageMixin
+[11:00:38] [Test worker/ERROR]: MixinBootstrap.doInit() called during a tweak constructor!
+[11:00:38] [Test worker/INFO]: Initialised Mixin FML Remapper Adapter with cpw.mods.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper@1886991b
+[11:00:38] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap:install:49]: PSI_EARLY_MIXINS [EntityPlayerDamageMixin]
+[11:00:38] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap:install:50]: PSI_MIXIN_CONFIGS [mixins.psi.json, mixins.gtnhmixins.json, mixingasm.mixin.json, mixins.angelica.json, mixins.gtnhlib.preinit.json]
+[11:00:38] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap:install:51]: PSI_TRANSFORMERS [cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer@3791f50e, org.spongepowered.asm.mixin.transformer.Proxy@574b7f4a]
+[11:00:38] [Test worker/INFO]: Checking for additional mixins for MixinEnvironment[PREINIT]
+[11:00:38] [Test worker/INFO]: Selecting config mixins.psi.json
+[11:00:38] [Test worker/INFO]: Selecting config mixins.gtnhmixins.json
+[11:00:38] [Test worker/INFO]: Selecting config mixins.gtnhlib.preinit.json
+[11:00:38] [Test worker/INFO]: Preparing mixins.psi.json (1)
+[11:00:38] [Test worker/WARN]: Mixin environment was unable to detect the current side, sided mixins will not be applied
+[11:00:38] [Test worker/INFO]: Preparing mixins.gtnhmixins.json (1)
+[11:00:38] [Test worker/WARN]: Mixin environment was unable to detect the current side, sided mixins will not be applied
+[11:00:38] [Test worker/INFO]: Preparing mixins.gtnhlib.preinit.json (0)
+[11:00:38] [Test worker/WARN]: Mixin environment was unable to detect the current side, sided mixins will not be applied
+[11:00:38] [Test worker/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:00:38] [Test worker/INFO]: Mixing EntityPlayerDamageMixin from mixins.psi.json into net.minecraft.entity.player.EntityPlayer
+[11:00:38] [Test worker/FATAL]: /**********************************************************************************************************************************************************************************************************************/
+[11:00:38] [Test worker/FATAL]: /*                                                                                                   Invalid Mixin                                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[11:00:38] [Test worker/FATAL]: /*     Action : APPLY                                                                                                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*      Mixin : vazkii.psi.mixins.EntityPlayerDamageMixin                                                                                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*     Config : mixins.psi.json                                                                                                                                                                                       */
+[11:00:38] [Test worker/FATAL]: /*      ModId : (unknown)                                                                                                                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*      Phase : PREINIT                                                                                                                                                                                               */
+[11:00:38] [Test worker/FATAL]: /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[11:00:38] [Test worker/FATAL]: /*     org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException                                                                                                                                     */
+[11:00:38] [Test worker/FATAL]: /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[11:00:38] [Test worker/FATAL]: /*     Critical injection failure: @Inject annotation on psi$damage could not find any targets matching                                                                                                               */
+[11:00:38] [Test worker/FATAL]: /*     'Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V' in net/minecraft/entity/player/EntityPlayer. Using refmap                                                        */
+[11:00:38] [Test worker/FATAL]: /*     mixins.psi.refmap.json [INJECT_PREPARE Applicator Phase -> mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -> Prepare Injections ->                                                                 */
+[11:00:38] [Test worker/FATAL]: /*     handler$zzb000$psi$damage(Lnet/minecraft/util/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -> Parse ->  -> Validate                                                           */
+[11:00:38] [Test worker/FATAL]: /*     Targets]                                                                                                                                                                                                       */
+[11:00:38] [Test worker/FATAL]: /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+[11:00:38] [Test worker/FATAL]: /*     org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @Inject annotation on psi$damage could not find any                                                    */
+[11:00:38] [Test worker/FATAL]: /*     targets matching 'Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V' in net/minecraft/entity/player/EntityPlayer.                                                    */
+[11:00:38] [Test worker/FATAL]: /*     Using refmap mixins.psi.refmap.json [INJECT_PREPARE Applicator Phase -> mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -> Prepare Injections ->                                                    */
+[11:00:38] [Test worker/FATAL]: /*     handler$zzb000$psi$damage(Lnet/minecraft/util/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -> Parse ->  -> Validate                                                           */
+[11:00:38] [Test worker/FATAL]: /*     Targets]                                                                                                                                                                                                       */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.selectors.TargetSelectors.validate(TargetSelectors.java:346)                                                                                                         */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.readAnnotation(InjectionInfo.java:369)                                                                                                          */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:340)                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:331)                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo.<init>(CallbackInjectionInfo.java:48)                                                                                                   */
+[11:00:38] [Test worker/FATAL]: /*         java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)                                                                                        */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)                                                                                                                        */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)                                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo$InjectorEntry.create(InjectionInfo.java:196)                                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.injection.struct.InjectionInfo.parse(InjectionInfo.java:664)                                                                                                                   */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinTargetContext.prepareInjections(MixinTargetContext.java:1398)                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.prepareInjections(MixinApplicatorStandard.java:731)                                                                                        */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyMixin(MixinApplicatorStandard.java:315)                                                                                               */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:246)                                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437)                                                                                                              */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418)                                                                                                        */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351)                                                                                                                */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:237)                                                                                                         */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClassBytes(MixinTransformer.java:202)                                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*         org.spongepowered.asm.mixin.transformer.Proxy.transform(Proxy.java:72)                                                                                                                                     */
+[11:00:38] [Test worker/FATAL]: /*         net.minecraft.launchwrapper.LaunchClassLoader.runTransformers(LaunchClassLoader.java:279)                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         net.minecraft.launchwrapper.LaunchClassLoader.findClass(LaunchClassLoader.java:176)                                                                                                                        */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557)                                                                                                                                            */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)                                                                                                                                            */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.Class.getDeclaredMethods0(Native Method)                                                                                                                                               */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3010)                                                                                                                                       */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.Class.getMethodsRecursive(Class.java:3146)                                                                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.Class.getMethod0(Class.java:3131)                                                                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.Class.getMethod(Class.java:2164)                                                                                                                                                       */
+[11:00:38] [Test worker/FATAL]: /*         vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:79)                                                                                                         */
+[11:00:38] [Test worker/FATAL]: /*         vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17)                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.lang.reflect.Method.invoke(Method.java:565)                                                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)                                                                                                                     */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)                                                                                                              */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)                                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)                                                                            */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)                                                                                                                   */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)                                                                                                     */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)                                                                                                          */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)                                                   */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)                                                                           */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)                                                                                           */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)                                                                                                   */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)                                                                                           */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)                                                                                                    */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)                                                                                                     */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)                                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.util.ArrayList.forEach(ArrayList.java:1604)                                                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)                                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         java.base/java.util.ArrayList.forEach(ArrayList.java:1604)                                                                                                                                                 */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)                                                                                             */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)                                                                                                                                  */
+[11:00:38] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)                                                                                             */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)                                                                                                      */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)                                                                                                      */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)                                                                                                                 */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)                                                         */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)                                                                                          */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)                                                                                              */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)                                                                                           */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)                                                                                     */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)                                                                                                 */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)                                                                                                 */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)                                                                                         */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)                                                                                  */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)                                                                                                  */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)                                                                                                                         */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)                                                                                                                          */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)                                                                                                                    */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)                                                                                                       */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)                                                            */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)                                                                                                                */
+[11:00:39] [Test worker/FATAL]: /*         org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)                                                                                                                    */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179) */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122)                */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116)                                                               */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63)                                                                                              */
+[11:00:39] [Test worker/FATAL]: /*         java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)                                                                                                      */
+[11:00:39] [Test worker/FATAL]: /*         java.base/java.lang.reflect.Method.invoke(Method.java:565)                                                                                                                                                 */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)                                                                                                                           */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)                                                                                                                       */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)                                                                                                                       */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)                                                                                                       */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)                                                                                        */
+[11:00:39] [Test worker/FATAL]: /*         jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source)                                                                                                                                                         */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195)                                                                                                                         */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)                                                                                                  */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)                                                                                                                       */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)                                                                                                                        */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)                                                                                                      */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)                                                                              */
+[11:00:39] [Test worker/FATAL]: /*         org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)                                                                               */
+[11:00:39] [Test worker/FATAL]: /*         worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)                                                                                                                   */
+[11:00:39] [Test worker/FATAL]: /*         worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)                                                                                                                  */
+[11:00:39] [Test worker/FATAL]: /**********************************************************************************************************************************************************************************************************************/
+[11:00:39] [Test worker/FATAL]: Mixin apply for mod (unknown) failed mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -> net.minecraft.entity.player.EntityPlayer: org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException Critical injection failure: @Inject annotation on psi$damage could not find any targets matching 'Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V' in net/minecraft/entity/player/EntityPlayer. Using refmap mixins.psi.refmap.json [INJECT_PREPARE Applicator Phase -> mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -> Prepare Injections -> handler$zzb000$psi$damage(Lnet/minecraft/util/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -> Parse ->  -> Validate Targets]
+org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException: Critical injection failure: @Inject annotation on psi$damage could not find any targets matching 'Lnet/minecraft/entity/player/EntityPlayer;func_70665_d(Lnet/minecraft/util/DamageSource;F)V' in net/minecraft/entity/player/EntityPlayer. Using refmap mixins.psi.refmap.json [INJECT_PREPARE Applicator Phase -> mixins.psi.json:EntityPlayerDamageMixin from mod (unknown) -> Prepare Injections -> handler$zzb000$psi$damage(Lnet/minecraft/util/DamageSource;FLorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V -> Parse ->  -> Validate Targets]
+	at org.spongepowered.asm.mixin.injection.selectors.TargetSelectors.validate(TargetSelectors.java:346) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.readAnnotation(InjectionInfo.java:369) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:340) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.<init>(InjectionInfo.java:331) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo.<init>(CallbackInjectionInfo.java:48) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[?:?]
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[?:?]
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[?:?]
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo$InjectorEntry.create(InjectionInfo.java:196) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.injection.struct.InjectionInfo.parse(InjectionInfo.java:664) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinTargetContext.prepareInjections(MixinTargetContext.java:1398) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.prepareInjections(MixinApplicatorStandard.java:731) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.applyMixin(MixinApplicatorStandard.java:315) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:246) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418) ~[unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:237) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClassBytes(MixinTransformer.java:202) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.Proxy.transform(Proxy.java:72) [unimixins-0.3.1-dev.jar:0.15.6+mixin.0.8.7]
+	at net.minecraft.launchwrapper.LaunchClassLoader.runTransformers(LaunchClassLoader.java:279) [launchwrapper-1.12.jar:?]
+	at net.minecraft.launchwrapper.LaunchClassLoader.findClass(LaunchClassLoader.java:176) [launchwrapper-1.12.jar:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:557) [?:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490) [?:?]
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method) [?:?]
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3010) [?:?]
+	at java.base/java.lang.Class.getMethodsRecursive(Class.java:3146) [?:?]
+	at java.base/java.lang.Class.getMethod0(Class.java:3131) [?:?]
+	at java.base/java.lang.Class.getMethod(Class.java:2164) [?:?]
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:79) [test/:?]
+	at vazkii.psi.common.legacy.player.PsiDamageHookTest.nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState(PsiDamageHookTest.java:17) [test/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514) [junit-platform-commons-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) [junit-jupiter-engine-5.14.2.jar:5.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604) [?:?]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) [junit-platform-engine-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) [junit-platform-launcher-1.14.2.jar:1.14.2]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.processAllTestDefinitions(JUnitPlatformTestDefinitionProcessor.java:179) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor$CollectThenExecuteTestDefinitionConsumer.access$000(JUnitPlatformTestDefinitionProcessor.java:122) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestDefinitionProcessor.stop(JUnitPlatformTestDefinitionProcessor.java:116) [gradle-testing-jvm-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.stop(SuiteTestDefinitionProcessor.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33) [gradle-messaging-9.4.0.jar:9.4.0]
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88) [gradle-messaging-9.4.0.jar:9.4.0]
+	at jdk.proxy1/jdk.proxy1.$Proxy4.stop(Unknown Source) [?:?]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$3.run(TestWorker.java:195) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63) [gradle-testing-base-infrastructure-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72) [gradle-worker-main-9.4.0.jar:9.4.0]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69) [gradle-worker.jar:?]
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74) [gradle-worker.jar:?]
+]]></system-out>
+  <system-err><![CDATA[/*****************************************************************************************************************************************************************************************************************************/
+/*                                                                                      SpongePowered MIXIN (Verbose debugging enabled)                                                                                      */
+/*****************************************************************************************************************************************************************************************************************************/
+/*                                         Code source : file:/C:/Users/Caelia/.gradle/caches/modules-2/files-2.1/io.github.legacymoddingmc/unimixins/0.3.1/d31b8111844e4899d3d14caeedec1aae7e8a241b/unimixins-0.3.1-dev.jar */
+/*                                    Internal Version : 0.8.7                                                                                                                                                               */
+/*                                        Java Version : 25.0 (supports compatibility 6-22)                                                                                                                                  */
+/*                         Default Compatibility Level : JAVA_6                                                                                                                                                              */
+/*                   Max Effective Compatibility Level : JAVA_13                                                                                                                                                             */
+/*                                Detected ASM Version : ASM 9.0 (ASM10_EXPERIMENTAL)                                                                                                                                        */
+/*                          Detected ASM Supports Java : Up to Java 26 (class file version 70.0)                                                                                                                             */
+/*****************************************************************************************************************************************************************************************************************************/
+/*                                        Service Name : LaunchWrapper                                                                                                                                                       */
+/*                                 Mixin Service Class : org.spongepowered.asm.service.mojang.MixinServiceLaunchWrapper                                                                                                      */
+/*                       Global Property Service Class : org.spongepowered.asm.service.mojang.Blackboard                                                                                                                     */
+/*                                 Logger Adapter Type : Log4j2 (via LaunchWrapper)                                                                                                                                          */
+/*****************************************************************************************************************************************************************************************************************************/
+/*                                         mixin.debug : <false>                                                                                                                                                             */
+/*                                  mixin.debug.export : - <true>                                                                                                                                                            */
+/*                           mixin.debug.export.filter : - - <net.minecraft.entity.player.EntityPlayer>                                                                                                                      */
+/*                        mixin.debug.export.decompile : - - <true>                                                                                                                                                          */
+/*                  mixin.debug.export.decompile.async : - - - <true>                                                                                                                                                        */
+/* mixin.debug.export.decompile.mergeGenericSignatures : - - - <true>                                                                                                                                                        */
+/*                                  mixin.debug.verify : - <false>                                                                                                                                                           */
+/*                                 mixin.debug.verbose : - <true>                                                                                                                                                            */
+/*                         mixin.debug.countInjections : - <false>                                                                                                                                                           */
+/*                                  mixin.debug.strict : - <false>                                                                                                                                                           */
+/*                           mixin.debug.strict.unique : - - <false>                                                                                                                                                         */
+/*                          mixin.debug.strict.targets : - - <false>                                                                                                                                                         */
+/*                                mixin.debug.profiler : - <false>                                                                                                                                                           */
+/*                           mixin.dumpTargetOnFailure : <false>                                                                                                                                                             */
+/*                                        mixin.checks : <false>                                                                                                                                                             */
+/*                             mixin.checks.interfaces : - <false>                                                                                                                                                           */
+/*                      mixin.checks.interfaces.strict : - - <false>                                                                                                                                                         */
+/*                             mixin.ignoreConstraints : <false>                                                                                                                                                             */
+/*                                       mixin.hotSwap : <false>                                                                                                                                                             */
+/*                                       mixin.env.obf : - <false>                                                                                                                                                           */
+/*                             mixin.env.disableRefMap : - <false>                                                                                                                                                           */
+/*                               mixin.env.remapRefMap : - <false>                                                                                                                                                           */
+/*                       mixin.env.refMapRemappingFile : - <>                                                                                                                                                                */
+/*                        mixin.env.refMapRemappingEnv : - <searge>                                                                                                                                                          */
+/*                      mixin.env.allowPermissiveMatch : - <false>                                                                                                                                                           */
+/*                            mixin.env.ignoreRequired : - <false>                                                                                                                                                           */
+/*                               mixin.env.compatLevel : - <false>                                                                                                                                                           */
+/*                          mixin.env.shiftByViolation : - <warn>                                                                                                                                                            */
+/*                      mixin.initialiserInjectionMode : <default>                                                                                                                                                           */
+/*               mixin.tunable.classReaderExpandFrames : - <false>                                                                                                                                                           */
+/*****************************************************************************************************************************************************************************************************************************/
+/*                                    UNSAFE_INJECTION : available=<true> enabled=<true>                                                                                                                                     */
+/*                       INJECTORS_IN_INTERFACE_MIXINS : available=<true> enabled=<false>                                                                                                                                    */
+/*****************************************************************************************************************************************************************************************************************************/
+/*                                       Detected Side : UNKNOWN                                                                                                                                                             */
+/*****************************************************************************************************************************************************************************************************************************/
+10月 28, 2026 11:00:34 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : A041328F44AD519C7D4AEB5279EC8DB76C8B9D6855BA79D4B88F0D2DBB94D2D6
+Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\green-native-matrix-20\EntityPlayer.transformed.class
+
