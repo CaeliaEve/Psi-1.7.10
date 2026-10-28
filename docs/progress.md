@@ -139,6 +139,13 @@ Task 2's historical TDD reconstruction limit and Task 3's failed setup/style run
 are retained in the validation record rather than counted as passing evidence.
 
 Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
-CAD time/memory/bullets, cost/casting, the precise incoming-damage hook, actual
+CAD time/memory/bullets, cost/casting, actual
 game/client/server/multiplayer/Angelica rendering acceptance and remaining
 messages/content remain open. Spell behavior coverage is still 5 of 173.
+
+The native player incoming-damage hook now deducts after real Forge mitigation
+and before absorption, with owner identity guards, native owner transport and
+nested overload ordering covered in controlled fixtures. Both early-first and
+manifest-first config discovery are exercised in separate JVMs. This stage adds
+two tests while retaining all 172 prior cases; game launch remains unaccepted.
+See damage-hook-validation.md and the stage report for raw verification details.

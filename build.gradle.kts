@@ -48,6 +48,10 @@ tasks.withType<Test>().configureEach {
     dependsOn(tasks.named("downgradeMainClasses"), compileLegacyForgeFixtures)
     systemProperty("psi.fixture.main", layout.buildDirectory.dir("tmp/downgradeMainClasses/main").get().asFile.absolutePath)
     systemProperty("psi.fixture.classes", compileLegacyForgeFixtures.get().destinationDirectory.get().asFile.absolutePath)
+    // The actual fixture classes use MCP names; keep the production SRG refmap and remap it for PREINIT.
+    systemProperty("psi.fixture.srgToMcp",
+        tasks.named<com.gtnewhorizons.retrofuturagradle.mcp.GenSrgMappingsTask>("generateForgeSrgMappings")
+            .get().srgToMcp.get().asFile.absolutePath)
     useJUnitPlatform()
     // JVMDG 1.3.5 snapshots only existing input directories when registering
     // outputs; on the first clean build this makes the convention skip tests.

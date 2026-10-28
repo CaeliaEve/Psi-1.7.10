@@ -89,7 +89,10 @@ All three task reviews and the overall review passed without Critical/Important
 findings. The clean full build ran 172 tests in 20 suites with no failures/errors/
 skips, retaining all prior cases. All69 base classes are Java8; 36 resources retain
 their source byte hashes. See [energy runtime validation](energy-runtime-validation.md).
-The precise post-reduction/pre-absorption incoming-damage hook remains uninstalled.
+The precise post-reduction/pre-absorption incoming-damage hook is installed and
+covered through transformed native player methods, both config registration
+orders, real armor/hurt events, native owner packets and nested overload.
+See [damage hook validation](damage-hook-validation.md); launched-game acceptance remains open.
 Actual client singleton ticking, game/server launch, reconnect/multiplayer and
 Angelica rendering still require launched-game acceptance.
 
