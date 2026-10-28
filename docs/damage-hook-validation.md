@@ -165,4 +165,37 @@ application and ran 22 damaged-player cases (23 constructed players including
 the untouched transfer destination). The runtime JAR has 72 Java8 base classes,
 one config/refmap pair and the early-loader/Tweaker/manifest discovery entries.
 All 36 CAD resource bytes and 18 reference hashes match the controller baseline.
-Independent review and a separate clean build remain the controller's next gate.
+The independent task specification/quality review passed with no Critical or
+Important findings. Two Minor output-quality observations remain: the fixture
+tweak-constructor heuristic diagnostic and optional/inherited platform noise.
+Whole-stage review remains pending.
+
+## Controller verification
+
+On October 28, 2026 the controller independently ran `spotlessApply clean`,
+confirmed that main/downgraded/fixture classes and the runtime JAR were absent,
+then ran `test --rerun build --offline --no-daemon --max-workers=1` successfully.
+Actual XML records 174 tests in 22 suites, zero failures/errors/skips; every
+preceding test name/count remains. Each registration-order suite logs one Psi
+mixin application and 23 constructed players, covering 22 damaged-player cases.
+
+The resulting JAR has 72 base classes at major52. The 70 common/API/entry/loading/
+mixin classes contain no direct Minecraft client, LWJGL or Angelica GLStateManager
+symbols. All 36 CAD definitions match source, disk, JAR and HEAD bytes; all 18
+reference source hashes remain unchanged. Production files match implementation
+HEAD `f3d9807a27686c35233488f46a423373c58db1fe` through Git clean filters.
+Both production SRG refmap targets, the sole PREINIT mixin and the manifest's
+core-plugin/tweaker/config entries were inspected. Previous Gradle configuration
+versions remain fixed.
+
+Controller-built runtime JAR SHA-256:
+`005bf631ac6497305e741a4fc6ac78a93bdc00963496df655d3c5bc95a0586bd`.
+The earlier full35 artifact has its separate identity in the implementation
+report; these hashes identify their respective builds, not a reproducibility claim.
+
+Generated root configuration, native caches and exported Minecraft bytecode were
+moved intact into the ignored stage workspace, with checked absolute paths and a
+size/hash inventory. They are not shipped. Raw commands, XML, artifact checks,
+source snapshots and reviews will be archived after whole-stage review; native
+binary evidence remains local. This establishes neither a game launch nor full
+content parity. Spell coverage remains 5/173, CAD components 36/38, messages 3/16.

@@ -70,7 +70,7 @@ PsiPlayerProperties.get(player) 是纯查询，缺失或错误类型会抛 Illeg
 
 ### 步骤
 
-- [ ] **1. 先写原生行为测试与启动 fixture。** 测试通过实际 attackEntityFrom 进入原生 EntityPlayer.damageEntity；不覆写 attackEntityFrom/damageEntity，不合成事件替代原生伤害，不直接调用注入 callback。Mixin 启动必须在 fixture/runtime/EntityPlayer 首次加载之前发生。
+- [x] **1. 先写原生行为测试与启动 fixture。** 测试通过实际 attackEntityFrom 进入原生 EntityPlayer.damageEntity；不覆写 attackEntityFrom/damageEntity，不合成事件替代原生伤害，不直接调用注入 callback。Mixin 启动必须在 fixture/runtime/EntityPlayer 首次加载之前发生。
 
 ```java
 // 示例核心断言；fixture 创建真实 WorldServer 和原生 EntityPlayerMP。
@@ -86,7 +86,7 @@ assertEquals(600, player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_N
 
 示例 NBT 字段必须从既有 PlayerPsiState.write 的实际 schema 核对后使用。测试 expected 由原生源手算字面值，不调用生产扣能计算器推导 expected。
 
-- [ ] **2. 完成最小启动脚手架并取得真正 assertion RED。** 可以先放空桥接/无行为注入签名让正式 Mixin 启动成功；先有测试且保存此源码状态。记录处理器、生成 JSON/refmap、manifest、early loader、Proxy 的真实链。普通类 annotation、手动 callback、仅检查 JSON 不算安装验证。
+- [x] **2. 完成最小启动脚手架并取得真正 assertion RED。** 可以先放空桥接/无行为注入签名让正式 Mixin 启动成功；先有测试且保存此源码状态。记录处理器、生成 JSON/refmap、manifest、early loader、Proxy 的真实链。普通类 annotation、手动 callback、仅检查 JSON 不算安装验证。
 
 ```powershell
 ./gradlew.bat test --tests '*PsiDamageHookTest' --rerun --offline --no-daemon --max-workers=1
@@ -94,7 +94,7 @@ assertEquals(600, player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_N
 
 核心 RED 预期：正确安装的原生流程仍保留 1000，而测试要求 600；健康仍为 16。若平台启动失败，独立保存诊断，先修启动再取得此 RED。使用必要新构件时允许联网正常更新精确锁/校验，不升级旧构件；ASM-debug-all 5.0.4 是 conventions 开启 Mixin 时的真实请求，不能随意替换。
 
-- [ ] **3. 实现最小生产钩子。** 注入参数读取的是同一方法已经被减伤覆盖的 float，明确 require=1、expect=1、allow=1；最终以变换后实际方法证明参数与位置正确。
+- [x] **3. 实现最小生产钩子。** 注入参数读取的是同一方法已经被减伤覆盖的 float，明确 require=1、expect=1、allow=1；最终以变换后实际方法证明参数与位置正确。
 
 ```java
 @Mixin(EntityPlayer.class)
@@ -121,7 +121,7 @@ public static void onPlayerDamage(EntityPlayer player, float amount) {
 
 Mixin 和桥接引用保持 Java8/两侧安全；不加载 client 类。early loader 实现 IFMLLoadingPlugin 与 IEarlyMixinLoader，返回该生产 config 与唯一 mixin 名，空 transformer/setup/accessTransformer 项。不要引入无用途的 plugin 或独立 Mixin source set。核对 conventions 配置和 UniMixins 的实际 early prepare 行为并记录。
 
-- [ ] **4. 按 TDD 补齐精确时机与身份场景。** 每个新测试先写清它能抓的现实破坏；在绿灯后需要用聚焦变异验证的，保存变异源码和失败输出。原生 source 手工核对盔甲/药水/附魔浮点截断期望，报告中给计算过程。
+- [x] **4. 按 TDD 补齐精确时机与身份场景。** 每个新测试先写清它能抓的现实破坏；在绿灯后需要用聚焦变异验证的，保存变异源码和失败输出。原生 source 手工核对盔甲/药水/附魔浮点截断期望，报告中给计算过程。
 
 必需可观察行为矩阵：
 
@@ -143,7 +143,7 @@ Mixin 和桥接引用保持 Java8/两侧安全；不加载 client 类。early lo
 
 已有无钩子 overload fixtures 继续作为既有 API 测试；新增 overload integration 必须真的安装钩子，不能为了沿用旧3/9预期而隐藏钩子。测试分组限于新 fixtures，不膨胀原793行网络 fixture。
 
-- [ ] **5. 运行 targeted GREEN 后完整回归和 build。** 保存最新源码快照与 XML。无需每次编辑完整回归；提交前一次完整。格式化配置必须继续适配当前纯 Java 工程。
+- [x] **5. 运行 targeted GREEN 后完整回归和 build。** 保存最新源码快照与 XML。无需每次编辑完整回归；提交前一次完整。格式化配置必须继续适配当前纯 Java 工程。
 
 ```powershell
 ./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1
@@ -153,7 +153,7 @@ Mixin 和桥接引用保持 Java8/两侧安全；不加载 client 类。early lo
 
 对比基线 XML 保留全部172测试。检查成品 Mixin/refmap/manifest 的生产映射与 early discovery 入口；保留实际变换后的 EntityPlayer 输出作为本地二进制证据及 hash，不将其与 Minecraft 类提交进仓库。
 
-- [ ] **6. 自审、文档与提交。** 报告细分：RED/GREEN行为证据、Mixin启动与配置链、原生计算期望、过载顺序、新构件变动、测试数量、成品验证边界。仅改进度中已实际通过部分；173术式/36组件/3消息计数不因此虚增。
+- [x] **6. 自审、文档与提交。** 报告细分：RED/GREEN行为证据、Mixin启动与配置链、原生计算期望、过载顺序、新构件变动、测试数量、成品验证边界。仅改进度中已实际通过部分；173术式/36组件/3消息计数不因此虚增。
 
 ```powershell
 git add gradle.properties build.gradle.kts gradle.lockfile gradle/verification-metadata.xml src docs/damage-hook-validation.md docs/progress.md docs/parity-status.md
@@ -164,10 +164,10 @@ git commit -m 'feat: deduct Psi after native player damage mitigation'
 
 ## 控制者验收与收尾
 
-- [ ] 从 dispatch BASE 到实现 HEAD 生成 diff 包，独立任务规格/质量审查。
+- [x] 从 dispatch BASE 到实现 HEAD 生成 diff 包，独立任务规格/质量审查。
 - [ ] 修复发现必须交实现者，聚焦验证、修复 diff 与定向复审。
-- [ ] 独立执行 spotlessApply clean；确认 production/downgrade 输出不存在，再 test --rerun build。
-- [ ] 核对 major52、common/client隔离、36资源 source/disk/JAR/HEAD 原字节、现代参考源未变、config/refmap/manifest、172测试保留。
+- [x] 独立执行 spotlessApply clean；确认 production/downgrade 输出不存在，再 test --rerun build。
+- [x] 核对 major52、common/client隔离、36资源 source/disk/JAR/HEAD 原字节、现代参考源未变、config/refmap/manifest、172测试保留。
 - [ ] 整体审查本阶段全部变化及跨阶段能量/network边界，处理承重发现。
 - [ ] 归档本计划原始文本证据与 SHA-256 manifest，验证 staged/HEAD Git blob；二进制保持本地并记录hash。保留旧工作区和有唯一二进制证据的新工作区。
 - [ ] 记录最终jar hash、审查结论和仍未验收的实际游戏路径，不称完整移植已完成。
