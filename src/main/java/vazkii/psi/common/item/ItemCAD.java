@@ -10,9 +10,13 @@ import vazkii.psi.api.cad.CADStatEvent;
 import vazkii.psi.api.cad.EnumCADComponent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICAD;
+import vazkii.psi.api.cad.ICADData;
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.item.base.ModCADItem;
+import vazkii.psi.common.legacy.cad.LegacyCADData;
+import vazkii.psi.common.spell.SpellRuntimeException;
 
-/** Legacy identity-only CAD slots and signed-int battery. Reads never allocate NBT. */
+/** Legacy identity-only CAD slots, signed-int battery, time and vector memory. Reads never allocate NBT. */
 public final class ItemCAD extends Item implements ICAD {
 
     private static final String SLOTS = "psi:cad_components";
@@ -32,6 +36,10 @@ public final class ItemCAD extends Item implements ICAD {
     private static NBTTagCompound tagForWrite(ItemStack stack) {
         if (!stack.hasTagCompound()) stack.setTagCompound(new NBTTagCompound());
         return stack.getTagCompound();
+    }
+
+    private ICADData getCADData(ItemStack stack) {
+        return new LegacyCADData(stack);
     }
 
     @Override
@@ -99,5 +107,38 @@ public final class ItemCAD extends Item implements ICAD {
         }
         tagForWrite(cad).setInteger(BATTERY, 0);
         return psi - current;
+    }
+
+    @Override
+    public int getTime(ItemStack stack) {
+        return getCADData(stack).getTime();
+    }
+
+    @Override
+    public void incrementTime(ItemStack stack) {
+        ICADData data = getCADData(stack);
+        data.setTime(data.getTime() + 1);
+    }
+
+    @Override
+    public int getMemorySize(ItemStack stack) {
+        int count = getStatValue(stack, EnumCADStat.SAVED_VECTORS);
+        return count == -1 ? 0xFF : count;
+    }
+
+    @Override
+    public void setStoredVector(ItemStack stack, int memorySlot, Vector3 value) {
+        if (memorySlot < 0 || memorySlot >= getMemorySize(stack)) {
+            throw new SpellRuntimeException(SpellRuntimeException.MEMORY_OUT_OF_BOUNDS);
+        }
+        getCADData(stack).setSavedVector(memorySlot, value);
+    }
+
+    @Override
+    public Vector3 getStoredVector(ItemStack stack, int memorySlot) {
+        if (memorySlot < 0 || memorySlot >= getMemorySize(stack)) {
+            throw new SpellRuntimeException(SpellRuntimeException.MEMORY_OUT_OF_BOUNDS);
+        }
+        return getCADData(stack).getSavedVector(memorySlot);
     }
 }

@@ -76,6 +76,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacyEnergySelectionScenarios.run(scenario, directory);
             return;
         }
+        if (scenario.startsWith("cad-memory-")) {
+            LegacyCADMemoryScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("cad-") && !scenario.startsWith("cad-components-")) {
             LegacyCADItemScenarios.run(scenario, directory);
             return;

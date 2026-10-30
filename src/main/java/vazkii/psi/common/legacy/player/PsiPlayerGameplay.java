@@ -2,13 +2,16 @@ package vazkii.psi.common.legacy.player;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import vazkii.psi.api.PsiAPI;
+import vazkii.psi.api.cad.ICAD;
 
-/** Only the implemented energy tick and synchronization lifecycle are installed. */
+/** Source-ordered CAD clock, energy tick and synchronization lifecycle. */
 public final class PsiPlayerGameplay {
 
     private static final PsiPlayerGameplay INSTANCE = new PsiPlayerGameplay();
@@ -26,8 +29,12 @@ public final class PsiPlayerGameplay {
 
     @SubscribeEvent
     public void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END)
-            PsiEnergyRuntime.tick(PsiPlayerProperties.get(event.player), NetworkPlayerPsiSync.INSTANCE);
+        if (event.phase != TickEvent.Phase.END || event.player == null) return;
+        ItemStack cad = PsiAPI.getPlayerCAD(event.player);
+        if (cad != null && PsiAPI.canCADBeUpdated(event.player)) {
+            ((ICAD) cad.getItem()).incrementTime(cad);
+        }
+        PsiEnergyRuntime.tick(PsiPlayerProperties.get(event.player), NetworkPlayerPsiSync.INSTANCE);
     }
 
     @SubscribeEvent
