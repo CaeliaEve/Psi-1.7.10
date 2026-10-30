@@ -3,10 +3,17 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Current verified checkpoint: source Vector3/Quat math, real CAD time/vector
-memory and a gated native END clock before energy regeneration, plus eighteen
-pure vector operators in the existing default registry: **23 of 173 isolated
-behaviors**. All three tasks passed independent specification/quality review.
+Current task-verified implementation checkpoint adds immutable caster/focal/loop inputs and
+seven real player/CAD selectors to the source Vector3/Quat math, CAD time/vector
+memory and eighteen vector operators already in the default registry: **30 of
+173 isolated behaviors**. The selector task uses the real Forge fixture, player
+IEEP, unique inventory CAD and native CAD stat event chain; see
+[cast selector validation](cast-selectors-validation.md). These controlled reads
+do not establish world spell casting, a native SERVER tick, game launch or
+Angelica rendering.
+
+The preceding verified checkpoint contained **23 of 173 isolated behaviors**.
+All three vector/CAD tasks passed independent specification/quality review.
 Whole-stage review identified a SERVER tick coverage gap in the test fixture;
 the test-only repair uses a real EntityPlayerMP and passed targeted re-review,
 including a failing SERVER-only clock mutation. No Critical/Important findings
@@ -161,8 +168,9 @@ are retained in the validation record rather than counted as passing evidence.
 Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
 CAD bullets, cost/casting, actual
 game/client/server/multiplayer/Angelica rendering acceptance and remaining
-messages/content remain open. Spell behavior coverage is now 23 of 173 in the
-isolated common compiler. CAD time and vector memory have native fixture coverage
+messages/content remain open. Spell behavior coverage at that checkpoint was 23
+of 173 in the isolated common compiler. CAD time and vector memory have native
+fixture coverage
 as described in vector-cad-validation.md.
 
 The native player incoming-damage hook now deducts after real Forge mitigation

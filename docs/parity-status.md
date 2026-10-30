@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-23 source-derived component behaviors, registered CAD component/stat/battery/
+30 source-derived component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, native energy application and three Forge client synchronization messages.
 This is automated fixture/artifact verification; in-game spell casting is not implemented.
 
@@ -14,9 +14,21 @@ This is automated fixture/artifact verification; in-game spell casting is not im
 | `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Game registration, progression/unlock, channel presentation |
 
 `BasicSpellPieces.registry()` creates a fresh registry containing these five
-behaviors and the eighteen vector operators below (23 of 173). Historic underscore aliases follow existing registry normalization.
+behaviors, the eighteen vector operators below and seven context selectors (30 of
+173). Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
+
+The seven parameterless context selectors each contribute complexity 1 and no
+other metadata. `selector_caster` returns the invocation `EntityPlayer`;
+`selector_focal_point` returns its declared `Entity`; `selector_loopcast_index`
+returns the signed index as `Double`; and `selector_sneak_status` returns `0` when
+sneaking and `1` otherwise. `selector_time` reads the unique CAD time and raises
+`psi.spellerror.nocad` for no unique CAD. `selector_caster_energy` reads current
+IEEP `availablePsi`. `selector_caster_battery` reads the unique CAD's live
+`OVERFLOW` stat and returns zero without one. They read explicit per-invocation
+inputs and live native state without caching or mutation. See
+[cast selector validation](cast-selectors-validation.md).
 
 All eighteen operators are isolated common behaviors, with kind OPERATOR and
 complexity 1. Vector results use `Vector3`; magnitude, coordinate extraction and
@@ -118,7 +130,7 @@ bullets and cost/casting remain integration gates. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current isolated component coverage is 23 of 173.
+from these isolated calculations. Current isolated component coverage is 30 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -149,7 +161,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-Twenty-three isolated behaviors do not establish a complete port. Remaining
+Thirty isolated behaviors do not establish a complete port. Remaining
 components, world/caster adapters, CAD checks, energy/multipliers, prediction, delay,
 error handlers, permissions and live player/config/unlock adapters remain absent.
 There has been no client or dedicated-server launch verification for this chain.

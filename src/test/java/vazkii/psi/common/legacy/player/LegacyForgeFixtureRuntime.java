@@ -60,6 +60,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacyVectorAdapterScenarios.run(directory);
             return;
         }
+        if (scenario.startsWith("cast-selectors-")) {
+            LegacyCastSelectorScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("damage-hook-")) {
             LegacyDamageHookScenarios.run(scenario, directory);
             return;

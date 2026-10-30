@@ -8,9 +8,10 @@ The current foundation preserves spells through real legacy NBT and implements
 grid editing transforms. Registered CADs support component stats, batteries,
 time and vector memory; native player energy, damage deduction and three
 synchronization messages have automated Forge fixture coverage. The common
-compiler executes 23 of 173 source component behaviors in isolation, including
-18 pure vector operators. See `docs/parity-status.md` and
-`docs/vector-cad-validation.md` for evidence and remaining acceptance.
+compiler executes 30 of 173 source component behaviors in isolation, including
+18 pure vector operators and seven explicit player/CAD selectors. See
+`docs/parity-status.md`, `docs/vector-cad-validation.md` and
+`docs/cast-selectors-validation.md` for evidence and remaining acceptance.
 The Programmer GUI, world spell casting and Angelica rendering have not been
 accepted. This is not a playable release or a complete Psi 110 port.
 
