@@ -85,3 +85,37 @@ heap/fork settings and native hooks have no diff.
 The task report and raw unique runner records are under
 `.superpowers/sdd/2026-10-30-psi-legacy-cast-selectors/`. The report records the
 format/full build result, retained-test comparison and artifact inspection.
+
+## Independent controller acceptance
+
+Both tasks passed separate specification and quality review without
+Critical/Important findings. Each review recorded the inherited JDT/Spotless
+maintenance warnings; the first also recorded repeated JVM environment lines.
+These output observations remain visible for whole-stage review.
+
+On October 31, 2026, at production commit `0ead755`, the controller separately
+ran `spotlessApply clean` and `test --rerun build`, using the recorded offline,
+single-worker environment. Clean passed in 14 seconds. The main classes, native
+fixture classes, downgraded classes and library output directories were confirmed
+absent before the full invocation. The full build passed in 2 minutes 40 seconds:
+**29 suites / 213 tests / 0 failures / 0 errors / 0 skipped**.
+
+Independent audits verified the original 204 test names/counts, all four Task 1
+tests and five Task 2 tests. The 42 unchanged prior test sources retain their
+original bytes; the existing fixture runtime only adds the requested route.
+All 11 changed source snapshots match the checkout and committed source blobs.
+The CAD and network source trees are unchanged by this stage.
+
+The actual and retained runtime JARs are byte-identical, with SHA-256
+`d5b59b13d33065d0e210435b4316bd13928ef83f05b57f38d5affdcbfb1f7d09`,
+also matching the task build. All 81 base classes are major 52; 79 common classes
+have no direct client/LWJGL/Angelica GL-state symbols. All 44 native fixture
+classes are major 52. Six native regression suites passed, and both damage-hook
+loading orders applied exactly one damage Mixin. The actual JAR manifest,
+Mixin configuration and generated refmap were checked.
+
+All 36 CAD resources match the original reference, working tree, HEAD and JAR
+bytes. All 64 reference hashes and six protected build/lock/verification files
+are preserved. The detailed records are `evidence/controller/final-artifact.json`
+and `native-artifact-audit.json` in the stage workspace. Whole-stage review and
+permanent text-evidence archival are the remaining stage gates.

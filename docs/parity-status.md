@@ -30,6 +30,12 @@ IEEP `availablePsi`. `selector_caster_battery` reads the unique CAD's live
 inputs and live native state without caching or mutation. See
 [cast selector validation](cast-selectors-validation.md).
 
+The controller's October 31, 2026 clean/full build at `0ead755` executed all
+213 tests successfully. Artifact audits retain all 204 previous tests, 36 CAD
+resources and 64 reference hashes; all 81 base runtime classes and 44 native
+fixture classes are Java8. Whole-stage review and evidence archival are pending;
+the validation document records the precise environment and remaining boundaries.
+
 All eighteen operators are isolated common behaviors, with kind OPERATOR and
 complexity 1. Vector results use `Vector3`; magnitude, coordinate extraction and
 dot product return `Double`. Names below abbreviate `psi.spellparam.` and IDs

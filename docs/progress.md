@@ -12,6 +12,15 @@ IEEP, unique inventory CAD and native CAD stat event chain; see
 do not establish world spell casting, a native SERVER tick, game launch or
 Angelica rendering.
 
+Both cast-input/selector tasks passed independent specification and quality
+review without Critical/Important findings. The controller's separate clean/full
+verification at `0ead755` on October 31, 2026 passed in 14 seconds and 2 minutes
+40 seconds, with 213 tests in 29 suites and zero failures/errors/skips. All 204
+preceding tests are retained. The actual JAR has 81 Java8 base classes and
+79 common classes without direct client references; all 44 native fixture
+classes are Java8. Resource/reference/source identity and native loading audits
+passed. Whole-stage review and original-text archival remain pending.
+
 The preceding verified checkpoint contained **23 of 173 isolated behaviors**.
 All three vector/CAD tasks passed independent specification/quality review.
 Whole-stage review identified a SERVER tick coverage gap in the test fixture;
