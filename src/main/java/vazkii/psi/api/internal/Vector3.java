@@ -21,6 +21,16 @@ import net.minecraftforge.common.util.ForgeDirection;
  * Mutable source-compatible vector math. Legacy adapters use {@link ChunkCoordinates} for both modern
  * Vec3i and BlockPos, {@link ForgeDirection} for Direction, and the 1.7 Vec3 coordinate fields/factory.
  * Modern Codec and StreamCodec serialization APIs are not available on this platform.
+ *
+ * <p>
+ * Source compatibility preserves equality and hashing that do not satisfy the Java value-object
+ * contract: signed zeros compare equal but can produce different hashes, and a vector containing NaN
+ * does not even compare equal to itself. Do not use vectors as hash-map keys or hash-set elements.
+ *
+ * <p>
+ * Instances, including {@link #zero}, are mutable and must not be treated as immutable constants.
+ * Consumers must copy component values when they need an independent snapshot and must not depend on
+ * signed-zero or NaN equality/hash semantics for lookup or deduplication.
  */
 public class Vector3 {
 
