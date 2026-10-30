@@ -48,8 +48,10 @@ including Debug output `Vector[2, -3, 6]`. They cover all declared parameter
 types, required OFF errors, enabled empty inputs, optional defaults, metadata,
 legacy aliases, repeated execution and independent result/input objects.
 These behaviors have no in-game editor, unlock or casting integration.
-See [vector/CAD validation](vector-cad-validation.md) for current task evidence
-and the pending independent stage acceptance.
+All three tasks passed independent review; the independent clean/full build
+executed 204 tests in 27 suites without failures/errors/skips. See
+[vector/CAD validation](vector-cad-validation.md) for the actual artifact checks
+and the remaining whole-stage review/archive gates.
 
 Operators copy or allocate their mutable vector results. They add no global
 finite-vector validation: finite arithmetic can produce vector infinity or NaN,

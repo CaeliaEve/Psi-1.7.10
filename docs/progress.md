@@ -3,7 +3,18 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Latest accepted checkpoint: precise native player damage deduction after
+Current verified checkpoint: source Vector3/Quat math, real CAD time/vector
+memory and a gated native END clock before energy regeneration, plus eighteen
+pure vector operators in the existing default registry: **23 of 173 isolated
+behaviors**. All three tasks passed independent specification/quality review.
+The controller's separate clean/full build executed 204 tests in 27 suites
+with zero failures/errors/skips, retaining all 174 stage-baseline tests.
+All 78 runtime base classes are Java8; 36 CAD resource bytes and 55 reference
+hashes are preserved. Whole-stage review and evidence archival remain the
+final gates. See [vector/CAD validation](vector-cad-validation.md).
+This count does not establish in-game editing, unlocks or world casting.
+
+The preceding accepted checkpoint adds precise native player damage deduction after
 mitigation and before absorption, with real owner synchronization and overload
 ordering. Independent clean/full verification executed 174 tests in 22 suites
 with zero failures/errors/skips, retaining all 172 preceding tests. All 72 base
@@ -13,14 +24,6 @@ See [damage hook validation](damage-hook-validation.md) for evidence and limits.
 The preceding checkpoints remain in
 [energy runtime validation](energy-runtime-validation.md) and
 [CAD validation](cad-validation.md).
-
-The current vector/CAD stage adds source Vector3/Quat math, real CAD time/vector
-memory and a gated native END clock before energy regeneration. Those first two
-tasks passed their independent reviews. Task 3 adds eighteen pure vector
-operators to the existing default registry: **23 of 173 isolated behaviors**.
-Its implementation evidence and pending independent clean/full and whole-stage
-review are recorded in [vector/CAD validation](vector-cad-validation.md).
-This count does not establish in-game editing, unlocks or world casting.
 
 | Foundation task | Status |
 | --- | --- |
