@@ -204,7 +204,7 @@ git commit -m 'feat: persist CAD vector memory and ordered player clock'
 **修改：** BasicSpellPieces.registry；SpellRuntimeException 增加实际使用的 DIVIDE_BY_ZERO key。仅必要时拆分聚焦 operator 类，不改编译器架构。
 **依赖：** Task1 Vector3/Quat 的源数学行为。Task2 不新增执行器上下文接口。
 
-完整阅读参考 `common/spell/operator/vector/` 下列18类，以及 api/spell/piece/PieceOperator、api/spell/SpellPiece.getParamValue、SpellParam、LibPieceNames、ModSpellPieces 的对应声明。每个参数名、必需/可禁用、类型和复杂度都取这些源；不得根据文件名猜测。例如 magnitude/extract 的参数是target，absolute/signum是vector，rotate是vector/axis/angle，subtract与sum都有可选vector3。
+完整阅读参考 `common/spell/operator/vector/` 下列18类，以及 api/spell/piece/PieceOperator、api/spell/SpellPiece.getParamValue、SpellParam、LibPieceNames、ModSpellPieces 的对应声明。每个参数名、必需/可禁用、类型和复杂度都取这些源；不得根据文件名猜测。例如 magnitude/extract/signum 的参数是target，absolute是vector，planar-normal是vector1，rotate是vector/axis/angle，subtract与sum都有可选vector3。
 
 | 源 class 后缀（PieceOperator 前缀） | 稳定 ID（psi:前缀） | 字面行为例子 |
 | --- | --- | --- |
