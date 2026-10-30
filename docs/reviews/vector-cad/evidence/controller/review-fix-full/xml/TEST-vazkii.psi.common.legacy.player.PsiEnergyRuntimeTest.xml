@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:26:58.487Z" hostname="DESKTOP-FPCJMPF" time="3.22">
+  <properties/>
+  <testcase name="realOverloadHurtRetainsOrderedLiveStateAndLoopcastingSemantics()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="1.59"/>
+  <testcase name="cancellableRegenerationPreservesSourceAllocationAndCooldownOrdering()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.769"/>
+  <testcase name="damagePersistenceAndDeductionHonorOwnerSideAndCadBoundaries()" classname="vazkii.psi.common.legacy.player.PsiEnergyRuntimeTest" time="0.847"/>
+  <system-out><![CDATA[[18:26:59] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@27b45ea)
+[18:26:59] [Test worker/INFO]: Unloading dimension 0
+[18:26:59] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt actual Forge events/native players; no game loop or network acceptance
+[18:26:59] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@31ceba99)
+[18:26:59] [Test worker/INFO]: Unloading dimension 0
+[18:26:59] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-live actual Forge events/native players; no game loop or network acceptance
+[18:26:59] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@fb713e7)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-cancel actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@459b187a)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-loop actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@73d4066e)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-hurt-overflow actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@7698b7a4)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-regen actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@384fda47)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-cancel actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@5e593b08)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-infinite actual Forge events/native players; no game loop or network acceptance
+[18:27:00] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@23468512)
+[18:27:00] [Test worker/INFO]: Unloading dimension 0
+[18:27:00] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-allocation actual Forge events/native players; no game loop or network acceptance
+[18:27:01] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@61ab6521)
+[18:27:01] [Test worker/INFO]: Unloading dimension 0
+[18:27:01] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-damage actual Forge events/native players; no game loop or network acceptance
+[18:27:01] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@6ba6557e)
+[18:27:01] [Test worker/INFO]: Unloading dimension 0
+[18:27:01] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-boundaries actual Forge events/native players; no game loop or network acceptance
+[18:27:01] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios:run:50]: ENERGY_RUNTIME_EVIDENCE scenario=energy-runtime-save actual Forge events/native players; no game loop or network acceptance
+]]></system-out>
+  <system-err><![CDATA[10月 30, 2026 6:26:59 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 6:27:00 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 6:27:01 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

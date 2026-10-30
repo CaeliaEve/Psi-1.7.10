@@ -1,0 +1,4 @@
+src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java
+src/main/java/vazkii/psi/common/spell/base/VectorSpellPieces.java
+src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java
+src/test/java/vazkii/psi/common/spell/VectorSpellPiecesTest.java

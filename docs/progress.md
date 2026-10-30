@@ -7,11 +7,18 @@ Current verified checkpoint: source Vector3/Quat math, real CAD time/vector
 memory and a gated native END clock before energy regeneration, plus eighteen
 pure vector operators in the existing default registry: **23 of 173 isolated
 behaviors**. All three tasks passed independent specification/quality review.
-The controller's separate clean/full build executed 204 tests in 27 suites
-with zero failures/errors/skips, retaining all 174 stage-baseline tests.
-All 78 runtime base classes are Java8; 36 CAD resource bytes and 55 reference
-hashes are preserved. Whole-stage review and evidence archival remain the
-final gates. See [vector/CAD validation](vector-cad-validation.md).
+Whole-stage review identified a SERVER tick coverage gap in the test fixture;
+the test-only repair uses a real EntityPlayerMP and passed targeted re-review,
+including a failing SERVER-only clock mutation. No Critical/Important findings
+remain; two nonblocking output-maintenance Minor findings are deferred.
+The controller repeated separate clean/full invocations at `109276b`: clean
+passed in 11 seconds and full passed in 2 minutes 23 seconds, executing 204 tests
+in 27 suites with zero failures/errors/skips and retaining all 174 stage-baseline
+tests. All 78 runtime base classes and 41 native fixture classes are Java8;
+36 CAD resource bytes and 55 reference hashes are preserved. Original text
+evidence is archived with verified Git blobs in `docs/reviews/vector-cad`;
+unique binaries remain locally. See
+[vector/CAD validation](vector-cad-validation.md).
 This count does not establish in-game editing, unlocks or world casting.
 
 The preceding accepted checkpoint adds precise native player damage deduction after

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADMemoryTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-10-30T10:14:07.146Z" hostname="DESKTOP-FPCJMPF" time="1.816">
+  <properties/>
+  <testcase name="cadDataPersistsTimeBatteryAndIsolatedVectorMemory()" classname="vazkii.psi.common.legacy.player.PsiCADMemoryTest" time="1.17"/>
+  <testcase name="nativePlayerTicksGateAndOrderTheCadClockBeforeEnergy()" classname="vazkii.psi.common.legacy.player.PsiCADMemoryTest" time="0.635">
+    <failure message="org.opentest4j.AssertionFailedError: server PRE must be a native SERVER event ==&gt; expected: &lt;SERVER&gt; but was: &lt;CLIENT&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: server PRE must be a native SERVER event ==&gt; expected: &lt;SERVER&gt; but was: &lt;CLIENT&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at vazkii.psi.common.legacy.player.LegacyCADMemoryScenarios.tick(LegacyCADMemoryScenarios.java:237)
+	at vazkii.psi.common.legacy.player.LegacyCADMemoryScenarios.run(LegacyCADMemoryScenarios.java:42)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime.run(LegacyForgeFixtureRuntime.java:80)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher.run(LegacyForgeFixtureLauncher.java:83)
+	at vazkii.psi.common.legacy.player.PsiCADMemoryTest.nativePlayerTicksGateAndOrderTheCadClockBeforeEnergy(PsiCADMemoryTest.java:20)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[CAD_MEMORY_EVIDENCE scenario=cad-memory-nbt registered CAD/native FML tick
+]]></system-out>
+  <system-err><![CDATA[10月 30, 2026 6:14:08 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 6:14:08 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

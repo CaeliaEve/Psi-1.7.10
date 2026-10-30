@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-30T09:49:03.575Z" hostname="DESKTOP-FPCJMPF" time="2.514">
+  <properties/>
+  <testcase name="canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.827"/>
+  <testcase name="bindsRealPlayersAndCopiesWithoutSharingOwnersOrData()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.645"/>
+  <testcase name="officialForgeEnvironmentIsReady()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.5"/>
+  <testcase name="rejectsMissingAndWrongTypedRegistration()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.518"/>
+  <testcase name="ownerCustomDataIsMutableLazyAndTracksStateSetterWhilePublicGetterIsIsolated()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.004"/>
+  <testcase name="legacyFallbackCanonicalPriorityAndInvalidPathsReplaceStateWithoutMutatingInput()" classname="vazkii.psi.common.legacy.player.PsiPlayerPropertiesTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

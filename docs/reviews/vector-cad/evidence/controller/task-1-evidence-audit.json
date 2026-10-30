@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "run": "format-20261030-155916-698",
+      "changed_snapshots": 7,
+      "exit": "exit=0"
+    },
+    {
+      "run": "full-test-build-20261030-160011-928",
+      "changed_snapshots": 7,
+      "exit": "exit=0"
+    },
+    {
+      "run": "green-math-native-20261030-155743-667",
+      "changed_snapshots": 7,
+      "exit": "exit=0"
+    },
+    {
+      "run": "red-math-stubs-20261030-155010-099",
+      "changed_snapshots": 7,
+      "exit": "exit=1"
+    },
+    {
+      "run": "red-native-adapters-stubs-20261030-155214-251",
+      "changed_snapshots": 7,
+      "exit": "exit=1"
+    },
+    {
+      "run": "review-contract-docs-20261030-161443-379",
+      "changed_snapshots": 1,
+      "exit": "exit=0"
+    }
+  ],
+  "reference_files": 55,
+  "resources": 36,
+  "changed_src_files": [
+    "src/main/java/vazkii/psi/api/internal/Quat.java",
+    "src/main/java/vazkii/psi/api/internal/Vector3.java",
+    "src/test/java/vazkii/psi/api/internal/QuatTest.java",
+    "src/test/java/vazkii/psi/api/internal/Vector3Test.java",
+    "src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java",
+    "src/test/java/vazkii/psi/common/legacy/player/LegacyVectorAdapterScenarios.java",
+    "src/test/java/vazkii/psi/common/legacy/player/VectorMinecraftAdapterTest.java"
+  ],
+  "new_class_majors": {
+    "vazkii/psi/api/internal/Vector3.class": 52,
+    "vazkii/psi/api/internal/Quat.class": 52
+  },
+  "artifact_head": "31104551cf58d08ed232eb39e14a2a521a7706f0",
+  "note": "Snapshot completeness and actual RED/GREEN/full XML inspected. Final clean/full repeats artifact checks after documentation-only correction."
+}

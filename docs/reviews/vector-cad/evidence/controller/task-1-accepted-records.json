@@ -1,0 +1,26 @@
+{
+  "task-1-brief.md": {
+    "size": 6108,
+    "sha256": "be9c81a5b0d8b9d678cfda8a282b70430a114a53b493dcb5659e2b468e445df5"
+  },
+  "task-1-report.md": {
+    "size": 10510,
+    "sha256": "e396d3a617861f4a9a29fbee6f53e7c2965d48f96e4de24cfcabbafda8006fbe"
+  },
+  "task-1-review.diff": {
+    "size": 26687,
+    "sha256": "36851826677f5b5282ef055f74db8c9652c8d366ac3f12227f235b73aedf4f48"
+  },
+  "task-1-review.md": {
+    "size": 5026,
+    "sha256": "bf2c57e54f8f0f85f51d8079c281f9cdd508ee1d1149deeae042e6ab1ae69d51"
+  },
+  "task-1-fix-1.diff": {
+    "size": 1883,
+    "sha256": "bf3010168deca07d821a4cc613e0c946adec07d14c8699214cb53c5d46c44ddd"
+  },
+  "task-1-rereview.md": {
+    "size": 2447,
+    "sha256": "f6dd536231f7bbcfb237430fdda0cd12b5ddb5fc5451fa3973e407e815abf3ac"
+  }
+}

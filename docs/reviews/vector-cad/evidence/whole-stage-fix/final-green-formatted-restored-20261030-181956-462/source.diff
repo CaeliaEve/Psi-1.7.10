@@ -1,0 +1,204 @@
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
+index 9f158db..8dadded 100644
+--- a/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
+@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
+ import java.io.File;
+ 
+ import net.minecraft.entity.player.EntityPlayer;
++import net.minecraft.entity.player.EntityPlayerMP;
+ import net.minecraft.item.ItemStack;
+ import net.minecraft.nbt.NBTTagCompound;
+ import net.minecraft.world.World;
+@@ -13,6 +14,10 @@ import net.minecraftforge.common.MinecraftForge;
+ import cpw.mods.fml.common.FMLCommonHandler;
+ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
++import cpw.mods.fml.common.gameevent.TickEvent;
++import cpw.mods.fml.common.network.internal.FMLProxyPacket;
++import cpw.mods.fml.relauncher.Side;
++import io.netty.channel.embedded.EmbeddedChannel;
+ import vazkii.psi.Psi;
+ import vazkii.psi.api.PsiAPI;
+ import vazkii.psi.api.cad.CADStatEvent;
+@@ -37,8 +42,14 @@ public final class LegacyCADMemoryScenarios {
+         psi.preInit(init);
+         psi.preInit(init);
+         if (scenario.equals("cad-memory-nbt")) nbt();
+-        else if (scenario.equals("cad-memory-tick")) tick(directory);
+-        else throw new IllegalArgumentException(scenario);
++        else if (scenario.equals("cad-memory-tick")) {
++            try {
++                tick(directory);
++            } finally {
++                net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
++                LegacyEnergyServerFixture.cleanup();
++            }
++        } else throw new IllegalArgumentException(scenario);
+         System.out.println("CAD_MEMORY_EVIDENCE scenario=" + scenario + " registered CAD/native FML tick");
+     }
+ 
+@@ -218,26 +229,75 @@ public final class LegacyCADMemoryScenarios {
+         else assertEquals(before, stack.getTagCompound());
+     }
+ 
+-    private static void tick(File directory) {
++    private static void tick(File directory) throws Exception {
+         assertFalse(PsiAPI.canCADBeUpdated(null));
+ 
+-        EntityPlayer server = player(new File(directory, "server"), "server", false);
++        // Catches a regression that skips CAD clocks only for native SERVER player ticks.
++        EntityPlayerMP server = LegacyEnergyServerFixture.player(new File(directory, "server"));
++        PsiPlayerProperties.attach(server);
++        PsiPlayerAttributes.register(server);
++        EmbeddedChannel serverChannel = LegacyEnergyNetworkScenarios.transport(server);
+         ItemStack serverCad = new ItemStack(ModCADItem.CAD);
+         server.inventory.setInventorySlotContents(0, serverCad);
+         assertTrue(PsiAPI.canCADBeUpdated(server));
++        TickSideListener serverTicks = new TickSideListener(server);
+         FMLCommonHandler.instance()
+-            .onPlayerPreTick(server);
+-        assertEquals(0, ModCADItem.CAD.getTime(serverCad));
+-        FMLCommonHandler.instance()
+-            .onPlayerPostTick(server);
+-        assertEquals(1, ModCADItem.CAD.getTime(serverCad));
++            .bus()
++            .register(serverTicks);
++        try {
++            FMLCommonHandler.instance()
++                .onPlayerPreTick(server);
++            assertEquals(Side.SERVER, serverTicks.startSide, "server PRE must be a native SERVER event");
++            assertEquals(1, serverTicks.starts);
++            assertEquals(0, ModCADItem.CAD.getTime(serverCad));
++            FMLCommonHandler.instance()
++                .onPlayerPostTick(server);
++            assertEquals(Side.SERVER, serverTicks.endSide, "server END must be a native SERVER event");
++            assertEquals(1, serverTicks.ends);
++            assertEquals(1, ModCADItem.CAD.getTime(serverCad));
++            FMLProxyPacket packet = (FMLProxyPacket) serverChannel.readOutbound();
++            assertNotNull(packet, "uncanceled server regeneration must use the native owner channel");
++            try {
++                assertEquals(
++                    1,
++                    packet.payload()
++                        .readUnsignedByte());
++            } finally {
++                packet.payload()
++                    .release();
++            }
++            assertNull(serverChannel.readOutbound());
++        } finally {
++            FMLCommonHandler.instance()
++                .bus()
++                .unregister(serverTicks);
++            serverChannel.finish();
++            LegacyEnergyServerFixture.cleanup();
++        }
+ 
+         EntityPlayer client = player(new File(directory, "client"), "client", true);
+         ItemStack clientCad = new ItemStack(ModCADItem.CAD);
+         client.inventory.setInventorySlotContents(0, clientCad);
++        TickSideListener clientTicks = new TickSideListener(client);
+         FMLCommonHandler.instance()
+-            .onPlayerPostTick(client);
+-        assertEquals(1, ModCADItem.CAD.getTime(clientCad));
++            .bus()
++            .register(clientTicks);
++        try {
++            FMLCommonHandler.instance()
++                .onPlayerPreTick(client);
++            assertEquals(Side.CLIENT, clientTicks.startSide, "client PRE must be a native CLIENT event");
++            assertEquals(1, clientTicks.starts);
++            assertEquals(0, ModCADItem.CAD.getTime(clientCad));
++            FMLCommonHandler.instance()
++                .onPlayerPostTick(client);
++            assertEquals(Side.CLIENT, clientTicks.endSide, "client END must be a native CLIENT event");
++            assertEquals(1, clientTicks.ends);
++            assertEquals(1, ModCADItem.CAD.getTime(clientCad));
++        } finally {
++            FMLCommonHandler.instance()
++                .bus()
++                .unregister(clientTicks);
++        }
+ 
+         EntityPlayer inventory = player(new File(directory, "inventory"), "inventory", false);
+         ItemStack inventoryCad = new ItemStack(ModCADItem.CAD);
+@@ -280,17 +340,32 @@ public final class LegacyCADMemoryScenarios {
+         FMLCommonHandler.instance()
+             .onPlayerPostTick(noCad);
+ 
+-        EntityPlayer ordered = player(new File(directory, "ordered"), "ordered", false);
++        EntityPlayerMP ordered = LegacyEnergyServerFixture.player(new File(directory, "ordered"));
++        PsiPlayerProperties.attach(ordered);
++        PsiPlayerAttributes.register(ordered);
++        EmbeddedChannel orderedChannel = LegacyEnergyNetworkScenarios.transport(ordered);
+         ItemStack orderedCad = new ItemStack(ModCADItem.CAD);
+         ordered.inventory.setInventorySlotContents(0, orderedCad);
+         PsiPlayerProperties properties = PsiPlayerProperties.get(ordered);
+         properties.state()
+             .availablePsi(0);
+         ClockedRegenListener listener = new ClockedRegenListener(orderedCad);
++        TickSideListener orderedTicks = new TickSideListener(ordered);
+         MinecraftForge.EVENT_BUS.register(listener);
++        FMLCommonHandler.instance()
++            .bus()
++            .register(orderedTicks);
+         try {
++            FMLCommonHandler.instance()
++                .onPlayerPreTick(ordered);
++            assertEquals(Side.SERVER, orderedTicks.startSide, "ordered PRE must be a native SERVER event");
++            assertEquals(1, orderedTicks.starts);
++            assertEquals(0, ModCADItem.CAD.getTime(orderedCad));
++            assertEquals(0, listener.calls, "PRE must not regenerate energy");
+             FMLCommonHandler.instance()
+                 .onPlayerPostTick(ordered);
++            assertEquals(Side.SERVER, orderedTicks.endSide, "ordered END must be a native SERVER event");
++            assertEquals(1, orderedTicks.ends);
+             assertEquals(1, listener.calls);
+             assertEquals(1, listener.observedTime, "CAD time must advance before regeneration listeners run");
+             assertEquals(1, ModCADItem.CAD.getTime(orderedCad), "canceling regeneration must not undo CAD time");
+@@ -298,8 +373,14 @@ public final class LegacyCADMemoryScenarios {
+                 0,
+                 properties.state()
+                     .availablePsi());
++            assertNull(orderedChannel.readOutbound(), "canceled regeneration must not synchronize an energy change");
+         } finally {
+             MinecraftForge.EVENT_BUS.unregister(listener);
++            FMLCommonHandler.instance()
++                .bus()
++                .unregister(orderedTicks);
++            orderedChannel.finish();
++            LegacyEnergyServerFixture.cleanup();
+         }
+     }
+ 
+@@ -344,4 +425,29 @@ public final class LegacyCADMemoryScenarios {
+             event.setCanceled(true);
+         }
+     }
++
++    public static final class TickSideListener {
++
++        private final EntityPlayer player;
++        Side startSide;
++        Side endSide;
++        int starts;
++        int ends;
++
++        TickSideListener(EntityPlayer player) {
++            this.player = player;
++        }
++
++        @SubscribeEvent
++        public void tick(TickEvent.PlayerTickEvent event) {
++            if (event.player != player) return;
++            if (event.phase == TickEvent.Phase.START) {
++                startSide = event.side;
++                starts++;
++            } else {
++                endSide = event.side;
++                ends++;
++            }
++        }
++    }
+ }

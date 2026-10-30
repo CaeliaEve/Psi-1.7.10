@@ -1,0 +1,196 @@
+{
+  "clean": [
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICAD.java",
+      "sha256": "8cfdef4984b6eefc4557283dc25627e9729fdc6fb4340fc4d53885e68bd00713",
+      "head_blob": "ac1c3e35b0299586dd92e5f61d569f0bd62c2bc9"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICADData.java",
+      "sha256": "78a5faeaf06593ad6dc2e28d840144309c2a458f74a4a1f5dc3a9aaafcdebeea",
+      "head_blob": "672d93bcc6ea18ad075ab0b06ab76fc0f0c52a38"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/internal/Quat.java",
+      "sha256": "d52f8c0a3805743d4dcf5834e5d3c722d5c6ccc81582300f332fc568003e8295",
+      "head_blob": "8778691d8a68ee4498b19bf537f7dd7f0ad65b4f"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/internal/Vector3.java",
+      "sha256": "48de7e87b6b92f761c5d42c362977267d798c52779bb03855f0ead25db424611",
+      "head_blob": "0e3dbaa7d497b37ef738ebcbe1f80f18aecf8a34"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/PsiAPI.java",
+      "sha256": "948bc673ae92cbe4964305c417e7865f15a42d7760eac3af24a2a9b01edd07df",
+      "head_blob": "324c51a47612dd909709aa952577b63265403ea5"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/ItemCAD.java",
+      "sha256": "65cf4a866e128d98416478d385e41249523bd5788ac876cbc169b25c524ffbd5",
+      "head_blob": "21faaeb888041745de2962773849380d6d6044e6"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/cad/LegacyCADData.java",
+      "sha256": "6ac466dce1561ec5d33d53ee6165f78e98f62f3b6bdd3b2412d1a04f4f882239",
+      "head_blob": "8d65d8766446602f3d010ba0f5293ef10936ff8b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerGameplay.java",
+      "sha256": "dd2793347f2f6cdd7172eb8890aebc0b27db1a62de5edb8d6e73d59f4e974407",
+      "head_blob": "d4520185d80ad674c5edfe3c79fc704aee7cc9c2"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java",
+      "sha256": "5489f0c40545f4f9d6b0f56a80ae2ddc2459610e79c36afc4ab8fad5fc01a8b9",
+      "head_blob": "a71fecce3a64267096a6c181e54e25e8c3ec842d"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/base/VectorSpellPieces.java",
+      "sha256": "0321600b427a54c4d0b74c3017ec93014286f5f5da5752b9fed9895ac1ee8df1",
+      "head_blob": "cd41cbff8615b25abdd27ed06d01eb16b7c798a3"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java",
+      "sha256": "afcd23936f77344fd241e35c2a3c01e97d482a07d5260b3518e25b3ecfcc2904",
+      "head_blob": "a9d435ed9d8aa78d2024ea7155f79fbf831a9301"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/api/internal/QuatTest.java",
+      "sha256": "90be5a330f7800aa3b7b0285d50601f701aced5de1bf883478c6df1ba88784c5",
+      "head_blob": "075c0bbd1b795b2d59bb31e680eeb4e000d4f7f1"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/api/internal/Vector3Test.java",
+      "sha256": "b61bfd977fd9bbe4769ac2b200cb501859c86c123e67fd8d4f7ad82e96782973",
+      "head_blob": "5bd2a4394eb75911e61eae7f02f999830d8b530a"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java",
+      "sha256": "54a7f271db3dfb6ddd2aafcc532af1cf56e567876f56abd68a808210c82eed34",
+      "head_blob": "9f158db2aa4fa5cbed5aff987028de3b4c8b2066"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java",
+      "sha256": "072924acfa76301c54376d5071a957b2a0a704957de3311f966c598bc4383a66",
+      "head_blob": "805f0a211f19c5b05a1b693cd406512cbecb655f"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyVectorAdapterScenarios.java",
+      "sha256": "21478c5c02b45b86f2b75e8a912cb59c5c197f93ccb35995800268ade3790831",
+      "head_blob": "0ff2a2a2544611a5331db5b33d821a44cfe1e3c3"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/PsiCADMemoryTest.java",
+      "sha256": "ad414b401f4d882b49795ba276231e22dddbc75ab08e48d5a1cd227bcbf6a19e",
+      "head_blob": "be11eff811ec8c8378ca199161c2fa280482d788"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/VectorMinecraftAdapterTest.java",
+      "sha256": "a18438e742ca30494ad4895cd687fd16d42cd3c39c894b3ff98c38ef33d45fbc",
+      "head_blob": "fff71d297222b1019cc3b2eddfdb547fb0137f35"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/spell/VectorSpellPiecesTest.java",
+      "sha256": "d19e8fd867bde4789d209b938aa669f9305f99daa2220ddee0fe8341271f8256",
+      "head_blob": "8e4a850de12301e52c682be8e881857b9c8c8a86"
+    }
+  ],
+  "full": [
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICAD.java",
+      "sha256": "8cfdef4984b6eefc4557283dc25627e9729fdc6fb4340fc4d53885e68bd00713",
+      "head_blob": "ac1c3e35b0299586dd92e5f61d569f0bd62c2bc9"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/cad/ICADData.java",
+      "sha256": "78a5faeaf06593ad6dc2e28d840144309c2a458f74a4a1f5dc3a9aaafcdebeea",
+      "head_blob": "672d93bcc6ea18ad075ab0b06ab76fc0f0c52a38"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/internal/Quat.java",
+      "sha256": "d52f8c0a3805743d4dcf5834e5d3c722d5c6ccc81582300f332fc568003e8295",
+      "head_blob": "8778691d8a68ee4498b19bf537f7dd7f0ad65b4f"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/internal/Vector3.java",
+      "sha256": "48de7e87b6b92f761c5d42c362977267d798c52779bb03855f0ead25db424611",
+      "head_blob": "0e3dbaa7d497b37ef738ebcbe1f80f18aecf8a34"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/api/PsiAPI.java",
+      "sha256": "948bc673ae92cbe4964305c417e7865f15a42d7760eac3af24a2a9b01edd07df",
+      "head_blob": "324c51a47612dd909709aa952577b63265403ea5"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/item/ItemCAD.java",
+      "sha256": "65cf4a866e128d98416478d385e41249523bd5788ac876cbc169b25c524ffbd5",
+      "head_blob": "21faaeb888041745de2962773849380d6d6044e6"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/cad/LegacyCADData.java",
+      "sha256": "6ac466dce1561ec5d33d53ee6165f78e98f62f3b6bdd3b2412d1a04f4f882239",
+      "head_blob": "8d65d8766446602f3d010ba0f5293ef10936ff8b"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/legacy/player/PsiPlayerGameplay.java",
+      "sha256": "dd2793347f2f6cdd7172eb8890aebc0b27db1a62de5edb8d6e73d59f4e974407",
+      "head_blob": "d4520185d80ad674c5edfe3c79fc704aee7cc9c2"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java",
+      "sha256": "5489f0c40545f4f9d6b0f56a80ae2ddc2459610e79c36afc4ab8fad5fc01a8b9",
+      "head_blob": "a71fecce3a64267096a6c181e54e25e8c3ec842d"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/base/VectorSpellPieces.java",
+      "sha256": "0321600b427a54c4d0b74c3017ec93014286f5f5da5752b9fed9895ac1ee8df1",
+      "head_blob": "cd41cbff8615b25abdd27ed06d01eb16b7c798a3"
+    },
+    {
+      "path": "src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java",
+      "sha256": "afcd23936f77344fd241e35c2a3c01e97d482a07d5260b3518e25b3ecfcc2904",
+      "head_blob": "a9d435ed9d8aa78d2024ea7155f79fbf831a9301"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/api/internal/QuatTest.java",
+      "sha256": "90be5a330f7800aa3b7b0285d50601f701aced5de1bf883478c6df1ba88784c5",
+      "head_blob": "075c0bbd1b795b2d59bb31e680eeb4e000d4f7f1"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/api/internal/Vector3Test.java",
+      "sha256": "b61bfd977fd9bbe4769ac2b200cb501859c86c123e67fd8d4f7ad82e96782973",
+      "head_blob": "5bd2a4394eb75911e61eae7f02f999830d8b530a"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java",
+      "sha256": "54a7f271db3dfb6ddd2aafcc532af1cf56e567876f56abd68a808210c82eed34",
+      "head_blob": "9f158db2aa4fa5cbed5aff987028de3b4c8b2066"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java",
+      "sha256": "072924acfa76301c54376d5071a957b2a0a704957de3311f966c598bc4383a66",
+      "head_blob": "805f0a211f19c5b05a1b693cd406512cbecb655f"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/LegacyVectorAdapterScenarios.java",
+      "sha256": "21478c5c02b45b86f2b75e8a912cb59c5c197f93ccb35995800268ade3790831",
+      "head_blob": "0ff2a2a2544611a5331db5b33d821a44cfe1e3c3"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/PsiCADMemoryTest.java",
+      "sha256": "ad414b401f4d882b49795ba276231e22dddbc75ab08e48d5a1cd227bcbf6a19e",
+      "head_blob": "be11eff811ec8c8378ca199161c2fa280482d788"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/legacy/player/VectorMinecraftAdapterTest.java",
+      "sha256": "a18438e742ca30494ad4895cd687fd16d42cd3c39c894b3ff98c38ef33d45fbc",
+      "head_blob": "fff71d297222b1019cc3b2eddfdb547fb0137f35"
+    },
+    {
+      "path": "src/test/java/vazkii/psi/common/spell/VectorSpellPiecesTest.java",
+      "sha256": "d19e8fd867bde4789d209b938aa669f9305f99daa2220ddee0fe8341271f8256",
+      "head_blob": "8e4a850de12301e52c682be8e881857b9c8c8a86"
+    }
+  ]
+}

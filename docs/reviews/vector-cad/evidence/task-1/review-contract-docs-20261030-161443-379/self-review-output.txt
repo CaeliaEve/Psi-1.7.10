@@ -1,0 +1,59 @@
+self-review command=git diff 31104551cf58d08ed232eb39e14a2a521a7706f0 -- src
+consumer command=rg -n Vector3 src/main/java
+XML aggregation=17 tests, failures/errors/skipped must equal 0
+diff --git a/src/main/java/vazkii/psi/api/internal/Vector3.java b/src/main/java/vazkii/psi/api/internal/Vector3.java
+index 4ce1b19..0e3dbaa 100644
+--- a/src/main/java/vazkii/psi/api/internal/Vector3.java
++++ b/src/main/java/vazkii/psi/api/internal/Vector3.java
+@@ -21,6 +21,16 @@ import net.minecraftforge.common.util.ForgeDirection;
+  * Mutable source-compatible vector math. Legacy adapters use {@link ChunkCoordinates} for both modern
+  * Vec3i and BlockPos, {@link ForgeDirection} for Direction, and the 1.7 Vec3 coordinate fields/factory.
+  * Modern Codec and StreamCodec serialization APIs are not available on this platform.
++ *
++ * <p>
++ * Source compatibility preserves equality and hashing that do not satisfy the Java value-object
++ * contract: signed zeros compare equal but can produce different hashes, and a vector containing NaN
++ * does not even compare equal to itself. Do not use vectors as hash-map keys or hash-set elements.
++ *
++ * <p>
++ * Instances, including {@link #zero}, are mutable and must not be treated as immutable constants.
++ * Consumers must copy component values when they need an independent snapshot and must not depend on
++ * signed-zero or NaN equality/hash semantics for lookup or deduplication.
+  */
+ public class Vector3 {
+ 
+src/main/java\vazkii\psi\api\internal\Vector3.java:35:public class Vector3 {
+src/main/java\vazkii\psi\api\internal\Vector3.java:37:    public static final Vector3 zero = new Vector3();
+src/main/java\vazkii\psi\api\internal\Vector3.java:42:    public Vector3() {}
+src/main/java\vazkii\psi\api\internal\Vector3.java:44:    public Vector3(double x, double y, double z) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:50:    public Vector3(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:56:    public Vector3(Vec3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:62:    public static Vector3 fromEntity(Entity entity) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:63:        return new Vector3(entity.posX, entity.posY, entity.posZ);
+src/main/java\vazkii\psi\api\internal\Vector3.java:66:    public static Vector3 fromBlockPos(ChunkCoordinates position) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:67:        return new Vector3(position.posX, position.posY, position.posZ);
+src/main/java\vazkii\psi\api\internal\Vector3.java:70:    public static Vector3 fromVec3d(Vec3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:71:        return new Vector3(vector.xCoord, vector.yCoord, vector.zCoord);
+src/main/java\vazkii\psi\api\internal\Vector3.java:74:    public static Vector3 fromDirection(ForgeDirection direction) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:75:        return new Vector3(direction.offsetX, direction.offsetY, direction.offsetZ);
+src/main/java\vazkii\psi\api\internal\Vector3.java:78:    public Vector3 copy() {
+src/main/java\vazkii\psi\api\internal\Vector3.java:79:        return new Vector3(this);
+src/main/java\vazkii\psi\api\internal\Vector3.java:82:    public Vector3 set(double x, double y, double z) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:89:    public Vector3 set(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:96:    public double dotProduct(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:106:    public Vector3 crossProduct(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:116:    public Vector3 add(double x, double y, double z) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:123:    public Vector3 add(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:130:    public Vector3 sub(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:134:    public Vector3 subtract(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:141:    public Vector3 multiply(double scalar) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:156:    public Vector3 normalize() {
+src/main/java\vazkii\psi\api\internal\Vector3.java:195:    public Vector3 negate() {
+src/main/java\vazkii\psi\api\internal\Vector3.java:202:    public Vector3 project(Vector3 vector) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:213:    public Vector3 rotate(double angle, Vector3 axis) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:224:        if (!(other instanceof Vector3)) {
+src/main/java\vazkii\psi\api\internal\Vector3.java:227:        Vector3 vector = (Vector3) other;
+src/main/java\vazkii\psi\api\internal\Quat.java:33:    public static Quat aroundAxis(Vector3 axis, double angle) {
+src/main/java\vazkii\psi\api\internal\Quat.java:37:    public void rotate(Vector3 vector) {
+XML tests=17 failures=0 errors=0 skipped=0 suites=3
+git diff --check exit=0

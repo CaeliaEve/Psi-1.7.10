@@ -1,0 +1,58 @@
+package vazkii.psi.common.legacy.player;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import vazkii.psi.api.PsiAPI;
+import vazkii.psi.api.cad.ICAD;
+
+/** Only the implemented energy tick and synchronization lifecycle are installed. */
+public final class PsiPlayerGameplay {
+
+    private static final PsiPlayerGameplay INSTANCE = new PsiPlayerGameplay();
+    private static boolean registered;
+
+    private PsiPlayerGameplay() {}
+
+    public static synchronized void register() {
+        if (registered) return;
+        FMLCommonHandler.instance()
+            .bus()
+            .register(INSTANCE);
+        registered = true;
+    }
+
+    @SubscribeEvent
+    public void tick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.player == null) return;
+        ItemStack cad = PsiAPI.getPlayerCAD(event.player);
+        PsiEnergyRuntime.tick(PsiPlayerProperties.get(event.player), NetworkPlayerPsiSync.INSTANCE);
+        if (cad != null && PsiAPI.canCADBeUpdated(event.player)) {
+            ((ICAD) cad.getItem()).incrementTime(cad);
+        }
+    }
+
+    @SubscribeEvent
+    public void login(PlayerEvent.PlayerLoggedInEvent event) {
+        full(event.player);
+    }
+
+    @SubscribeEvent
+    public void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        full(event.player);
+    }
+
+    @SubscribeEvent
+    public void dimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        full(event.player);
+    }
+
+    private static void full(EntityPlayer player) {
+        if (player instanceof EntityPlayerMP) NetworkPlayerPsiSync.INSTANCE.sendFull((EntityPlayerMP) player);
+    }
+}

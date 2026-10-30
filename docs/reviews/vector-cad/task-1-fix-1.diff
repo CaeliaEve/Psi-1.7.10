@@ -1,0 +1,45 @@
+# Review package: 31104551cf58d08ed232eb39e14a2a521a7706f0..HEAD
+
+## Commits
+9e653b1 docs: define source vector equality compatibility limits
+
+## Files changed
+ src/main/java/vazkii/psi/api/internal/Vector3.java | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+## Diff
+diff --git a/src/main/java/vazkii/psi/api/internal/Vector3.java b/src/main/java/vazkii/psi/api/internal/Vector3.java
+index 4ce1b19..0e3dbaa 100644
+--- a/src/main/java/vazkii/psi/api/internal/Vector3.java
++++ b/src/main/java/vazkii/psi/api/internal/Vector3.java
+@@ -14,20 +14,30 @@ import java.math.RoundingMode;
+ import net.minecraft.entity.Entity;
+ import net.minecraft.util.ChunkCoordinates;
+ import net.minecraft.util.MathHelper;
+ import net.minecraft.util.Vec3;
+ import net.minecraftforge.common.util.ForgeDirection;
+ 
+ /**
+  * Mutable source-compatible vector math. Legacy adapters use {@link ChunkCoordinates} for both modern
+  * Vec3i and BlockPos, {@link ForgeDirection} for Direction, and the 1.7 Vec3 coordinate fields/factory.
+  * Modern Codec and StreamCodec serialization APIs are not available on this platform.
++ *
++ * <p>
++ * Source compatibility preserves equality and hashing that do not satisfy the Java value-object
++ * contract: signed zeros compare equal but can produce different hashes, and a vector containing NaN
++ * does not even compare equal to itself. Do not use vectors as hash-map keys or hash-set elements.
++ *
++ * <p>
++ * Instances, including {@link #zero}, are mutable and must not be treated as immutable constants.
++ * Consumers must copy component values when they need an independent snapshot and must not depend on
++ * signed-zero or NaN equality/hash semantics for lookup or deduplication.
+  */
+ public class Vector3 {
+ 
+     public static final Vector3 zero = new Vector3();
+     public double x;
+     public double y;
+     public double z;
+ 
+     public Vector3() {}
+ 

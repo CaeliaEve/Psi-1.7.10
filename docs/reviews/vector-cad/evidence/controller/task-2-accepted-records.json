@@ -1,0 +1,18 @@
+{
+  "task-2-brief.md": {
+    "size": 8545,
+    "sha256": "74bb93b336e7489b420ced1352de6cd4fd33f672d2e35861a675e7eb8f0cef2f"
+  },
+  "task-2-report.md": {
+    "size": 9049,
+    "sha256": "871ae4391c4747a0b506fd45d0a5eadff6346c308d1d492af5ef61290ac3f174"
+  },
+  "task-2-review.diff": {
+    "size": 31444,
+    "sha256": "5494c751a39fc26aeb4d32f7914b7933d759e9d34342836c6d94540443d01616"
+  },
+  "task-2-review.md": {
+    "size": 4811,
+    "sha256": "d7b57d50f80895772469d127cf7b5e3634d69d91a86779749791169697285879"
+  }
+}

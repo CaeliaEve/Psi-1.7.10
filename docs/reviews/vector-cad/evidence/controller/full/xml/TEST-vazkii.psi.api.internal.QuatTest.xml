@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.api.internal.QuatTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-30T09:47:58.007Z" hostname="DESKTOP-FPCJMPF" time="0.042">
+  <properties/>
+  <testcase name="zeroAxisKeepsScalarSquaredScaling()" classname="vazkii.psi.api.internal.QuatTest" time="0.019"/>
+  <testcase name="factoryKeepsNonUnitAxisScaling()" classname="vazkii.psi.api.internal.QuatTest" time="0.001"/>
+  <testcase name="axisAngleFactoriesRotateInRadians()" classname="vazkii.psi.api.internal.QuatTest" time="0.001"/>
+  <testcase name="stringUsesUsLocaleAndSourceComponentOrder()" classname="vazkii.psi.api.internal.QuatTest" time="0.002"/>
+  <testcase name="directQuaternionRotatesAllComponents()" classname="vazkii.psi.api.internal.QuatTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

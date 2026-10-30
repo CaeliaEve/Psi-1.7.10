@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-30T08:01:26.015Z" hostname="DESKTOP-FPCJMPF" time="3.404">
+  <properties/>
+  <testcase name="dimensionCloneTransfersOwnershipWithoutLookupRebinding()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="1.414"/>
+  <testcase name="constructorRegistersRealAttributesWithoutFillingEnergy()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.809"/>
+  <testcase name="deathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.585"/>
+  <testcase name="keepInventoryDeathCloneDeepCopiesState()" classname="vazkii.psi.common.legacy.player.PsiPlayerLifecycleTest" time="0.582"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10月 30, 2026 4:01:27 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 4:01:28 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 4:01:28 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 4:01:29 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-30T08:01:36.865Z" hostname="DESKTOP-FPCJMPF" time="0.716">
+  <properties/>
+  <testcase name="invalidMirrorTypeLeavesAllCellsUnchanged()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.686"/>
+  <testcase name="mirrorChangesTopBottomAndRestoresOriginalOnSecondApplication()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.002"/>
+  <testcase name="invalidShiftParameterLeavesAllCellsUnchanged()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.006"/>
+  <testcase name="transformsClassExists()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.001"/>
+  <testcase name="emptyShiftIsFalseAndOccupiedZeroShiftIsTrue()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.002"/>
+  <testcase name="shiftChecksBoundsAndDryRunBeforeApplyingWithoutChangingDirections()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.001"/>
+  <testcase name="shiftRejectsIntOverflowAndPartialMovement()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.001"/>
+  <testcase name="shiftReportsLaterInvalidParameterDespiteEarlierOutOfBoundsPiece()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.001"/>
+  <testcase name="rotateFalseMovesUnknownPieceAndAllDirectionsThenInverseRestores()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.002"/>
+  <testcase name="invalidRotateDirectionLeavesAllCellsUnchanged()" classname="vazkii.psi.common.legacy.spell.SpellGridTransformsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

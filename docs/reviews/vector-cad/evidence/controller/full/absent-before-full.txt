@@ -1,0 +1,4 @@
+build/classes/java/main
+build/classes/java/legacyForgeFixtures
+build/tmp/downgradeMainClasses/main
+build/libs

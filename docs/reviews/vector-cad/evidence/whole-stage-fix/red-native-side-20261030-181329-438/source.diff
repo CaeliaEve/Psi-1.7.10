@@ -1,0 +1,75 @@
+diff --git a/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java b/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
+index 9f158db..d7fcb37 100644
+--- a/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
++++ b/src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java
+@@ -13,6 +13,8 @@ import net.minecraftforge.common.MinecraftForge;
+ import cpw.mods.fml.common.FMLCommonHandler;
+ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
++import cpw.mods.fml.common.gameevent.TickEvent;
++import cpw.mods.fml.relauncher.Side;
+ import vazkii.psi.Psi;
+ import vazkii.psi.api.PsiAPI;
+ import vazkii.psi.api.cad.CADStatEvent;
+@@ -225,12 +227,26 @@ public final class LegacyCADMemoryScenarios {
+         ItemStack serverCad = new ItemStack(ModCADItem.CAD);
+         server.inventory.setInventorySlotContents(0, serverCad);
+         assertTrue(PsiAPI.canCADBeUpdated(server));
++        TickSideListener serverTicks = new TickSideListener(server);
+         FMLCommonHandler.instance()
+-            .onPlayerPreTick(server);
+-        assertEquals(0, ModCADItem.CAD.getTime(serverCad));
+-        FMLCommonHandler.instance()
+-            .onPlayerPostTick(server);
+-        assertEquals(1, ModCADItem.CAD.getTime(serverCad));
++            .bus()
++            .register(serverTicks);
++        try {
++            FMLCommonHandler.instance()
++                .onPlayerPreTick(server);
++            assertEquals(Side.SERVER, serverTicks.startSide, "server PRE must be a native SERVER event");
++            assertEquals(1, serverTicks.starts);
++            assertEquals(0, ModCADItem.CAD.getTime(serverCad));
++            FMLCommonHandler.instance()
++                .onPlayerPostTick(server);
++            assertEquals(Side.SERVER, serverTicks.endSide, "server END must be a native SERVER event");
++            assertEquals(1, serverTicks.ends);
++            assertEquals(1, ModCADItem.CAD.getTime(serverCad));
++        } finally {
++            FMLCommonHandler.instance()
++                .bus()
++                .unregister(serverTicks);
++        }
+ 
+         EntityPlayer client = player(new File(directory, "client"), "client", true);
+         ItemStack clientCad = new ItemStack(ModCADItem.CAD);
+@@ -344,4 +360,29 @@ public final class LegacyCADMemoryScenarios {
+             event.setCanceled(true);
+         }
+     }
++
++    public static final class TickSideListener {
++
++        private final EntityPlayer player;
++        Side startSide;
++        Side endSide;
++        int starts;
++        int ends;
++
++        TickSideListener(EntityPlayer player) {
++            this.player = player;
++        }
++
++        @SubscribeEvent
++        public void tick(TickEvent.PlayerTickEvent event) {
++            if (event.player != player) return;
++            if (event.phase == TickEvent.Phase.START) {
++                startSide = event.side;
++                starts++;
++            } else {
++                endSide = event.side;
++                ends++;
++            }
++        }
++    }
+ }

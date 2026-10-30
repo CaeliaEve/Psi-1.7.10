@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.VectorSpellPiecesTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-30T09:29:35.048Z" hostname="DESKTOP-FPCJMPF" time="0.782">
+  <properties/>
+  <testcase name="bothSignedZeroDivisorsRaiseTheSourceRuntimeError()" classname="vazkii.psi.common.spell.VectorSpellPiecesTest" time="0.771">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;vazkii.psi.common.spell.SpellRuntimeException&gt; but was: &lt;java.lang.NumberFormatException&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;vazkii.psi.common.spell.SpellRuntimeException&gt; but was: &lt;java.lang.NumberFormatException&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.bothSignedZeroDivisorsRaiseTheSourceRuntimeError(VectorSpellPiecesTest.java:218)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.lang.NumberFormatException: Infinite or NaN
+	at java.base/java.math.BigDecimal.&lt;init&gt;(BigDecimal.java:1008)
+	at vazkii.psi.api.internal.Vector3.toString(Vector3.java:167)
+	at java.base/java.lang.String.valueOf(String.java:4530)
+	at vazkii.psi.common.spell.base.BasicSpellPieces$Debug.execute(BasicSpellPieces.java:194)
+	at vazkii.psi.common.spell.CompiledSpell.execute(CompiledSpell.java:38)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.run(VectorSpellPiecesTest.java:339)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.lambda$bothSignedZeroDivisorsRaiseTheSourceRuntimeError$0(VectorSpellPiecesTest.java:219)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

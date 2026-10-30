@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.VectorMinecraftAdapterTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-30T08:01:33.711Z" hostname="DESKTOP-FPCJMPF" time="1.12">
+  <properties/>
+  <testcase name="nativeConversionsPreserveCoordinatesFloorAndIndependence()" classname="vazkii.psi.common.legacy.player.VectorMinecraftAdapterTest" time="1.11"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

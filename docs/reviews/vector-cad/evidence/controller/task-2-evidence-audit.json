@@ -1,0 +1,72 @@
+{
+  "totals": {
+    "suites": 26,
+    "tests": 193,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preceding191_preserved": true,
+  "runs": [
+    {
+      "run": "format-20261030-165255-181",
+      "exit": "exit=0",
+      "snapshots": 10
+    },
+    {
+      "run": "full-test-build-20261030-165322-478",
+      "exit": "exit=0",
+      "snapshots": 10
+    },
+    {
+      "run": "green-memory-tick-2-20261030-163729-474",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "green-memory-tick-20261030-163641-163",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "green-memory-tick-3-20261030-164004-106",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "green-memory-tick-4-20261030-164212-910",
+      "exit": "exit=0",
+      "snapshots": 10
+    },
+    {
+      "run": "green-restored-after-mutations-20261030-165011-345",
+      "exit": "exit=0",
+      "snapshots": 10
+    },
+    {
+      "run": "mutation-clock-after-energy-20261030-164841-340",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "mutation-no-default-copy-20261030-164525-690",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "mutation-unbounded-minus-one-20261030-164658-358",
+      "exit": "exit=1",
+      "snapshots": 10
+    },
+    {
+      "run": "red-memory-tick-20261030-163256-736",
+      "exit": "exit=1",
+      "snapshots": 9
+    },
+    {
+      "run": "red-memory-tick-assertion-20261030-163400-848",
+      "exit": "exit=1",
+      "snapshots": 9
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.SpellMetadataTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:27:22.033Z" hostname="DESKTOP-FPCJMPF" time="0.706">
+  <properties/>
+  <testcase name="costOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.012"/>
+  <testcase name="projectionOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.001"/>
+  <testcase name="bandwidthMeasuresAllOccupiedCellsAndResetsForEmptyGrid()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.678"/>
+  <testcase name="potencyOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.001"/>
+  <testcase name="complexityOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.001"/>
+  <testcase name="bandwidthOverflow()" classname="vazkii.psi.common.spell.SpellMetadataTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

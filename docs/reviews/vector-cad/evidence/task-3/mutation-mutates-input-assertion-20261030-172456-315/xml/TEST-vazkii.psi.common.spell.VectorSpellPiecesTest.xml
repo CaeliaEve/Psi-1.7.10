@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.spell.VectorSpellPiecesTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-30T09:25:48.321Z" hostname="DESKTOP-FPCJMPF" time="0.787">
+  <properties/>
+  <testcase name="allVectorTransformsPreserveInputsAndSeparateRepeatedResultObjects()" classname="vazkii.psi.common.spell.VectorSpellPiecesTest" time="0.776">
+    <failure message="org.opentest4j.AssertionFailedError: y ==&gt; expected: &lt;-3.0&gt; but was: &lt;2.0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: y ==&gt; expected: &lt;-3.0&gt; but was: &lt;2.0&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1024)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.assertVector(VectorSpellPiecesTest.java:361)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.assertResult(VectorSpellPiecesTest.java:351)
+	at vazkii.psi.common.spell.VectorSpellPiecesTest.allVectorTransformsPreserveInputsAndSeparateRepeatedResultObjects(VectorSpellPiecesTest.java:157)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

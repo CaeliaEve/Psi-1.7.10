@@ -6,9 +6,13 @@ Default common behavior coverage is **23 of 173**. CAD component coverage stays
 **36 of 38** and network message coverage stays **3 of 16**. Angelica remains a
 required dependency. These results do not establish a playable or complete port.
 
-All three tasks passed independent specification/quality review. The independent
-controller clean/full and artifact checks below also passed. The whole-stage
-review and final evidence archive are the remaining stage gates.
+All three tasks passed independent specification/quality review. Whole-stage
+review found one Important test-coverage gap; its test-only repair passed
+targeted independent re-review. A fresh controller clean/full and artifact audit
+then passed at `109276b055ab7e28bc7436290215bc4a45076f70`.
+The original text evidence is archived in
+[the review records](reviews/vector-cad/manifest.json); unique binary evidence
+remains in the local stage workspace.
 
 ## Math and CAD scope
 
@@ -93,17 +97,46 @@ warnings remain.
 
 ## Independent controller verification
 
-On October 30, 2026, the controller ran two separate offline invocations at
-implementation commit `caccade75dab0fda83d7b891601215c5480e0b0b`:
+On October 30, 2026, the controller first ran separate clean/full invocations at
+`caccade75dab0fda83d7b891601215c5480e0b0b`: clean exited 0 in 14 seconds and full
+exited 0 in 2 minutes 53 seconds, with 204 passing tests. Those original records
+remain under `evidence/controller/clean/` and `full/`. The whole-stage review
+subsequently found that the ordinary fixture player produced CLIENT tick events
+even with `world.isRemote=false`: Forge determines this event's side using
+`instanceof EntityPlayerMP`. That first passing run did not prove SERVER clock
+coverage and was not accepted as the final stage verification.
+
+The only repair commit, `109276b055ab7e28bc7436290215bc4a45076f70`, changes
+`LegacyCADMemoryScenarios.java`. It uses the real MP fixture and existing native
+owner transport, and observes the actual FML event side, phase and delivery
+counts. Assertions cover SERVER PRE leaving time unchanged, END adding exactly
+one before regeneration, a cancelled regeneration retaining the increment,
+native owner packets and the retained CLIENT tick path. Listener and transport
+resources are cleaned up in finally blocks. The two existing JUnit names and
+test count are retained; production code is unchanged.
+
+The repair's initial RED ran 2 tests with 1 assertion failure, reporting expected
+SERVER but actual CLIENT. The MP fixture GREEN passed both tests. A SERVER-only
+clock-skip mutation produced a real assertion failure (expected time 1, actual
+0), while still executing energy regeneration. Original production bytes were
+restored before formatting and the final focused GREEN passed both tests.
+The [whole-stage review](reviews/vector-cad/whole-stage-review.md) and
+[targeted re-review](reviews/vector-cad/whole-stage-rereview.md) record the
+Important finding and its resolution. No new Critical or Important findings
+remain. The two nonblocking Minor output-maintenance observations below remain
+deferred.
+
+After re-review, the controller ran two new offline invocations at
+`109276b055ab7e28bc7436290215bc4a45076f70`:
 
 ```text
 ./gradlew.bat spotlessApply clean --offline --no-daemon --max-workers=1
 ./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1
 ```
 
-The clean exited 0 in 14 seconds. Before the second invocation, actual main
+The clean exited 0 in 11 seconds. Before the second invocation, actual main
 classes, release8 native fixtures, downgraded main classes and `build/libs`
-were all absent. The full invocation exited 0 in 2 minutes 53 seconds.
+were all absent. The full invocation exited 0 in 2 minutes 23 seconds.
 Its current XML contains **27 suites / 204 tests / 0 failures / 0 errors /
 0 skipped**. All 174 stage-baseline tests and all additions from each task's
 successful full run remain by classname/name/count. Both runs preserve all
@@ -112,7 +145,7 @@ the verified implementation.
 
 The actual runtime JAR contains **78 Psi base classes, all major 52**.
 The 76 common/API/entry/loading/mixin classes contain no direct client,
-LWJGL or Angelica GLStateManager references. Forty native fixture classes
+LWJGL or Angelica GLStateManager references. Forty-one native fixture classes
 are also major 52. All 36 CAD JSON files match their source, checkout,
 Git HEAD and JAR bytes; all 55 tracked reference-file hashes remain intact.
 Build/platform/dependency locks, strict verification and test heap/fork
@@ -130,17 +163,29 @@ Runtime JAR: `build/libs/psi-1.7.10-0.1.0-foundation.jar`.
 SHA-256: `1bf8e7a0955cda783b83e727a837554b9ff46cce772321e9c32264b6d0d67fba`.
 The separately retained full-run JAR has the same bytes.
 
-Raw evidence lives under the stage workspace's `evidence/controller/clean/`
-and `full/`, with `final-artifact.json`, `native-artifact-audit.json` and
-`final-run-identity.json`. It includes the original command/environment,
-exit/output, fresh XML and source snapshots. Original assertion REDs,
-valid mutations and excluded setup/runner failures are retained.
-Text records will be archived byte-for-byte after whole-stage review;
-unique generated binaries remain locally with size and hash records.
+Final raw evidence lives under the stage workspace's
+`evidence/controller/review-fix-clean/` and `review-fix-full/`, with
+`final-artifact-review-fix.json`, `native-artifact-review-fix.json` and
+`final-run-identity-review-fix.json`. It includes the original command/environment,
+exit/output, fresh XML, all nineteen source snapshots per invocation, retained
+runtime JAR and complete Gradle problems report. Repair RED/GREEN/mutation records
+live under `evidence/whole-stage-fix/`. The earlier pre-fix controller evidence,
+original task assertion REDs, valid mutations and excluded setup/runner failures
+are retained.
 
-Output is not warning-free: inherited Spotless/JDT suggestions, patched
-Minecraft deprecation/unchecked notices, the Mixin tweak-constructor
-heuristic ERROR and intentional network-negative logs remain visible.
+Original text records are archived byte-for-byte under
+`docs/reviews/vector-cad/`, with SHA-256 entries in its manifest; actual staged
+and committed Git blobs are checked against those entries. Unique binaries
+remain locally with path, size and hash records in the manifest. The final
+generated EntityPlayer class was moved with byte verification into
+`evidence/controller/review-fix-generated/` (60,430 bytes; SHA-256
+`9c248118fd4ff90e29faaf1d7127222a172ff3f6bcc118437b5d23cd45479ada`).
+The workspace and all earlier evidence remain intact.
+
+Output is not warning-free. The two deferred Minor findings are inherited
+Spotless/JDT and patched-Minecraft maintenance notices, and the native fixture's
+Mixin tweak-constructor heuristic ERROR. Intentional network-negative logs also
+remain visible; the truncated-packet DecoderException is expected by assertThrows.
 Native FML streams and logging hooks were retained; no heap increase or
 assertion weakening was used to obtain this result.
 

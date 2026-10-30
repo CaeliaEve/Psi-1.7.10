@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-30T09:32:04.996Z" hostname="DESKTOP-FPCJMPF" time="2.401">
+  <properties/>
+  <testcase name="batteryUsesSourceSignedArithmeticAndIndependentNbt()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="1.24"/>
+  <testcase name="forgeEventsAreTransformedAndCreativeStatsRemainEditable()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="0.579"/>
+  <testcase name="slotsStoreOnlyIdentityAndReadsDoNotMutate()" classname="vazkii.psi.common.legacy.player.PsiCADTest" time="0.567"/>
+  <system-out><![CDATA[CAD_EVENT_EVIDENCE major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/cad/CADStatEvent.class distinctListenerList=true probePosts=2
+]]></system-out>
+  <system-err><![CDATA[10月 30, 2026 5:32:06 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 5:32:06 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 5:32:07 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>
