@@ -28,6 +28,10 @@ public interface PieceBehavior {
 
     interface Execution {
 
+        default SpellCastContext castContext() {
+            return SpellCastContext.EMPTY;
+        }
+
         Object parameter(String name);
 
         void debug(String message);

@@ -10,11 +10,18 @@ public final class SpellExecutionContext implements PieceBehavior.Execution {
 
     final Object[][] results = new Object[SpellDocument.GRID_SIZE][SpellDocument.GRID_SIZE];
     CompiledSpell.Action current;
+    private final SpellCastContext cast;
     private final Consumer<String> debug;
     private boolean stopped;
 
-    SpellExecutionContext(Consumer<String> debug) {
+    SpellExecutionContext(SpellCastContext cast, Consumer<String> debug) {
+        this.cast = Objects.requireNonNull(cast, "cast");
         this.debug = Objects.requireNonNull(debug, "debug");
+    }
+
+    @Override
+    public SpellCastContext castContext() {
+        return cast;
     }
 
     public Object parameter(String name) {

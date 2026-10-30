@@ -29,7 +29,11 @@ public final class CompiledSpell {
     }
 
     public SpellExecutionContext execute(Consumer<String> debug) {
-        SpellExecutionContext context = new SpellExecutionContext(debug);
+        return execute(SpellCastContext.EMPTY, debug);
+    }
+
+    public SpellExecutionContext execute(SpellCastContext cast, Consumer<String> debug) {
+        SpellExecutionContext context = new SpellExecutionContext(Objects.requireNonNull(cast, "cast"), debug);
         ArrayDeque<Action> remaining = new ArrayDeque<>(actions);
         while (!remaining.isEmpty()) {
             Action action = remaining.removeLast();
