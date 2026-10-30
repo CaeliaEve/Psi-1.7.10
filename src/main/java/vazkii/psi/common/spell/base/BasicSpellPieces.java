@@ -29,6 +29,7 @@ public final class BasicSpellPieces {
         registry.register("psi:trick_debug", new Debug());
         registry.register("psi:connector", new Connector());
         registry.register("psi:cross_connector", new CrossConnector());
+        VectorSpellPieces.register(registry);
         return registry;
     }
 

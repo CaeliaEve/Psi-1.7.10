@@ -14,6 +14,14 @@ The preceding checkpoints remain in
 [energy runtime validation](energy-runtime-validation.md) and
 [CAD validation](cad-validation.md).
 
+The current vector/CAD stage adds source Vector3/Quat math, real CAD time/vector
+memory and a gated native END clock before energy regeneration. Those first two
+tasks passed their independent reviews. Task 3 adds eighteen pure vector
+operators to the existing default registry: **23 of 173 isolated behaviors**.
+Its implementation evidence and pending independent clean/full and whole-stage
+review are recorded in [vector/CAD validation](vector-cad-validation.md).
+This count does not establish in-game editing, unlocks or world casting.
+
 | Foundation task | Status |
 | --- | --- |
 | 1: build, Forge identity, Angelica baseline | Implemented, strictly verified and independently reviewed |
@@ -141,9 +149,11 @@ Task 2's historical TDD reconstruction limit and Task 3's failed setup/style run
 are retained in the validation record rather than counted as passing evidence.
 
 Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
-CAD time/memory/bullets, cost/casting, actual
+CAD bullets, cost/casting, actual
 game/client/server/multiplayer/Angelica rendering acceptance and remaining
-messages/content remain open. Spell behavior coverage is still 5 of 173.
+messages/content remain open. Spell behavior coverage is now 23 of 173 in the
+isolated common compiler. CAD time and vector memory have native fixture coverage
+as described in vector-cad-validation.md.
 
 The native player incoming-damage hook now deducts after real Forge mitigation
 and before absorption, with owner identity guards, native owner transport and

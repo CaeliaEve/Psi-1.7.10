@@ -1,8 +1,8 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-five source-derived component behaviors, registered CAD component/stat/battery
-storage, native energy application and three Forge client synchronization messages.
+23 source-derived component behaviors, registered CAD component/stat/battery/
+time/vector-memory storage, native energy application and three Forge client synchronization messages.
 This is automated fixture/artifact verification; in-game spell casting is not implemented.
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
@@ -13,10 +13,51 @@ This is automated fixture/artifact verification; in-game spell casting is not im
 | `psi:connector` | Required Any target (`psi.spellparam.target`, historic `_target`); redirects lookup to that side; no metadata contribution or execution action. | Game registration, progression/unlock, connector presentation |
 | `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Game registration, progression/unlock, channel presentation |
 
-`BasicSpellPieces.registry()` creates a fresh registry containing exactly these
-five behaviors. Historic underscore aliases follow existing registry normalization.
+`BasicSpellPieces.registry()` creates a fresh registry containing these five
+behaviors and the eighteen vector operators below (23 of 173). Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
+
+All eighteen operators are isolated common behaviors, with kind OPERATOR and
+complexity 1. Vector results use `Vector3`; magnitude, coordinate extraction and
+dot product return `Double`. Names below abbreviate `psi.spellparam.` and IDs
+abbreviate `psi:operator_`. Every parameter accepts nonconstant expressions;
+only the parameters marked optional can be OFF.
+
+| ID suffix | Parameters and types | Implemented result |
+| --- | --- | --- |
+| `vector_construct` | optional x/y/z: Number | Fresh vector; OFF coordinates default to zero |
+| `vector_sum` | vector1/vector2: Vector3; optional vector3: Vector3 | Sum including enabled third vector |
+| `vector_subtract` | vector1/vector2: Vector3; optional vector3: Vector3 | Ordered subtraction including enabled third vector |
+| `vector_multiply` | vector1: Vector3; number2: Number | Scalar multiplication |
+| `vector_divide` | vector1: Vector3; number2: Number | Reciprocal multiplication; both signed zeros raise `psi.spellerror.dividebyzero` |
+| `vector_cross_product` | vector1/vector2: Vector3 | Ordered cross product |
+| `vector_normalize` | target: Vector3 | Normalization; zero stays zero |
+| `vector_negate` | target: Vector3 | Coordinate negation |
+| `vector_magnitude` | target: Vector3 | Magnitude |
+| `vector_extract_x` / `vector_extract_y` / `vector_extract_z` | target: Vector3 | Requested coordinate |
+| `vector_project` | vector1/vector2: Vector3 | Projection onto vector2; zero axis gives zero |
+| `vector_dot_product` | vector1/vector2: Vector3 | Source dot product, including its narrow rounding clamp |
+| `vector_rotate` | vector/axis: Vector3; angle: Number | Radians with a normalized independent axis |
+| `vector_absolute` | vector: Vector3 | Absolute coordinates |
+| `vector_extract_sign` | target: Vector3 | Coordinate signs |
+| `planar_normal_vector` | vector1: Vector3 | Coordinate cycle `(z,x,y)` |
+
+The real codec/compiler/execution tests use Number and constructor inputs,
+including Debug output `Vector[2, -3, 6]`. They cover all declared parameter
+types, required OFF errors, enabled empty inputs, optional defaults, metadata,
+legacy aliases, repeated execution and independent result/input objects.
+These behaviors have no in-game editor, unlock or casting integration.
+See [vector/CAD validation](vector-cad-validation.md) for current task evidence
+and the pending independent stage acceptance.
+
+Operators copy or allocate their mutable vector results. They add no global
+finite-vector validation: finite arithmetic can produce vector infinity or NaN,
+and a finite coordinate can still be extracted from such a vector. Nonfinite
+Number results fail with `psi.spellerror.nan` when consumed downstream.
+Vector string formatting retains the source's nonfinite `NumberFormatException`.
+`Vector3.zero` remains mutable; source signed-zero/NaN equality and hash behavior
+is preserved, so vectors must not be used as hash keys.
 
 The real codec-round-tripped fixture uses Debug (4,4), Sum (5,4), and Number values
 1.5 at (5,3), 2.5 at (6,4). It produces `4.0`, complexity 1, bandwidth 3, potency,
@@ -66,9 +107,11 @@ Both tasks and the overall CAD review passed; the final build from absent produc
 outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
 See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
 Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components). CAD
-time/memory/bullets and cost/casting remain integration gates.
+bullets and cost/casting remain integration gates. Time and vector memory now
+have real ItemStack/NBT and ordered native tick fixture coverage; see
+[vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Component coverage remains five of 173.
+from these isolated calculations. Current isolated component coverage is 23 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -99,7 +142,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-Five isolated behaviors do not establish a complete port. Remaining
+Twenty-three isolated behaviors do not establish a complete port. Remaining
 components, world/caster adapters, CAD checks, energy/multipliers, prediction, delay,
 error handlers, permissions and live player/config/unlock adapters remain absent.
 There has been no client or dedicated-server launch verification for this chain.

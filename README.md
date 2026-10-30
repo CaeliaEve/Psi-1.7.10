@@ -4,12 +4,15 @@ This is an independent backport of Psi by Vazkii and its contributors. The targe
 is the full Psi 110 content baseline recorded in `docs/source-inventory.json`.
 The approved design is in `docs/approved-design.md`.
 
-The current foundation establishes the Forge mod identity and build environment,
-preserves spells through real legacy NBT, and implements grid editing transforms.
-The common compiler validates and executes isolated spells with real Number,
-Sum, Debug, connector and cross-connector behaviors. See `docs/parity-status.md`
-for component coverage and remaining acceptance. Gameplay, CADs, blocks, the
-Programmer UI and rendering are not implemented. It is not a playable release.
+The current foundation preserves spells through real legacy NBT and implements
+grid editing transforms. Registered CADs support component stats, batteries,
+time and vector memory; native player energy, damage deduction and three
+synchronization messages have automated Forge fixture coverage. The common
+compiler executes 23 of 173 source component behaviors in isolation, including
+18 pure vector operators. See `docs/parity-status.md` and
+`docs/vector-cad-validation.md` for evidence and remaining acceptance.
+The Programmer GUI, world spell casting and Angelica rendering have not been
+accepted. This is not a playable release or a complete Psi 110 port.
 
 ## Build
 
