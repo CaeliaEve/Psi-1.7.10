@@ -16,7 +16,7 @@ import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
-/** Legacy identity-only CAD slots, signed-int battery, time and vector memory. Reads never allocate NBT. */
+/** Legacy CAD components and data; stack-bound bullet magazines are exposed by {@code ISocketable}. */
 public final class ItemCAD extends Item implements ICAD {
 
     private static final String SLOTS = "psi:cad_components";

@@ -5,8 +5,8 @@ import net.minecraft.item.ItemStack;
 import vazkii.psi.api.internal.Vector3;
 
 /**
- * Legacy CAD component, stat, battery, time and vector-memory contract. Spell and magazine capabilities remain future
- * work.
+ * Legacy CAD component, stat, battery, time and vector-memory contract. Bullet magazines are exposed separately through
+ * {@link ISocketable}; CAD spell acceptance remains future work.
  */
 public interface ICAD {
 

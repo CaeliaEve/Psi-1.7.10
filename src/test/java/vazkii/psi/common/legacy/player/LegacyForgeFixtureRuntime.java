@@ -88,6 +88,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacySpellItemScenarios.run(scenario, directory);
             return;
         }
+        if (scenario.startsWith("cad-magazine-")) {
+            LegacyCADMagazineScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("cad-") && !scenario.startsWith("cad-components-")) {
             LegacyCADItemScenarios.run(scenario, directory);
             return;
