@@ -66,8 +66,8 @@ public final class LegacyCADMagazineScenarios {
             .setString("addon", "kept");
 
         ItemStack input = bullet(basicSpell(), 17);
-        ISocketable magazine = ISocketable.socketable(cad);
         assertTrue(ISocketable.isSocketable(cad));
+        ISocketable magazine = ISocketable.socketable(cad);
         magazine.setBulletInSocket(2, input);
         magazine.setSelectedSlot(2);
 
