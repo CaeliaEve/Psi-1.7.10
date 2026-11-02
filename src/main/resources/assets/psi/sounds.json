@@ -1,0 +1,8 @@
+{
+  "compile_error": {
+    "category": "block",
+    "sounds": [
+      "psi:compile_error"
+    ]
+  }
+}

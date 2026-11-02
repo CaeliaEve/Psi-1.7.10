@@ -1,0 +1,62 @@
+package vazkii.psi.api.spell;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+
+import vazkii.psi.common.legacy.spell.SpellDocument;
+
+public interface ISpellAcceptor {
+
+    interface Provider {
+
+        ISpellAcceptor getSpellAcceptor(ItemStack stack);
+    }
+
+    static boolean isAcceptor(ItemStack stack) {
+        return stack != null && stack.stackSize > 0
+            && stack.getItem() instanceof Provider
+            && ((Provider) stack.getItem()).getSpellAcceptor(stack) != null;
+    }
+
+    static boolean isContainer(ItemStack stack) {
+        ISpellAcceptor acceptor = stack != null && stack.stackSize > 0 && stack.getItem() instanceof Provider
+            ? ((Provider) stack.getItem()).getSpellAcceptor(stack)
+            : null;
+        return acceptor != null && acceptor.castableFromSocket();
+    }
+
+    static boolean hasSpell(ItemStack stack) {
+        ISpellAcceptor acceptor = stack != null && stack.stackSize > 0 && stack.getItem() instanceof Provider
+            ? ((Provider) stack.getItem()).getSpellAcceptor(stack)
+            : null;
+        return acceptor != null && acceptor.containsSpell();
+    }
+
+    static ISpellAcceptor acceptor(ItemStack stack) {
+        ISpellAcceptor acceptor = stack != null && stack.stackSize > 0 && stack.getItem() instanceof Provider
+            ? ((Provider) stack.getItem()).getSpellAcceptor(stack)
+            : null;
+        if (acceptor == null) throw new IllegalArgumentException("Item stack has no spell acceptor");
+        return acceptor;
+    }
+
+    void setSpell(EntityPlayer player, SpellDocument spell);
+
+    SpellDocument getSpell();
+
+    default boolean containsSpell() {
+        return getSpell() != null;
+    }
+
+    default boolean castableFromSocket() {
+        return false;
+    }
+
+    default double getCostModifier() {
+        return 1.0;
+    }
+
+    default boolean isCADOnlyContainer() {
+        return false;
+    }
+}
