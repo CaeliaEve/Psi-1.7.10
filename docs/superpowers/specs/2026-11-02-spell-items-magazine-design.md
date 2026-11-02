@@ -51,7 +51,9 @@ selectedSlot 默认0，保存任意 int，不自动归一化。
 直接使用历史键 `bullet0` 到 `bullet11` 和 `selectedSlot`，每枚子弹
 为原生 ItemStack NBT；不批量重写整个弹仓。不可用槽读取null、写入
 无操作；空子弹清除该可用槽。槽位缩小时隐藏数据保留，再扩容恢复。
-get/set 必须隔离输入和输出 ItemStack/NBT。
+get/set 必须隔离输入和输出 ItemStack/NBT。1.7.10 原生
+writeToNBT/readFromNBT 会直接引用栈标签，因此写入使用 bullet.copy()，
+读取使用保存 compound 的 copy()，不能将“做过序列化”当作已深复制。
 
 `isItemValid` 同时检查槽位与 ISpellAcceptor.isContainer；普通CAD允许
 CAD-only 容器。底层 setBulletInSocket 与源一致不增加物品类型校验，

@@ -1,6 +1,6 @@
 # 术式物品与 CAD 弹仓实现计划
 
-> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development 逐任务实现此计划。步骤使用复选框（`- [ ]`）语法来跟踪进度。
+> **面向 AI 代理的工作者：** 必需子技能：使用 superpowers:subagent-driven-development 逐任务实现此计划。步骤使用复选框（`- [x]`）语法来跟踪进度。
 
 **目标：** 将真实术式保存到普通子弹/存储盘，并通过 CAD 弹仓和原生存档接入现有编译执行器。
 
@@ -43,7 +43,7 @@ src/test/java/vazkii/psi/common/legacy/player/PsiSpellItemsTest.java、
 LegacySpellItemScenarios.java。生产java均在 src/main/java/vazkii/psi 下。
 **修改：** Psi.java、LegacyForgeFixtureRuntime.java。读取本简报同目录的 global-constraints.md。
 
-- [ ] **1. 先写三个场景和无行为API声明。** 读取现有codec、ModCADItem、
+- [x] **1. 先写三个场景和无行为API声明。** 读取现有codec、ModCADItem、
 LegacyPlayerFixture、Launcher/Runtime及源 ItemSpellDrive、ItemSpellBullet、
 ISpellAcceptor、ModSpellItems、LibItemNames。只增加编译所需声明，
 暂不注册或保存数据；先记录真实缺失行为assertion，不以编译失败当RED。
@@ -73,14 +73,14 @@ programming：从3枚子弹写入一枚，原栈余2且原术式/扩展不变，
 clear：有/无潜行分别右键两物品；只清除spell，保留扩展NBT，
 返回同栈，无术式也能安全右键。以实际库存和NBT断言，不mock音效。
 
-- [ ] **2. 运行聚焦RED。** 使用既定构建环境和
+- [x] **2. 运行聚焦RED。** 使用既定构建环境和
 `./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*PsiSpellItemsTest'`。
 JAVA_HOME=E:/codex/.tools/java/jdk-25.0.2；
 JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC。
 将完整命令、输出和exit保存在本阶段workspace的task-1-red.log与报告，
 检查测试XML确实来自这次运行。预期是未注册/无法保存术式的真实断言失败。
 
-- [ ] **3. 实现最少完整生产逻辑。** API签名：
+- [x] **3. 实现最少完整生产逻辑。** API签名：
 
 ```java
 public interface ISpellAcceptor {
@@ -119,12 +119,12 @@ preInit在CAD注册后接入。
 使用setTextureName，避免common代码直接引用客户端渲染类。
 活动图标、工具提示扩展不在本任务宣称实现。
 
-- [ ] **4. 格式化并验证GREEN。**
+- [x] **4. 格式化并验证GREEN。**
 `./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*PsiSpellItemsTest'`。
 确认三场景实际执行、0失败；记录task-1-green.log及简短报告。
 不跑旧阶段完整审计、变异或全量套件。
 
-- [ ] **5. 自审并提交。** 只stage任务文件，
+- [x] **5. 自审并提交。** 只stage任务文件，
 `git commit -m "feat: port spell item storage and bullet programming (task 1)"`。
 写task-1-report.md，给出RED/GREEN命令、实际结果、API、源参考、
 边界与提交。不修改本计划/控制者账本。随后独立规格/质量审查。
@@ -195,10 +195,13 @@ public interface ISocketable {
 socketable仅识别非空ICAD栈，返回new LegacyCADMagazine(stack)，不合法
 抛异常。adapter构造验证非空CAD。容量调用栈物品ICAD.getStatValue
 并将-1或>12映射12，其他值保留；末槽capacity-1。
-getBullet仅对可用槽读`bullet`+slot compound，并使用原生loadItemStackFromNBT，
-空或count<=0返回null，不分配NBT；原生反序列化隔离引用。
+getBullet仅对可用槽读`bullet`+slot compound，先copy该compound再使用
+原生loadItemStackFromNBT；空或count<=0返回null，不分配NBT。
+1.7原生readFromNBT会直接引用tag，不能仅凭反序列化假定隔离。
 setter仅修改可用槽，null/空栈移除该键，非空先writeToNBT到独立compound
-再写根键；保留其他键/隐藏槽，不自行减少count或校验物品类型。
+再写根键；必须使用`bullet.copy().writeToNBT(new NBTTagCompound())`，
+因为原生writeToNBT也直接引用输入栈的tag。保留其他键/隐藏槽，
+不自行减少count或校验物品类型。
 selectedSlot按int原样存取；合法弹药检查可用槽和
 ISpellAcceptor.isContainer，CAD允许CAD-only容器。
 不把CAD注册为ISpellAcceptor，不添加未实现的编程冷却。
