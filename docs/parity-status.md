@@ -33,7 +33,8 @@ inputs and live native state without caching or mutation. See
 The controller's October 31, 2026 clean/full build at `0ead755` executed all
 213 tests successfully. Artifact audits retain all 204 previous tests, 36 CAD
 resources and 64 reference hashes; all 81 base runtime classes and 44 native
-fixture classes are Java8. Whole-stage review and evidence archival are pending;
+fixture classes are Java8. Whole-stage review passed with no Critical/Important
+findings. Original evidence and hash manifests are in `docs/reviews/cast-selectors`;
 the validation document records the precise environment and remaining boundaries.
 
 All eighteen operators are isolated common behaviors, with kind OPERATOR and

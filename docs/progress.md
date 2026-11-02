@@ -19,7 +19,10 @@ verification at `0ead755` on October 31, 2026 passed in 14 seconds and 2 minutes
 preceding tests are retained. The actual JAR has 81 Java8 base classes and
 79 common classes without direct client references; all 44 native fixture
 classes are Java8. Resource/reference/source identity and native loading audits
-passed. Whole-stage review and original-text archival remain pending.
+passed. Whole-stage review accepted the input/selector integration with no
+Critical/Important findings; two inherited output-maintenance observations
+remain nonblocking. Original text evidence is preserved with hash manifests in
+`docs/reviews/cast-selectors`; unique binaries remain in the local workspace.
 
 The preceding verified checkpoint contained **23 of 173 isolated behaviors**.
 All three vector/CAD tasks passed independent specification/quality review.

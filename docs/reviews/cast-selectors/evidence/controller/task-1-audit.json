@@ -1,0 +1,24 @@
+{
+  "totals": {
+    "suites": 28,
+    "tests": 208,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "old_test_names_preserved": 204,
+  "old_test_sources_unchanged": 43,
+  "base_classes": 79,
+  "common_safe": 77,
+  "source_snapshots": [
+    "src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java",
+    "src/main/java/vazkii/psi/common/spell/CompiledSpell.java",
+    "src/main/java/vazkii/psi/common/spell/PieceBehavior.java",
+    "src/main/java/vazkii/psi/common/spell/SpellCastContext.java",
+    "src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java"
+  ],
+  "resources_preserved": 36,
+  "references_preserved": 64,
+  "protected_files_preserved": 6,
+  "jar_sha256": "3c8baf01721a72450f964e777a65499c411e0a1fae115eaab68795154adecf9b"
+}

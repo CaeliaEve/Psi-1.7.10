@@ -1,0 +1,3 @@
+ M src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+?? src/test/java/vazkii/psi/common/legacy/player/LegacyCastSelectorScenarios.java
+?? src/test/java/vazkii/psi/common/legacy/player/PsiCastSelectorsTest.java

@@ -117,5 +117,11 @@ Mixin configuration and generated refmap were checked.
 All 36 CAD resources match the original reference, working tree, HEAD and JAR
 bytes. All 64 reference hashes and six protected build/lock/verification files
 are preserved. The detailed records are `evidence/controller/final-artifact.json`
-and `native-artifact-audit.json` in the stage workspace. Whole-stage review and
-permanent text-evidence archival are the remaining stage gates.
+and `native-artifact-audit.json` in the stage workspace.
+
+The whole-stage independent review accepted the input/selector integration and
+nested execution isolation, with no Critical/Important findings. The two inherited
+output-maintenance observations remain nonblocking. Original text records are
+preserved in `docs/reviews/cast-selectors`; their manifest records SHA-256 values
+and the binary evidence retained in the local workspace. Archive acceptance
+requires verification of the actual index and HEAD blobs.

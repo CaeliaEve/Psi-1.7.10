@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADMemoryTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-30T15:56:01.107Z" hostname="DESKTOP-FPCJMPF" time="2.391">
+  <properties/>
+  <testcase name="cadDataPersistsTimeBatteryAndIsolatedVectorMemory()" classname="vazkii.psi.common.legacy.player.PsiCADMemoryTest" time="1.282"/>
+  <testcase name="nativePlayerTicksGateAndOrderTheCadClockBeforeEnergy()" classname="vazkii.psi.common.legacy.player.PsiCADMemoryTest" time="1.097"/>
+  <system-out><![CDATA[CAD_MEMORY_EVIDENCE scenario=cad-memory-nbt registered CAD/native FML tick
+[23:56:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@991cbde)
+[23:56:03] [Test worker/INFO]: Unloading dimension 0
+[23:56:03] [Test worker/INFO]: Loading dimension 0 (mpworld) (vazkii.psi.common.legacy.player.LegacyEnergyServerFixture$Server@91da29b)
+[23:56:03] [Test worker/INFO]: Unloading dimension 0
+[23:56:03] [Test worker/INFO]: [vazkii.psi.common.legacy.player.LegacyCADMemoryScenarios:run:53]: CAD_MEMORY_EVIDENCE scenario=cad-memory-tick registered CAD/native FML tick
+]]></system-out>
+  <system-err><![CDATA[10月 30, 2026 11:56:02 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 30, 2026 11:56:03 下午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

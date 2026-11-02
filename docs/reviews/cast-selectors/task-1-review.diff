@@ -1,0 +1,301 @@
+# Review package: b984c282aad30651d4b207f3e266a39b1d4343df..fe7b41fdd6cb4cfaa036eca07fa254ea2ffb24ea
+
+## Commits
+fe7b41f feat: pass native cast inputs into isolated executions (task 1)
+
+## Files changed
+ .../vazkii/psi/common/spell/CompiledSpell.java     |   6 +-
+ .../vazkii/psi/common/spell/PieceBehavior.java     |   4 +
+ .../vazkii/psi/common/spell/SpellCastContext.java  |  35 +++++
+ .../psi/common/spell/SpellExecutionContext.java    |   9 +-
+ .../psi/common/spell/SpellCastContextTest.java     | 143 +++++++++++++++++++++
+ 5 files changed, 195 insertions(+), 2 deletions(-)
+
+## Diff
+diff --git a/src/main/java/vazkii/psi/common/spell/CompiledSpell.java b/src/main/java/vazkii/psi/common/spell/CompiledSpell.java
+index 86a1a70..dc2698d 100644
+--- a/src/main/java/vazkii/psi/common/spell/CompiledSpell.java
++++ b/src/main/java/vazkii/psi/common/spell/CompiledSpell.java
+@@ -22,21 +22,25 @@ public final class CompiledSpell {
+     CompiledSpell(SpellDocument source) {
+         this.source = source;
+         metadata.setBandwidth(source);
+     }
+ 
+     public SpellMetadata metadata() {
+         return metadata;
+     }
+ 
+     public SpellExecutionContext execute(Consumer<String> debug) {
+-        SpellExecutionContext context = new SpellExecutionContext(debug);
++        return execute(SpellCastContext.EMPTY, debug);
++    }
++
++    public SpellExecutionContext execute(SpellCastContext cast, Consumer<String> debug) {
++        SpellExecutionContext context = new SpellExecutionContext(Objects.requireNonNull(cast, "cast"), debug);
+         ArrayDeque<Action> remaining = new ArrayDeque<>(actions);
+         while (!remaining.isEmpty()) {
+             Action action = remaining.removeLast();
+             context.current = action;
+             try {
+                 Object result = action.behavior.execute(action.piece, context);
+                 Class<?> type = action.behavior.evaluationType();
+                 if (type != null && type != Void.class) context.results[action.x][action.y] = result;
+             } finally {
+                 context.current = null;
+diff --git a/src/main/java/vazkii/psi/common/spell/PieceBehavior.java b/src/main/java/vazkii/psi/common/spell/PieceBehavior.java
+index 510dcf3..c1f12f5 100644
+--- a/src/main/java/vazkii/psi/common/spell/PieceBehavior.java
++++ b/src/main/java/vazkii/psi/common/spell/PieceBehavior.java
+@@ -21,17 +21,21 @@ public interface PieceBehavior {
+     Class<?> evaluationType();
+ 
+     List<SpellParameter> parameters();
+ 
+     void addToMetadata(PieceDocument piece, SpellMetadata metadata);
+ 
+     Object execute(PieceDocument piece, Execution execution);
+ 
+     interface Execution {
+ 
++        default SpellCastContext castContext() {
++            return SpellCastContext.EMPTY;
++        }
++
+         Object parameter(String name);
+ 
+         void debug(String message);
+ 
+         void stop();
+     }
+ }
+diff --git a/src/main/java/vazkii/psi/common/spell/SpellCastContext.java b/src/main/java/vazkii/psi/common/spell/SpellCastContext.java
+new file mode 100644
+index 0000000..387bba1
+--- /dev/null
++++ b/src/main/java/vazkii/psi/common/spell/SpellCastContext.java
+@@ -0,0 +1,35 @@
++package vazkii.psi.common.spell;
++
++import net.minecraft.entity.Entity;
++import net.minecraft.entity.player.EntityPlayer;
++
++public final class SpellCastContext {
++
++    public static final SpellCastContext EMPTY = new SpellCastContext(null, null, 0);
++
++    private final EntityPlayer caster;
++    private final Entity focalPoint;
++    private final int loopcastIndex;
++
++    public SpellCastContext(EntityPlayer caster) {
++        this(caster, caster, 0);
++    }
++
++    public SpellCastContext(EntityPlayer caster, Entity focalPoint, int loopcastIndex) {
++        this.caster = caster;
++        this.focalPoint = focalPoint;
++        this.loopcastIndex = loopcastIndex;
++    }
++
++    public EntityPlayer caster() {
++        return caster;
++    }
++
++    public Entity focalPoint() {
++        return focalPoint;
++    }
++
++    public int loopcastIndex() {
++        return loopcastIndex;
++    }
++}
+diff --git a/src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java b/src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java
+index 85071e5..d3c5186 100644
+--- a/src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java
++++ b/src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java
+@@ -3,27 +3,34 @@ package vazkii.psi.common.spell;
+ import java.util.Objects;
+ import java.util.function.Consumer;
+ 
+ import vazkii.psi.common.legacy.spell.SpellDocument;
+ 
+ /** Result grid, current action and stop state isolated to one invocation. */
+ public final class SpellExecutionContext implements PieceBehavior.Execution {
+ 
+     final Object[][] results = new Object[SpellDocument.GRID_SIZE][SpellDocument.GRID_SIZE];
+     CompiledSpell.Action current;
++    private final SpellCastContext cast;
+     private final Consumer<String> debug;
+     private boolean stopped;
+ 
+-    SpellExecutionContext(Consumer<String> debug) {
++    SpellExecutionContext(SpellCastContext cast, Consumer<String> debug) {
++        this.cast = Objects.requireNonNull(cast, "cast");
+         this.debug = Objects.requireNonNull(debug, "debug");
+     }
+ 
++    @Override
++    public SpellCastContext castContext() {
++        return cast;
++    }
++
+     public Object parameter(String name) {
+         if (current == null) throw new IllegalStateException("No current spell action");
+         CompiledSpell.Action dependency = current.parameters.get(name);
+         Object value = dependency == null ? null : results[dependency.x][dependency.y];
+         if (value instanceof Number) {
+             double number = ((Number) value).doubleValue();
+             if (Double.isNaN(number) || Double.isInfinite(number))
+                 throw new SpellRuntimeException("psi.spellerror.nan");
+         }
+         return value;
+diff --git a/src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java b/src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java
+new file mode 100644
+index 0000000..4088ecd
+--- /dev/null
++++ b/src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java
+@@ -0,0 +1,143 @@
++package vazkii.psi.common.spell;
++
++import static org.junit.jupiter.api.Assertions.*;
++import static vazkii.psi.common.spell.SpellFixtures.*;
++
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.List;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
++
++import org.junit.jupiter.api.Test;
++
++import vazkii.psi.common.legacy.spell.SpellDocument;
++import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
++
++class SpellCastContextTest {
++
++    @Test
++    void explicitLoopcastInputsReachEachExecutionAndLegacyEntryUsesZero() {
++        PieceRegistry registry = contextRegistry();
++        CompiledSpell compiled = compileRoundTrip(registry, contextSpell("inputs"));
++
++        List<String> sevenDebug = new ArrayList<>();
++        List<String> negativeDebug = new ArrayList<>();
++        List<String> legacyDebug = new ArrayList<>();
++        SpellExecutionContext seven = compiled.execute(new SpellCastContext(null, null, 7), sevenDebug::add);
++        SpellExecutionContext negative = compiled.execute(new SpellCastContext(null, null, -3), negativeDebug::add);
++        SpellExecutionContext legacy = compiled.execute(legacyDebug::add);
++
++        assertEquals(7, seven.result(0, 0));
++        assertEquals(-3, negative.result(0, 0));
++        assertEquals(0, legacy.result(0, 0));
++        assertEquals(Collections.singletonList("loop:7"), sevenDebug);
++        assertEquals(Collections.singletonList("loop:-3"), negativeDebug);
++        assertEquals(Collections.singletonList("loop:0"), legacyDebug);
++    }
++
++    @Test
++    void nestedExecutionKeepsOuterInputAndOwnResultAndDebug() {
++        PieceRegistry registry = new PieceRegistry();
++        AtomicReference<CompiledSpell> recursive = new AtomicReference<>();
++        AtomicReference<SpellExecutionContext> innerContext = new AtomicReference<>();
++        List<String> innerDebug = new ArrayList<>();
++        registry.register(
++            "psi:nested_context",
++            behavior(PieceBehavior.Kind.TRICK, Integer.class, Collections.emptyList(), (piece, execution) -> {
++                int before = execution.castContext()
++                    .loopcastIndex();
++                execution.debug("before:" + before);
++                if (before == 7) {
++                    innerContext.set(
++                        recursive.get()
++                            .execute(new SpellCastContext(null, null, -3), innerDebug::add));
++                }
++                int after = execution.castContext()
++                    .loopcastIndex();
++                execution.debug("after:" + after);
++                return after;
++            }));
++        CompiledSpell compiled = compileRoundTrip(registry, singlePieceSpell("nested", "nested_context"));
++        recursive.set(compiled);
++        List<String> outerDebug = new ArrayList<>();
++
++        SpellExecutionContext outer = compiled.execute(new SpellCastContext(null, null, 7), outerDebug::add);
++
++        assertEquals(7, outer.result(0, 0));
++        assertEquals(
++            -3,
++            innerContext.get()
++                .result(0, 0));
++        assertEquals(Arrays.asList("before:7", "after:7"), outerDebug);
++        assertEquals(Arrays.asList("before:-3", "after:-3"), innerDebug);
++    }
++
++    @Test
++    void repeatedExecutionWithSameInputDoesNotShareStopResultOrDebug() {
++        PieceRegistry registry = contextRegistry();
++        AtomicInteger runs = new AtomicInteger();
++        registry.register(
++            "psi:stop_once",
++            behavior(PieceBehavior.Kind.TRICK, Void.class, Collections.emptyList(), (piece, execution) -> {
++                execution.debug(
++                    "stop:" + execution.castContext()
++                        .loopcastIndex());
++                if (runs.incrementAndGet() == 1) execution.stop();
++                return null;
++            }));
++        SpellDocument spell = contextSpell("repeated");
++        spell.put(1, 0, spell.get(0, 0));
++        spell.put(0, 0, piece("stop_once"));
++        CompiledSpell compiled = compileRoundTrip(registry, spell);
++        SpellCastContext input = new SpellCastContext(null, null, 7);
++        List<String> firstDebug = new ArrayList<>();
++        List<String> secondDebug = new ArrayList<>();
++
++        SpellExecutionContext first = compiled.execute(input, firstDebug::add);
++        SpellExecutionContext second = compiled.execute(input, secondDebug::add);
++
++        assertNotSame(first, second);
++        assertTrue(first.stopped());
++        assertFalse(second.stopped());
++        assertNull(first.result(1, 0));
++        assertEquals(7, second.result(1, 0));
++        assertEquals(Collections.singletonList("stop:7"), firstDebug);
++        assertEquals(Arrays.asList("stop:7", "loop:7"), secondDebug);
++    }
++
++    @Test
++    void explicitNullInputIsRejected() {
++        CompiledSpell compiled = compileRoundTrip(contextRegistry(), contextSpell("null"));
++
++        assertThrows(NullPointerException.class, () -> compiled.execute(null, message -> {}));
++    }
++
++    private static PieceRegistry contextRegistry() {
++        PieceRegistry registry = new PieceRegistry();
++        registry.register(
++            "psi:cast_context",
++            behavior(PieceBehavior.Kind.TRICK, Integer.class, Collections.emptyList(), (piece, execution) -> {
++                int index = execution.castContext()
++                    .loopcastIndex();
++                execution.debug("loop:" + index);
++                return index;
++            }));
++        return registry;
++    }
++
++    private static SpellDocument contextSpell(String name) {
++        return singlePieceSpell(name, "cast_context");
++    }
++
++    private static SpellDocument singlePieceSpell(String name, String id) {
++        SpellDocument spell = spell(name);
++        spell.put(0, 0, piece(id));
++        return spell;
++    }
++
++    private static CompiledSpell compileRoundTrip(PieceRegistry registry, SpellDocument spell) {
++        return compile(registry, SpellDocumentCodec.read(SpellDocumentCodec.write(spell)));
++    }
++}

@@ -1,0 +1,11 @@
+src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java
+src/main/java/vazkii/psi/common/spell/base/ContextSpellPieces.java
+src/main/java/vazkii/psi/common/spell/CompiledSpell.java
+src/main/java/vazkii/psi/common/spell/PieceBehavior.java
+src/main/java/vazkii/psi/common/spell/SpellCastContext.java
+src/main/java/vazkii/psi/common/spell/SpellExecutionContext.java
+src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java
+src/test/java/vazkii/psi/common/legacy/player/LegacyCastSelectorScenarios.java
+src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+src/test/java/vazkii/psi/common/legacy/player/PsiCastSelectorsTest.java
+src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.ModContractTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-30T15:55:25.187Z" hostname="DESKTOP-FPCJMPF" time="0.104">
+  <properties/>
+  <testcase name="commonProxyRejectsClientEnergyPackets()" classname="vazkii.psi.ModContractTest" time="0.012"/>
+  <testcase name="dedicatedServerLoadsAndInitializesTheEntryWithoutClientClasses()" classname="vazkii.psi.ModContractTest" time="0.072"/>
+  <testcase name="forgeDiscoversPsiWithItsRequiredLegacyDependencies()" classname="vazkii.psi.ModContractTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

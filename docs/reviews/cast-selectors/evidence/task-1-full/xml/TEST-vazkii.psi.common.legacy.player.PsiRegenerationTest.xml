@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiRegenerationTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-30T15:20:35.280Z" hostname="DESKTOP-FPCJMPF" time="0.036">
+  <properties/>
+  <testcase name="cadLimitZeroDisablesBatteryAndRestoresPlayerAllocation()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.012"/>
+  <testcase name="exactPlayerDeficitLeavesNoPointToHealOverflow()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="laterNonzeroCooldownRetainsAlreadyCalculatedResults()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="playerLimitReallocatesFromTheOriginalSnapshot()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="inputSnapshotRemainsUnchangedByModifiers()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.001"/>
+  <testcase name="negativePreviousCooldownBecomesZero()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="cooldownTwoPreventsRegenerationUntilExplicitlyReleased()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.001"/>
+  <testcase name="negativeRateProducesNoPositiveRegenAndRetainsSourceCost()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="cadFirstHandlesSingleOddAndExhaustedRegenPoints()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="playerFirstUsesRemainingPointsForCad()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.001"/>
+  <testcase name="sparePointsHealOverflowEvenWhenNeitherReserveCanStoreMore()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="cooldownOneRegeneratesInTheSameTick()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.001"/>
+  <testcase name="modifiersRecalculateInsteadOfAccumulatingPreviousResults()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.0"/>
+  <testcase name="healingConsumesOnePointBeforePlayerFirstCadAllocation()" classname="vazkii.psi.common.legacy.player.PsiRegenerationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

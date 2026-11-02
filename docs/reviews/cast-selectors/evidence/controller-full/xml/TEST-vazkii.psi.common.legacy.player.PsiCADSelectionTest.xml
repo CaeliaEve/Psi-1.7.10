@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="vazkii.psi.common.legacy.player.PsiCADSelectionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-30T16:11:50.385Z" hostname="DESKTOP-FPCJMPF" time="2.936">
+  <properties/>
+  <testcase name="duplicateCadSlotsAreRejectedEvenWhenTheyShareIdentity()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="1.547"/>
+  <testcase name="emptyInvalidAndOrdinaryStacksAreIgnored()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="0.691"/>
+  <testcase name="uniqueCadIncludesEveryInventorySlotWithoutMutatingStack()" classname="vazkii.psi.common.legacy.player.PsiCADSelectionTest" time="0.683"/>
+  <system-out><![CDATA[ENERGY_SELECTION_EVIDENCE scenario=energy-selection-duplicates major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+ENERGY_SELECTION_EVIDENCE scenario=energy-selection-empty major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+ENERGY_SELECTION_EVIDENCE scenario=energy-selection-unique major=52 source=file:/E:/codex/Psi-1.7.10/build/tmp/downgradeMainClasses/main/vazkii/psi/api/PsiAPI.class
+]]></system-out>
+  <system-err><![CDATA[10月 31, 2026 12:11:51 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 31, 2026 12:11:52 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+10月 31, 2026 12:11:53 上午 io.netty.util.internal.PlatformDependent <clinit>
+信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
+]]></system-err>
+</testsuite>

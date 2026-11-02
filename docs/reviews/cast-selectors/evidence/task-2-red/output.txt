@@ -1,0 +1,896 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms8m -Xmx64m -XX:+UseSerialGC
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+You might want to check out './gradlew :faq' if your build fails.
+
+> Task :compileInjectedInterfacesJava NO-SOURCE
+> Task :extractDependencyATs SKIPPED
+> Task :generateForgeSrgMappings SKIPPED
+> Task :downloadVanillaJars SKIPPED
+> Task :mergeVanillaSidedJars SKIPPED
+> Task :deobfuscateMergedJarToSrg SKIPPED
+> Task :downloadFernflower SKIPPED
+> Task :decompileSrgJar SKIPPED
+> Task :cleanupDecompSrgJar SKIPPED
+> Task :patchDecompiledJar SKIPPED
+> Task :applyJST SKIPPED
+> Task :remapDecompiledJar SKIPPED
+> Task :decompressDecompiledSources UP-TO-DATE
+> Task :processInjectedInterfacesResources NO-SOURCE
+> Task :injectedInterfacesClasses UP-TO-DATE
+> Task :compilePatchedMcJava UP-TO-DATE
+> Task :processPatchedMcResources UP-TO-DATE
+> Task :patchedMcClasses UP-TO-DATE
+> Task :compileApiJava NO-SOURCE
+> Task :processApiResources NO-SOURCE
+> Task :apiClasses UP-TO-DATE
+> Task :injectTags UP-TO-DATE
+> Task :compileInjectedTagsJava NO-SOURCE
+> Task :extractNatives2 UP-TO-DATE
+> Task :createMcLauncherFiles UP-TO-DATE
+> Task :compileMcLauncherJava UP-TO-DATE
+> Task :processInjectedTagsResources NO-SOURCE
+> Task :injectedTagsClasses UP-TO-DATE
+> Task :processMcLauncherResources NO-SOURCE
+> Task :mcLauncherClasses UP-TO-DATE
+> Task :validateLombokForJava25 SKIPPED
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :compileLegacyForgeFixtures FAILED
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:82: 错误: 对于assertEquals(double,Object,int), 找不到合适的方法
+            assertEquals((double) value, result(loopcast, new SpellCastContext(first, focal, value)), value);
+            ^
+    方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+      (参数不匹配; int无法转换为Supplier<String>)
+    方法 Assertions.assertEquals(Object,Object,String)不适用
+      (参数不匹配; int无法转换为String)
+    方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(Character,Character,String)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,String)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,String)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(char,char,String)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(double,double,double)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,String)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,String)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(double,Double,String)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(double,double,String)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(float,float,float)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Float,Float,String)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,String)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,String)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(float,float,String)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(Long,Long,String)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,String)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,String)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(long,long,String)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(Integer,Integer,String)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,String)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,String)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(int,int,String)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(Byte,Byte,String)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,String)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,String)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(byte,byte,String)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(Short,Short,String)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,String)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,String)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(short,short,String)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:108: 错误: 对于assertEquals(double,Object,int), 找不到合适的方法
+            assertEquals((double) value, result(energy, new SpellCastContext(player)), value);
+            ^
+    方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+      (参数不匹配; int无法转换为Supplier<String>)
+    方法 Assertions.assertEquals(Object,Object,String)不适用
+      (参数不匹配; int无法转换为String)
+    方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(Character,Character,String)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,String)不适用
+      (参数不匹配; double无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,String)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(char,char,String)不适用
+      (参数不匹配; 从double转换到char可能会有损失)
+    方法 Assertions.assertEquals(double,double,double)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,String)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,String)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(double,Double,String)不适用
+      (参数不匹配; Object无法转换为Double)
+    方法 Assertions.assertEquals(double,double,String)不适用
+      (参数不匹配; Object无法转换为double)
+    方法 Assertions.assertEquals(float,float,float)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Float,Float,String)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,String)不适用
+      (参数不匹配; double无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,String)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(float,float,String)不适用
+      (参数不匹配; 从double转换到float可能会有损失)
+    方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(Long,Long,String)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,String)不适用
+      (参数不匹配; double无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,String)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(long,long,String)不适用
+      (参数不匹配; 从double转换到long可能会有损失)
+    方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(Integer,Integer,String)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,String)不适用
+      (参数不匹配; double无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,String)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(int,int,String)不适用
+      (参数不匹配; 从double转换到int可能会有损失)
+    方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(Byte,Byte,String)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,String)不适用
+      (参数不匹配; double无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,String)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(byte,byte,String)不适用
+      (参数不匹配; 从double转换到byte可能会有损失)
+    方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(Short,Short,String)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,String)不适用
+      (参数不匹配; double无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,String)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+    方法 Assertions.assertEquals(short,short,String)不适用
+      (参数不匹配; 从double转换到short可能会有损失)
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:109: 错误: 对于assertEquals(NBTTagCompound,NBTTagCompound,int), 找不到合适的方法
+            assertEquals(before, properties.state()
+            ^
+    方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+      (参数不匹配; int无法转换为Supplier<String>)
+    方法 Assertions.assertEquals(Object,Object,String)不适用
+      (参数不匹配; int无法转换为String)
+    方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为char)
+    方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为char)
+    方法 Assertions.assertEquals(Character,Character,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Character)
+    方法 Assertions.assertEquals(Character,char,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Character)
+    方法 Assertions.assertEquals(char,Character,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为char)
+    方法 Assertions.assertEquals(char,char,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为char)
+    方法 Assertions.assertEquals(double,double,double)不适用
+      (参数不匹配; NBTTagCompound无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Double)
+    方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为double)
+    方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为double)
+    方法 Assertions.assertEquals(Double,Double,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Double)
+    方法 Assertions.assertEquals(Double,double,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Double)
+    方法 Assertions.assertEquals(double,Double,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为double)
+    方法 Assertions.assertEquals(double,double,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为double)
+    方法 Assertions.assertEquals(float,float,float)不适用
+      (参数不匹配; NBTTagCompound无法转换为float)
+    方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为float)
+    方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为float)
+    方法 Assertions.assertEquals(Float,Float,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Float)
+    方法 Assertions.assertEquals(Float,float,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Float)
+    方法 Assertions.assertEquals(float,Float,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为float)
+    方法 Assertions.assertEquals(float,float,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为float)
+    方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为long)
+    方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为long)
+    方法 Assertions.assertEquals(Long,Long,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Long)
+    方法 Assertions.assertEquals(Long,long,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Long)
+    方法 Assertions.assertEquals(long,Long,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为long)
+    方法 Assertions.assertEquals(long,long,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为long)
+    方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为int)
+    方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为int)
+    方法 Assertions.assertEquals(Integer,Integer,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Integer)
+    方法 Assertions.assertEquals(Integer,int,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Integer)
+    方法 Assertions.assertEquals(int,Integer,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为int)
+    方法 Assertions.assertEquals(int,int,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为int)
+    方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为byte)
+    方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为byte)
+    方法 Assertions.assertEquals(Byte,Byte,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Byte)
+    方法 Assertions.assertEquals(Byte,byte,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Byte)
+    方法 Assertions.assertEquals(byte,Byte,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为byte)
+    方法 Assertions.assertEquals(byte,byte,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为byte)
+    方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为short)
+    方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+      (参数不匹配; NBTTagCompound无法转换为short)
+    方法 Assertions.assertEquals(Short,Short,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Short)
+    方法 Assertions.assertEquals(Short,short,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为Short)
+    方法 Assertions.assertEquals(short,Short,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为short)
+    方法 Assertions.assertEquals(short,short,String)不适用
+      (参数不匹配; NBTTagCompound无法转换为short)
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:111: 错误: 对于assertArrayEquals(ItemStack[],ItemStack[],int), 找不到合适的方法
+            assertArrayEquals(inventory, player.inventory.mainInventory, value);
+            ^
+    方法 Assertions.assertArrayEquals(Object[],Object[],Supplier<String>)不适用
+      (参数不匹配; int无法转换为Supplier<String>)
+    方法 Assertions.assertArrayEquals(Object[],Object[],String)不适用
+      (参数不匹配; int无法转换为String)
+    方法 Assertions.assertArrayEquals(double[],double[],double)不适用
+      (参数不匹配; ItemStack[]无法转换为double[])
+    方法 Assertions.assertArrayEquals(double[],double[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为double[])
+    方法 Assertions.assertArrayEquals(double[],double[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为double[])
+    方法 Assertions.assertArrayEquals(float[],float[],float)不适用
+      (参数不匹配; ItemStack[]无法转换为float[])
+    方法 Assertions.assertArrayEquals(float[],float[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为float[])
+    方法 Assertions.assertArrayEquals(float[],float[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为float[])
+    方法 Assertions.assertArrayEquals(long[],long[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为long[])
+    方法 Assertions.assertArrayEquals(long[],long[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为long[])
+    方法 Assertions.assertArrayEquals(int[],int[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为int[])
+    方法 Assertions.assertArrayEquals(int[],int[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为int[])
+    方法 Assertions.assertArrayEquals(short[],short[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为short[])
+    方法 Assertions.assertArrayEquals(short[],short[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为short[])
+    方法 Assertions.assertArrayEquals(byte[],byte[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为byte[])
+    方法 Assertions.assertArrayEquals(byte[],byte[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为byte[])
+    方法 Assertions.assertArrayEquals(char[],char[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为char[])
+    方法 Assertions.assertArrayEquals(char[],char[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为char[])
+    方法 Assertions.assertArrayEquals(boolean[],boolean[],Supplier<String>)不适用
+      (参数不匹配; ItemStack[]无法转换为boolean[])
+    方法 Assertions.assertArrayEquals(boolean[],boolean[],String)不适用
+      (参数不匹配; ItemStack[]无法转换为boolean[])
+E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:269: 错误: 找不到符号
+        assertEquals(SpellRuntimeException.NO_CAD, failure.getMessage());
+                                          ^
+  符号:   变量 NO_CAD
+  位置: 类 SpellRuntimeException
+注: 某些消息已经过简化; 请使用 -Xdiags:verbose 重新编译以获得完整输出
+5 个错误
+
+[Incubating] Problems report is available at: file:///E:/codex/Psi-1.7.10/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileLegacyForgeFixtures'.
+> Compilation failed; see the compiler output below.
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:82: 错误: 对于assertEquals(double,Object,int), 找不到合适的方法
+              assertEquals((double) value, result(loopcast, new SpellCastContext(first, focal, value)), value);
+              ^
+      方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+        (参数不匹配; int无法转换为Supplier<String>)
+      方法 Assertions.assertEquals(Object,Object,String)不适用
+        (参数不匹配; int无法转换为String)
+      方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(Character,Character,String)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,String)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,String)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(char,char,String)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(double,double,double)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,String)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,String)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(double,Double,String)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(double,double,String)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(float,float,float)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Float,Float,String)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,String)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,String)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(float,float,String)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(Long,Long,String)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,String)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,String)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(long,long,String)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(Integer,Integer,String)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,String)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,String)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(int,int,String)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(Byte,Byte,String)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,String)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,String)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(byte,byte,String)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(Short,Short,String)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,String)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,String)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(short,short,String)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:108: 错误: 对于assertEquals(double,Object,int), 找不到合适的方法
+              assertEquals((double) value, result(energy, new SpellCastContext(player)), value);
+              ^
+      方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+        (参数不匹配; int无法转换为Supplier<String>)
+      方法 Assertions.assertEquals(Object,Object,String)不适用
+        (参数不匹配; int无法转换为String)
+      方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(Character,Character,String)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,String)不适用
+        (参数不匹配; double无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,String)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(char,char,String)不适用
+        (参数不匹配; 从double转换到char可能会有损失)
+      方法 Assertions.assertEquals(double,double,double)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,String)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,String)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(double,Double,String)不适用
+        (参数不匹配; Object无法转换为Double)
+      方法 Assertions.assertEquals(double,double,String)不适用
+        (参数不匹配; Object无法转换为double)
+      方法 Assertions.assertEquals(float,float,float)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Float,Float,String)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,String)不适用
+        (参数不匹配; double无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,String)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(float,float,String)不适用
+        (参数不匹配; 从double转换到float可能会有损失)
+      方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(Long,Long,String)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,String)不适用
+        (参数不匹配; double无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,String)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(long,long,String)不适用
+        (参数不匹配; 从double转换到long可能会有损失)
+      方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(Integer,Integer,String)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,String)不适用
+        (参数不匹配; double无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,String)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(int,int,String)不适用
+        (参数不匹配; 从double转换到int可能会有损失)
+      方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(Byte,Byte,String)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,String)不适用
+        (参数不匹配; double无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,String)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(byte,byte,String)不适用
+        (参数不匹配; 从double转换到byte可能会有损失)
+      方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(Short,Short,String)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,String)不适用
+        (参数不匹配; double无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,String)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+      方法 Assertions.assertEquals(short,short,String)不适用
+        (参数不匹配; 从double转换到short可能会有损失)
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:109: 错误: 对于assertEquals(NBTTagCompound,NBTTagCompound,int), 找不到合适的方法
+              assertEquals(before, properties.state()
+              ^
+      方法 Assertions.assertEquals(Object,Object,Supplier<String>)不适用
+        (参数不匹配; int无法转换为Supplier<String>)
+      方法 Assertions.assertEquals(Object,Object,String)不适用
+        (参数不匹配; int无法转换为String)
+      方法 Assertions.assertEquals(Character,Character,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为char)
+      方法 Assertions.assertEquals(char,char,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为char)
+      方法 Assertions.assertEquals(Character,Character,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Character)
+      方法 Assertions.assertEquals(Character,char,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Character)
+      方法 Assertions.assertEquals(char,Character,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为char)
+      方法 Assertions.assertEquals(char,char,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为char)
+      方法 Assertions.assertEquals(double,double,double)不适用
+        (参数不匹配; NBTTagCompound无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Double)
+      方法 Assertions.assertEquals(double,Double,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为double)
+      方法 Assertions.assertEquals(double,double,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为double)
+      方法 Assertions.assertEquals(Double,Double,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Double)
+      方法 Assertions.assertEquals(Double,double,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Double)
+      方法 Assertions.assertEquals(double,Double,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为double)
+      方法 Assertions.assertEquals(double,double,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为double)
+      方法 Assertions.assertEquals(float,float,float)不适用
+        (参数不匹配; NBTTagCompound无法转换为float)
+      方法 Assertions.assertEquals(Float,Float,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为float)
+      方法 Assertions.assertEquals(float,float,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为float)
+      方法 Assertions.assertEquals(Float,Float,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Float)
+      方法 Assertions.assertEquals(Float,float,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Float)
+      方法 Assertions.assertEquals(float,Float,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为float)
+      方法 Assertions.assertEquals(float,float,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为float)
+      方法 Assertions.assertEquals(Long,Long,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为long)
+      方法 Assertions.assertEquals(long,long,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为long)
+      方法 Assertions.assertEquals(Long,Long,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Long)
+      方法 Assertions.assertEquals(Long,long,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Long)
+      方法 Assertions.assertEquals(long,Long,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为long)
+      方法 Assertions.assertEquals(long,long,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为long)
+      方法 Assertions.assertEquals(Integer,Integer,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为int)
+      方法 Assertions.assertEquals(int,int,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为int)
+      方法 Assertions.assertEquals(Integer,Integer,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Integer)
+      方法 Assertions.assertEquals(Integer,int,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Integer)
+      方法 Assertions.assertEquals(int,Integer,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为int)
+      方法 Assertions.assertEquals(int,int,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为int)
+      方法 Assertions.assertEquals(Byte,Byte,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为byte)
+      方法 Assertions.assertEquals(byte,byte,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为byte)
+      方法 Assertions.assertEquals(Byte,Byte,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Byte)
+      方法 Assertions.assertEquals(Byte,byte,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Byte)
+      方法 Assertions.assertEquals(byte,Byte,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为byte)
+      方法 Assertions.assertEquals(byte,byte,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为byte)
+      方法 Assertions.assertEquals(Short,Short,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为short)
+      方法 Assertions.assertEquals(short,short,Supplier<String>)不适用
+        (参数不匹配; NBTTagCompound无法转换为short)
+      方法 Assertions.assertEquals(Short,Short,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Short)
+      方法 Assertions.assertEquals(Short,short,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为Short)
+      方法 Assertions.assertEquals(short,Short,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为short)
+      方法 Assertions.assertEquals(short,short,String)不适用
+        (参数不匹配; NBTTagCompound无法转换为short)
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:111: 错误: 对于assertArrayEquals(ItemStack[],ItemStack[],int), 找不到合适的方法
+              assertArrayEquals(inventory, player.inventory.mainInventory, value);
+              ^
+      方法 Assertions.assertArrayEquals(Object[],Object[],Supplier<String>)不适用
+        (参数不匹配; int无法转换为Supplier<String>)
+      方法 Assertions.assertArrayEquals(Object[],Object[],String)不适用
+        (参数不匹配; int无法转换为String)
+      方法 Assertions.assertArrayEquals(double[],double[],double)不适用
+        (参数不匹配; ItemStack[]无法转换为double[])
+      方法 Assertions.assertArrayEquals(double[],double[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为double[])
+      方法 Assertions.assertArrayEquals(double[],double[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为double[])
+      方法 Assertions.assertArrayEquals(float[],float[],float)不适用
+        (参数不匹配; ItemStack[]无法转换为float[])
+      方法 Assertions.assertArrayEquals(float[],float[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为float[])
+      方法 Assertions.assertArrayEquals(float[],float[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为float[])
+      方法 Assertions.assertArrayEquals(long[],long[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为long[])
+      方法 Assertions.assertArrayEquals(long[],long[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为long[])
+      方法 Assertions.assertArrayEquals(int[],int[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为int[])
+      方法 Assertions.assertArrayEquals(int[],int[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为int[])
+      方法 Assertions.assertArrayEquals(short[],short[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为short[])
+      方法 Assertions.assertArrayEquals(short[],short[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为short[])
+      方法 Assertions.assertArrayEquals(byte[],byte[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为byte[])
+      方法 Assertions.assertArrayEquals(byte[],byte[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为byte[])
+      方法 Assertions.assertArrayEquals(char[],char[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为char[])
+      方法 Assertions.assertArrayEquals(char[],char[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为char[])
+      方法 Assertions.assertArrayEquals(boolean[],boolean[],Supplier<String>)不适用
+        (参数不匹配; ItemStack[]无法转换为boolean[])
+      方法 Assertions.assertArrayEquals(boolean[],boolean[],String)不适用
+        (参数不匹配; ItemStack[]无法转换为boolean[])
+  E:\codex\Psi-1.7.10\src\test\java\vazkii\psi\common\legacy\player\LegacyCastSelectorScenarios.java:269: 错误: 找不到符号
+          assertEquals(SpellRuntimeException.NO_CAD, failure.getMessage());
+                                            ^
+    符号:   变量 NO_CAD
+    位置: 类 SpellRuntimeException
+  注: 某些消息已经过简化; 请使用 -Xdiags:verbose 重新编译以获得完整输出
+  5 个错误
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 10s
+10 actionable tasks: 1 executed, 9 up-to-date

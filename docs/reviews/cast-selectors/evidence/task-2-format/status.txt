@@ -1,0 +1,10 @@
+ M README.md
+ M docs/parity-status.md
+ M docs/progress.md
+ M src/main/java/vazkii/psi/common/spell/SpellRuntimeException.java
+ M src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java
+ M src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
+?? docs/cast-selectors-validation.md
+?? src/main/java/vazkii/psi/common/spell/base/ContextSpellPieces.java
+?? src/test/java/vazkii/psi/common/legacy/player/LegacyCastSelectorScenarios.java
+?? src/test/java/vazkii/psi/common/legacy/player/PsiCastSelectorsTest.java
