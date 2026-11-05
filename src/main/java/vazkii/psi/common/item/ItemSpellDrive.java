@@ -62,7 +62,11 @@ public class ItemSpellDrive extends Item {
 
     static ItemStack clearIfSneaking(ItemStack stack, World world, EntityPlayer player) {
         if (player.isSneaking() && getSpell(stack) != null) {
-            world.playSoundAtEntity(player, "psi:compile_error", 0.5F, 1.0F);
+            if (world.isRemote) {
+                player.swingItem();
+            } else {
+                world.playSoundAtEntity(player, "psi:compile_error", 0.5F, 1.0F);
+            }
             setSpell(stack, null);
         }
         return stack;

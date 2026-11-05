@@ -18,6 +18,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.PlaySoundAtEntityEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -209,37 +210,70 @@ public final class LegacySpellItemScenarios {
     private static void clear(File directory) {
         World world = LegacyPlayerFixture.world(directory);
         EntityPlayer player = LegacyPlayerFixture.player(world, "clearer");
-        for (ItemStack stack : new ItemStack[] {
-            programmedStack(1, document("Stored Spell", DRIVE_ID, "fixture:clear", 89), 97), driveStack(97) }) {
-            player.setSneaking(false);
-            assertSame(
-                stack,
-                stack.getItem()
-                    .onItemRightClick(stack, world, player));
-            assertNotNull(ItemSpellDrive.getSpell(stack));
-            assertEquals(
-                97,
-                stack.getTagCompound()
-                    .getInteger("addon"));
-            player.setSneaking(true);
-            assertSame(
-                stack,
-                stack.getItem()
-                    .onItemRightClick(stack, world, player));
-            assertNull(ItemSpellDrive.getSpell(stack));
-            assertEquals(
-                97,
-                stack.getTagCompound()
-                    .getInteger("addon"));
-            assertSame(
-                stack,
-                stack.getItem()
-                    .onItemRightClick(stack, world, player));
-            assertNull(ItemSpellDrive.getSpell(stack));
-            assertEquals(
-                97,
-                stack.getTagCompound()
-                    .getInteger("addon"));
+        PlaySoundProbe sound = new PlaySoundProbe();
+        MinecraftForge.EVENT_BUS.register(sound);
+        try {
+            for (ItemStack stack : new ItemStack[] {
+                programmedStack(1, document("Stored Spell", DRIVE_ID, "fixture:clear", 89), 97), driveStack(97) }) {
+                world.isRemote = false;
+                player.setSneaking(false);
+                assertSame(
+                    stack,
+                    stack.getItem()
+                        .onItemRightClick(stack, world, player));
+                assertNotNull(ItemSpellDrive.getSpell(stack));
+                assertEquals(
+                    97,
+                    stack.getTagCompound()
+                        .getInteger("addon"));
+                player.setSneaking(true);
+                int beforeServerSound = sound.count;
+                assertSame(
+                    stack,
+                    stack.getItem()
+                        .onItemRightClick(stack, world, player));
+                assertEquals(beforeServerSound + 1, sound.count);
+                assertEquals("psi:compile_error", sound.name);
+                assertEquals(0.5F, sound.volume);
+                assertEquals(1.0F, sound.pitch);
+                assertNull(ItemSpellDrive.getSpell(stack));
+                assertEquals(
+                    97,
+                    stack.getTagCompound()
+                        .getInteger("addon"));
+                assertSame(
+                    stack,
+                    stack.getItem()
+                        .onItemRightClick(stack, world, player));
+                assertEquals(beforeServerSound + 1, sound.count);
+                assertNull(ItemSpellDrive.getSpell(stack));
+                assertEquals(
+                    97,
+                    stack.getTagCompound()
+                        .getInteger("addon"));
+
+                ItemStack clientStack = stack.getItem() == ModSpellItems.SPELL_BULLET
+                    ? programmedStack(1, document("Stored Spell", DRIVE_ID, "fixture:clear", 89), 97)
+                    : driveStack(97);
+                world.isRemote = true;
+                player.isSwingInProgress = false;
+                player.swingProgressInt = 0;
+                int beforeClientSound = sound.count;
+                assertSame(
+                    clientStack,
+                    clientStack.getItem()
+                        .onItemRightClick(clientStack, world, player));
+                assertTrue(player.isSwingInProgress, "client-side clearing should swing the held item");
+                assertEquals(beforeClientSound, sound.count, "client-side clearing should not play the sound");
+                assertNull(ItemSpellDrive.getSpell(clientStack));
+                assertEquals(
+                    97,
+                    clientStack.getTagCompound()
+                        .getInteger("addon"));
+            }
+        } finally {
+            world.isRemote = false;
+            MinecraftForge.EVENT_BUS.unregister(sound);
         }
     }
 
@@ -352,6 +386,22 @@ public final class LegacySpellItemScenarios {
         public void onToss(ItemTossEvent event) {
             assertNull(dropped, "expected one dropped programmed bullet");
             dropped = event.entityItem;
+        }
+    }
+
+    public static final class PlaySoundProbe {
+
+        int count;
+        String name;
+        float volume;
+        float pitch;
+
+        @SubscribeEvent
+        public void onSound(PlaySoundAtEntityEvent event) {
+            count++;
+            name = event.name;
+            volume = event.volume;
+            pitch = event.pitch;
         }
     }
 }
