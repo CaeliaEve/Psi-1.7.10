@@ -2,8 +2,33 @@
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
 30 source-derived component behaviors, registered CAD component/stat/battery/
-time/vector-memory storage, native energy application and three Forge client synchronization messages.
+time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
+items, native energy application and three Forge client synchronization messages.
 This is automated fixture/artifact verification; in-game spell casting is not implemented.
+
+## Spell items and CAD magazines
+
+`psi:spell_bullet` and `psi:spell_drive` use the existing spell document codec
+under native stack key `spell`. Writes encode before changing inventory state.
+Ordinary bullets split one programmed item into inventory or the native Forge
+drop path; drives remain storage items and cannot be admitted as CAD bullets.
+Both items implement spell naming, rarity, static icons and sneaking clear.
+
+`ISocketable.socketable(cad)` reads live socket stats and persists twelve
+independent `bulletN` compounds plus the unnormalized `selectedSlot` integer.
+Inputs and outputs are copied explicitly because native ItemStack NBT methods
+share tags. Smaller socket components hide excess slots while retaining their
+saved bullets. Admission checks are separate from the low-level storage setter.
+The native round-trip fixture reloads a CAD, retrieves its selected spell and
+executes it through the existing compiler with literal output `4.0`.
+
+These are storage and execution-fixture capabilities. CAD right-click casting,
+cost checks, Programmer upload/download, CAD programming cooldown, special
+bullets and active bullet textures remain integration work. Component coverage
+stays **30/173**, CAD component definitions **36/38**, messages **3/16**.
+See [spell item/magazine validation](spell-items-magazine-validation.md).
+
+## Isolated spell components
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
 | --- | --- | --- |
@@ -132,8 +157,9 @@ definitions/component items are registered and original resource bytes are retai
 Both tasks and the overall CAD review passed; the final build from absent production
 outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
 See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
-Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components). CAD
-bullets and cost/casting remain integration gates. Time and vector memory now
+Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components).
+Special bullet behaviors and cost/casting remain integration gates. Ordinary
+bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows

@@ -140,7 +140,7 @@ LegacyCADMagazineScenarios.java。
 使用Task1的ISpellAcceptor、ModSpellItems和ItemSpellDrive公开API。
 读取本简报同目录的 global-constraints.md，保持其所有约束。
 
-- [ ] **1. 先写三个聚焦原生场景与无行为API声明。**
+- [x] **1. 先写三个聚焦原生场景与无行为API声明。**
 读取源CADData和ISocketable、现有LegacyCADData/ItemCAD、默认socket JSON
 以及BasicSpellPieces/SpellCompiler的真实调用。
 
@@ -169,12 +169,12 @@ selection：默认0，保存负/超范围int不归一化、取选中弹为null�
 真实Provider物品验证。底层setter仍可保存非容器；null清空单槽，
 其他槽保留。一个场景内用少数手工字面值，不写枚举压力矩阵。
 
-- [ ] **2. 运行聚焦RED。**
+- [x] **2. 运行聚焦RED。**
 `./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*PsiCADMagazineTest'`；
 使用JAVA_HOME与JAVA_TOOL_OPTIONS既定值，记录task-2-red.log及exit。
 必须因未接入弹仓行为真实assertion失败，不把编译/环境错误当RED。
 
-- [ ] **3. 实现绑定栈弹仓。** API签名：
+- [x] **3. 实现绑定栈弹仓。** API签名：
 
 ```java
 public interface ISocketable {
@@ -206,11 +206,11 @@ selectedSlot按int原样存取；合法弹药检查可用槽和
 ISpellAcceptor.isContainer，CAD允许CAD-only容器。
 不把CAD注册为ISpellAcceptor，不添加未实现的编程冷却。
 
-- [ ] **4. 格式化并运行GREEN。**
+- [x] **4. 格式化并运行GREEN。**
 `./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*PsiCADMagazineTest' --tests '*PsiSpellItemsTest'`。
 确认六场景0失败，保存task-2-green.log及简短报告。
 
-- [ ] **5. 自审并提交。**
+- [x] **5. 自审并提交。**
 `git commit -m "feat: port CAD bullet sockets and persistent selection (task 2)"`，
 仅stage任务文件；报告task-2-report.md给RED/GREEN、源参考、能力边界。
 随后独立规格/质量审查；控制者结束时执行一次
@@ -218,3 +218,14 @@ ISpellAcceptor.isContainer，CAD允许CAD-only容器。
 核对总测试数、实际jar内容/Java8基础类、依赖与资源未误改。
 控制者更新README、progress、parity-status和本阶段validation文档，
 整体审查后保留分支及workspace，不push/merge/release。
+
+## 阶段验收
+
+- [x] 设计核实发现的潜行清空侧别反馈缺口已修复；复用单个既有场景完成
+  RED/GREEN，独立定向复审通过，提交 `5e2f528`。
+- [x] 原始弹仓 RED 的异常型失败已如实更正并保留；既有断言顺序修正及
+  单场景补充重建完成，独立定向复审通过，不冒充首次合规 TDD。
+- [x] 控制者统一执行 219 个测试，零失败/错误/跳过；Checkstyle 锁定依赖
+  补缓存后离线 build 成功，没有重复整包测试。实际 JAR、89 个 Java8
+  基础类、52 个原生 fixture 类、资源和受保护文件检查通过。
+- [ ] 本阶段整体代码审查及最终记账。

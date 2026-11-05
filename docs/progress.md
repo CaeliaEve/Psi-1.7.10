@@ -3,6 +3,24 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The current storage increment registers ordinary spell bullets and spell drives,
+adds atomic spell programming through real player inventory/drop paths, and
+persists CAD bullet sockets and selection. Six focused native scenarios cover
+item/stack isolation, clearing, live socket limits, hidden-slot retention and
+actual compilation/execution after CAD NBT reload. This adds storage and
+integration capability; the isolated spell behavior count remains **30/173**.
+See [spell item/magazine validation](spell-items-magazine-validation.md).
+CAD right-click casting, costs, Programmer interaction and launched-game
+acceptance remain open.
+
+At production commit `5e2f528`, the controller executed 219 tests in 31 suites
+with zero failures/errors/skips, retaining all 213 preceding tests. The initial
+full invocation stopped after tests because a locked Checkstyle dependency was
+missing from the offline cache; after cache refill, the offline build passed
+without repeating tests. The JAR contains 89 Java8 base classes, and all 52
+native fixture classes are Java8. Both task reviews and the clear-feedback and
+RED-reporting corrections passed directed review. Whole-stage review is pending.
+
 Current task-verified implementation checkpoint adds immutable caster/focal/loop inputs and
 seven real player/CAD selectors to the source Vector3/Quat math, CAD time/vector
 memory and eighteen vector operators already in the default registry: **30 of
@@ -178,7 +196,7 @@ Task 2's historical TDD reconstruction limit and Task 3's failed setup/style run
 are retained in the validation record rather than counted as passing evidence.
 
 Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
-CAD bullets, cost/casting, actual
+Special bullets, cost/casting, actual
 game/client/server/multiplayer/Angelica rendering acceptance and remaining
 messages/content remain open. Spell behavior coverage at that checkpoint was 23
 of 173 in the isolated common compiler. CAD time and vector memory have native
