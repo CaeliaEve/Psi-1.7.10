@@ -12,12 +12,28 @@ import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.cad.ICADData;
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
 /** Legacy CAD components and data; stack-bound bullet magazines are exposed by {@code ISocketable}. */
 public final class ItemCAD extends Item implements ICAD {
+
+    public static int getRealCost(ItemStack cad, ItemStack bullet, int cost) {
+        if (cad != null && cad.stackSize > 0 && cad.getItem() instanceof ICAD) {
+            int efficiency = ((ICAD) cad.getItem()).getStatValue(cad, EnumCADStat.EFFICIENCY);
+            if (efficiency == -1) return -1;
+            if (efficiency == 0) return cost;
+            double processed = cost / ((double) efficiency / 100);
+            if (ISpellAcceptor.isContainer(bullet)) {
+                processed *= ISpellAcceptor.acceptor(bullet)
+                    .getCostModifier();
+            }
+            return (int) processed;
+        }
+        return cost;
+    }
 
     private static final String SLOTS = "psi:cad_components";
     private static final String BATTERY = "storedPsi";

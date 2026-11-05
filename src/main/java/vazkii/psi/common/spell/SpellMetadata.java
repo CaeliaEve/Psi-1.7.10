@@ -1,54 +1,125 @@
 package vazkii.psi.common.spell;
 
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.item.ItemStack;
+
+import vazkii.psi.api.cad.EnumCADStat;
+import vazkii.psi.api.cad.ICAD;
+import vazkii.psi.api.spell.EnumSpellStat;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 
-/** Checked integer stats; graph reachability is the compiler's responsibility. */
+/** Checked raw integer stats with read-time scaling; graph reachability belongs to the compiler. */
 public final class SpellMetadata {
 
-    private int complexity;
-    private int potency;
-    private int cost;
-    private int projection;
-    private int bandwidth;
+    private final Map<EnumSpellStat, Integer> stats = new EnumMap<>(EnumSpellStat.class);
+    private final Map<EnumSpellStat, Double> statMultipliers = new EnumMap<>(EnumSpellStat.class);
+    private final Set<String> flags = new HashSet<>();
+
+    public boolean errorsSuppressed;
+
+    public SpellMetadata() {
+        for (EnumSpellStat stat : EnumSpellStat.values()) {
+            stats.put(stat, 0);
+            statMultipliers.put(stat, 1.0);
+        }
+    }
+
+    public void addStat(EnumSpellStat stat, int value) {
+        setStat(stat, checkedAdd(stats.get(stat), value));
+    }
+
+    public void setStat(EnumSpellStat stat, int value) {
+        stats.put(stat, value);
+    }
+
+    public int getStat(EnumSpellStat stat) {
+        return (int) (stats.get(stat) * statMultipliers.get(stat));
+    }
+
+    public void compoundStatMultiplier(EnumSpellStat stat, double value) {
+        setStatMultiplier(stat, getStatMultiplier(stat) * value);
+    }
+
+    public void addStatMultiplier(EnumSpellStat stat, double value) {
+        setStatMultiplier(stat, getStatMultiplier(stat) + value);
+    }
+
+    public void setStatMultiplier(EnumSpellStat stat, double value) {
+        statMultipliers.put(stat, value);
+    }
+
+    public double getStatMultiplier(EnumSpellStat stat) {
+        return statMultipliers.get(stat);
+    }
+
+    public Set<EnumSpellStat> getStatSet() {
+        return stats.keySet();
+    }
+
+    public void setFlag(String flag, boolean value) {
+        if (value) flags.add(flag);
+        else flags.remove(flag);
+    }
+
+    public boolean getFlag(String flag) {
+        return flags.contains(flag);
+    }
+
+    public boolean evaluateAgainst(ItemStack cad) {
+        if (cad == null || !(cad.getItem() instanceof ICAD)) return false;
+        ICAD item = (ICAD) cad.getItem();
+        for (EnumSpellStat stat : stats.keySet()) {
+            EnumCADStat target = stat.getTarget();
+            if (target == null) continue;
+            int required = (int) Math.ceil(stats.get(stat) * statMultipliers.get(stat));
+            int limit = item.getStatValue(cad, target);
+            if (limit != -1 && limit < required) return false;
+        }
+        return true;
+    }
 
     public int complexity() {
-        return complexity;
+        return getStat(EnumSpellStat.COMPLEXITY);
     }
 
     public int potency() {
-        return potency;
+        return getStat(EnumSpellStat.POTENCY);
     }
 
     public int cost() {
-        return cost;
+        return getStat(EnumSpellStat.COST);
     }
 
     public int projection() {
-        return projection;
+        return getStat(EnumSpellStat.PROJECTION);
     }
 
     public int bandwidth() {
-        return bandwidth;
+        return getStat(EnumSpellStat.BANDWIDTH);
     }
 
     public void addComplexity(int amount) {
-        complexity = checkedAdd(complexity, amount);
+        addStat(EnumSpellStat.COMPLEXITY, amount);
     }
 
     public void addPotency(int amount) {
-        potency = checkedAdd(potency, amount);
+        addStat(EnumSpellStat.POTENCY, amount);
     }
 
     public void addCost(int amount) {
-        cost = checkedAdd(cost, amount);
+        addStat(EnumSpellStat.COST, amount);
     }
 
     public void addProjection(int amount) {
-        projection = checkedAdd(projection, amount);
+        addStat(EnumSpellStat.PROJECTION, amount);
     }
 
     public void addBandwidth(int amount) {
-        bandwidth = checkedAdd(bandwidth, amount);
+        addStat(EnumSpellStat.BANDWIDTH, amount);
     }
 
     private static int checkedAdd(int current, int amount) {
@@ -75,6 +146,6 @@ public final class SpellMetadata {
                 }
             }
         }
-        bandwidth = maxX < 0 ? 0 : Math.max(maxX - minX + 1, maxY - minY + 1);
+        setStat(EnumSpellStat.BANDWIDTH, maxX < 0 ? 0 : Math.max(maxX - minX + 1, maxY - minY + 1));
     }
 }
