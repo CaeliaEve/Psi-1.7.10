@@ -1,24 +1,76 @@
 package vazkii.psi.common.item;
 
+import java.util.ArrayList;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.regex.Pattern;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.FakePlayer;
 
+import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.CADComponentLookup;
 import vazkii.psi.api.cad.CADStatEvent;
 import vazkii.psi.api.cad.EnumCADComponent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.cad.ICADData;
+import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
+import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.legacy.spell.LegacySpellCasting;
+import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
 /** Legacy CAD components and data; stack-bound bullet magazines are exposed by {@code ISocketable}. */
 public final class ItemCAD extends Item implements ICAD {
+
+    private static final Pattern FAKE_PLAYER_PATTERN = Pattern.compile("^\\[.*]|ComputerCraft$");
+
+    public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
+        ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure) {
+        return cast(world, player, data, bullet, cad, cooldown, particles, sound, configure, 0);
+    }
+
+    public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
+        ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure,
+        int reservoir) {
+        return LegacySpellCasting
+            .cast(world, player, data, bullet, cad, cooldown, particles, sound, configure, reservoir);
+    }
+
+    public static boolean isTruePlayer(Entity entity) {
+        if (!(entity instanceof EntityPlayer) || entity instanceof FakePlayer) return false;
+        return !FAKE_PLAYER_PATTERN.matcher(((EntityPlayer) entity).getCommandSenderName())
+            .matches();
+    }
+
+    @Override
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (world.isRemote) return stack;
+        if (PsiAPI.getPlayerCAD(player) != stack) {
+            ChatComponentTranslation message = new ChatComponentTranslation("psimisc.multiple_cads");
+            message.getChatStyle()
+                .setColor(EnumChatFormatting.RED);
+            player.addChatMessage(message);
+            return stack;
+        }
+        ItemStack bullet = ISocketable.socketable(stack)
+            .getSelectedBullet();
+        cast(world, player, PsiPlayerProperties.get(player), bullet, stack, 40, 25, 0.5F, null);
+        return stack;
+    }
 
     public static int getRealCost(ItemStack cad, ItemStack bullet, int cost) {
         if (cad != null && cad.stackSize > 0 && cad.getItem() instanceof ICAD) {

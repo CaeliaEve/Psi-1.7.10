@@ -4,5 +4,11 @@
     "sounds": [
       "psi:compile_error"
     ]
+  },
+  "cad_shoot": {
+    "category": "player",
+    "sounds": [
+      "psi:cad_shoot"
+    ]
   }
 }

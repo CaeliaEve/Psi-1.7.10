@@ -1,5 +1,8 @@
 package vazkii.psi.common.item;
 
+import java.util.ArrayList;
+
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
@@ -8,6 +11,7 @@ import net.minecraft.world.World;
 
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellContext;
 
 public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
 
@@ -39,6 +43,11 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         return ItemSpellDrive.clearIfSneaking(stack, world, player);
     }
 
+    public ArrayList<Entity> castSpell(ItemStack stack, SpellContext context) {
+        context.safeExecute();
+        return new ArrayList<>();
+    }
+
     private static final class SpellAcceptor implements ISpellAcceptor {
 
         private final ItemStack stack;
@@ -65,6 +74,11 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         @Override
         public SpellDocument getSpell() {
             return ItemSpellDrive.getSpell(stack);
+        }
+
+        @Override
+        public ArrayList<Entity> castSpell(SpellContext context) {
+            return ((ItemSpellBullet) stack.getItem()).castSpell(stack, context);
         }
 
         @Override

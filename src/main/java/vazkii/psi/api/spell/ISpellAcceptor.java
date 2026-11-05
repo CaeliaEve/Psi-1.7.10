@@ -1,9 +1,13 @@
 package vazkii.psi.api.spell;
 
+import java.util.ArrayList;
+
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellContext;
 
 public interface ISpellAcceptor {
 
@@ -50,6 +54,10 @@ public interface ISpellAcceptor {
 
     default boolean castableFromSocket() {
         return false;
+    }
+
+    default ArrayList<Entity> castSpell(SpellContext context) {
+        return null;
     }
 
     default double getCostModifier() {
