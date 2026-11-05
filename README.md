@@ -10,13 +10,18 @@ time/vector memory and bullet sockets with persistent selection. Ordinary spell
 bullets and spell drives preserve spell documents in native item NBT; bullet
 programming splits one item into the real player inventory or drop path. Native
 player energy, damage deduction and three synchronization messages have
-automated Forge fixture coverage. The common compiler executes 30 of 173 source
+automated Forge fixture coverage. CAD right-click now compiles the selected
+ordinary bullet, checks CAD limits, posts cancellable casting events, pays
+server-side energy and executes the spell. Programming updates the selected
+bullet and applies a transient ten-tick casting cooldown.
+The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
-`docs/spell-items-magazine-validation.md` for evidence and remaining acceptance.
-The Programmer GUI, world spell casting and Angelica rendering have not been
+`docs/spell-items-magazine-validation.md` and `docs/cad-casting-validation.md`
+for evidence and remaining acceptance.
+The Programmer GUI, launched-game casting and Angelica rendering have not been
 accepted. This is not a playable release or a complete Psi 110 port.
 
 ## Build

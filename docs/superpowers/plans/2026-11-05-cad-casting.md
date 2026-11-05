@@ -58,7 +58,7 @@ CAD 编程使用栈绑定适配器和玩家瞬时冷却。
 源 api/spell/SpellMetadata.java、EnumSpellStat.java 与源 ItemCAD.getRealCost。
 本任务最多五个新测试：两个普通元数据测试、三个以内真实 CAD 场景。
 
-- [ ] **1. 先写测试和必要 API 声明。** 在
+- [x] **1. 先写测试和必要 API 声明。** 在
   src/test/java/vazkii/psi/common/spell/SpellMetadataScalingTest.java
   和 common/legacy/player/PsiCADCostTest.java、LegacyCADCostScenarios.java
   定义行为，fixture Runtime 新 cost 路由放通用 cad 路由之前。
@@ -83,11 +83,11 @@ EFFICIENCY=0返回100且不乘0.75；-1返回-1；无 CAD 返回100。
 Native 场景使用实际 preInit、CAD 物品、真实 Forge stat 事件，
 不构造假的 ICAD/库存；Provider 测试物品可用作 API 扩展契约。
 
-- [ ] **2. 执行 RED。** 命令
+- [x] **2. 执行 RED。** 命令
   `./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*SpellMetadataScalingTest' --tests '*PsiCADCostTest'`。
   保存 task-1-red.log 和新鲜 XML 的结果，确认真实断言缺失行为。
 
-- [ ] **3. 实现。** 新建 src/main/java/vazkii/psi/api/spell/EnumSpellStat.java，
+- [x] **3. 实现。** 新建 src/main/java/vazkii/psi/api/spell/EnumSpellStat.java，
   五项按源 target/name/desc。扩展 common/spell/SpellMetadata.java：
 
 ```java
@@ -113,11 +113,13 @@ public static int ItemCAD.getRealCost(ItemStack cad, ItemStack bullet, int cost)
   getRealCost 严格保留效率 -1/0/普通分支和 bullet modifier 条件。
   原行为失败用既有异常，不在此任务修改编译器算法。
 
-- [ ] **4. GREEN、自审与提交。** 运行 spotlessApply 和同一聚焦测试，
+- [x] **4. GREEN、自审与提交。** 运行 spotlessApply 和同一聚焦测试，
   验证新鲜 XML，保存 task-1-green.log；仅提交上述任务文件。
   `feat: port spell metadata scaling and CAD casting costs (task 1)`。
   写 task-1-report.md，给出源参考、真实 RED/GREEN 命令/输出/exit、
   测试数、提交、文件与疑虑；后续独立任务审查，不跑全套 build。
+  实际提交 `dd7221a`，4 项真实断言 RED → 4 项 GREEN；
+  独立任务审查通过，无 Critical/Important，既有输出维护 Minor 留存账本。
 
 ## Task 2: 普通子弹服务端施法与可取消事件
 
@@ -127,7 +129,7 @@ SpellCastEvent、ItemSpellBullet.castSpell、SpellContext 和 SpellCache。
 本任务新增三个 native 顶层场景，复用原生 MP/网络 fixture；
 不改 Task1 测试或玩家 fixture 通用边界。
 
-- [ ] **1. 写三场景和必要 API 声明。**
+- [x] **1. 写三场景和必要 API 声明。**
   新增 test/.../player/PsiCADCastingTest.java、LegacyCADCastingScenarios.java，
   Runtime 分派 cad-casting-* 放通用 cad 分派前。
 
@@ -150,11 +152,11 @@ SpellCastEvent、ItemSpellBullet.castSpell、SpellContext 和 SpellCache。
   已付费用保留、后事件按源仍发出；errorsSuppressed 阻止错误聊天。
   编译无效文档安全拒绝，不扣能。给客户端场景记录“仅受控逻辑侧”。
 
-- [ ] **2. RED。**
+- [x] **2. RED。**
   `./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*PsiCADCastingTest'`
   保存 task-2-red.log，必须真实 AssertionFailedError，不能以编译/环境错误代替。
 
-- [ ] **3. 实现协调器、上下文与真实分派。**
+- [x] **3. 实现协调器、上下文与真实分派。**
 
 ```java
 // common/spell/SpellContext: mutable cast session, no global spell cache.
@@ -199,11 +201,13 @@ public static boolean isTruePlayer(Entity entity);
   拷贝源 cad_shoot.ogg、增加旧版 sounds.json 与 en_US/zh_CN 反馈翻译；
   仅 server且cost非零/sound正播放，当前不伪造粒子实现。
 
-- [ ] **4. GREEN、自审与提交。** spotlessApply 后运行 PsiCADCastingTest、
+- [x] **4. GREEN、自审与提交。** spotlessApply 后运行 PsiCADCastingTest、
   PsiCADCostTest、SpellMetadataScalingTest 聚焦集合，保存 task-2-green.log。
   `feat: connect authoritative CAD casting and spell events (task 2)`。
   写 task-2-report.md，明确无预测/游戏启动/Angelica 实机验收，
   引用原始日志与新鲜 XML；等待独立任务审查，不跑全套。
+  实际提交 `4754588`，3 项真实断言 RED → 7 项聚焦 GREEN；
+  独立任务规格及质量审查通过，无 Critical/Important。
 
 ## Task 3: CAD 当前子弹编程与十 tick 冷却
 
@@ -211,7 +215,7 @@ public static boolean isTruePlayer(Entity entity);
 requiresSneakForSpellSet、ItemCAD use 的 cooldown 平台门控。
 本任务新增两个 native 场景，无 GUI/方块/网络协议扩展。
 
-- [ ] **1. 写测试和必要声明。** 新增 test/.../player/PsiCADProgrammingTest.java、
+- [x] **1. 写测试和必要声明。** 新增 test/.../player/PsiCADProgrammingTest.java、
   LegacyCADProgrammingScenarios.java；Runtime 分派 cad-programming-*。
 
 ```java
@@ -229,11 +233,11 @@ requiresSneakForSpellSet、ItemCAD use 的 cooldown 平台门控。
   固定能量以便辨认施法；真实 SERVER tick 使用 MP player。
   client逻辑侧不能编程；瞬时冷却不进入序列化/Clone。
 
-- [ ] **2. RED。**
+- [x] **2. RED。**
   `./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*PsiCADProgrammingTest'`，
   保存 task-3-red.log，先断言CAD接受端存在再lookup。
 
-- [ ] **3. 实现。** 新建 common/legacy/cad/LegacyCADSpellAcceptor.java，
+- [x] **3. 实现。** 新建 common/legacy/cad/LegacyCADSpellAcceptor.java，
   ItemCAD implements ISpellAcceptor.Provider 并返回栈绑定适配器。
   ISpellAcceptor 增加 `default boolean requiresSneakForSpellSet(){return false;}`；
   CAD override返回true，getSpell返回null，不转为弹药。
@@ -246,18 +250,22 @@ requiresSneakForSpellSet、ItemCAD use 的 cooldown 平台门控。
   ItemCAD右键server施法前检查该值>0就返回同栈。
   更新ICAD/ItemCAD职责注释，禁止把程序写入CAD根spell键。
 
-- [ ] **4. GREEN、自审与提交。** spotlessApply + PsiCADProgrammingTest、
+- [x] **4. GREEN、自审与提交。** spotlessApply + PsiCADProgrammingTest、
   PsiCADCastingTest、PsiCADMagazineTest、PsiSpellItemsTest，
   保存 task-3-green.log，确认既有场景计数保留。
   `feat: program selected CAD bullets with legacy cooldown (task 3)`。
   task-3-report.md记录命令、真实结果、语义与能力边界，独立任务审查。
+  实际提交 `a1fc423`，2 项真实断言 RED → 11 项聚焦 GREEN；
+  独立任务规格及质量审查通过，无 Critical/Important。
 
 ## 阶段验收与后续
 
-- [ ] 三任务规格/质量审查通过，无未解决 Critical/Important。
-- [ ] 控制者一次 `./gradlew.bat --offline --no-daemon --max-workers=1 test --rerun build`，
+- [x] 三任务规格/质量审查通过，无未解决 Critical/Important。
+- [x] 控制者一次 `./gradlew.bat --offline --no-daemon --max-workers=1 test --rerun build`，
   核对测试总数与旧219项保留、Java8产物、实际资源、受保护文件无差异。
-- [ ] docs/cad-casting-validation.md、progress.md、parity-status.md 与 README.md
+  实际 `a1fc423` 验证 exit0，35 suites/228 tests/0 fail/error/skip；
+  原31 suites/219项保留，95个运行时基础类、60个原生fixture类均为Java8。
+- [x] docs/cad-casting-validation.md、progress.md、parity-status.md 与 README.md
   如实记录新功能及仍缺 Programmer/配方/预测/实机验收等边界。
 - [ ] 本阶段整体审查，归档紧凑审查记录与最终账本，保留分支和 workspace。
 - [ ] 继续完整计划的 Programmer/编辑网络与 GUI，随后其余173组件及全部内容。

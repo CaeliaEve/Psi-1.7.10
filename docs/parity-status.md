@@ -4,7 +4,40 @@ The legacy backport supports real NBT documents, isolated compilation/execution,
 30 source-derived component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
-This is automated fixture/artifact verification; in-game spell casting is not implemented.
+Ordinary bullets now execute through server-authoritative CAD right-click casting.
+These capabilities have automated fixture/artifact verification; launched-game
+editing/casting and Angelica rendering remain unaccepted.
+
+## CAD casting and programming
+
+Spell metadata retains raw integer stats and separate double multipliers.
+Reads truncate, while CAD admission rounds up and compares complexity, potency,
+projection and bandwidth; `-1` CAD limits are unlimited. Costs follow source
+efficiency/container branches and then subtract reservoir.
+
+The server validates the unique inventory CAD and selected spell, compiles it,
+checks metadata and posts cancellable `PreSpellCastEvent`. Event replacements
+of spell/context and cost/cooldown/sound are read before payment. The accepted
+energy runtime pays before ordinary-bullet execution and `SpellCastEvent`;
+known runtime errors retain payment, with suppression controlling chat feedback.
+Cancellation and rejected casts do not pay or execute. FakePlayer/name guards,
+owner synchronization, source shooting audio and red translated feedback are
+implemented.
+
+A stack-bound CAD spell acceptor delegates programming to the selected bullet
+copy and commits that slot only after encoding succeeds. It requires sneaking
+at the future Programmer boundary and remains a noncontainer with no own spell.
+Successful writes start ten transient ticks that block right-click casting;
+only server END ticks decrement them. The cooldown is neither persisted nor
+cloned.
+
+The controller's November 5, 2026 offline test/build at `a1fc423` passed
+**228 tests / 35 suites**, retaining the original 219 tests. All three task
+reviews passed without Critical/Important findings; stage-wide review is pending.
+The actual artifact has 95 Java8 base classes and 60 Java8 native fixture classes.
+This stage adds no spell behavior, CAD definition or custom network message:
+coverage stays **30/173, 36/38 and 3/16**. See
+[CAD casting validation](cad-casting-validation.md).
 
 ## Spell items and CAD magazines
 
@@ -22,9 +55,9 @@ saved bullets. Admission checks are separate from the low-level storage setter.
 The native round-trip fixture reloads a CAD, retrieves its selected spell and
 executes it through the existing compiler with literal output `4.0`.
 
-These are storage and execution-fixture capabilities. CAD right-click casting,
-cost checks, Programmer upload/download, CAD programming cooldown, special
-bullets and active bullet textures remain integration work. Component coverage
+Programmer upload/download, special bullets and active bullet textures remain
+integration work; CAD casting, costs and programming cooldown are described
+above. Component coverage
 stays **30/173**, CAD component definitions **36/38**, messages **3/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
@@ -34,7 +67,7 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 | --- | --- | --- |
 | `psi:constant_number` | Reads `constantValue`; empty/missing, over five characters or failed parsing returns Double zero; parses other values with `Double.parseDouble`. Nonfinite Numbers fail at parameter consumption. | Number editor, keystrokes and presentation |
 | `psi:operator_sum` | Required Number inputs 1/2, optional input 3 defaults to zero; returns Double; contributes complexity 1. | Game registration, progression/unlock and editor presentation |
-| `psi:trick_debug` | Required Any target, optional Number label; uses `String.valueOf(target)`, source int-range label condition and `[label] target`; injected debug sink; no metadata contribution. | Caster chat delivery, AQUA/reset styles and client/game adapters |
+| `psi:trick_debug` | Required Any target, optional Number label; uses `String.valueOf(target)`, source int-range label condition and `[label] target`; injected debug sink and native casting chat; no metadata contribution. | AQUA/reset label styles, editor presentation and launched-game acceptance |
 | `psi:connector` | Required Any target (`psi.spellparam.target`, historic `_target`); redirects lookup to that side; no metadata contribution or execution action. | Game registration, progression/unlock, connector presentation |
 | `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Game registration, progression/unlock, channel presentation |
 
@@ -91,7 +124,8 @@ The real codec/compiler/execution tests use Number and constructor inputs,
 including Debug output `Vector[2, -3, 6]`. They cover all declared parameter
 types, required OFF errors, enabled empty inputs, optional defaults, metadata,
 legacy aliases, repeated execution and independent result/input objects.
-These behaviors have no in-game editor, unlock or casting integration.
+These behaviors can run through ordinary-bullet casting. The in-game editor,
+unlock rules and launched-game acceptance remain open.
 All three tasks passed independent review. Whole-stage review's SERVER tick
 coverage gap was repaired with a real EntityPlayerMP and explicit native event
 side/phase assertions; targeted re-review accepted the repair. The final repeated
@@ -158,7 +192,8 @@ Both tasks and the overall CAD review passed; the final build from absent produc
 outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
 See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
 Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components).
-Special bullet behaviors and cost/casting remain integration gates. Ordinary
+Special bullet behaviors remain integration gates; CAD costs and casting are
+described above. Ordinary
 bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
@@ -195,8 +230,8 @@ Angelica rendering still require launched-game acceptance.
 
 The final acceptance scope remains all **173 components and all current content**.
 Thirty isolated behaviors do not establish a complete port. Remaining
-components, world/caster adapters, CAD checks, energy/multipliers, prediction, delay,
-error handlers, permissions and live player/config/unlock adapters remain absent.
+components, world mutation adapters, prediction, delay, extended error handlers,
+permissions and live config/unlock adapters remain absent.
 There has been no client or dedicated-server launch verification for this chain.
 
 The compiler currently hashes raw document NBT with coordinates, while source

@@ -3,15 +3,37 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The current storage increment registers ordinary spell bullets and spell drives,
+The current CAD casting increment connects ordinary bullets to the real
+server right-click path. Source metadata multipliers and CAD admission checks,
+efficiency/reservoir costs, cancellable Pre and noncancellable Post events,
+native energy payment, Debug delivery and suppressed runtime-error feedback are
+implemented. CAD programming writes only the selected bullet and starts a
+transient ten-tick cooldown; real SERVER END ticks release it. Serialization
+and Forge Clone do not carry this cooldown.
+
+At production commit `a1fc423`, the controller's single offline
+`test --rerun build` completed with exit 0 on November 5, 2026:
+**228 tests in 35 suites, zero failures/errors/skips**. All 219 preceding tests
+remain; this increment adds nine focused behavior tests. The runtime JAR has
+95 Java8 base classes and the native fixtures have 60 Java8 classes.
+Source audio, ten source-reference hashes, unchanged protected build/hooks
+and previous test sources were checked. All three task reviews passed with
+no Critical/Important findings; stage-wide review is pending.
+See [CAD casting validation](cad-casting-validation.md).
+
+Coverage remains **30/173 spell behaviors, 36/38 CAD components, 3/16 messages**.
+Programmer block/GUI/edit networking, recipes, special bullets, prediction,
+particles and actual game/Angelica acceptance remain open.
+
+The preceding storage increment registers ordinary spell bullets and spell drives,
 adds atomic spell programming through real player inventory/drop paths, and
 persists CAD bullet sockets and selection. Six focused native scenarios cover
 item/stack isolation, clearing, live socket limits, hidden-slot retention and
 actual compilation/execution after CAD NBT reload. This adds storage and
 integration capability; the isolated spell behavior count remains **30/173**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
-CAD right-click casting, costs, Programmer interaction and launched-game
-acceptance remain open.
+At that checkpoint, CAD casting, costs, Programmer interaction and launched-game
+acceptance were still open; the new CAD increment above addresses the first two.
 
 At production commit `5e2f528`, the controller executed 219 tests in 31 suites
 with zero failures/errors/skips, retaining all 213 preceding tests. The initial
@@ -25,14 +47,13 @@ findings and one deferred inherited build-maintenance Minor. See the
 [review record](reviews/spell-items-magazine-review.md). Stage bookkeeping is
 complete; the existing branch and workspace are retained.
 
-Current task-verified implementation checkpoint adds immutable caster/focal/loop inputs and
+The earlier selector checkpoint adds immutable caster/focal/loop inputs and
 seven real player/CAD selectors to the source Vector3/Quat math, CAD time/vector
 memory and eighteen vector operators already in the default registry: **30 of
 173 isolated behaviors**. The selector task uses the real Forge fixture, player
 IEEP, unique inventory CAD and native CAD stat event chain; see
 [cast selector validation](cast-selectors-validation.md). These controlled reads
-do not establish world spell casting, a native SERVER tick, game launch or
-Angelica rendering.
+alone do not establish launched-game casting or Angelica rendering.
 
 Both cast-input/selector tasks passed independent specification and quality
 review without Critical/Important findings. The controller's separate clean/full
