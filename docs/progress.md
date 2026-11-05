@@ -19,7 +19,11 @@ full invocation stopped after tests because a locked Checkstyle dependency was
 missing from the offline cache; after cache refill, the offline build passed
 without repeating tests. The JAR contains 89 Java8 base classes, and all 52
 native fixture classes are Java8. Both task reviews and the clear-feedback and
-RED-reporting corrections passed directed review. Whole-stage review is pending.
+RED-reporting corrections passed directed review. Whole-stage review accepted
+`5c2d15c..90af8ff` on November 5, 2026 with no unresolved Critical/Important
+findings and one deferred inherited build-maintenance Minor. See the
+[review record](reviews/spell-items-magazine-review.md). Stage bookkeeping is
+complete; the existing branch and workspace are retained.
 
 Current task-verified implementation checkpoint adds immutable caster/focal/loop inputs and
 seven real player/CAD selectors to the source Vector3/Quat math, CAD time/vector

@@ -228,4 +228,6 @@ ISpellAcceptor.isContainer，CAD允许CAD-only容器。
 - [x] 控制者统一执行 219 个测试，零失败/错误/跳过；Checkstyle 锁定依赖
   补缓存后离线 build 成功，没有重复整包测试。实际 JAR、89 个 Java8
   基础类、52 个原生 fixture 类、资源和受保护文件检查通过。
-- [ ] 本阶段整体代码审查及最终记账。
+- [x] 本阶段整体代码审查及最终记账。整体审查接受 `5c2d15c..90af8ff`，
+  无未解决 Critical/Important；一项既有构建维护 Minor 延期处理。见
+  [审查记录](../../reviews/spell-items-magazine-review.md)。保留分支与 workspace。

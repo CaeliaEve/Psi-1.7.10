@@ -92,10 +92,15 @@ settings and native loading/damage hooks have no diff. The existing
 `ModContractTest` passed its common/API client-symbol and entry-loading checks.
 
 Both tasks and their directed corrections passed independent review. The
-whole-stage review remains the final gate. Inherited output still includes the
-JDT `4.19.0` to `4.19` recommendation, `indentWithSpaces` deprecation, repeated
-`JAVA_TOOL_OPTIONS` lines and Netty's direct-buffer information; these are
-recorded rather than described as clean output.
+whole-stage review accepted `5c2d15c..90af8ff` on November 5, 2026 with no
+unresolved Critical/Important findings; see the
+[archived review record](reviews/spell-items-magazine-review.md).
+One inherited build-maintenance Minor remains deferred: the JDT `4.19.0` to
+`4.19` recommendation and `indentWithSpaces` deprecation. Repeated
+`JAVA_TOOL_OPTIONS` lines, Netty's direct-buffer information and the build-script
+update notice are recorded output, not additional correctness findings.
+Review required no additional tests or full-suite rerun. Final bookkeeping
+retains the existing branch and workspace.
 
 Task and controller records are retained locally under
 `.superpowers/sdd/2026-11-02-psi-legacy-spell-items-magazine/`.
