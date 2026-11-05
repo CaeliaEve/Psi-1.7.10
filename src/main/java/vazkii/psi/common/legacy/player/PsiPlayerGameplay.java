@@ -30,11 +30,13 @@ public final class PsiPlayerGameplay {
     @SubscribeEvent
     public void tick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player == null) return;
+        PsiPlayerProperties data = PsiPlayerProperties.get(event.player);
+        if (!event.player.worldObj.isRemote) data.tickCADProgrammingCooldown();
         ItemStack cad = PsiAPI.getPlayerCAD(event.player);
         if (cad != null && PsiAPI.canCADBeUpdated(event.player)) {
             ((ICAD) cad.getItem()).incrementTime(cad);
         }
-        PsiEnergyRuntime.tick(PsiPlayerProperties.get(event.player), NetworkPlayerPsiSync.INSTANCE);
+        PsiEnergyRuntime.tick(data, NetworkPlayerPsiSync.INSTANCE);
     }
 
     @SubscribeEvent

@@ -48,6 +48,10 @@ public interface ISpellAcceptor {
 
     SpellDocument getSpell();
 
+    default boolean requiresSneakForSpellSet() {
+        return false;
+    }
+
     default boolean containsSpell() {
         return getSpell() != null;
     }

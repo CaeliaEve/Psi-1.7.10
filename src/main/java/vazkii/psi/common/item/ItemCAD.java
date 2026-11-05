@@ -28,13 +28,14 @@ import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
+import vazkii.psi.common.legacy.cad.LegacyCADSpellAcceptor;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.LegacySpellCasting;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
-/** Legacy CAD components and data; stack-bound bullet magazines are exposed by {@code ISocketable}. */
-public final class ItemCAD extends Item implements ICAD {
+/** Legacy CAD components and data, with stack-bound magazines and selected-bullet spell programming. */
+public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider {
 
     private static final Pattern FAKE_PLAYER_PATTERN = Pattern.compile("^\\[.*]|ComputerCraft$");
 
@@ -59,6 +60,8 @@ public final class ItemCAD extends Item implements ICAD {
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         if (world.isRemote) return stack;
+        PsiPlayerProperties data = PsiPlayerProperties.get(player);
+        if (data.getCADProgrammingCooldown() > 0) return stack;
         if (PsiAPI.getPlayerCAD(player) != stack) {
             ChatComponentTranslation message = new ChatComponentTranslation("psimisc.multiple_cads");
             message.getChatStyle()
@@ -68,8 +71,13 @@ public final class ItemCAD extends Item implements ICAD {
         }
         ItemStack bullet = ISocketable.socketable(stack)
             .getSelectedBullet();
-        cast(world, player, PsiPlayerProperties.get(player), bullet, stack, 40, 25, 0.5F, null);
+        cast(world, player, data, bullet, stack, 40, 25, 0.5F, null);
         return stack;
+    }
+
+    @Override
+    public ISpellAcceptor getSpellAcceptor(ItemStack stack) {
+        return new LegacyCADSpellAcceptor(stack);
     }
 
     public static int getRealCost(ItemStack cad, ItemStack bullet, int cost) {

@@ -15,6 +15,7 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
     private PlayerPsiState state = new PlayerPsiState();
     private final PsiPlayerEnergyView energyView = new PsiPlayerEnergyView();
     private WeakReference<EntityPlayer> owner = new WeakReference<>(null);
+    private int cadProgrammingCooldown;
 
     public PlayerPsiState state() {
         return state;
@@ -26,6 +27,19 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
     public EntityPlayer boundPlayer() {
         return owner.get();
+    }
+
+    public int getCADProgrammingCooldown() {
+        return cadProgrammingCooldown;
+    }
+
+    /** Live server timer; intentionally excluded from persisted state and Clone copies. */
+    public void setCADProgrammingCooldown(int ticks) {
+        cadProgrammingCooldown = Math.max(0, ticks);
+    }
+
+    public void tickCADProgrammingCooldown() {
+        if (cadProgrammingCooldown > 0) cadProgrammingCooldown--;
     }
 
     @Override

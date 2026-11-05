@@ -6,7 +6,7 @@ import vazkii.psi.api.internal.Vector3;
 
 /**
  * Legacy CAD component, stat, battery, time and vector-memory contract. Bullet magazines are exposed separately through
- * {@link ISocketable}; CAD spell acceptance remains future work.
+ * {@link ISocketable}; a CAD's spell acceptor programs its selected bullet rather than storing a root spell.
  */
 public interface ICAD {
 

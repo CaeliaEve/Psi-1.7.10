@@ -96,6 +96,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacyCADCastingScenarios.run(scenario, directory);
             return;
         }
+        if (scenario.startsWith("cad-programming-")) {
+            LegacyCADProgrammingScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("cad-cost-")) {
             LegacyCADCostScenarios.run(scenario, directory);
             return;
