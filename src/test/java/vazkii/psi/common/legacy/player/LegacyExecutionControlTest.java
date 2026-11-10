@@ -166,18 +166,18 @@ class LegacyExecutionControlTest {
                 assertEquals(1, events.pre);
                 assertEquals(1, events.post);
                 deduction(channel);
-                assertNull(channel.readOutbound(), "initial Delay permits payment only");
+                noOutput(channel, "initial Delay permits payment only");
                 assertTrue(waiting(events.context));
                 tick(TickEvent.Phase.START);
-                assertNull(channel.readOutbound());
+                noOutput(channel, "START must not advance delay");
                 tick(TickEvent.Phase.END);
                 chat(channel, "7.0");
-                assertNull(channel.readOutbound(), "Die must discard debug9 after the resumed marker");
+                noOutput(channel, "Die must discard debug9 after the resumed marker");
                 assertFalse(waiting(events.context));
                 tick(TickEvent.Phase.END);
                 events.context.safeExecute();
                 tick(TickEvent.Phase.END);
-                assertNull(channel.readOutbound(), "terminal stop must not restart or pay again");
+                noOutput(channel, "terminal stop must not restart or pay again");
                 assertEquals(
                     875,
                     data.state()
@@ -221,16 +221,16 @@ class LegacyExecutionControlTest {
                     assertEquals(i + 1, events.post);
                     assertEquals(i == 1, events.context.cspell.metadata().errorsSuppressed);
                     deduction(channel);
-                    assertNull(channel.readOutbound(), "failure must remain delayed after payment");
+                    noOutput(channel, "failure must remain delayed after payment");
                     assertTrue(waiting(events.context));
                     tick(TickEvent.Phase.END);
                     if (i == 0) translated(channel, "psi.spellerror.dividebyzero");
-                    assertNull(channel.readOutbound(), "neither failure may continue to debug9");
+                    noOutput(channel, "neither failure may continue to debug9");
                     assertFalse(waiting(events.context));
                     tick(TickEvent.Phase.END);
                     events.context.safeExecute();
                     tick(TickEvent.Phase.END);
-                    assertNull(channel.readOutbound(), "failure is terminal even when its chat is suppressed");
+                    noOutput(channel, "failure is terminal even when its chat is suppressed");
                     assertEquals(
                         875,
                         data.state()
@@ -363,20 +363,37 @@ class LegacyExecutionControlTest {
             }
         }
 
+        private static void noOutput(EmbeddedChannel channel, String message) {
+            Object wire = channel.readOutbound();
+            try {
+                assertNull(wire, message);
+            } finally {
+                release(wire);
+            }
+        }
+
         private static void chat(EmbeddedChannel channel, String text) {
             Object wire = channel.readOutbound();
-            assertInstanceOf(S02PacketChat.class, wire);
-            assertEquals(
-                text,
-                ((S02PacketChat) wire).func_148915_c()
-                    .getUnformattedText());
+            try {
+                assertInstanceOf(S02PacketChat.class, wire);
+                assertEquals(
+                    text,
+                    ((S02PacketChat) wire).func_148915_c()
+                        .getUnformattedText());
+            } finally {
+                release(wire);
+            }
         }
 
         private static void translated(EmbeddedChannel channel, String key) {
             Object wire = channel.readOutbound();
-            assertInstanceOf(S02PacketChat.class, wire);
-            assertInstanceOf(ChatComponentTranslation.class, ((S02PacketChat) wire).func_148915_c());
-            assertEquals(key, ((ChatComponentTranslation) ((S02PacketChat) wire).func_148915_c()).getKey());
+            try {
+                assertInstanceOf(S02PacketChat.class, wire);
+                assertInstanceOf(ChatComponentTranslation.class, ((S02PacketChat) wire).func_148915_c());
+                assertEquals(key, ((ChatComponentTranslation) ((S02PacketChat) wire).func_148915_c()).getKey());
+            } finally {
+                release(wire);
+            }
         }
 
         private static SpellDocument document() {
