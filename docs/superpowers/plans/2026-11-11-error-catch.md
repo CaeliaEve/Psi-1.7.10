@@ -15,9 +15,9 @@
 ## 正式派发前由 root 完成的门限
 
 - [x] execution-control已于收口文档 `f95f1caf13526c53fce0b4648651231e43b226a1` 整体关闭，实际产物HEAD `054e1434af2507c42e4de89905ff1f6a5ea4f15f`，真实63common/63entries/66choices和来源sortingName已交付。单次末包142Java8基础类/78资源匹配。Wrapper/Delay和本前置成功测试不重跑。
-- [ ] root把包含本设计/计划的完整40位commit写入派发账本作为Task1 BASE，捕获13allowed/10Java与其余保护文件、继承.mixin.out和原语言bytes。
-- [ ] root交接最后实际Catalog3/Panel2的XML、hash及四份最终GREEN源码副本。XML为5/0/0/0，两个hash详见正式设计；本批Task2只增加一个Catalog方法，必须读新的实际XML而非填预计6。
-- [ ] root检查原artifact JSON保持054e143身份、live旧JAR匹配原hash、prepared源码按path-aware Git clean/EOL规则绑定固定commit，再逐任务派发。一个生产实现者、一个Gradle执行者；root独占最终末包。
+- [x] root把包含本设计/计划的完整40位commit写入派发账本作为Task1 BASE，捕获13allowed/10Java与其余保护文件、继承.mixin.out和原语言bytes。
+- [x] root交接最后实际Catalog3/Panel2的XML、hash及四份最终GREEN源码副本。XML为5/0/0/0，两个hash详见正式设计；本批Task2只增加一个Catalog方法，必须读新的实际XML而非填预计6。
+- [x] root检查原artifact JSON保持054e143身份、live旧JAR匹配原hash、prepared源码按path-aware Git clean/EOL规则绑定固定commit，再逐任务派发。一个生产实现者、一个Gradle执行者；root独占最终末包。
 
 ## 共用限制与证据
 
@@ -50,9 +50,9 @@ $env:GRADLE_RO_DEP_CACHE = 'E:/codex/Thalia/Thalia/.gradle-run/caches'
 6. 创建 `src/test/java/vazkii/psi/common/spell/ErrorCatchTest.java`：最多两个@Test、类内小文档builder及必要typed-null/unchecked观察件。
 7. 创建 `src/test/java/vazkii/psi/common/legacy/player/LegacyErrorCatchTest.java`：唯一一个@Test、同文件public嵌套Runtime/listener、一次bootstrap最多一个业务helper。
 
-- [ ] **1.1 核来源和交接。** 只定点读source Compiler、CompiledSpell、PieceErrorCatch、PieceErrorHandler、IErrorCatcher、SpellPiece raw/finite路径与对应注册常量；核预检/设计hash。按root新BASE阅读目标，不读取并行未审工作区。确认目标registry63，ERROR_HANDLER仍非entry、当前Action finally与owner外层RuntimeException终结存在。核前阶段Number/Flow/Modifier注册各一次；本批不复制它们。
+- [x] **1.1 核来源和交接。** 只定点读source Compiler、CompiledSpell、PieceErrorCatch、PieceErrorHandler、IErrorCatcher、SpellPiece raw/finite路径与对应注册常量；核预检/设计hash。按root新BASE阅读目标，不读取并行未审工作区。确认目标registry63，ERROR_HANDLER仍非entry、当前Action finally与owner外层RuntimeException终结存在。核前阶段Number/Flow/Modifier注册各一次；本批不复制它们。
 
-- [ ] **1.2 写两个新测试类，先得到唯一真实缺ID assertion RED。** 普通第一方法必须先做下列断言；只使用现有API，不能先引用不存在的PieceErrorCatcher类型而编译失败。Legacy入口可同样先断言后入loader，但不为它另跑RED。
+- [x] **1.2 写两个新测试类，先得到唯一真实缺ID assertion RED。** 普通第一方法必须先做下列断言；只使用现有API，不能先引用不存在的PieceErrorCatcher类型而编译失败。Legacy入口可同样先断言后入loader，但不为它另跑RED。
 
 ```java
 @Test
@@ -72,7 +72,7 @@ void compilerBindsOnlySelectedReachableCatchers() {
 
 实际结果应是缺真实error_catch注册的assertion失败；编译错误、fixture启动错误、旧计数失败不算。保留本次源码hash/log/exit/XML，再写生产；不为“得到RED”先加空stub。
 
-- [ ] **1.3 新声明与behavior。** 新接口完整形状：
+- [x] **1.3 新声明与behavior。** 新接口完整形状：
 
 ```java
 package vazkii.psi.common.spell;
@@ -102,7 +102,7 @@ private static final class ErrorCatch implements PieceErrorCatcher {
 
 沿默认evaluate=null，不能新增编译Evaluation接口或执行fallback。Basic只追加一次新的register调用。
 
-- [ ] **1.4 Compiler预扫描与局部build。** 全图Action建成后创建局部`Map<Action,Action> handlerPieces`、既有redirections/evaluating集合；在notricks判断前按逆y/x枚举ERROR_HANDLER+PieceErrorCatcher，只对handledParameter执行现有checkSideDisabled/resolveRedirects/null/canAccept，`handlerPieces.put(actualTarget, handlerAction)`。此时不绑定action.parameters、不检查fallback、不加handler metadata。ActionEvaluation新增对同一局部handlerPieces的引用，`at()`保持共享，现有Evaluation API不改。
+- [x] **1.4 Compiler预扫描与局部build。** 全图Action建成后创建局部`Map<Action,Action> handlerPieces`、既有redirections/evaluating集合；在notricks判断前按逆y/x枚举ERROR_HANDLER+PieceErrorCatcher，只对handledParameter执行现有checkSideDisabled/resolveRedirects/null/canAccept，`handlerPieces.put(actualTarget, handlerAction)`。此时不绑定action.parameters、不检查fallback、不加handler metadata。ActionEvaluation新增对同一局部handlerPieces的引用，`at()`保持共享，现有Evaluation API不改。
 
 build保持visited→move/first-metadata顺序，随后在原参数循环前：
 
@@ -128,7 +128,7 @@ else dependencies.add(target);
 
 stats overflow/noname通过后，只对`compiled.actions.contains(target)`的已选target创建CatchHandler(handlerAction, handlerAction.parameters.get(replacementName))，复制为`Collections.unmodifiableMap`赋到compiled.errorHandlers，再返回compiled。原handlerPieces仅编译用，不向外暴露，不全局缓存，不强制build未reachable handler的fallback。没有新public图/调试API。
 
-- [ ] **1.5 CompiledSpell当前Action局部恢复。** 添加包内map字段，初始化空只读map；Compiler发布前用只读副本替换。内部`static final class CatchHandler`只含final `Action handler`、`Action fallback`，不得存mutable每session result。将以下catch嵌入现有Action execute/结果保存try与current-finally之间：
+- [x] **1.5 CompiledSpell当前Action局部恢复。** 添加包内map字段，初始化空只读map；Compiler发布前用只读副本替换。内部`static final class CatchHandler`只含final `Action handler`、`Action fallback`，不得存mutable每session result。将以下catch嵌入现有Action execute/结果保存try与current-finally之间：
 
 ```java
 } catch (SpellRuntimeException error) {
@@ -146,7 +146,7 @@ stats overflow/noname通过后，只对`compiled.actions.contains(target)`的已
 
 其他现有while/stop/delay/finish/owner约束保留。不要catch RuntimeException为handled，不调用context.parameter、不改current为handler、不重执行target或fallback；新异常从catch体向外传播，不递归恢复。context.owner与map同图，public cspell重赋不能改恢复owner。
 
-- [ ] **1.6 完成两个普通@Test的实际oracle。** 第一方法用真实component核ERROR_HANDLER/Void/两个Any必选非constant参数顺序、reachable complexity1（直接调用metadata以隔离组件增量；另用真实编译确认只计选中handler一次）。所有图经`SpellDocumentCodec.read(SpellDocumentCodec.write(doc))`后真实编译。类内builder沿原NBT；示意完全定义如下，不扩SpellFixtures：
+- [x] **1.6 完成两个普通@Test的实际oracle。** 第一方法用真实component核ERROR_HANDLER/Void/两个Any必选非constant参数顺序、reachable complexity1（直接调用metadata以隔离组件增量；另用真实编译确认只计选中handler一次）。所有图经`SpellDocumentCodec.read(SpellDocumentCodec.write(doc))`后真实编译。类内builder沿原NBT；示意完全定义如下，不扩SpellFixtures：
 
 ```java
 private static PieceDocument piece(String id, Object... parameters) {
@@ -190,7 +190,7 @@ Side序号沿既有OFF0/TOP1/BOTTOM2/LEFT3/RIGHT4。普通基本catch图明确�
 
 不得新增普通第三方法；不做Infinity同型、额外统计/方向/坏值组合，不为原numeric或Flow补回归矩阵。
 
-- [ ] **1.7 唯一Legacy@Test：一次真实bootstrap、一个paidCatch业务helper。** `registeredEndTicksUseOriginalCatchOwnerWithoutRepayment`parent入口先assertNotNull真实ID，然后沿固定对象LegacyWrapperDelayTest的URL/code-source、JUnit exclusions、official EventSubscriptionTransformer、Launch恢复样板建一次fresh loader；只File跨loader。child恰一次`LegacyForgeFixtureRuntime.run("environment",directory)`、一次`new Psi().preInit(...)`，只调用`paidCatch(directory)`；不再调用第二scenario/environment/preInit。
+- [x] **1.7 唯一Legacy@Test：一次真实bootstrap、一个paidCatch业务helper。** `registeredEndTicksUseOriginalCatchOwnerWithoutRepayment`parent入口先assertNotNull真实ID，然后沿固定对象LegacyWrapperDelayTest的URL/code-source、JUnit exclusions、official EventSubscriptionTransformer、Launch恢复样板建一次fresh loader；只File跨loader。child恰一次`LegacyForgeFixtureRuntime.run("environment",directory)`、一次`new Psi().preInit(...)`，只调用`paidCatch(directory)`；不再调用第二scenario/environment/preInit。
 
 业务图精确照design的14格带宽5图：pre-debug(0,1)→old energy(1,1)，connector(2,1)LEFT、(2,2)/(2,3)TOP；Delay(0,2)RIGHT→1(1,2)；divide分子1(1,3)；saved-debug(0,4)RIGHT→divide(1,4) TOP/BOTTOM；catch(2,4)LEFT/TOP；new-debug(3,4)RIGHT→fresh energy(4,4)；分母0(1,5)。全部真实codec+BasicCompiler，不假Action或反射queue。
 
@@ -207,7 +207,7 @@ FMLCommonHandler.instance().bus().post(new TickEvent.ServerTickEvent(TickEvent.P
 
 finally沿已有模式：clear延时会话、恢复isRemote=false、unregister本地listener、排空释放channel所有FMLProxyPacket/ByteBuf、finish后再drain、RegionFileCache清引用、fixture.cleanup；child最外clear兜底，parent close loader并恢复Launch静态字段/context loader。私有loader/packet/chat/cleanup小utility允许，不能伪装第二业务helper或共享fixture扩展。现有fixture若失败，保留诊断交root，不改build/heap/native，不降级fake resume。
 
-- [ ] **1.8 一次聚焦GREEN与7路径交接。**
+- [x] **1.8 一次聚焦GREEN与7路径交接。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests 'vazkii.psi.common.spell.ErrorCatchTest' --tests 'vazkii.psi.common.legacy.player.LegacyErrorCatchTest'
@@ -229,7 +229,7 @@ git diff --check
 
 Task1审查通过commit为BASE；原Panel生产已由前阶段接source sortingName，本Task不再修改它，不增Panel方法或新目录测试类。
 
-- [ ] **2.1 只加一个Catalog方法得到缺目录RED。** 方法名`errorCatcherExposesActualBehaviorAndSourceResources`；第一条实际`assertNotNull(ProgrammerPieceCatalog.create().byId("psi:error_catch"))`。暂不改旧63计数/66choice，暂不加Catalog生产条目或图文。唯一RED：
+- [x] **2.1 只加一个Catalog方法得到缺目录RED。** 方法名`errorCatcherExposesActualBehaviorAndSourceResources`；第一条实际`assertNotNull(ProgrammerPieceCatalog.create().byId("psi:error_catch"))`。暂不改旧63计数/66choice，暂不加Catalog生产条目或图文。唯一RED：
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests 'vazkii.psi.client.programmer.ProgrammerPieceCatalogTest.errorCatcherExposesActualBehaviorAndSourceResources'
@@ -237,7 +237,7 @@ Task1审查通过commit为BASE；原Panel生产已由前阶段接source sortingN
 
 读真实assertion failure与XML并保存，不以总数、编译错误冒充缺目录RED；不跑Panel额外RED。
 
-- [ ] **2.2 实际目录和source原图文。** Catalog新增BROWN常量0x664000（若前置已存在则复用），只加`add(entries, registry, "error_catch", "void", BROWN, GRAY)`。真实两参数Any/required/nonconstant、Void、ERROR_HANDLER、两个IN箭头，default OFF、不写constantValue、numberInput=false，sortingName按前阶段默认translate(nameKey)即可。
+- [x] **2.2 实际目录和source原图文。** Catalog新增BROWN常量0x664000（若前置已存在则复用），只加`add(entries, registry, "error_catch", "void", BROWN, GRAY)`。真实两参数Any/required/nonconstant、Void、ERROR_HANDLER、两个IN箭头，default OFF、不写constantValue、numberInput=false，sortingName按前阶段默认translate(nameKey)即可。
 
 ```powershell
 Copy-Item -LiteralPath 'E:/codex/Psi-master/Xplat/src/main/resources/assets/psi/textures/spell/error_catch.png' -Destination 'E:/codex/Psi-1.7.10/src/main/resources/assets/psi/textures/spell/error_catch.png'
@@ -260,11 +260,11 @@ psi.spellpiece.error_catch.desc=用指定值替换错误
 psi.spellparam.fallback=后退
 ```
 
-- [ ] **2.3 最小目录测试与分页更新。** 新Catalog方法只核本ID及PNG/source三键双语，沿旧resource/language utility，不扩全目录快照。真实Entry造catch/defaultOFF，withParameter接前述divide1/0+fallback7图，经codec/compiler执行出7；不复制Task1 Legacy/全部handler语义。旧Catalog方法总数63→64，其余NBT/extension/key-priority职责保留。
+- [x] **2.3 最小目录测试与分页更新。** 新Catalog方法只核本ID及PNG/source三键双语，沿旧resource/language utility，不扩全目录快照。真实Entry造catch/defaultOFF，withParameter接前述divide1/0+fallback7图，经codec/compiler执行出7；不复制Task1 Legacy/全部handler语义。旧Catalog方法总数63→64，其余NBT/extension/key-priority职责保留。
 
 旧Panel方法仅受影响常数：choices66→67，25/25/16→25/25/17；第二页首operator_min→operator_max，第三页首operator_vector_normalize→operator_vector_negate；第三页debug12→13、delay13→14、die14→15、evaluate15→16；末evaluate→首negate→末evaluate回绕。前六仍四connector/cross/suppressor，e6、number7、pi8、tau9、wrapper10；catch全局11，不用旧预检catch10/suppressor11/number5。numeric2.5独立choice仍index0，空查询number默认0仍get(7)。保留原numeric-only全页搜索、sum存在/vector_sum排除、freshNBT/default/reset与debug/delay选择，不加Panel方法或全67快照。
 
-- [ ] **2.4 两个直接旧类唯一GREEN与6路径交接。**
+- [x] **2.4 两个直接旧类唯一GREEN与6路径交接。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests 'vazkii.psi.client.programmer.ProgrammerPieceCatalogTest' --tests 'vazkii.psi.client.gui.ProgrammerPiecePanelTest'
@@ -275,15 +275,19 @@ git diff --check
 
 ## Root唯一末包、静态审计与正式记录
 
-- [ ] 确认两任务固定commit/allowed7+6/审查与GREEN源码hash完全对应，源码未变不重跑成功测试。只允许root末次打包一次：
+- [x] 确认两任务固定commit/allowed7+6/审查与GREEN源码hash完全对应，源码未变不重跑成功测试。只允许root末次打包一次：
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 reobfJar
 ```
 
-- [ ] 保存完整log/exit、JAR副本/hash；ZIP/class静态审计Compiler/CompiledSpell/new PieceErrorCatcher/new ErrorHandlingSpellPieces与nested类发行major52，无测试类；common无新增客户端符号；前阶段Wrapper/Delay/handler、numeric/Gamma/Flow/Modifier、所有63旧目录/图文/TESR条目保留。PNG source/live/JAR三方hash一致、六语言原值逐字匹配source、旧63语言行保留。
-- [ ] root据实际产物更新validation/review/ledger进度为64/173common、目录64/choices67，注明真实ordinary/Legacy/目录XML及来源图文证据；不能因静态类存在替代真实END一付款证据。实机游戏/持续服务器/GL/字体/Angelica联调及die客户端prediction仍开放，64不是全端或整模组完成。
+- [x] 保存完整log/exit、JAR副本/hash；ZIP/class静态审计Compiler/CompiledSpell/new PieceErrorCatcher/new ErrorHandlingSpellPieces与nested类发行major52，无测试类；common无新增客户端符号；前阶段Wrapper/Delay/handler、numeric/Gamma/Flow/Modifier、所有63旧目录/图文/TESR条目保留。PNG source/live/JAR三方hash一致、六语言原值逐字匹配source、旧63语言行保留。
+- [x] root据实际产物更新validation/review/ledger进度为64/173common、目录64/choices67，注明真实ordinary/Legacy/目录XML及来源图文证据；不能因静态类存在替代真实END一付款证据。实机游戏/持续服务器/GL/字体/Angelica联调及die客户端prediction仍开放，64不是全端或整模组完成。
 
 ## 计划自检结论
 
 设计每个关键需求分别落在1.3声明组件、1.4预扫描/局部build/类型/DFS/竞争、1.5当前Action/raw/owner、1.6普通边界、1.7真实END付款、2.2原图双语、2.3未来67分页。没有新增rawParameter/可变参数/共享fixture/框架；Task1恰7、Task2恰6。Task1完整BASE及prepared实际XML按派发账本锁定；只有获root派发的任务才可实施，后续实际RED/GREEN和最终JAR均须独立取证。
+
+## 实际收口记录
+
+全部任务与整体审查通过C0/I0/M0/⚠️0。真实production HEAD5863fe0adbc810558a21a1c946ae3d6eb2e2cbc9；唯一reobfJar exit0/in10s。首个MR静态检查误把本mod的Java21变体冻结；原脚本/失败/guard保留，最窄ignored工具修正后同JAR完整只读审计exit0，无重建/同源码测试重跑。实际146base major52、121common/API/entry、91MR major65、79resources，13GREEN/16source/7408protected核验；九个distinct方法全0。产物SHA与边界见docs/error-catch-validation.md。

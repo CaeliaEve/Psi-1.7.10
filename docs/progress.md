@@ -3,6 +3,25 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Error Catcher increment brings actual common behavior coverage to
+**64/173**, with 64 Programmer entries/67 choices and original icons/text.
+Compilation selects the reachable handler, checks fallback types and prevents
+handled-target dependency loops. Runtime recovery copies the same session's
+raw fallback only for the currently failing action; delayed paid casts retain
+their original owner and handler without another payment.
+Nine distinct focused methods passed. Independent task and whole-increment
+reviews found no new findings. The single final reobfJar at `5863fe0` passed
+in 10s; actual inspection confirmed 146 Java8 base classes, 121 common/API/entry
+classes and 79 matching source resources. All 7408 protected tracked files
+and inherited untracked evidence stayed unchanged.
+The first artifact inspection incorrectly froze this mod's changed Java21
+multi-release implementations. A narrow inspector correction passed against
+the same JAR, retaining old names and exact bytes outside reviewed families;
+no rebuild or unchanged successful tests were repeated.
+See [validation](error-catch-validation.md) and
+[review](reviews/error-catch-review.md). CAD vector-memory behaviors follow.
+Actual game/GL/Angelica acceptance and inherited observations remain open.
+
 The execution-control increment brings actual common behavior coverage to
 **63/173**, with 63 Programmer entries/66 choices and original icons/text.
 Error Suppressor hides runtime error chat while terminating failed sessions;
@@ -17,8 +36,8 @@ protected files. Both locales preserve all old bytes and add ten source values.
 Two small test-only review fixes were verified with the original affected
 classes; no historical suite was expanded or repeated on unchanged code.
 See [validation](execution-control-validation.md) and
-[review](reviews/execution-control-review.md). Next are Error Catcher and
-CAD vector-memory behaviors. Die client prediction, actual game/GL/Angelica
+[review](reviews/execution-control-review.md). The later Error Catcher
+increment is described above. Die client prediction, actual game/GL/Angelica
 acceptance and inherited build/name observations remain open.
 
 The preceding Wrapper/Delay increment brought actual behavior coverage to **59/173**,
@@ -136,8 +155,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **63/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Error Catcher and CAD vector-memory behaviors.
+Current coverage is **64/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is CAD vector-memory behaviors.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 
