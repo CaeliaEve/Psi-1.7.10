@@ -18,7 +18,11 @@ remain; this increment adds nine focused behavior tests. The runtime JAR has
 95 Java8 base classes and the native fixtures have 60 Java8 classes.
 Source audio, ten source-reference hashes, unchanged protected build/hooks
 and previous test sources were checked. All three task reviews passed with
-no Critical/Important findings; stage-wide review is pending.
+no Critical/Important findings. Stage-wide review found a missing readable
+non-finite runtime error; `674bfd5` fixes both languages and the currently
+reachable missing-CAD text. On November 11, 2026, three focused native tests,
+separate runtime packaging and the directed review passed; the original full
+run was retained. No unresolved Critical/Important issue remains in this stage.
 See [CAD casting validation](cad-casting-validation.md).
 
 Coverage remains **30/173 spell behaviors, 36/38 CAD components, 3/16 messages**.

@@ -267,5 +267,8 @@ requiresSneakForSpellSet、ItemCAD use 的 cooldown 平台门控。
   原31 suites/219项保留，95个运行时基础类、60个原生fixture类均为Java8。
 - [x] docs/cad-casting-validation.md、progress.md、parity-status.md 与 README.md
   如实记录新功能及仍缺 Programmer/配方/预测/实机验收等边界。
-- [ ] 本阶段整体审查，归档紧凑审查记录与最终账本，保留分支和 workspace。
+- [x] 本阶段整体审查，归档紧凑审查记录与最终账本，保留分支和 workspace。
+  唯一 Important 为当前非有限数反馈裸键；`674bfd5` 补两语言并在既有场景
+  完成真实 RED→3项GREEN、独立运行时打包与定向复审，无新增顶层测试，
+  无未解决 Critical/Important，继承输出维护 Minor 保留。
 - [ ] 继续完整计划的 Programmer/编辑网络与 GUI，随后其余173组件及全部内容。

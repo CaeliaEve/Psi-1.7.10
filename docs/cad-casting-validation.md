@@ -103,8 +103,38 @@ entry-loading checks.
 Original logs, XML, reports, review packages, ledger and retained binary remain
 local under `.superpowers/sdd/2026-11-05-cad-casting/`.
 Controller records are `controller-full.log`, `controller-tests.json` and
-`controller-artifact.json`. Stage-wide independent review is pending.
+`controller-artifact.json`. Stage-wide review and its directed repair review
+are complete; see [the review record](reviews/cad-casting-review.md).
 No push, merge, release or workspace deletion was performed.
+
+## Final review repair
+
+The November 10 stage review found one Important issue: default number
+constants `"NaN"` and `"1e309"` could produce a raw translation key instead
+of readable runtime feedback. Commit `674bfd5` adds zero-argument English
+and Chinese `nan` text matching the existing message contract, plus the
+currently reachable `nocad` text. No production Java behavior changed.
+The existing errors scenario now exercises both real non-finite casts,
+payment/Post/suppression and native per-language chat rendering; no new
+top-level test was added.
+
+On November 11, 2026, the focused offline Spotless/test invocation passed
+**3 tests, zero failures/errors/skips**, after the preserved missing-key RED
+of 3 tests / 1 assertion failure. A separate offline `reobfJar --rerun`
+passed and produced the actual distribution JAR; the convention's plain
+`jar` task alone produces an intermediate archive. Its SHA-256 is
+`62232E31783F6CA67EEFA38BE884CAAD6985A69511E0056FE48CB89D5B9BA2F4`.
+The 95 base classes remain Java8, and both packaged language resources
+match the current source bytes. Logs, fresh XML, complete source/binary
+snapshots and hash manifest are retained as `final-fix-*` and
+`controller-final-fix-*` in the same local workspace.
+
+The intervening cache failures are not behavior RED or GREEN. Strict
+verification, locks and build settings were preserved while approved
+dependencies and their original repository associations were restored.
+The directed review independently checked the repair and artifact evidence,
+closed the Important finding and found no new Critical/Important issue.
+The original 228-test full-stage acceptance was retained without rerunning it.
 
 ## Remaining acceptance
 
