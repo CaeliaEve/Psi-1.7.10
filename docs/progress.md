@@ -16,8 +16,12 @@ zero failures/errors/skips**. All 228 preceding tests remain; this stage adds
 seven focused tests. The distributed JAR has 104 Java8 base classes; all 64
 native fixture classes are also Java8. Source resource hashes, ten source
 references, protected build/hooks and previous tests were checked. All three
-task reviews passed; the overall stage review is pending.
-See [Programmer server validation](programmer-server-validation.md).
+task reviews and the November 11, 2026 overall stage review passed without
+Critical/Important findings. The current message-count documentation Minor is
+corrected; inherited toolchain notices and Netty buffer-fallback INFO remain
+nonblocking environment Minor findings. See the
+[review record](reviews/programmer-server-review.md) and
+[Programmer server validation](programmer-server-validation.md).
 
 Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
 The next work is the independent GUI draft/history, authoritative client

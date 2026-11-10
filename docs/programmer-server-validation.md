@@ -81,9 +81,20 @@ sources, and ten read-only source-reference hashes are unchanged.
 Evidence is retained in `.superpowers/sdd/2026-11-10-programmer-server/`:
 task RED/GREEN source snapshots/logs/XML, independent reviews,
 `controller-full.log`, `controller-full-xml/`, `controller-suite-check.json`,
-`controller-artifact.json` and `runtime-7968d49.jar`. Overall stage review is
-pending. Inherited toolchain deprecations and Netty buffer-fallback INFO are
-recorded in the task-1 review.
+`controller-artifact.json` and `runtime-7968d49.jar`.
+
+## Overall review
+
+The independent November 11, 2026 overall review accepted the fixed increment
+BASE `660494e85f5a9017d6a19f2ec4e032fd217eb535` to
+HEAD `c0045ec6d7225882e63e996fb87f2761bb346be2`, with no Critical/Important
+findings. It read the retained logs, XML and JAR without rerunning tests or
+builds. The current message-count documentation Minor is corrected to 4/16;
+inherited JDT/Spotless notices and Netty heap-buffer fallback INFO remain
+nonblocking environment Minor findings. The durable
+[review record](reviews/programmer-server-review.md) records their disposition.
+This documentation closeout did not rerun tests or builds; the 235/38 result
+and JAR hash above belong to the controller run at `7968d49`.
 
 ## Remaining acceptance
 

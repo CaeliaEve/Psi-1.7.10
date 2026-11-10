@@ -26,6 +26,10 @@ explicit player/CAD selectors. See
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
 and `docs/programmer-server-validation.md`
 for evidence and remaining acceptance.
+The Programmer server stage passed independent overall review on November 11,
+2026 with no Critical/Important findings. The message-count documentation Minor
+is corrected; two inherited environment Minor findings remain deferred. See
+`docs/reviews/programmer-server-review.md`.
 The Programmer GUI, launched-game casting and Angelica rendering have not been
 accepted. This is not a playable release or a complete Psi 110 port.
 

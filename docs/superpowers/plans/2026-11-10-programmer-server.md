@@ -314,7 +314,14 @@ public static void clear();
   按实际新鲜XML核对原228项/35 suites保留，预期235项/38 suites。
 - [x] 核对实际JAR/Java8/注册类/两语言/声音/纹理源hash和受保护文件，
   归档原始失败尝试/RED/GREEN/完整验收，不重跑旧阶段。
-- [ ] 更新README、progress、parity、programmer-server-validation，
+- [x] 更新README、progress、parity、programmer-server-validation，
   整体审查并归档简明review，保留分支/workspace。
+  2026-11-11 独立整体审查接受固定
+  `660494e85f5a9017d6a19f2ec4e032fd217eb535..c0045ec6d7225882e63e996fb87f2761bb346be2`，
+  无 Critical/Important；当前消息计数文档 Minor 已修正为 4/16，
+  继承 JDT/Spotless 输出及 Netty heap-buffer fallback INFO 两类 Minor 延期保留。
+  简明记录见 `docs/reviews/programmer-server-review.md`。
+  此次文档收尾未重跑测试/构建，235/38 与 JAR hash 沿用 `7968d49`
+  控制者真实验收记录；GUI/game/watcher/Angelica 等边界仍未验收。
 - [ ] 继续完整Programmer GUI、交互和Angelica渲染、配方、全部组件/玩法；
   不能以本段server能力完成作为全目标完成。

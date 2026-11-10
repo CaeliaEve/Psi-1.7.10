@@ -32,9 +32,12 @@ loaded tile, live UUID and permissions before changing state. Failed decoding
 clears old payloads; server stop clears pending edits.
 
 The November 11, 2026 controller build at `7968d49` passed **235 tests / 38
-suites**, retaining all previous 228 tests. The JAR has 104 Java8 base classes
-and 64 Java8 native fixture classes. All three task reviews passed; overall
-stage review is pending. Coverage is **30/173, 36/38 and 4/16**.
+suites**, retaining all previous 228 tests. The JAR has 104 Java8 base classes;
+all 64 native fixture classes are also Java8. All three task reviews and the November 11,
+2026 overall stage review passed without Critical/Important findings. The
+message-count documentation Minor is corrected; two inherited environment Minor
+findings remain deferred. See the [review record](reviews/programmer-server-review.md).
+Coverage is **30/173, 36/38 and 4/16**.
 GUI/model/TESR, watcher broadcast, launched client/server and multiplayer
 acceptance remain open. See [Programmer server validation](programmer-server-validation.md).
 
@@ -67,8 +70,8 @@ reviews passed. Stage-wide review's missing readable non-finite feedback was
 fixed at `674bfd5`; three focused tests, runtime packaging and directed review
 passed on November 11, 2026, with no unresolved Critical/Important issue.
 The actual artifact has 95 Java8 base classes and 60 Java8 native fixture classes.
-This stage adds no spell behavior, CAD definition or custom network message:
-coverage stays **30/173, 36/38 and 3/16**. See
+At the CAD casting checkpoint, this stage added no spell behavior, CAD definition
+or custom network message: coverage was **30/173, 36/38 and 3/16**. See
 [CAD casting validation](cad-casting-validation.md).
 
 ## Spell items and CAD magazines
@@ -90,7 +93,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Component coverage
-stays **30/173**, CAD component definitions **36/38**, messages **3/16**.
+is currently **30/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
