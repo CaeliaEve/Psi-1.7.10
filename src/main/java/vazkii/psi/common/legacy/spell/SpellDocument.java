@@ -50,6 +50,16 @@ public final class SpellDocument {
         return withUuid(uuid);
     }
 
+    public SpellDocument withName(String name) {
+        SpellDocument result = new SpellDocument(name, uuid, root);
+        for (int x = 0; x < GRID_SIZE; x++) {
+            for (int y = 0; y < GRID_SIZE; y++) {
+                result.put(x, y, grid[x][y]);
+            }
+        }
+        return result;
+    }
+
     public SpellDocument withUuid(UUID uuid) {
         SpellDocument result = new SpellDocument(name, uuid, root);
         for (int x = 0; x < GRID_SIZE; x++) {

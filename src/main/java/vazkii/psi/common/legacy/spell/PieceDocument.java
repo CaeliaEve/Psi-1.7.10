@@ -28,6 +28,10 @@ public final class PieceDocument {
         return (NBTTagCompound) data.copy();
     }
 
+    public PieceDocument withData(NBTTagCompound data) {
+        return new PieceDocument(data, entry);
+    }
+
     NBTTagCompound entry() {
         return (NBTTagCompound) entry.copy();
     }
