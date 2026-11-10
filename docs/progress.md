@@ -3,6 +3,17 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Programmer client-data increment adds complete-packet snapshot provenance,
+an independent identity-checked client session, and a catalog derived from the
+30 actual spell behaviors. Ownership changes preserve the draft and history;
+identity loss prevents further edits. Four connector presets remain one behavior.
+At `966ab61`, seven focused tests passed; at `0abec5e`, three focused tests and
+runtime packaging passed. The editor tests overlap, giving eight distinct tests;
+only three top-level tests were added. The JAR has 114 Java8 base classes.
+The preceding 235-test server acceptance was not repeated. Screen activation,
+message sending, resources and shared drawing remain the next implementation.
+See [client-data validation](programmer-client-data-validation.md).
+
 The independent Programmer draft core now preserves root/entry/piece extensions
 through renaming and data edits, validates replacements atomically, and keeps
 25 undo steps plus redo. Repeated values do not consume history; source number
@@ -35,8 +46,8 @@ nonblocking environment Minor findings. See the
 [Programmer server validation](programmer-server-validation.md).
 
 Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is the independent GUI draft/history, authoritative client
-snapshots, actual editor screen and shared Angelica rendering. Recipes, special
+The next work is the actual editor screen, source resources and shared Angelica
+rendering. Recipes, special
 bullets, prediction, particles and launched-game acceptance remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real

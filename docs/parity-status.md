@@ -11,6 +11,24 @@ current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Programmer client sessions and catalog
+
+Complete S35 parsing publishes immutable runtime provenance; disk loading and
+tile cleanup cannot provide editing authority. A session binds to the current
+connection/world/player/tile identity, keeps its independent draft when owner
+permissions change, and becomes permanently invalid after identity loss.
+Each edit and independent message construction rechecks current conditions.
+The catalog resolves 30 actual behaviors and supplements their real ordered
+parameters with source display metadata. Four connector presets yield 33 later
+panel choices while coverage remains **30/173, 36/38 and 4/16**.
+
+At `966ab61`, seven focused tests passed. At `0abec5e`, three focused tests and
+runtime packaging passed, with two editor tests overlapping. The actual JAR
+contains 114 Java8 base classes. Only three top-level tests were added; the
+preceding 235-test acceptance was retained. This increment provides no screen,
+message sending, PNG migration or GL acceptance.
+See [client-data validation](programmer-client-data-validation.md).
+
 ## Independent Programmer drafts
 
 Renaming and piece edits preserve document extensions. The local draft validates
@@ -22,8 +40,9 @@ actual NBT, transforms and compiler output.
 At `e861a41`, **24 focused tests** and runtime packaging passed; the JAR contains
 106 Java8 base classes. Independent task and increment integration review passed
 without Critical/Important findings. The prior 235-test server run remains its
-own checkpoint; it was not repeated here. This core has no screen or client
-session integration yet. Coverage remains **30/173, 36/38 and 4/16**.
+own checkpoint; it was not repeated here. At that checkpoint the core had no
+screen or client session integration. The subsequent client-data increment above
+adds the session. Coverage remains **30/173, 36/38 and 4/16**.
 See [editor validation](programmer-editor-validation.md).
 
 ## Programmer server
