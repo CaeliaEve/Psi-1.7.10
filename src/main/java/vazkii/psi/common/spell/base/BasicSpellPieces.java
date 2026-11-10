@@ -31,6 +31,7 @@ public final class BasicSpellPieces {
         registry.register("psi:cross_connector", new CrossConnector());
         VectorSpellPieces.register(registry);
         ContextSpellPieces.register(registry);
+        NumberSpellPieces.register(registry);
         return registry;
     }
 
