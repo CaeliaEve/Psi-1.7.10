@@ -47,6 +47,10 @@ public final class SpellDocument {
     }
 
     public SpellDocument copy() {
+        return withUuid(uuid);
+    }
+
+    public SpellDocument withUuid(UUID uuid) {
         SpellDocument result = new SpellDocument(name, uuid, root);
         for (int x = 0; x < GRID_SIZE; x++) {
             for (int y = 0; y < GRID_SIZE; y++) {

@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import vazkii.psi.api.spell.ISpellAcceptor;
+import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 
@@ -24,6 +25,12 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
     @Override
     public ISpellAcceptor getSpellAcceptor(ItemStack stack) {
         return new SpellAcceptor(stack);
+    }
+
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
+        float hitX, float hitY, float hitZ) {
+        return BlockProgrammer.setSpell(world, x, y, z, player, stack);
     }
 
     @Override

@@ -1,4 +1,10 @@
 {
+  "bullet_create": {
+    "category": "block",
+    "sounds": [
+      "psi:bullet_create"
+    ]
+  },
   "compile_error": {
     "category": "block",
     "sounds": [

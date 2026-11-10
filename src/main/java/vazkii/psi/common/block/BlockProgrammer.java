@@ -3,12 +3,16 @@ package vazkii.psi.common.block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.tile.TileProgrammer;
+import vazkii.psi.common.item.ItemSpellDrive;
 
 /** Native static block entry; the source's model and editor belong to the client port. */
 public class BlockProgrammer extends BlockContainer {
@@ -25,6 +29,44 @@ public class BlockProgrammer extends BlockContainer {
     @Override
     public TileEntity createNewTileEntity(World world, int metadata) {
         return new TileProgrammer();
+    }
+
+    @Override
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
+        float hitY, float hitZ) {
+        return setSpell(world, x, y, z, player, player == null ? null : player.getHeldItem());
+    }
+
+    /** Shared native block/item entry so sneaking item use follows the same programming rules. */
+    public static boolean setSpell(World world, int x, int y, int z, EntityPlayer player, ItemStack stack) {
+        if (!world.blockExists(x, y, z) || !(world.getBlock(x, y, z) instanceof BlockProgrammer)) return false;
+        TileEntity tile = world.getTileEntity(x, y, z);
+        if (!(tile instanceof TileProgrammer)) return false;
+        TileProgrammer programmer = (TileProgrammer) tile;
+        if (!programmer.canPlayerInteract(player)) return false;
+        // Drives own import/export and must reach onItemUse without acquiring an editor lock here.
+        if (stack != null && stack.getItem() instanceof ItemSpellDrive) return false;
+        ISpellAcceptor acceptor = ISpellAcceptor.isAcceptor(stack) ? ISpellAcceptor.acceptor(stack) : null;
+        boolean programming = programmer.isEnabled() && acceptor != null
+            && (player.isSneaking() || !acceptor.requiresSneakForSpellSet());
+        if (!world.isRemote) {
+            if (programming) {
+                boolean completed = programmer.program(player, acceptor);
+                world.playSoundEffect(
+                    x + 0.5D,
+                    y + 0.5D,
+                    z + 0.5D,
+                    completed ? "psi:bullet_create" : "psi:compile_error",
+                    0.5F,
+                    1F);
+            } else {
+                programmer.beginEditing(player);
+            }
+            if (player instanceof EntityPlayerMP) {
+                ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(programmer.getDescriptionPacket());
+            }
+        }
+        return true;
     }
 
     @Override

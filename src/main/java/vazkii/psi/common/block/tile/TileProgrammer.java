@@ -11,6 +11,7 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.SpellProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
@@ -81,6 +82,17 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
         } catch (SpellCompilationException expected) {
             return false;
         }
+    }
+
+    /** Commits a new document identity after the void acceptor callback completes. */
+    public boolean program(EntityPlayer player, ISpellAcceptor acceptor) {
+        if (!canWrite(player) || acceptor == null || !canCompile(player)) return false;
+        SpellDocument next = spell.withUuid(UUID.randomUUID());
+        acceptor.setSpell(player, next.copy());
+        // A normal callback return does not establish that a CAD had usable selected ammunition.
+        spell = next;
+        onSpellChanged();
+        return true;
     }
 
     @Override

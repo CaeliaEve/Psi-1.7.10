@@ -56,6 +56,10 @@ public final class LegacyForgeFixtureRuntime {
         // FML normally injects this side boundary before preInit; the fresh fixture is a dedicated server.
         vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
         if (scenario.equals("environment")) return;
+        if (scenario.startsWith("programmer-interaction-")) {
+            LegacyProgrammerInteractionScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.equals("vector-adapters")) {
             LegacyVectorAdapterScenarios.run(directory);
             return;

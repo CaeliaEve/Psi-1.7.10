@@ -7,3 +7,4 @@ psi.spellerror.dividebyzero=ERROR: Divide by zero.
 psi.spellerror.nan=ERROR: A number is not finite.
 psi.spellerror.nocad=ERROR: Caster has no CAD.
 tile.psi.programmer.name=Spell Programmer
+psimisc.not_your_programmer=It seems like someone else is using this. Probably better not to mess with it.

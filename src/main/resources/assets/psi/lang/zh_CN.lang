@@ -7,3 +7,4 @@ psi.spellerror.dividebyzero=错误:不能除以0.
 psi.spellerror.nan=错误:数值不是有限数.
 psi.spellerror.nocad=错误:施术者无CAD.
 tile.psi.programmer.name=术式编写台
+psimisc.not_your_programmer=看起来有其他人正在使用它。最好还是不要弄乱里面的术式。

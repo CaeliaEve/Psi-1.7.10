@@ -26,6 +26,7 @@ import vazkii.psi.api.cad.ICADData;
 import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellAcceptor;
+import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
 import vazkii.psi.common.legacy.cad.LegacyCADSpellAcceptor;
@@ -38,6 +39,12 @@ import vazkii.psi.common.spell.SpellRuntimeException;
 public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider {
 
     private static final Pattern FAKE_PLAYER_PATTERN = Pattern.compile("^\\[.*]|ComputerCraft$");
+
+    @Override
+    public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
+        float hitX, float hitY, float hitZ) {
+        return BlockProgrammer.setSpell(world, x, y, z, player, stack);
+    }
 
     public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
         ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure) {
