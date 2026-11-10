@@ -3,7 +3,25 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The Wrapper/Delay increment brings actual behavior coverage to **59/173**,
+The execution-control increment brings actual common behavior coverage to
+**63/173**, with 63 Programmer entries/66 choices and original icons/text.
+Error Suppressor hides runtime error chat while terminating failed sessions;
+Die stops only inside (-1,1); Evaluate leaves dependency evaluation to the
+compiler; Random retains source integer bounds and local minimum fallback.
+The Programmer uses source sorting names for connectors and the suppressor.
+Eight distinct focused methods passed, and task/complete-increment reviews
+found no new Critical/Important/Minor findings. The single final reobfJar at
+`054e143` passed in 10s. Static inspection confirmed 142 Java8 base classes,
+117 inspected common/API/entry classes, 78 matching resources and 294 unchanged
+protected files. Both locales preserve all old bytes and add ten source values.
+Two small test-only review fixes were verified with the original affected
+classes; no historical suite was expanded or repeated on unchanged code.
+See [validation](execution-control-validation.md) and
+[review](reviews/execution-control-review.md). Next are Error Catcher and
+CAD vector-memory behaviors. Die client prediction, actual game/GL/Angelica
+acceptance and inherited build/name observations remain open.
+
+The preceding Wrapper/Delay increment brought actual behavior coverage to **59/173**,
 with 59 Programmer entries/62 choices and original icons/text. Compile-local
 constant evaluation supplies Wrapper and Delay metadata; real FML server END
 events resume independent cast sessions with saved results and one payment.
@@ -13,13 +31,13 @@ passed in 10s. Actual artifact inspection confirmed 138 Java8 base classes,
 74 matching resources, both language additions and 283 protected files.
 Original failed attempts and their test corrections are retained. See
 [validation](wrapper-delay-validation.md) and
-[review](reviews/wrapper-delay-review.md). Next are Error Suppressor, Die,
-Evaluate and Random, together with source sorting names in the Programmer.
+[review](reviews/wrapper-delay-review.md). The execution-control increment above
+adds Error Suppressor, Die, Evaluate, Random and source sorting names.
 Actual game/GL/Angelica acceptance and inherited observations remain open.
 
 The numeric increment adds 24 source scalar/trigonometric operators and
-Pi/E/Tau, bringing actual behavior coverage to **57/173**. The real Programmer
-catalog now has 57 entries/60 choices with original icons and bilingual text;
+Pi/E/Tau, bringing that checkpoint's actual behavior coverage to **57/173**. Its Programmer
+catalog had 57 entries/60 choices with original icons and bilingual text;
 Number input search and tooltips use the true parameter type. Six distinct
 focused tests passed (four new, two directly affected existing tests).
 Both task reviews and the complete increment review passed without
@@ -118,8 +136,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **59/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Error Suppressor, Die, Evaluate and Random.
+Current coverage is **63/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is Error Catcher and CAD vector-memory behaviors.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 
@@ -150,7 +168,8 @@ adds atomic spell programming through real player inventory/drop paths, and
 persists CAD bullet sockets and selection. Six focused native scenarios cover
 item/stack isolation, clearing, live socket limits, hidden-slot retention and
 actual compilation/execution after CAD NBT reload. This adds storage and
-integration capability; the isolated spell behavior count remains **30/173**.
+integration capability; the isolated spell behavior count at that checkpoint
+was **30/173**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 At that checkpoint, CAD casting, costs, Programmer interaction and launched-game
 acceptance were still open; the new CAD increment above addresses the first two.

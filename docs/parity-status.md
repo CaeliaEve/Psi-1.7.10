@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-59 source-derived component behaviors, registered CAD component/stat/battery/
+63 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,33 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Execution controls and integer random
+
+Error Suppressor contributes only the suppression flag: runtime failures still
+terminate the session. Die reads a real double and stops strictly inside
+(-1,1); endpoints continue. Evaluate does not read its parameter because the
+compiler has already executed its dependency. Random reads max before min,
+uses source int truncation/wrap and catches only the minimum parameter read
+for its default-zero behavior.
+
+The four real Programmer entries use original PNGs and ten added source values
+per locale. Connectors/cross and the suppressor use their source special sorting
+strings; other entries translate their names during comparison. Target stable
+insertion is retained; source runtime registry/event tie order is unverified.
+The catalog has 63 entries/66 choices over 25/25/16 pages.
+
+At `50e0a86` and `054e143`, four classes' eight distinct focused methods passed
+with no failures/errors/skips. Native paid CAD casts resume through registered
+END events, stop after the preceding debug marker, and suppress errors without
+continuing or repaying. Independent task and whole-increment reviews found no
+new findings. One final reobfJar at `054e143` passed in 10s; actual inspection
+confirmed 142 Java8 base classes, 117 common/API/entry classes, 78 matching
+resources and 294 unchanged protected files.
+See [validation](execution-control-validation.md) and
+[review](reviews/execution-control-review.md).
+Current common behavior/CAD/message counts are **63/173, 36/38 and 4/16**.
+Die client prediction and actual game/GL/Angelica acceptance remain open.
 
 ## Wrapper and delayed continuation
 
@@ -29,14 +56,14 @@ resources. Both locales preserve old bytes and append seven source values;
 59 entries/62 choices over 25/25/12 pages.
 See [validation](wrapper-delay-validation.md) and
 [review](reviews/wrapper-delay-review.md). Actual game/GL/Angelica acceptance
-and inherited observations remain open. Current behavior/CAD/message counts
-are **59/173, 36/38 and 4/16**.
+and inherited observations remain open. At the Wrapper/Delay checkpoint,
+behavior/CAD/message counts were **59/173, 36/38 and 4/16**.
 
 ## Numeric spell components
 
 Twenty-four scalar/trigonometric operators and Pi/E/Tau execute through the
 actual NBT compiler/runtime. Source divisor/root/log/Gamma edge cases and
-deferred nonfinite consumption are retained. The Programmer exposes all 57
+deferred nonfinite consumption are retained. At this checkpoint the Programmer exposed all 57
 behaviors with original icons and text; four connector presets produce
 60 choices over three pages. Number search and tooltip classification now
 recognize Number parameters.
@@ -115,9 +142,9 @@ tile cleanup cannot provide editing authority. A session binds to the current
 connection/world/player/tile identity, keeps its independent draft when owner
 permissions change, and becomes permanently invalid after identity loss.
 Each edit and independent message construction rechecks current conditions.
-The catalog resolves 30 actual behaviors and supplements their real ordered
-parameters with source display metadata. Four connector presets yield 33 later
-panel choices while coverage remains **30/173, 36/38 and 4/16**.
+At this checkpoint the catalog resolved 30 actual behaviors and supplemented
+their real ordered parameters with source display metadata. Four connector
+presets yielded 33 later panel choices; coverage was **30/173, 36/38 and 4/16**.
 
 At `966ab61`, seven focused tests passed. At `0abec5e`, three focused tests and
 runtime packaging passed, with two editor tests overlapping. The actual JAR
@@ -141,7 +168,7 @@ At `e861a41`, **24 focused tests** and runtime packaging passed; the JAR contain
 without Critical/Important findings. The prior 235-test server run remains its
 own checkpoint; it was not repeated here. At that checkpoint the core had no
 screen or client session integration. The subsequent client-data increment above
-adds the session. Coverage remains **30/173, 36/38 and 4/16**.
+adds the session. Coverage at the draft-core checkpoint was **30/173, 36/38 and 4/16**.
 See [editor validation](programmer-editor-validation.md).
 
 ## Programmer server
@@ -170,7 +197,7 @@ all 64 native fixture classes are also Java8. All three task reviews and the Nov
 2026 overall stage review passed without Critical/Important findings. The
 message-count documentation Minor is corrected; two inherited environment Minor
 findings remain deferred. See the [review record](reviews/programmer-server-review.md).
-Coverage is **30/173, 36/38 and 4/16**.
+Coverage at the Programmer server checkpoint was **30/173, 36/38 and 4/16**.
 At that checkpoint GUI/model/TESR, watcher broadcast and launched client/server
 acceptance were open. The later screen increment supplies the GUI source;
 actual game and multiplayer acceptance remain open.
@@ -227,8 +254,8 @@ executes it through the existing compiler with literal output `4.0`.
 
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
-above. Current component coverage
-is **57/173**, CAD component definitions **36/38**, messages **4/16**.
+above. Current common component coverage
+is **63/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -243,7 +270,8 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 `BasicSpellPieces.registry()` creates a fresh registry containing these five
 behaviors, the eighteen vector operators below, seven context selectors and the
-27 numeric behaviors described above (57 of 173).
+27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
+described above (63 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -369,7 +397,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current isolated component coverage is 57 of 173.
+from these isolated calculations. Current common component coverage is 63 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -401,9 +429,10 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-Thirty isolated behaviors do not establish a complete port. Remaining
-components, world mutation adapters, prediction, delay, extended error handlers,
-permissions and live config/unlock adapters remain absent.
+The 63 common behaviors do not establish a complete port. Remaining
+components, world mutation adapters, client prediction, extended error handlers,
+outer loop casting, memory behaviors, permissions and live config/unlock adapters
+remain open. Real Delay continuation is implemented as described above.
 There has been no client or dedicated-server launch verification for this chain.
 
 The compiler currently hashes raw document NBT with coordinates, while source

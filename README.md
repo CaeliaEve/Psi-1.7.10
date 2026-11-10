@@ -22,10 +22,10 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 59 actual behaviors and four connector presets.
+source-backed catalog exposes the 63 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
-previews share an Angelica renderer using 32 original PNGs and migrated English/
+previews share an Angelica renderer using original PNGs and migrated English/
 Chinese text. Two focused data tests and final runtime packaging passed; actual
 GUI and GL acceptance remains open because the attempted client launch failed
 before opening a game.
@@ -38,16 +38,20 @@ The Programmer now also projects its authoritative spell through a native TESR,
 with source normal/magipsi transforms and animation, panel/text lighting and
 independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
-the distribution contains 127 Java8 base classes. Actual projection visuals,
+that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 59 of 173 source
+The common compiler executes 63 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 18 pure vector operators and seven explicit player/CAD selectors. The new
 numeric behaviors and actual Programmer catalog passed focused verification
 and independent review. Compile-time constants and Wrapper now supply static
 bounds; real server END ticks resume per-cast Delay sessions with saved results
-and no repeated payment. Eight focused methods and independent review passed;
-the latest JAR contains 138 Java8 base classes and 74 matching source resources.
+and no repeated payment. Error Suppressor, conditional Die, Evaluate and integer
+Random now run through the same compiler and paid CAD continuation path.
+The Programmer exposes their original icons/text and source sorting names.
+This increment's eight focused methods and independent review passed;
+the latest JAR contains 142 Java8 base classes and 78 matching source resources.
+Die's client prediction and launched-game acceptance remain open.
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
@@ -56,7 +60,7 @@ and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.m
 `docs/programmer-client-data-validation.md`, `docs/programmer-screen-validation.md`
 and `docs/programmer-block-model-validation.md`,
 `docs/programmer-tesr-validation.md`, `docs/number-spell-pieces-validation.md`
-and `docs/wrapper-delay-validation.md`
+and `docs/wrapper-delay-validation.md`, `docs/execution-control-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor
