@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -33,13 +34,97 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void wrapperAndDelayExposeActualBehaviorAndSourceResources() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        assertNotNull(catalog.byId("psi:constant_wrapper"));
+        assertNotNull(catalog.byId("psi:trick_delay"));
+        Object[][] entries = {
+            { "constant_wrapper", PieceBehavior.Kind.CONSTANT, Double.class, "double",
+                new String[] { "target", "constant" }, new boolean[] { false, true }, new int[] { 0xD22A2A, 0x3ED22A },
+                "cc4ddfc757cb87ead34d19d65f6f153aa9df7d24727440ba51c519188b646ac3" },
+            { "trick_delay", PieceBehavior.Kind.TRICK, Void.class, "void", new String[] { "time" },
+                new boolean[] { true }, new int[] { 0x2A55D2 },
+                "9484a1f43b8ad12737637d0f6dfd1227b6a5a58bf4576f877c86b126fdfbc5a8" } };
+        for (Object[] row : entries) {
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + row[0]);
+            assertEquals(row[1], entry.kind());
+            assertEquals(row[2], entry.evaluationType());
+            assertEquals("psi.datatype." + row[3], entry.evaluationTypeKey());
+            assertFalse(entry.numberInput());
+            assertFalse(
+                entry.newPiece()
+                    .data()
+                    .hasKey("constantValue"));
+            String[] names = (String[]) row[4];
+            boolean[] constants = (boolean[]) row[5];
+            int[] colors = (int[]) row[6];
+            assertEquals(
+                names.length,
+                entry.parameters()
+                    .size());
+            for (int index = 0; index < names.length; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(index);
+                assertEquals(
+                    "psi.spellparam." + names[index],
+                    parameter.semantics()
+                        .name());
+                assertEquals(
+                    Number.class,
+                    parameter.semantics()
+                        .requiredType());
+                assertFalse(
+                    parameter.semantics()
+                        .canDisable());
+                assertEquals(
+                    constants[index],
+                    parameter.semantics()
+                        .requiresConstant());
+                assertEquals(
+                    SpellParameter.Side.OFF,
+                    parameter.semantics()
+                        .side(entry.newPiece()));
+                assertEquals(colors[index], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+            }
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            try (InputStream icon = getClass().getResourceAsStream("/assets/psi/textures/spell/" + row[0] + ".png")) {
+                assertNotNull(icon, entry.iconPath());
+                byte[] buffer = new byte[1024];
+                for (int read; (read = icon.read(buffer)) != -1;) {
+                    digest.update(buffer, 0, read);
+                }
+            }
+            StringBuilder hash = new StringBuilder();
+            for (byte value : digest.digest()) {
+                hash.append(String.format("%02x", value & 0xff));
+            }
+            assertEquals(row[7], hash.toString(), entry.iconPath());
+        }
+        String[][] text = { { "psi.spellpiece.constant_wrapper", "Constant: Wrapper", "常量:封装" },
+            { "psi.spellpiece.constant_wrapper.desc", "A wrapper for a constant for stat calculation",
+                "将一个变量封装为常量以用于属性计算" },
+            { "psi.spellpiece.trick_delay", "Trick: Sleep", "启动式:休眠" },
+            { "psi.spellpiece.trick_delay.desc", "Delays the spell for the amount of ticks passed in", "延迟术式指定tick时间" },
+            { "psi.spellparam.constant", "Constant", "常量" }, { "psi.spellparam.time", "Time", "时间" },
+            { "psi.spellerror.nonpositiveinteger", "A Number Parameter that needs to be a positive integer isn't",
+                "指定的参数必须是一个正整数" } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]), row[0]);
+            assertEquals(row[2], chinese.getProperty(row[0]), row[0]);
+        }
+    }
+
+    @Test
     void freshSourceDefaultsCompileAfterConnectionAndEditsRespectStoredKeyPriority() throws IOException {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         PieceRegistry registry = BasicSpellPieces.registry();
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            57,
+            59,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

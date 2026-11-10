@@ -47,14 +47,14 @@ class ProgrammerPiecePanelTest {
             return key;
         });
         panel.search("in:number");
-        assertTrue(
-            panel.visible()
+        boolean sumFound = false;
+        for (int page = 0; page < panel.pageCount(); page++) {
+            sumFound |= panel.visible()
                 .stream()
                 .anyMatch(
                     choice -> choice.entry()
                         .id()
-                        .equals("psi:operator_sum")));
-        for (int page = 0; page < panel.pageCount(); page++) {
+                        .equals("psi:operator_sum"));
             assertTrue(
                 panel.visible()
                     .stream()
@@ -75,6 +75,7 @@ class ProgrammerPiecePanelTest {
                             .equals("psi:operator_vector_sum")));
             panel.turnPage(1);
         }
+        assertTrue(sumFound);
     }
 
     @Test
@@ -119,40 +120,45 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_multiply",
+            "psi:operator_modulus",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(2, panel.page());
         assertEquals(
-            10,
+            12,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_subtract",
+            "psi:operator_vector_rotate",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(9)
+            panel.selectVisible(10)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
             panel.selected()
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_delay",
+            panel.selectVisible(11)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:operator_vector_subtract",
+            "psi:operator_vector_rotate",
             panel.selected()
                 .entry()
                 .id());
         panel.moveCursor(-1);
         assertEquals(
-            "psi:trick_debug",
+            "psi:trick_delay",
             panel.selected()
                 .entry()
                 .id());

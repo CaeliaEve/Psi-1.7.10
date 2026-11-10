@@ -101,6 +101,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "constant_pi", "double");
         add(entries, registry, "constant_e", "double");
         add(entries, registry, "constant_tau", "double");
+        add(entries, registry, "constant_wrapper", "double", RED, GREEN);
+        add(entries, registry, "trick_delay", "void", BLUE);
         return new ProgrammerPieceCatalog(entries);
     }
 
