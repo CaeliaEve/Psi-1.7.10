@@ -4,3 +4,5 @@ psimisc.weak_cad=Your CAD's Stats are too weak to cast this Spell.
 psimisc.canceled_spell=Something prevented you from casting that Spell.
 psimisc.multiple_cads=The other CAD in your inventory is interfering with your cast. You can only have one CAD on you at a time.
 psi.spellerror.dividebyzero=ERROR: Divide by zero.
+psi.spellerror.nan=ERROR: A number is not finite.
+psi.spellerror.nocad=ERROR: Caster has no CAD.

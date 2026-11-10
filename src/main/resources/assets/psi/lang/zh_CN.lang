@@ -4,3 +4,5 @@ psimisc.weak_cad=你的CAD属性太弱，还不足以施展这个魔法式.
 psimisc.canceled_spell=有什么东西阻止了你施展那个术式
 psimisc.multiple_cads=物品栏中另一台CAD干涉了你的施法.你最多只能持有一台CAD.
 psi.spellerror.dividebyzero=错误:不能除以0.
+psi.spellerror.nan=错误:数值不是有限数.
+psi.spellerror.nocad=错误:施术者无CAD.

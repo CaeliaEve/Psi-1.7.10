@@ -3,6 +3,7 @@ package vazkii.psi.common.legacy.player;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
+import java.io.InputStream;
 import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -11,6 +12,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S02PacketChat;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StringTranslate;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 
@@ -280,7 +282,7 @@ public final class LegacyCADCastingScenarios {
     // Runtime failure must retain payment/post event, suppression must remove only its error chat; invalid compile is
     // free.
     private static void errors(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad, EmbeddedChannel channel,
-        Events events) {
+        Events events) throws Exception {
         ItemStack bullet = selected(cad);
         ItemSpellDrive.setSpell(bullet, divisionByZero());
         ISocketable.socketable(cad)
@@ -334,6 +336,70 @@ public final class LegacyCADCastingScenarios {
         assertEquals(2, events.pre);
         assertEquals(2, events.post);
         assertNull(channel.readOutbound());
+
+        // Missing translations or argument-taking templates must fail on the actual zero-argument runtime message.
+        ItemSpellDrive.setSpell(bullet, constantDebug("NaN"));
+        ISocketable.socketable(cad)
+            .setBulletInSocket(1, bullet);
+        assertTrue(
+            ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                .isPresent());
+        deduction(channel, 750, 625, 40);
+        readableNonFinite(channel);
+        assertEquals(
+            625,
+            data.state()
+                .availablePsi());
+        assertEquals(
+            40,
+            data.state()
+                .regenCooldown());
+        assertEquals(3, events.post);
+        assertEquals(625, events.postEnergy);
+        assertEquals(40, events.postCooldown);
+        assertNull(channel.readOutbound());
+
+        ItemSpellDrive.setSpell(bullet, constantDebug("1e309"));
+        ISocketable.socketable(cad)
+            .setBulletInSocket(1, bullet);
+        assertTrue(
+            ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                .isPresent());
+        deduction(channel, 625, 500, 40);
+        readableNonFinite(channel);
+        assertEquals(
+            500,
+            data.state()
+                .availablePsi());
+        assertEquals(4, events.post);
+        assertEquals(500, events.postEnergy);
+        assertTrue(
+            ItemCAD
+                .cast(
+                    player.worldObj,
+                    player,
+                    data,
+                    selected(cad),
+                    cad,
+                    1,
+                    0,
+                    0,
+                    ctx -> ctx.cspell.metadata().errorsSuppressed = true)
+                .isPresent());
+        deduction(channel, 500, 375, 40);
+        assertEquals(
+            375,
+            data.state()
+                .availablePsi());
+        assertEquals(
+            40,
+            data.state()
+                .regenCooldown());
+        assertEquals(5, events.pre);
+        assertEquals(5, events.post);
+        assertEquals(375, events.postEnergy);
+        assertEquals(40, events.postCooldown);
+        assertNull(channel.readOutbound(), "suppression also removes non-finite number feedback");
     }
 
     public static final class Events {
@@ -436,7 +502,7 @@ public final class LegacyCADCastingScenarios {
                 .getUnformattedText());
     }
 
-    private static void translated(EmbeddedChannel channel, String key) {
+    private static ChatComponentTranslation translated(EmbeddedChannel channel, String key) {
         Object wire = channel.readOutbound();
         assertInstanceOf(S02PacketChat.class, wire);
         net.minecraft.util.IChatComponent message = ((S02PacketChat) wire).func_148915_c();
@@ -446,6 +512,31 @@ public final class LegacyCADCastingScenarios {
             EnumChatFormatting.RED,
             message.getChatStyle()
                 .getColor());
+        return (ChatComponentTranslation) message;
+    }
+
+    private static void readableNonFinite(EmbeddedChannel channel) throws Exception {
+        ChatComponentTranslation message = translated(channel, "psi.spellerror.nan");
+        assertEquals(0, message.getFormatArgs().length);
+        String[] languages = { "en_US", "zh_CN" };
+        String[] feedback = { "ERROR: A number is not finite.", "错误:数值不是有限数." };
+        String[] noCAD = { "ERROR: Caster has no CAD.", "错误:施术者无CAD." };
+        for (int i = 0; i < languages.length; i++) {
+            try (InputStream resource = LegacyCADCastingScenarios.class
+                .getResourceAsStream("/assets/psi/lang/" + languages[i] + ".lang")) {
+                assertNotNull(resource);
+                StringTranslate.replaceWith(StringTranslate.parseLangFile(resource));
+            }
+            assertEquals(
+                feedback[i],
+                message.createCopy()
+                    .getUnformattedText(),
+                languages[i]);
+            assertEquals(
+                noCAD[i],
+                new ChatComponentTranslation("psi.spellerror.nocad").getUnformattedText(),
+                languages[i]);
+        }
     }
 
     private static SpellDocument debug(String selector) {
