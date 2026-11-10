@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Wrapper/Delay increment brings actual behavior coverage to **59/173**,
+with 59 Programmer entries/62 choices and original icons/text. Compile-local
+constant evaluation supplies Wrapper and Delay metadata; real FML server END
+events resume independent cast sessions with saved results and one payment.
+Eight distinct focused methods passed; task and complete-increment reviews
+found no new Critical/Important/Minor findings. One final reobfJar at `7be5530`
+passed in 10s. Actual artifact inspection confirmed 138 Java8 base classes,
+74 matching resources, both language additions and 283 protected files.
+Original failed attempts and their test corrections are retained. See
+[validation](wrapper-delay-validation.md) and
+[review](reviews/wrapper-delay-review.md). Next are Error Suppressor, Die,
+Evaluate and Random, together with source sorting names in the Programmer.
+Actual game/GL/Angelica acceptance and inherited observations remain open.
+
 The numeric increment adds 24 source scalar/trigonometric operators and
 Pi/E/Tau, bringing actual behavior coverage to **57/173**. The real Programmer
 catalog now has 57 entries/60 choices with original icons and bilingual text;
@@ -13,8 +27,8 @@ Critical/Important findings. The single final reobfJar at `8c77b96` passed;
 131 base classes are Java8, all 72 source/live/JAR resources match, both
 61-key language increments preserve old bytes, and 259 protected files remain
 unchanged. See [numeric validation](number-spell-pieces-validation.md) and
-[review](reviews/number-spell-pieces-review.md). Next are compile-time constant
-evaluation, Wrapper and real server-tick delayed continuation. Game/Angelica
+[review](reviews/number-spell-pieces-review.md). The subsequent increment above
+adds compile-time evaluation, Wrapper and delayed continuation. Game/Angelica
 acceptance and inherited build/name observations remain open.
 
 The Programmer projection increment binds a native TESR to the authoritative
@@ -104,8 +118,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **57/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is compile-time constants, Wrapper and delayed continuation.
+Current coverage is **59/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is Error Suppressor, Die, Evaluate and Random.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

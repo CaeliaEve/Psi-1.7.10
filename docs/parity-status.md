@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-57 source-derived component behaviors, registered CAD component/stat/battery/
+59 source-derived component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,27 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Wrapper and delayed continuation
+
+Pure compile-time values now provide Wrapper/Delay bounds without running
+spell actions. Wrapper retains distinct compile/runtime reads; Delay uses its
+actual runtime int duration. Independent cast sessions preserve completed
+results and remaining actions across real FML server END events. Continuation
+retains the original graph and error policy without repeating casting payment
+or events; terminal/cancelled work does not restart.
+
+At `bf965fa`, `2dbeabe` and `7be5530`, eight distinct focused methods passed.
+Independent task and complete-increment reviews found no new findings.
+The controller's single final reobfJar passed with 138 Java8 base classes,
+113 inspected common/API/entry classes and 74 matching source/live/JAR
+resources. Both locales preserve old bytes and append seven source values;
+283 protected files and 16 final GREEN Java hashes match. The catalog has
+59 entries/62 choices over 25/25/12 pages.
+See [validation](wrapper-delay-validation.md) and
+[review](reviews/wrapper-delay-review.md). Actual game/GL/Angelica acceptance
+and inherited observations remain open. Current behavior/CAD/message counts
+are **59/173, 36/38 and 4/16**.
 
 ## Numeric spell components
 
@@ -27,9 +48,10 @@ reviews found no Critical/Important issues. The single final reobfJar passed;
 both locales preserve old bytes and append 61 source values, and all 259
 protected files remain unchanged. See [numeric validation](number-spell-pieces-validation.md)
 and [review](reviews/number-spell-pieces-review.md).
-Compile-time evaluation, Wrapper and actual Delay continuation follow next.
+The subsequent increment above supplies compile-time evaluation, Wrapper and
+actual Delay continuation.
 Game/GL/Angelica acceptance and inherited observations remain open.
-Current behavior/CAD/message counts are **57/173, 36/38 and 4/16**.
+At the numeric checkpoint, behavior/CAD/message counts were **57/173, 36/38 and 4/16**.
 
 ## Programmer projection
 
