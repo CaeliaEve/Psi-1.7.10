@@ -9,8 +9,12 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.SpellProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -36,6 +40,12 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
             }
         }
         return false;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox() {
+        return Psi.proxy.programmerRenderBounds(this);
     }
 
     public String getPlayerLock() {

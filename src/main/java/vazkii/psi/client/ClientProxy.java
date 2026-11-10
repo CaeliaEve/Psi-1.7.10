@@ -1,8 +1,11 @@
 package vazkii.psi.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.INetHandler;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -11,6 +14,7 @@ import com.gtnewhorizon.gtnhlib.blockstate.properties.DirectionBlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
+import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -18,9 +22,12 @@ import cpw.mods.fml.common.network.FMLNetworkEvent;
 import vazkii.psi.client.gui.GuiProgrammer;
 import vazkii.psi.client.programmer.ProgrammerClientSession;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
+import vazkii.psi.client.render.tile.ProgrammerRenderBounds;
+import vazkii.psi.client.render.tile.RenderTileProgrammer;
 import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.block.tile.TileProgrammer;
+import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.network.message.EnergyMessage;
 
 /** The only boundary that links Minecraft's client singleton. */
@@ -28,6 +35,22 @@ public final class ClientProxy extends CommonProxy {
 
     private final ClientEnergyInbox inbox = new ClientEnergyInbox();
     private boolean registered;
+    private int ticksInGame;
+    private float partialTicks;
+    private float total;
+
+    @Override
+    public AxisAlignedBB programmerRenderBounds(TileProgrammer tile) {
+        FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        SpellDocument document = tile.getSpellForDrive();
+        if (font == null || document == null) return super.programmerRenderBounds(tile);
+        String label = I18n.format("psimisc.name");
+        String name = document.name();
+        double labelExtent = Math.max(0, font.getStringWidth(label)) + (double) label.length() + 2D;
+        double nameExtent = Math.max(0, font.getStringWidth(name)) + (double) name.length() + 2D;
+        return ProgrammerRenderBounds
+            .at(tile.xCoord, tile.yCoord, tile.zCoord, labelExtent, nameExtent, font.FONT_HEIGHT);
+    }
 
     @Override
     public void openProgrammer(World world, EntityPlayer player, TileProgrammer tile) {
@@ -69,6 +92,7 @@ public final class ClientProxy extends CommonProxy {
             ForgeDirection.SOUTH);
         BlockPropertyRegistry
             .registerBlockItemProperty(ModProgrammerBlock.BLOCK, BooleanBlockProperty.flag("enabled", 8), false);
+        ClientRegistry.bindTileEntitySpecialRenderer(TileProgrammer.class, new RenderTileProgrammer(this));
         FMLCommonHandler.instance()
             .bus()
             .register(this);
@@ -92,8 +116,26 @@ public final class ClientProxy extends CommonProxy {
 
     @SubscribeEvent
     public void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.START) return;
         Minecraft minecraft = Minecraft.getMinecraft();
-        inbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
+        if (event.phase == TickEvent.Phase.START) {
+            inbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
+        } else {
+            if (!minecraft.isGamePaused()) {
+                ++ticksInGame;
+                partialTicks = 0F;
+            }
+            total = (float) ticksInGame + partialTicks;
+        }
+    }
+
+    @SubscribeEvent
+    public void renderTick(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.START) return;
+        partialTicks = event.renderTickTime;
+        total = (float) ticksInGame + partialTicks;
+    }
+
+    public float programmerRenderTime() {
+        return total;
     }
 }
