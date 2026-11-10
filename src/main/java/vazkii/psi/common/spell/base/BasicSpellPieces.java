@@ -33,6 +33,7 @@ public final class BasicSpellPieces {
         ContextSpellPieces.register(registry);
         NumberSpellPieces.register(registry);
         ConstantSpellPieces.register(registry);
+        FlowControlSpellPieces.register(registry);
         return registry;
     }
 

@@ -1,6 +1,5 @@
 package vazkii.psi.common.spell;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,21 +32,41 @@ public final class CompiledSpell {
     }
 
     public SpellExecutionContext execute(SpellCastContext cast, Consumer<String> debug) {
-        SpellExecutionContext context = new SpellExecutionContext(Objects.requireNonNull(cast, "cast"), debug);
-        ArrayDeque<Action> remaining = new ArrayDeque<>(actions);
-        while (!remaining.isEmpty()) {
-            Action action = remaining.removeLast();
-            context.current = action;
-            try {
-                Object result = action.behavior.execute(action.piece, context);
-                Class<?> type = action.behavior.evaluationType();
-                if (type != null && type != Void.class) context.results[action.x][action.y] = result;
-            } finally {
-                context.current = null;
-            }
-            if (context.stopped()) break;
-        }
+        SpellExecutionContext context = begin(cast, debug);
+        resume(context);
         return context;
+    }
+
+    SpellExecutionContext begin(SpellCastContext cast, Consumer<String> debug) {
+        return new SpellExecutionContext(this, cast, debug);
+    }
+
+    void resume(SpellExecutionContext context) {
+        if (context.owner != this) throw new IllegalArgumentException("Execution belongs to another spell");
+        if (context.terminal || context.delayTicks > 0) return;
+        try {
+            while (!context.remaining.isEmpty()) {
+                Action action = context.remaining.removeLast();
+                context.current = action;
+                try {
+                    Object result = action.behavior.execute(action.piece, context);
+                    Class<?> type = action.behavior.evaluationType();
+                    if (type != null && type != Void.class) context.results[action.x][action.y] = result;
+                } finally {
+                    context.current = null;
+                }
+                if (context.stopped()) {
+                    context.finish();
+                    return;
+                }
+                // Even a trailing Delay retains its pending tick.
+                if (context.delayTicks > 0) return;
+            }
+            context.finish();
+        } catch (RuntimeException error) {
+            context.finish();
+            throw error;
+        }
     }
 
     static final class Action {

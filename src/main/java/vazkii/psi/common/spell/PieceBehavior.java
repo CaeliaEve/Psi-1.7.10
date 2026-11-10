@@ -55,5 +55,9 @@ public interface PieceBehavior {
         void debug(String message);
 
         void stop();
+
+        default void delay(int ticks) {
+            throw new UnsupportedOperationException("This execution cannot delay");
+        }
     }
 }

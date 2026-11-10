@@ -21,6 +21,7 @@ import vazkii.psi.common.legacy.player.PsiPlayerGameplay;
 import vazkii.psi.common.legacy.player.PsiPlayerLifecycle;
 import vazkii.psi.common.legacy.programmer.ProgrammerEditQueue;
 import vazkii.psi.common.network.PsiNetwork;
+import vazkii.psi.common.spell.DelayedSpellHandler;
 
 /** Forge identity for the independent 1.7.10 backport foundation. */
 @Mod(
@@ -45,11 +46,13 @@ public final class Psi {
         PsiNetwork.initialize();
         ProgrammerEditQueue.register();
         PsiPlayerGameplay.register();
+        DelayedSpellHandler.register();
         proxy.registerHandlers();
     }
 
     @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         ProgrammerEditQueue.clear();
+        DelayedSpellHandler.clear();
     }
 }

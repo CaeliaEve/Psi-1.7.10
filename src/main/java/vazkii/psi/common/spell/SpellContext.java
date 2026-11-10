@@ -16,6 +16,7 @@ public final class SpellContext {
     public Entity focalPoint;
     public int loopcastIndex;
     public CompiledSpell cspell;
+    private SpellExecutionContext execution;
 
     public SpellContext setPlayer(EntityPlayer player) {
         caster = player;
@@ -24,6 +25,8 @@ public final class SpellContext {
     }
 
     public SpellContext setSpell(SpellDocument spell) {
+        cancel();
+        execution = null;
         try {
             cspell = new SpellCompiler(BasicSpellPieces.registry()).compile(spell);
         } catch (SpellCompilationException invalid) {
@@ -33,6 +36,8 @@ public final class SpellContext {
     }
 
     public SpellContext setCompiledSpell(CompiledSpell spell) {
+        cancel();
+        execution = null;
         cspell = spell;
         return this;
     }
@@ -42,15 +47,20 @@ public final class SpellContext {
     }
 
     public boolean shouldSuppressErrors() {
-        return isValid() && cspell.metadata().errorsSuppressed;
+        CompiledSpell owner = execution == null ? cspell : execution.owner;
+        return owner != null && owner.metadata().errorsSuppressed;
     }
 
     public void safeExecute() {
         if (caster.worldObj.isRemote) return;
         try {
-            cspell.execute(
-                new SpellCastContext(caster, focalPoint, loopcastIndex),
-                message -> caster.addChatMessage(new ChatComponentText(message)));
+            if (execution == null) {
+                execution = cspell.begin(
+                    new SpellCastContext(caster, focalPoint, loopcastIndex),
+                    message -> caster.addChatMessage(new ChatComponentText(message)));
+            }
+            execution.owner.resume(execution);
+            if (waiting()) DelayedSpellHandler.schedule(this);
         } catch (SpellRuntimeException error) {
             if (!shouldSuppressErrors()) {
                 ChatComponentTranslation message = new ChatComponentTranslation(error.getMessage());
@@ -58,6 +68,22 @@ public final class SpellContext {
                     .setColor(EnumChatFormatting.RED);
                 caster.addChatMessage(message);
             }
+        } finally {
+            if (!waiting()) DelayedSpellHandler.remove(this);
         }
+    }
+
+    boolean waiting() {
+        return execution != null && !execution.terminal && !execution.stopped() && execution.delayTicks > 0;
+    }
+
+    boolean advanceDelay() {
+        if (!waiting()) return false;
+        return --execution.delayTicks == 0;
+    }
+
+    void cancel() {
+        DelayedSpellHandler.remove(this);
+        if (execution != null) execution.finish();
     }
 }

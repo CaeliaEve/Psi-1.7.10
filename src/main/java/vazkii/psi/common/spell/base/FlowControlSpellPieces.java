@@ -1,0 +1,58 @@
+package vazkii.psi.common.spell.base;
+
+import java.util.Collections;
+import java.util.List;
+
+import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceBehavior;
+import vazkii.psi.common.spell.PieceRegistry;
+import vazkii.psi.common.spell.SpellMetadata;
+import vazkii.psi.common.spell.SpellParameter;
+
+/** Flow control with compile-time bounds and cast-local runtime requests. */
+public final class FlowControlSpellPieces {
+
+    private static final String TIME = "psi.spellparam.time";
+
+    private FlowControlSpellPieces() {}
+
+    static void register(PieceRegistry registry) {
+        registry.register("psi:trick_delay", new Delay());
+    }
+
+    private static final class Delay implements PieceBehavior {
+
+        private final List<SpellParameter> parameters = Collections
+            .singletonList(new SpellParameter(TIME, Number.class, false, true));
+
+        public Kind kind() {
+            return Kind.TRICK;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return parameters;
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            metadata.addComplexity(1);
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata, Evaluation evaluation) {
+            addToMetadata(piece, metadata);
+            Double time = (Double) evaluation.parameter(TIME);
+            if (time == null || time <= 0 || time != time.intValue()) {
+                throw evaluation.error("psi.spellerror.nonpositiveinteger");
+            }
+            metadata.addPotency(time.intValue());
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            execution.delay(((Number) execution.parameter(TIME)).intValue());
+            return null;
+        }
+    }
+}

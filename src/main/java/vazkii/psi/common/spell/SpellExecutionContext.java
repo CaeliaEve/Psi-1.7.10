@@ -1,20 +1,27 @@
 package vazkii.psi.common.spell;
 
+import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.function.Consumer;
 
 import vazkii.psi.common.legacy.spell.SpellDocument;
 
-/** Result grid, current action and stop state isolated to one invocation. */
+/** Remaining actions, results and suspension state owned by one cast session. */
 public final class SpellExecutionContext implements PieceBehavior.Execution {
 
+    final CompiledSpell owner;
+    final ArrayDeque<CompiledSpell.Action> remaining;
     final Object[][] results = new Object[SpellDocument.GRID_SIZE][SpellDocument.GRID_SIZE];
     CompiledSpell.Action current;
+    int delayTicks;
+    boolean terminal;
     private final SpellCastContext cast;
     private final Consumer<String> debug;
     private boolean stopped;
 
-    SpellExecutionContext(SpellCastContext cast, Consumer<String> debug) {
+    SpellExecutionContext(CompiledSpell owner, SpellCastContext cast, Consumer<String> debug) {
+        this.owner = Objects.requireNonNull(owner, "owner");
+        remaining = new ArrayDeque<>(owner.actions);
         this.cast = Objects.requireNonNull(cast, "cast");
         this.debug = Objects.requireNonNull(debug, "debug");
     }
@@ -42,6 +49,17 @@ public final class SpellExecutionContext implements PieceBehavior.Execution {
 
     public void stop() {
         stopped = true;
+    }
+
+    @Override
+    public void delay(int ticks) {
+        delayTicks = ticks;
+    }
+
+    void finish() {
+        remaining.clear();
+        delayTicks = 0;
+        terminal = true;
     }
 
     public boolean stopped() {
