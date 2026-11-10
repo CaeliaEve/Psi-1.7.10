@@ -10,6 +10,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.item.ItemSpellDrive;
@@ -49,6 +50,7 @@ public class BlockProgrammer extends BlockContainer {
         ISpellAcceptor acceptor = ISpellAcceptor.isAcceptor(stack) ? ISpellAcceptor.acceptor(stack) : null;
         boolean programming = programmer.isEnabled() && acceptor != null
             && (player.isSneaking() || !acceptor.requiresSneakForSpellSet());
+        if (world.isRemote && !programming) Psi.proxy.openProgrammer(world, player, programmer);
         if (!world.isRemote) {
             if (programming) {
                 boolean completed = programmer.program(player, acceptor);
