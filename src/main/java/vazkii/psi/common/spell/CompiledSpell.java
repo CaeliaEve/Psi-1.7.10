@@ -1,6 +1,7 @@
 package vazkii.psi.common.spell;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +18,7 @@ public final class CompiledSpell {
     final SpellMetadata metadata = new SpellMetadata();
     final Action[][] grid = new Action[SpellDocument.GRID_SIZE][SpellDocument.GRID_SIZE];
     final List<Action> actions = new ArrayList<>();
+    Map<Action, CatchHandler> errorHandlers = Collections.emptyMap();
 
     CompiledSpell(SpellDocument source) {
         this.source = source;
@@ -52,6 +54,14 @@ public final class CompiledSpell {
                     Object result = action.behavior.execute(action.piece, context);
                     Class<?> type = action.behavior.evaluationType();
                     if (type != null && type != Void.class) context.results[action.x][action.y] = result;
+                } catch (SpellRuntimeException error) {
+                    CatchHandler handler = errorHandlers.get(action);
+                    if (handler == null) throw error;
+                    Class<?> type = action.behavior.evaluationType();
+                    if (type != null && type != Void.class) {
+                        Action fallback = handler.fallback;
+                        context.results[action.x][action.y] = context.results[fallback.x][fallback.y];
+                    }
                 } finally {
                     context.current = null;
                 }
@@ -66,6 +76,17 @@ public final class CompiledSpell {
         } catch (RuntimeException error) {
             context.finish();
             throw error;
+        }
+    }
+
+    static final class CatchHandler {
+
+        final Action handler;
+        final Action fallback;
+
+        CatchHandler(Action handler, Action fallback) {
+            this.handler = handler;
+            this.fallback = fallback;
         }
     }
 

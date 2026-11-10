@@ -1,6 +1,7 @@
 package vazkii.psi.common.spell;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -65,17 +66,55 @@ public final class SpellCompiler {
                 }
             }
         }
-        if (entries.isEmpty()) throw new SpellCompilationException("psi.spellerror.notricks");
+        Map<CompiledSpell.Action, CompiledSpell.Action> handlerPieces = new HashMap<>();
         Set<CompiledSpell.Action> redirections = new HashSet<>();
         Set<CompiledSpell.Action> evaluating = new HashSet<>();
+        for (int y = SpellDocument.GRID_SIZE - 1; y >= 0; y--) {
+            for (int x = SpellDocument.GRID_SIZE - 1; x >= 0; x--) {
+                CompiledSpell.Action action = compiled.grid[x][y];
+                if (action == null || action.behavior.kind() != PieceBehavior.Kind.ERROR_HANDLER
+                    || !(action.behavior instanceof PieceErrorCatcher)) continue;
+                PieceErrorCatcher catcher = (PieceErrorCatcher) action.behavior;
+                ActionEvaluation evaluation = new ActionEvaluation(compiled, action, evaluating, handlerPieces);
+                EnumSet<SpellParameter.Side> usedSides = EnumSet.noneOf(SpellParameter.Side.class);
+                for (SpellParameter parameter : action.behavior.parameters()) {
+                    if (!parameter.name()
+                        .equals(catcher.handledParameter()) || checkSideDisabled(parameter, action, usedSides))
+                        continue;
+                    CompiledSpell.Action target = resolveRedirects(
+                        evaluation,
+                        x,
+                        y,
+                        parameter.side(action.piece),
+                        redirections);
+                    if (target == null) throw error("nullparam", x, y);
+                    if (!parameter.canAccept(target.behavior)) throw error("invalidparam", x, y);
+                    handlerPieces.put(target, action);
+                }
+            }
+        }
+        if (entries.isEmpty()) throw new SpellCompilationException("psi.spellerror.notricks");
         for (CompiledSpell.Action entry : entries) {
-            build(new ActionEvaluation(compiled, entry, evaluating), new HashSet<CompiledSpell.Action>(), redirections);
+            build(
+                new ActionEvaluation(compiled, entry, evaluating, handlerPieces),
+                new HashSet<CompiledSpell.Action>(),
+                redirections);
         }
         if (compiled.metadata.cost() < 0 || compiled.metadata.potency() < 0) {
             throw new SpellCompilationException("psi.spellerror.statoverflow");
         }
         if (compiled.source.name()
             .isEmpty()) throw new SpellCompilationException("psi.spellerror.noname");
+        Map<CompiledSpell.Action, CompiledSpell.CatchHandler> handlers = new HashMap<>();
+        for (Map.Entry<CompiledSpell.Action, CompiledSpell.Action> binding : handlerPieces.entrySet()) {
+            if (!compiled.actions.contains(binding.getKey())) continue;
+            CompiledSpell.Action handler = binding.getValue();
+            PieceErrorCatcher catcher = (PieceErrorCatcher) handler.behavior;
+            handlers.put(
+                binding.getKey(),
+                new CompiledSpell.CatchHandler(handler, handler.parameters.get(catcher.replacementParameter())));
+        }
+        compiled.errorHandlers = Collections.unmodifiableMap(new HashMap<>(handlers));
         return compiled;
     }
 
@@ -90,19 +129,35 @@ public final class SpellCompiler {
             compiled.actions.add(action);
             action.behavior.addToMetadata(action.piece, compiled.metadata, evaluation);
         }
+        CompiledSpell.Action handler = evaluation.handlerPieces.get(action);
+        if (handler != null) build(evaluation.at(handler), new HashSet<>(visited), redirections);
         EnumSet<SpellParameter.Side> usedSides = EnumSet.noneOf(SpellParameter.Side.class);
         Set<CompiledSpell.Action> dependencies = new HashSet<>();
+        Set<CompiledSpell.Action> handledErrors = new HashSet<>();
+        PieceErrorCatcher catcher = action.behavior instanceof PieceErrorCatcher ? (PieceErrorCatcher) action.behavior
+            : null;
         for (SpellParameter parameter : action.behavior.parameters()) {
             SpellParameter.Side side = parameter.side(action.piece);
             if (checkSideDisabled(parameter, action, usedSides)) continue;
             CompiledSpell.Action target = resolveRedirects(evaluation, action.x, action.y, side, redirections);
             if (target == null) throw error("nullparam", action.x, action.y);
             if (!parameter.canAccept(target.behavior)) throw error("invalidparam", action.x, action.y);
+            if (catcher != null && parameter.name()
+                .equals(catcher.replacementParameter())) {
+                CompiledSpell.Action handled = action.parameters.get(catcher.handledParameter());
+                if (!handled.behavior.evaluationType()
+                    .isAssignableFrom(target.behavior.evaluationType()))
+                    throw error("invalidparam", action.x, action.y);
+            }
             action.parameters.put(parameter.name(), target);
-            dependencies.add(target);
+            if (catcher != null && parameter.name()
+                .equals(catcher.handledParameter())) handledErrors.add(target);
+            else dependencies.add(target);
         }
         for (CompiledSpell.Action dependency : dependencies) {
-            build(evaluation.at(dependency), new HashSet<>(visited), redirections);
+            Set<CompiledSpell.Action> next = new HashSet<>(visited);
+            next.addAll(handledErrors);
+            build(evaluation.at(dependency), next, redirections);
         }
     }
 
@@ -141,16 +196,18 @@ public final class SpellCompiler {
         private final CompiledSpell compiled;
         private final CompiledSpell.Action action;
         private final Set<CompiledSpell.Action> evaluating;
+        private final Map<CompiledSpell.Action, CompiledSpell.Action> handlerPieces;
 
         private ActionEvaluation(CompiledSpell compiled, CompiledSpell.Action action,
-            Set<CompiledSpell.Action> evaluating) {
+            Set<CompiledSpell.Action> evaluating, Map<CompiledSpell.Action, CompiledSpell.Action> handlerPieces) {
             this.compiled = compiled;
             this.action = action;
             this.evaluating = evaluating;
+            this.handlerPieces = handlerPieces;
         }
 
         private ActionEvaluation at(CompiledSpell.Action target) {
-            return new ActionEvaluation(compiled, target, evaluating);
+            return new ActionEvaluation(compiled, target, evaluating, handlerPieces);
         }
 
         public Object parameter(String name) {
