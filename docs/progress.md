@@ -10,6 +10,9 @@ identity loss prevents further edits. Four connector presets remain one behavior
 At `966ab61`, seven focused tests passed; at `0abec5e`, three focused tests and
 runtime packaging passed. The editor tests overlap, giving eight distinct tests;
 only three top-level tests were added. The JAR has 114 Java8 base classes.
+Both task reviews and the complete increment review through `ec69229` passed
+without Critical/Important findings; two nonblocking observations remain in the
+[review record](reviews/programmer-client-data-review.md).
 The preceding 235-test server acceptance was not repeated. Screen activation,
 message sending, resources and shared drawing remain the next implementation.
 See [client-data validation](programmer-client-data-validation.md).

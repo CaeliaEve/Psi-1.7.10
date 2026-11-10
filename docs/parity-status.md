@@ -27,6 +27,8 @@ runtime packaging passed, with two editor tests overlapping. The actual JAR
 contains 114 Java8 base classes. Only three top-level tests were added; the
 preceding 235-test acceptance was retained. This increment provides no screen,
 message sending, PNG migration or GL acceptance.
+Both task reviews and the whole increment review through `ec69229` passed without
+Critical/Important findings; see [the review record](reviews/programmer-client-data-review.md).
 See [client-data validation](programmer-client-data-validation.md).
 
 ## Independent Programmer drafts

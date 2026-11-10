@@ -76,6 +76,8 @@ not changed.
 Both task implementations passed independent specification and quality review
 without Critical/Important findings. The reviews retain the environment output
 and identity-guard test-hardening observations described here.
+The fixed whole-increment review through `ec69229` also passed without
+Critical/Important findings; see [the review record](reviews/programmer-client-data-review.md).
 
 ## Evidence and remaining acceptance
 
