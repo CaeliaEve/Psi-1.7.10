@@ -11,6 +11,7 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import vazkii.psi.common.CommonProxy;
+import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModSpellItems;
@@ -36,6 +37,7 @@ public final class Psi {
         ModCADComponents.register();
         ModCADItem.register();
         ModSpellItems.register();
+        ModProgrammerBlock.register();
         DefaultStats.register();
         PsiPlayerLifecycle.register();
         PsiNetwork.initialize();

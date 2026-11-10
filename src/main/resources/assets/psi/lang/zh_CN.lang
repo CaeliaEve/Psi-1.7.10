@@ -6,3 +6,4 @@ psimisc.multiple_cads=物品栏中另一台CAD干涉了你的施法.你最多只
 psi.spellerror.dividebyzero=错误:不能除以0.
 psi.spellerror.nan=错误:数值不是有限数.
 psi.spellerror.nocad=错误:施术者无CAD.
+tile.psi.programmer.name=术式编写台

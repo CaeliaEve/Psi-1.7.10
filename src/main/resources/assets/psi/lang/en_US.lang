@@ -6,3 +6,4 @@ psimisc.multiple_cads=The other CAD in your inventory is interfering with your c
 psi.spellerror.dividebyzero=ERROR: Divide by zero.
 psi.spellerror.nan=ERROR: A number is not finite.
 psi.spellerror.nocad=ERROR: Caster has no CAD.
+tile.psi.programmer.name=Spell Programmer

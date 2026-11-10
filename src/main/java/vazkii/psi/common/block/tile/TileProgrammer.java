@@ -1,0 +1,178 @@
+package vazkii.psi.common.block.tile;
+
+import java.util.UUID;
+
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
+
+import vazkii.psi.common.block.SpellProgrammer;
+import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellCompilationException;
+import vazkii.psi.common.spell.SpellCompiler;
+import vazkii.psi.common.spell.base.BasicSpellPieces;
+
+/** Server-owned document storage with native persistence and independent S35 snapshots. */
+public class TileProgrammer extends TileEntity implements SpellProgrammer {
+
+    private SpellDocument spell;
+    private String playerLock = "";
+    private UUID editId = UUID.randomUUID();
+
+    public boolean isEnabled() {
+        if (spell == null) return false;
+        for (int x = 0; x < SpellDocument.GRID_SIZE; x++) {
+            for (int y = 0; y < SpellDocument.GRID_SIZE; y++) {
+                if (spell.get(x, y) != null) return true;
+            }
+        }
+        return false;
+    }
+
+    public String getPlayerLock() {
+        return playerLock;
+    }
+
+    public UUID getEditId() {
+        return editId;
+    }
+
+    public boolean canPlayerInteract(EntityPlayer player) {
+        return player != null && player.isEntityAlive()
+            && worldObj != null
+            && player.worldObj == worldObj
+            && xCoord >= -30000000
+            && xCoord < 30000000
+            && zCoord >= -30000000
+            && zCoord < 30000000
+            && player.getDistanceSq(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D) <= 64D
+            && worldObj.blockExists(xCoord, yCoord, zCoord)
+            && worldObj.getTileEntity(xCoord, yCoord, zCoord) == this;
+    }
+
+    public boolean beginEditing(EntityPlayer player) {
+        if (!canWrite(player)) return false;
+        if (!isEnabled() || playerLock.isEmpty()) {
+            playerLock = player.getCommandSenderName();
+            onSpellChanged();
+        }
+        return true;
+    }
+
+    @Override
+    public void setSpellFromEditor(EntityPlayer player, SpellDocument input) {
+        if (!canWrite(player) || !playerLock.isEmpty() && !playerLock.equals(player.getCommandSenderName())) return;
+        spell = validatedCopy(input);
+        onSpellChanged();
+    }
+
+    @Override
+    public boolean canCompile(EntityPlayer player) {
+        if (!isEnabled()) return false;
+        try {
+            new SpellCompiler(BasicSpellPieces.registry()).compile(spell);
+            return true;
+        } catch (SpellCompilationException expected) {
+            return false;
+        }
+    }
+
+    @Override
+    public SpellDocument getSpellForDrive() {
+        return spell == null ? null : spell.copy();
+    }
+
+    @Override
+    public boolean setSpellFromDrive(EntityPlayer player, SpellDocument input) {
+        if (!canWrite(player)
+            || isEnabled() && !playerLock.isEmpty() && !playerLock.equals(player.getCommandSenderName())) return false;
+        SpellDocument next = validatedCopy(input);
+        if (!isEnabled() || playerLock.isEmpty()) playerLock = player.getCommandSenderName();
+        spell = next;
+        onSpellChanged();
+        return true;
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound tag) {
+        SpellDocument nextSpell = readSpell(tag);
+        String nextLock = readLock(tag);
+        super.readFromNBT(tag);
+        spell = nextSpell;
+        playerLock = nextLock;
+        // The identity belongs to this live instance, never to the disk save.
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound tag) {
+        super.writeToNBT(tag);
+        tag.setTag("spell", spell == null ? new NBTTagCompound() : SpellDocumentCodec.write(spell));
+        tag.setString("playerLock", playerLock);
+    }
+
+    @Override
+    public Packet getDescriptionPacket() {
+        NBTTagCompound tag = new NBTTagCompound();
+        writeToNBT(tag);
+        tag.setLong("editIdMost", editId.getMostSignificantBits());
+        tag.setLong("editIdLeast", editId.getLeastSignificantBits());
+        return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, tag);
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager manager, S35PacketUpdateTileEntity packet) {
+        if (worldObj == null || !worldObj.isRemote) return;
+        NBTTagCompound tag = packet.func_148857_g();
+        if (tag == null || !tag.hasKey("editIdMost", 4) || !tag.hasKey("editIdLeast", 4)) {
+            throw new IllegalArgumentException("tile packet: missing runtime UUID longs");
+        }
+        SpellDocument nextSpell = readSpell(tag);
+        String nextLock = readLock(tag);
+        UUID nextId = new UUID(tag.getLong("editIdMost"), tag.getLong("editIdLeast"));
+        spell = nextSpell;
+        playerLock = nextLock;
+        editId = nextId;
+    }
+
+    @Override
+    public boolean shouldRefresh(Block oldBlock, Block newBlock, int oldMeta, int newMeta, World world, int x, int y,
+        int z) {
+        return oldBlock != newBlock;
+    }
+
+    private boolean canWrite(EntityPlayer player) {
+        return canPlayerInteract(player) && !worldObj.isRemote;
+    }
+
+    private void onSpellChanged() {
+        int metadata = worldObj.getBlockMetadata(xCoord, yCoord, zCoord);
+        int next = (metadata & 7) | (isEnabled() ? 8 : 0);
+        if (metadata != next) worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, next, 3);
+        markDirty();
+        worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+    }
+
+    private static SpellDocument validatedCopy(SpellDocument input) {
+        return input == null ? null : SpellDocumentCodec.read(SpellDocumentCodec.write(input));
+    }
+
+    private static SpellDocument readSpell(NBTTagCompound tag) {
+        if (tag.hasKey("spell") && !tag.hasKey("spell", 10)) {
+            throw new IllegalArgumentException("spell: expected NBT compound");
+        }
+        return SpellDocumentCodec.read(tag.getCompoundTag("spell"));
+    }
+
+    private static String readLock(NBTTagCompound tag) {
+        if (tag.hasKey("playerLock") && !tag.hasKey("playerLock", 8)) {
+            throw new IllegalArgumentException("playerLock: expected NBT string");
+        }
+        return tag.getString("playerLock");
+    }
+}
