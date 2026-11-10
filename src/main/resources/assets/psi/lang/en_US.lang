@@ -233,3 +233,14 @@ psi.spellpiece.trick_delay.desc=Delays the spell for the amount of ticks passed 
 psi.spellparam.constant=Constant
 psi.spellparam.time=Time
 psi.spellerror.nonpositiveinteger=A Number Parameter that needs to be a positive integer isn't
+
+psi.spellpiece.error_suppressor=Error Suppressor
+psi.spellpiece.error_suppressor.desc=Suppresses errors thrown by the spell
+psi.spellpiece.trick_die=Trick: Die
+psi.spellpiece.trick_die.desc=Stops spell execution if target is within (-1, 1) exclusive
+psi.spellpiece.trick_evaluate=Trick: Evaluate
+psi.spellpiece.trick_evaluate.desc=Evaluates a value. Does nothing with it
+psi.spellpiece.operator_random=Operator: Random
+psi.spellpiece.operator_random.desc=Random between 0 and the given number (exclusive)
+psi.spellparam.max=Max
+psi.spellparam.min=Min

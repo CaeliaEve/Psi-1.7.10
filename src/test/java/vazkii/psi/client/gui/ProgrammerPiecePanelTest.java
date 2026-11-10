@@ -94,8 +94,8 @@ class ProgrammerPiecePanelTest {
                 "psi:connector",
                 "psi:connector",
                 "psi:connector",
-                "psi:constant_e",
-                "psi:constant_number"),
+                "psi:cross_connector",
+                "psi:error_suppressor"),
             panel.visible()
                 .subList(0, 6)
                 .stream()
@@ -120,24 +120,24 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_modulus",
+            "psi:operator_min",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(2, panel.page());
         assertEquals(
-            12,
+            16,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_rotate",
+            "psi:operator_vector_normalize",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(10)
+            panel.selectVisible(12)
                 .entry()
                 .id());
         assertEquals(
@@ -147,18 +147,28 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(11)
+            panel.selectVisible(13)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_die",
+            panel.selectVisible(14)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_evaluate",
+            panel.selectVisible(15)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:operator_vector_rotate",
+            "psi:operator_vector_normalize",
             panel.selected()
                 .entry()
                 .id());
         panel.moveCursor(-1);
         assertEquals(
-            "psi:trick_delay",
+            "psi:trick_evaluate",
             panel.selected()
                 .entry()
                 .id());
@@ -224,7 +234,7 @@ class ProgrammerPiecePanelTest {
         assertEquals(
             "0",
             panel.visible()
-                .get(5)
+                .get(7)
                 .newPiece()
                 .data()
                 .getString("constantValue"));

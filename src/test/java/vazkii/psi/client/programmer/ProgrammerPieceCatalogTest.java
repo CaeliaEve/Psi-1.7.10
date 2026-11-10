@@ -34,6 +34,123 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void executionControlsExposeActualBehaviorAndSourceResources() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        assertNotNull(catalog.byId("psi:error_suppressor"));
+        assertNotNull(catalog.byId("psi:trick_die"));
+        assertNotNull(catalog.byId("psi:trick_evaluate"));
+        assertNotNull(catalog.byId("psi:operator_random"));
+        Object[][] entries = {
+            { "error_suppressor", PieceBehavior.Kind.MODIFIER, Void.class, "void", new String[0], new Class<?>[0],
+                new int[0], "26fe0bee0ee14ed5167382e21d9fec4f517644e31a515dbb034929ee5fa66d14" },
+            { "trick_die", PieceBehavior.Kind.TRICK, Void.class, "void", new String[] { "target" },
+                new Class<?>[] { Number.class }, new int[] { 0x2A55D2 },
+                "128dbf0d0fdc3a55f558c5af0646378180d2a828b186d34203b2405813566b49" },
+            { "trick_evaluate", PieceBehavior.Kind.TRICK, Void.class, "void", new String[] { "target" },
+                new Class<?>[] { SpellParameter.Any.class }, new int[] { 0x2A55D2 },
+                "0e9c2d989c6a21faba259c87f7c385984b4c741c64955dfface2798717f4afca" },
+            { "operator_random", PieceBehavior.Kind.OPERATOR, Double.class, "double", new String[] { "max", "min" },
+                new Class<?>[] { Number.class, Number.class }, new int[] { 0x2A55D2, 0xD22A2A },
+                "fa9669bf351cdf327f14965bbc77a5daeb1ad5949d5cbb5d751edd8077267077" } };
+        for (Object[] row : entries) {
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + row[0]);
+            assertEquals(row[1], entry.kind());
+            assertEquals(row[2], entry.evaluationType());
+            assertEquals("psi.datatype." + row[3], entry.evaluationTypeKey());
+            String[] names = (String[]) row[4];
+            Class<?>[] types = (Class<?>[]) row[5];
+            int[] colors = (int[]) row[6];
+            assertEquals(
+                names.length,
+                entry.parameters()
+                    .size());
+            for (int index = 0; index < names.length; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(index);
+                assertEquals(
+                    "psi.spellparam." + names[index],
+                    parameter.semantics()
+                        .name());
+                assertEquals(
+                    types[index],
+                    parameter.semantics()
+                        .requiredType());
+                assertEquals(
+                    names[index].equals("min"),
+                    parameter.semantics()
+                        .canDisable());
+                assertFalse(
+                    parameter.semantics()
+                        .requiresConstant());
+                assertEquals(colors[index], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+            }
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            try (InputStream icon = getClass().getResourceAsStream("/assets/psi/textures/spell/" + row[0] + ".png")) {
+                assertNotNull(icon, entry.iconPath());
+                byte[] buffer = new byte[1024];
+                for (int read; (read = icon.read(buffer)) != -1;) {
+                    digest.update(buffer, 0, read);
+                }
+            }
+            StringBuilder hash = new StringBuilder();
+            for (byte value : digest.digest()) {
+                hash.append(String.format("%02x", value & 0xff));
+            }
+            assertEquals(row[7], hash.toString(), entry.iconPath());
+        }
+        String[][] text = { { "psi.spellpiece.error_suppressor", "Error Suppressor", "错误消除符" },
+            { "psi.spellpiece.error_suppressor.desc", "Suppresses errors thrown by the spell", "消除魔法式产生的错误" },
+            { "psi.spellpiece.trick_die", "Trick: Die", "启动式:终结" },
+            { "psi.spellpiece.trick_die.desc", "Stops spell execution if target is within (-1, 1) exclusive",
+                "如果输入值处于(-1, 1)区间内则停止魔法式的执行" },
+            { "psi.spellpiece.trick_evaluate", "Trick: Evaluate", "启动式:求值" },
+            { "psi.spellpiece.trick_evaluate.desc", "Evaluates a value. Does nothing with it", "对指定目标求值，不作任何改变" },
+            { "psi.spellpiece.operator_random", "Operator: Random", "运算符:随机" },
+            { "psi.spellpiece.operator_random.desc", "Random between 0 and the given number (exclusive)",
+                "返回在下限(默认为 0) 与给定上限(不包含) 之间随机生成的数值" },
+            { "psi.spellparam.max", "Max", "最大" }, { "psi.spellparam.min", "Min", "最小" } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]), row[0]);
+            assertEquals(row[2], chinese.getProperty(row[0]), row[0]);
+        }
+        ProgrammerPieceCatalog.Entry evaluate = catalog.byId("psi:trick_evaluate");
+        ProgrammerPieceCatalog.Entry die = catalog.byId("psi:trick_die");
+        ProgrammerPieceCatalog.Entry random = catalog.byId("psi:operator_random");
+        ProgrammerPieceCatalog.Entry debug = catalog.byId("psi:trick_debug");
+        PieceDocument number = catalog.byId("psi:constant_number")
+            .newPiece();
+        NBTTagCompound data = number.data();
+        data.setString("constantValue", "1");
+        SpellDocument spell = new SpellDocument(
+            "execution catalog",
+            UUID.fromString("b8becb0f-ceac-43c4-94f6-a6fe36b1c767"));
+        spell.put(0, 0, evaluate.withParameter(evaluate.newPiece(), 0, SpellParameter.Side.RIGHT));
+        spell.put(
+            1,
+            0,
+            catalog.byId("psi:selector_loopcast_index")
+                .newPiece());
+        spell.put(0, 1, die.withParameter(die.newPiece(), 0, SpellParameter.Side.RIGHT));
+        spell.put(
+            1,
+            1,
+            catalog.byId("psi:constant_pi")
+                .newPiece());
+        spell.put(0, 2, debug.withParameter(debug.newPiece(), 0, SpellParameter.Side.RIGHT));
+        spell.put(1, 2, random.withParameter(random.newPiece(), 0, SpellParameter.Side.RIGHT));
+        spell.put(2, 2, number.withData(data));
+        spell.put(
+            0,
+            3,
+            catalog.byId("psi:error_suppressor")
+                .newPiece());
+        assertEquals(Collections.singletonList("0.0"), output(spell, BasicSpellPieces.registry()));
+    }
+
+    @Test
     void wrapperAndDelayExposeActualBehaviorAndSourceResources() throws Exception {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         assertNotNull(catalog.byId("psi:constant_wrapper"));
@@ -124,7 +241,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            59,
+            63,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

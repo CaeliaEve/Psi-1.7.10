@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -103,6 +104,10 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "constant_tau", "double");
         add(entries, registry, "constant_wrapper", "double", RED, GREEN);
         add(entries, registry, "trick_delay", "void", BLUE);
+        add(entries, registry, "error_suppressor", "void");
+        add(entries, registry, "trick_die", "void", BLUE);
+        add(entries, registry, "trick_evaluate", "void", BLUE);
+        add(entries, registry, "operator_random", "double", BLUE, RED);
         return new ProgrammerPieceCatalog(entries);
     }
 
@@ -168,6 +173,12 @@ public final class ProgrammerPieceCatalog {
 
         public String nameKey() {
             return "psi.spellpiece." + id.substring("psi:".length());
+        }
+
+        public String sortingName(Function<String, String> translate) {
+            if (id.equals("psi:connector") || id.equals("psi:cross_connector")) return "00000000000";
+            if (id.equals("psi:error_suppressor")) return "00000000001";
+            return translate.apply(nameKey());
         }
 
         public String descriptionKey() {

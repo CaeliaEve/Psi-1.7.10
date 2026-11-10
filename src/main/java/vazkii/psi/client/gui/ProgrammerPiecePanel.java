@@ -49,9 +49,8 @@ public final class ProgrammerPiecePanel {
             if (token.isEmpty() || ranking(token, choice.entry()) > 0) result.add(choice);
         }
         Comparator<Choice> names = Comparator.comparing(
-            c -> translate.apply(
-                c.entry()
-                    .nameKey()));
+            c -> c.entry()
+                .sortingName(translate));
         if (token.isEmpty()) result.sort(names);
         else result.sort(
             Comparator.<Choice>comparingInt(c -> ranking(token, c.entry()))

@@ -233,3 +233,14 @@ psi.spellpiece.trick_delay.desc=延迟术式指定tick时间
 psi.spellparam.constant=常量
 psi.spellparam.time=时间
 psi.spellerror.nonpositiveinteger=指定的参数必须是一个正整数
+
+psi.spellpiece.error_suppressor=错误消除符
+psi.spellpiece.error_suppressor.desc=消除魔法式产生的错误
+psi.spellpiece.trick_die=启动式:终结
+psi.spellpiece.trick_die.desc=如果输入值处于(-1, 1)区间内则停止魔法式的执行
+psi.spellpiece.trick_evaluate=启动式:求值
+psi.spellpiece.trick_evaluate.desc=对指定目标求值，不作任何改变
+psi.spellpiece.operator_random=运算符:随机
+psi.spellpiece.operator_random.desc=返回在下限(默认为 0) 与给定上限(不包含) 之间随机生成的数值
+psi.spellparam.max=最大
+psi.spellparam.min=最小
