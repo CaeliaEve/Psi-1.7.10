@@ -24,6 +24,7 @@ public final class ProgrammerPieceCatalog {
     private static final int YELLOW = 0xD2CC2A;
     private static final int CYAN = 0x2AD0D2;
     private static final int GRAY = 0x767676;
+    private static final int BROWN = 0x664000;
     private static final int LINE_ONE = 0xA0A0A0;
     private static final int LINE_TWO = 0xA040FF;
 
@@ -108,6 +109,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_die", "void", BLUE);
         add(entries, registry, "trick_evaluate", "void", BLUE);
         add(entries, registry, "operator_random", "double", BLUE, RED);
+        add(entries, registry, "error_catch", "void", BROWN, GRAY);
         return new ProgrammerPieceCatalog(entries);
     }
 

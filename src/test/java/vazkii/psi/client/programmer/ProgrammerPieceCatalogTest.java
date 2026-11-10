@@ -34,6 +34,105 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void errorCatcherExposesActualBehaviorAndSourceResources() throws Exception {
+        assertNotNull(
+            ProgrammerPieceCatalog.create()
+                .byId("psi:error_catch"));
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        ProgrammerPieceCatalog.Entry catcher = catalog.byId("psi:error_catch");
+        assertEquals(PieceBehavior.Kind.ERROR_HANDLER, catcher.kind());
+        assertEquals(Void.class, catcher.evaluationType());
+        assertEquals("psi.datatype.void", catcher.evaluationTypeKey());
+        assertFalse(catcher.numberInput());
+        assertFalse(
+            catcher.newPiece()
+                .data()
+                .hasKey("constantValue"));
+        assertEquals(
+            2,
+            catcher.parameters()
+                .size());
+        String[] names = { "target", "fallback" };
+        int[] colors = { 0x664000, 0x767676 };
+        for (int index = 0; index < names.length; index++) {
+            ProgrammerPieceCatalog.Parameter parameter = catcher.parameters()
+                .get(index);
+            assertEquals(
+                "psi.spellparam." + names[index],
+                parameter.semantics()
+                    .name());
+            assertEquals(
+                SpellParameter.Any.class,
+                parameter.semantics()
+                    .requiredType());
+            assertFalse(
+                parameter.semantics()
+                    .canDisable());
+            assertFalse(
+                parameter.semantics()
+                    .requiresConstant());
+            assertEquals(
+                SpellParameter.Side.OFF,
+                parameter.semantics()
+                    .side(catcher.newPiece()));
+            assertEquals(colors[index], parameter.color());
+            assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+        }
+        assertIconHash(
+            "b7ecd16c303c63363ad906ae53ee183964d1a89497c6d9cc358b9e2dba40037e",
+            "/assets/psi/textures/spell/error_catch.png",
+            catcher.iconPath());
+        String[][] text = { { "psi.spellpiece.error_catch", "Error catcher", "错误捕获符" },
+            { "psi.spellpiece.error_catch.desc", "Replaces errors with another value", "用指定值替换错误" },
+            { "psi.spellparam.fallback", "Fallback", "后退" } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]), row[0]);
+            assertEquals(row[2], chinese.getProperty(row[0]), row[0]);
+        }
+        ProgrammerPieceCatalog.Entry debug = catalog.byId("psi:trick_debug");
+        ProgrammerPieceCatalog.Entry divide = catalog.byId("psi:operator_divide");
+        ProgrammerPieceCatalog.Entry number = catalog.byId("psi:constant_number");
+        SpellDocument spell = new SpellDocument(
+            "catch catalog",
+            UUID.fromString("90a0d700-2c9d-4eae-8b85-ce74f44baf8e"));
+        spell.put(0, 2, debug.withParameter(debug.newPiece(), 0, SpellParameter.Side.RIGHT));
+        spell.put(
+            1,
+            2,
+            divide.withParameter(
+                divide.withParameter(divide.newPiece(), 0, SpellParameter.Side.TOP),
+                1,
+                SpellParameter.Side.BOTTOM));
+        NBTTagCompound one = number.newPiece()
+            .data();
+        one.setString("constantValue", "1");
+        spell.put(
+            1,
+            1,
+            number.newPiece()
+                .withData(one));
+        spell.put(1, 3, number.newPiece());
+        spell.put(
+            2,
+            2,
+            catcher.withParameter(
+                catcher.withParameter(catcher.newPiece(), 0, SpellParameter.Side.LEFT),
+                1,
+                SpellParameter.Side.RIGHT));
+        NBTTagCompound seven = number.newPiece()
+            .data();
+        seven.setString("constantValue", "7");
+        spell.put(
+            3,
+            2,
+            number.newPiece()
+                .withData(seven));
+        assertEquals(Collections.singletonList("7.0"), output(spell, BasicSpellPieces.registry()));
+    }
+
+    @Test
     void executionControlsExposeActualBehaviorAndSourceResources() throws Exception {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         assertNotNull(catalog.byId("psi:error_suppressor"));
@@ -217,7 +316,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            63,
+            64,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

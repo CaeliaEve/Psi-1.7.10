@@ -244,3 +244,6 @@ psi.spellpiece.operator_random=运算符:随机
 psi.spellpiece.operator_random.desc=返回在下限(默认为 0) 与给定上限(不包含) 之间随机生成的数值
 psi.spellparam.max=最大
 psi.spellparam.min=最小
+psi.spellpiece.error_catch=错误捕获符
+psi.spellpiece.error_catch.desc=用指定值替换错误
+psi.spellparam.fallback=后退

@@ -244,3 +244,6 @@ psi.spellpiece.operator_random=Operator: Random
 psi.spellpiece.operator_random.desc=Random between 0 and the given number (exclusive)
 psi.spellparam.max=Max
 psi.spellparam.min=Min
+psi.spellpiece.error_catch=Error catcher
+psi.spellpiece.error_catch.desc=Replaces errors with another value
+psi.spellparam.fallback=Fallback

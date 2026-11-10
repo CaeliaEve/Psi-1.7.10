@@ -120,24 +120,24 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_min",
+            "psi:operator_max",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(2, panel.page());
         assertEquals(
-            16,
+            17,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_normalize",
+            "psi:operator_vector_negate",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(12)
+            panel.selectVisible(13)
                 .entry()
                 .id());
         assertEquals(
@@ -147,22 +147,22 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(13)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_die",
             panel.selectVisible(14)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_evaluate",
+            "psi:trick_die",
             panel.selectVisible(15)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_evaluate",
+            panel.selectVisible(16)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:operator_vector_normalize",
+            "psi:operator_vector_negate",
             panel.selected()
                 .entry()
                 .id());
