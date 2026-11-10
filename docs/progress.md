@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Programmer projection increment binds a native TESR to the authoritative
+enabled tile document and shared Angelica renderer. Source facings, normal/
+magipsi transforms, animation, panel/text lighting and independent brightness
+restoration are implemented. Live font bounds cover long names and labels.
+At `30fec14`, the single new native bounds scenario passed after a genuine RED.
+Both independent reviews passed without Critical/Important findings. The final
+reobfJar passed; 127 base classes remain Java8, 45 protected resources match
+source/live/JAR and all 260 protected files remain unchanged.
+No older suites or game launch were repeated. Actual GL/backend observations,
+build-output notices and the Chinese automatic-name spacing Minor remain open.
+See [projection validation](programmer-tesr-validation.md) and
+[review](reviews/programmer-tesr-review.md). Next are 27 numeric behaviors and
+their real Programmer catalog entries.
+
 The Programmer block now uses locked GTNHLib model/property consumers:
 six source parts/28 faces, eight facing/enabled variants and original animated
 textures. Independent item defaults select the inactive model. Root pack
@@ -12,8 +26,8 @@ At `9ef8464`, focused production compilation and final packaging passed;
 Independent task and whole-increment reviews passed with no findings.
 No new tests or game launch were run; visual/animation/reload/backend acceptance
 remains open. See [model validation](programmer-block-model-validation.md) and
-[review](reviews/programmer-block-model-review.md). TESR projection and names
-are the next implementation.
+[review](reviews/programmer-block-model-review.md). The projection source is
+implemented by the later increment above; its visuals remain unaccepted.
 
 The Programmer screen increment now opens a real guarded GuiScreen on ordinary
 client activation, consumes the accepted editor/session and implements actual
@@ -28,7 +42,7 @@ onlyIf predicate; the inner cause was not shown. Six GUI/GL observation groups
 remain unaccepted. A source-inherited Chinese automatic-name spacing mismatch
 remains a Minor. See [screen validation](programmer-screen-validation.md) and
 [review](reviews/programmer-screen-review.md). The later model increment above
-supplies the block model source; TESR remains to implement.
+supplies the block model source; the later projection increment supplies TESR.
 
 The Programmer client-data increment adds complete-packet snapshot provenance,
 an independent identity-checked client session, and a catalog derived from the
@@ -77,7 +91,7 @@ nonblocking environment Minor findings. See the
 [Programmer server validation](programmer-server-validation.md).
 
 Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Programmer TESR. Recipes, special
+The next work is numeric spell components and their catalog. Recipes, special
 bullets, prediction, particles and launched-game acceptance remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real

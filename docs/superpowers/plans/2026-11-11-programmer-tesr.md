@@ -41,7 +41,7 @@ $env:GRADLE_RO_DEP_CACHE = 'E:/codex/Thalia/Thalia/.gradle-run/caches'
 
 ## Task 1：实现并接入真实 TESR
 
-- [ ] **1.1 读取任务约束、来源和固定构件证据。**
+- [x] **1.1 读取任务约束、来源和固定构件证据。**
 
   先读本任务工作区 `prepared/tesr-lightmap-next.md`、
   `prepared/programmer-world-render-next.md`、`prepared/bounds-proxy-font-preflight.md`
@@ -49,7 +49,7 @@ $env:GRADLE_RO_DEP_CACHE = 'E:/codex/Thalia/Thalia/.gradle-run/caches'
   不重新全库/缓存搜索。保存三个既有目标文件、共享 renderer 及资源
   基线 hash，保护已完成屏幕与模型内容。
 
-- [ ] **1.2 一个实际 bounds 测试先 RED。**
+- [x] **1.2 一个实际 bounds 测试先 RED。**
 
   新 helper 为 public final，不导入 Minecraft/GL/Angelica，
   仅链接 native `AxisAlignedBB`。公开生产消费入口：
@@ -82,7 +82,7 @@ at(10,64,-20,30,70,309)=> [9,63,-21,12,66.65,-18]
   保留 RED 源、完整日志/exit/XML/hash，确认真实失败后实现行为。
   不新建 fixture/GL mock 或通用测试框架。
 
-- [ ] **1.3 实现 bounds 与 common/proxy 边界。**
+- [x] **1.3 实现 bounds 与 common/proxy 边界。**
 
   helper 的实际公式：
 
@@ -109,7 +109,7 @@ Math.max(0, font.getStringWidth(text)) + (double) text.length() + 2D
   传 live `font.FONT_HEIGHT` 给 helper。不得缓存宽度、截断 name 或
   改 document；common 不导入/链接任何客户端类。保留原生距离/pass。
 
-- [ ] **1.4 注册 TESR，接入来源客户端时间。**
+- [x] **1.4 注册 TESR，接入来源客户端时间。**
 
   在已注册 guard 保护的现有入口绑定：
 
@@ -124,7 +124,7 @@ ClientRegistry.bindTileEntitySpecialRenderer(
   新 `@SubscribeEvent renderTick(TickEvent.RenderTickEvent)` 仅 START
   用 renderTickTime 更新 partial/total。不断线清零、不重复注册。
 
-- [ ] **1.5 真实绘制并严格恢复状态。**
+- [x] **1.5 真实绘制并严格恢复状态。**
 
   RenderTileProgrammer extends native TileEntitySpecialRenderer，
   构造保存 ClientProxy 和一个真实 `ProgrammerPieceCatalog.create()`。
@@ -144,7 +144,7 @@ ClientRegistry.bindTileEntitySpecialRenderer(
   自动恢复 Java brightness，不用原生字段代替 GLSM 查询结果。
   不加入配置框架/内部字体/GL mock/新 GL wrapper。
 
-- [ ] **1.6 唯一聚焦 GREEN、提交并交接。**
+- [x] **1.6 唯一聚焦 GREEN、提交并交接。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerRenderBoundsTest'
@@ -158,14 +158,14 @@ ClientRegistry.bindTileEntitySpecialRenderer(
   报告 `task-1-report.md` 写完整 TDD、变更、自审及实机未验收，
   回传短状态/commit/验证/疑虑，释放生产及 Gradle 权。
 
-- [ ] **1.7 固定增量独立规格及质量审查。**
+- [x] **1.7 固定增量独立规格及质量审查。**
 
   root 生成 BASE..HEAD 审查包，独立审查矩阵/朝向、源数据消费、
   clock、font bounds、双缓存和所有 finally 恢复、common 隔离、
   原资源/旧调用保存。审查者不重跑已通过测试；真实问题由原实现者
   修复并定向复审。随后对该完整阶段做独立整体审查，记录残留项。
 
-- [ ] **1.8 root 唯一最终打包与阶段记录。**
+- [x] **1.8 root 唯一最终打包与阶段记录。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 reobfJar

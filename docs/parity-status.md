@@ -11,6 +11,24 @@ current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Programmer projection
+
+The native TESR reads enabled tiles' authoritative spell copies and reuses the
+shared Angelica renderer. Four source facings, normal/magipsi animation, panel
+and text transforms, world/fullbright lighting and independent native/Angelica
+brightness restoration are implemented. Client time follows source tick/render
+events. Real tile bounds use the current font, translated label and spell name.
+
+At `30fec14`, one new native bounds test passed after its original RED; the
+controller verified the source/XML evidence and one final reobfJar. The JAR has
+127 Java8 base classes; all 45 existing model/image resource hashes match.
+Independent task and whole-increment reviews have no Critical/Important issues.
+Actual GL/backend/animation/font/reload/frustum acceptance remains open, as do
+the inherited build notices and Chinese automatic-name spacing Minor.
+See [projection validation](programmer-tesr-validation.md) and
+[review](reviews/programmer-tesr-review.md). Behavior/CAD/message counts remain
+**30/173, 36/38 and 4/16**.
+
 ## Programmer world and item models
 
 Locked GTNHLib consumes the six-part/28-face source model and eight
@@ -22,7 +40,8 @@ At `9ef8464`, production compilation and final reobfJar passed. All thirteen
 source/live/JAR resource hashes match; 125 base classes remain Java8.
 Independent task and whole-increment reviews passed with no findings.
 No new tests or actual model/animation/reload/backend observations are claimed.
-TESR projection/name rendering and actual world/item visuals remain open.
+The later projection increment supplies TESR source; actual world/item and
+projection visuals remain open.
 See [model validation](programmer-block-model-validation.md) and
 [review](reviews/programmer-block-model-review.md).
 
@@ -42,8 +61,8 @@ increment reviews passed without Critical/Important findings. The actual client
 launch failed at downloadAssetManifest's onlyIf predicate before a game window;
 its inner cause was not shown. GUI/GL, fonts/scale/clipboard and multiplayer
 remain unaccepted; Chinese automatic Trick naming has a documented source
-spacing mismatch. The model source is covered above; TESR, magical mode,
-tutorial, sharing and model visual acceptance remain open.
+spacing mismatch. Model and projection source are covered above; tutorial,
+sharing and actual model/projection visual acceptance remain open.
 See [screen validation](programmer-screen-validation.md) and
 [review](reviews/programmer-screen-review.md).
 

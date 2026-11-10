@@ -34,6 +34,12 @@ textures through GTNHLib, including independent inactive item rendering and
 the metadata needed to load models from the packaged mod. Source resources,
 locked-API compilation and final Java8 packaging are verified; model visuals
 and animation still require game acceptance.
+The Programmer now also projects its authoritative spell through a native TESR,
+with source normal/magipsi transforms and animation, panel/text lighting and
+independent Angelica/native brightness restoration. Live font bounds include
+long labels and names. One focused bounds test and final packaging passed;
+the distribution contains 127 Java8 base classes. Actual projection visuals,
+GL state and Angelica backend acceptance remain open.
 The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
@@ -42,7 +48,8 @@ explicit player/CAD selectors. See
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
 and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.md`,
 `docs/programmer-client-data-validation.md`, `docs/programmer-screen-validation.md`
-and `docs/programmer-block-model-validation.md`
+and `docs/programmer-block-model-validation.md`,
+`docs/programmer-tesr-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor
