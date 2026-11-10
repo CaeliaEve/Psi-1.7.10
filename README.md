@@ -22,7 +22,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 30 actual behaviors and four connector presets.
+source-backed catalog exposes the 57 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using 32 original PNGs and migrated English/
@@ -40,16 +40,19 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 the distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 30 of 173 source
-component behaviors in isolation, including 18 pure vector operators and seven
-explicit player/CAD selectors. See
+The common compiler executes 57 of 173 source
+component behaviors in isolation, including 27 new scalar operators/constants,
+18 pure vector operators and seven explicit player/CAD selectors. The new
+numeric behaviors and actual Programmer catalog passed focused verification
+and independent review; the latest JAR contains 131 Java8 base classes.
+See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
 and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.md`,
 `docs/programmer-client-data-validation.md`, `docs/programmer-screen-validation.md`
 and `docs/programmer-block-model-validation.md`,
-`docs/programmer-tesr-validation.md`
+`docs/programmer-tesr-validation.md`, `docs/number-spell-pieces-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor

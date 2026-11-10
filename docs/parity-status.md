@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-30 source-derived component behaviors, registered CAD component/stat/battery/
+57 source-derived component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,26 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Numeric spell components
+
+Twenty-four scalar/trigonometric operators and Pi/E/Tau execute through the
+actual NBT compiler/runtime. Source divisor/root/log/Gamma edge cases and
+deferred nonfinite consumption are retained. The Programmer exposes all 57
+behaviors with original icons and text; four connector presets produce
+60 choices over three pages. Number search and tooltip classification now
+recognize Number parameters.
+
+At `380af2a`/`8c77b96`, six distinct focused tests passed, including four new
+tests and two updated existing tests. Independent task and complete-increment
+reviews found no Critical/Important issues. The single final reobfJar passed;
+131 base classes are Java8, all 72 resource hashes match source/live/JAR,
+both locales preserve old bytes and append 61 source values, and all 259
+protected files remain unchanged. See [numeric validation](number-spell-pieces-validation.md)
+and [review](reviews/number-spell-pieces-review.md).
+Compile-time evaluation, Wrapper and actual Delay continuation follow next.
+Game/GL/Angelica acceptance and inherited observations remain open.
+Current behavior/CAD/message counts are **57/173, 36/38 and 4/16**.
 
 ## Programmer projection
 
@@ -26,7 +46,7 @@ Independent task and whole-increment reviews have no Critical/Important issues.
 Actual GL/backend/animation/font/reload/frustum acceptance remains open, as do
 the inherited build notices and Chinese automatic-name spacing Minor.
 See [projection validation](programmer-tesr-validation.md) and
-[review](reviews/programmer-tesr-review.md). Behavior/CAD/message counts remain
+[review](reviews/programmer-tesr-review.md). At that checkpoint, counts were
 **30/173, 36/38 and 4/16**.
 
 ## Programmer world and item models
@@ -185,8 +205,8 @@ executes it through the existing compiler with literal output `4.0`.
 
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
-above. Component coverage
-is currently **30/173**, CAD component definitions **36/38**, messages **4/16**.
+above. Current component coverage
+is **57/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -200,8 +220,9 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 | `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Progression/unlock and launched-game channel rendering |
 
 `BasicSpellPieces.registry()` creates a fresh registry containing these five
-behaviors, the eighteen vector operators below and seven context selectors (30 of
-173). Historic underscore aliases follow existing registry normalization.
+behaviors, the eighteen vector operators below, seven context selectors and the
+27 numeric behaviors described above (57 of 173).
+Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
 
@@ -326,7 +347,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current isolated component coverage is 30 of 173.
+from these isolated calculations. Current isolated component coverage is 57 of 173.
 
 ## Player energy runtime and synchronization
 

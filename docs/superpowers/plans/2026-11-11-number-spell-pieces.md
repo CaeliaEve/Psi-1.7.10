@@ -49,14 +49,14 @@ root记录每任务BASE、独立审查固定增量、最后单次reobfJar和产�
 prepared中的早期“8类测试”及Basic/Vector/Context回归建议已由
 本简报的至多三个@Test和以下两个聚焦命令取代，不执行旧建议。
 
-- [ ] **1.1 读来源及声明测试抓的缺失。**
+- [x] **1.1 读来源及声明测试抓的缺失。**
 
   读规格精确27行表及prepared对应源类，保存这些源Java/Gamma和
   既有注册/编译/执行器的hash。保留sum及其余30行为。
   将测试要抓的错误明确写到报告：漏注册/结果或metadata错误、
   optional默认值错误、源域/整除/非有限消费顺序被“纠正”。
 
-- [ ] **1.2 写真实编译执行表并观察RED。**
+- [x] **1.2 写真实编译执行表并观察RED。**
 
   新测试类最多三个@Test，使用真实BasicSpellPieces.registry、
   SpellDocument/NBTTagCompound/SpellDocumentCodec往返、SpellCompiler
@@ -120,7 +120,7 @@ constant_tau=6.283185307179586
 
   保留完整RED源/log/exit/XML；确认真实断言后实施。
 
-- [ ] **1.3 注册并实现来源算法。**
+- [x] **1.3 注册并实现来源算法。**
 
   新NumberSpellPieces沿用VectorSpellPieces的小型stateless behavior/
   immutable参数列表风格，真实注册规格24个operator及3个constant，
@@ -132,7 +132,7 @@ constant_tau=6.283185307179586
   不引入无消费者接口。Gamma完整移植源api/internal/math/Gamma.java，
   保留注释/系数/分段，格式化允许白空格变化，不加依赖。
 
-- [ ] **1.4 唯一聚焦GREEN、提交交接。**
+- [x] **1.4 唯一聚焦GREEN、提交交接。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*NumberSpellPiecesTest'
@@ -159,7 +159,7 @@ Task1已交付27真实behavior和原Gamma；须读其报告接口/最终commit�
 不重做其实现/测试。所有27数值参数requiredType为Number.class。
 prepared的历史套件建议已撤回；仅执行本简报的RED与两类GREEN。
 
-- [ ] **2.1 真实Number映射/搜索先RED。**
+- [x] **2.1 真实Number映射/搜索先RED。**
 
   读prepared精确目录/颜色/语言及两个旧测试影响。保留既有测试
   原覆盖，仅在PanelTest新增一个@Test，实际取catalog中operator_sum
@@ -179,7 +179,7 @@ prepared的历史套件建议已撤回；仅执行本简报的RED与两类GREEN�
   新方法精确名numericInputTypesDriveActualNumberSearch，保留RED
   源/log/exit/XML。旧目录断言此刻不更新，避免混合RED原因。
 
-- [ ] **2.2 接入27真实目录及源图文。**
+- [x] **2.2 接入27真实目录及源图文。**
 
   Catalog显式加27项，displayType double，colors/order按规格，
   YELLOW=0xD2CC2A；optional/constant从behavior消费。
@@ -196,7 +196,7 @@ if (Number.class.isAssignableFrom(parameter.requiredType())) return "psi.datatyp
   无新增fallback译文、不顺手修旧中文自动命名Minor。
   保存122新增key/value来源表、两旧lang副本/hash和最终新值核对。
 
-- [ ] **2.3 更新直接受影响断言并聚焦GREEN。**
+- [x] **2.3 更新直接受影响断言并聚焦GREEN。**
 
   CatalogTest数量30→57并保留逐entry真实契约；
   同一测试内核精确27新增ID/颜色顺序、原图标和两语所需key可用。
@@ -218,7 +218,7 @@ if (Number.class.isAssignableFrom(parameter.requiredType())) return "psi.datatyp
   `feat: expose numeric spell pieces in the Programmer`。
   报告task-2-report.md写完整证据、自审和实机限制，释放权限。
 
-- [ ] **2.4 root审查、最终打包和记录。**
+- [x] **2.4 root审查、最终打包和记录。**
 
   独立Task2规格/质量审查后，整体审查本段两任务完整范围；
   确认实际行为57、choices60、源边界、Number检索、

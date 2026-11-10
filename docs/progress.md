@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The numeric increment adds 24 source scalar/trigonometric operators and
+Pi/E/Tau, bringing actual behavior coverage to **57/173**. The real Programmer
+catalog now has 57 entries/60 choices with original icons and bilingual text;
+Number input search and tooltips use the true parameter type. Six distinct
+focused tests passed (four new, two directly affected existing tests).
+Both task reviews and the complete increment review passed without
+Critical/Important findings. The single final reobfJar at `8c77b96` passed;
+131 base classes are Java8, all 72 source/live/JAR resources match, both
+61-key language increments preserve old bytes, and 259 protected files remain
+unchanged. See [numeric validation](number-spell-pieces-validation.md) and
+[review](reviews/number-spell-pieces-review.md). Next are compile-time constant
+evaluation, Wrapper and real server-tick delayed continuation. Game/Angelica
+acceptance and inherited build/name observations remain open.
+
 The Programmer projection increment binds a native TESR to the authoritative
 enabled tile document and shared Angelica renderer. Source facings, normal/
 magipsi transforms, animation, panel/text lighting and independent brightness
@@ -14,8 +28,8 @@ source/live/JAR and all 260 protected files remain unchanged.
 No older suites or game launch were repeated. Actual GL/backend observations,
 build-output notices and the Chinese automatic-name spacing Minor remain open.
 See [projection validation](programmer-tesr-validation.md) and
-[review](reviews/programmer-tesr-review.md). Next are 27 numeric behaviors and
-their real Programmer catalog entries.
+[review](reviews/programmer-tesr-review.md). The subsequent numeric increment
+above supplies the 27 behaviors and their real Programmer catalog entries.
 
 The Programmer block now uses locked GTNHLib model/property consumers:
 six source parts/28 faces, eight facing/enabled variants and original animated
@@ -90,9 +104,10 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is numeric spell components and their catalog. Recipes, special
-bullets, prediction, particles and launched-game acceptance remain open.
+Current coverage is **57/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is compile-time constants, Wrapper and delayed continuation.
+Recipes, special bullets, prediction, particles and launched-game acceptance
+remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real
 server right-click path. Source metadata multipliers and CAD admission checks,
