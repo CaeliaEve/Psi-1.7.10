@@ -1,0 +1,259 @@
+package vazkii.psi.client.programmer;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+import net.minecraft.nbt.NBTTagCompound;
+
+import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceBehavior;
+import vazkii.psi.common.spell.PieceRegistry;
+import vazkii.psi.common.spell.SpellParameter;
+import vazkii.psi.common.spell.base.BasicSpellPieces;
+
+/** Source-backed display data for the Programmer's implemented component behaviors. */
+public final class ProgrammerPieceCatalog {
+
+    private static final String PARAM_PREFIX = "psi.spellparam.";
+    private static final int RED = 0xD22A2A;
+    private static final int GREEN = 0x3ED22A;
+    private static final int BLUE = 0x2A55D2;
+    private static final int CYAN = 0x2AD0D2;
+    private static final int GRAY = 0x767676;
+    private static final int LINE_ONE = 0xA0A0A0;
+    private static final int LINE_TWO = 0xA040FF;
+
+    private final List<Entry> entries;
+    private final List<ConnectorPreset> connectorPresets;
+
+    private ProgrammerPieceCatalog(List<Entry> entries) {
+        this.entries = Collections.unmodifiableList(new ArrayList<>(entries));
+        Entry connector = byId("psi:connector");
+        List<ConnectorPreset> presets = new ArrayList<>();
+        for (SpellParameter.Side side : new SpellParameter.Side[] { SpellParameter.Side.TOP, SpellParameter.Side.BOTTOM,
+            SpellParameter.Side.LEFT, SpellParameter.Side.RIGHT }) {
+            presets.add(new ConnectorPreset(connector, side));
+        }
+        connectorPresets = Collections.unmodifiableList(presets);
+    }
+
+    /** Explicit source display data; execution and parameter rules remain in the real registry. */
+    public static ProgrammerPieceCatalog create() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        List<Entry> entries = new ArrayList<>();
+        add(entries, registry, "constant_number", "double");
+        add(entries, registry, "operator_sum", "double", GREEN, GREEN, GREEN);
+        add(entries, registry, "trick_debug", "void", BLUE, RED);
+        add(entries, registry, "connector", "any", GRAY);
+        add(entries, registry, "cross_connector", "any", LINE_ONE, LINE_ONE, LINE_TWO, LINE_TWO);
+        add(entries, registry, "operator_vector_construct", "vector3", RED, GREEN, BLUE);
+        add(entries, registry, "operator_vector_sum", "vector3", GREEN, GREEN, GREEN);
+        add(entries, registry, "operator_vector_subtract", "vector3", RED, GREEN, GREEN);
+        add(entries, registry, "operator_vector_multiply", "vector3", RED, GREEN);
+        add(entries, registry, "operator_vector_divide", "vector3", RED, GREEN);
+        add(entries, registry, "operator_vector_cross_product", "vector3", RED, GREEN);
+        add(entries, registry, "operator_vector_normalize", "vector3", BLUE);
+        add(entries, registry, "operator_vector_negate", "vector3", BLUE);
+        add(entries, registry, "operator_vector_magnitude", "double", BLUE);
+        add(entries, registry, "operator_vector_extract_x", "double", BLUE);
+        add(entries, registry, "operator_vector_extract_y", "double", BLUE);
+        add(entries, registry, "operator_vector_extract_z", "double", BLUE);
+        add(entries, registry, "operator_vector_project", "vector3", RED, GREEN);
+        add(entries, registry, "operator_vector_dot_product", "double", RED, GREEN);
+        add(entries, registry, "operator_vector_rotate", "vector3", RED, CYAN, GREEN);
+        add(entries, registry, "operator_vector_absolute", "vector3", RED);
+        add(entries, registry, "operator_vector_extract_sign", "vector3", BLUE);
+        add(entries, registry, "operator_planar_normal_vector", "vector3", BLUE);
+        add(entries, registry, "selector_caster", "player");
+        add(entries, registry, "selector_focal_point", "entity");
+        add(entries, registry, "selector_loopcast_index", "double");
+        add(entries, registry, "selector_sneak_status", "double");
+        add(entries, registry, "selector_time", "double");
+        add(entries, registry, "selector_caster_energy", "double");
+        add(entries, registry, "selector_caster_battery", "double");
+        return new ProgrammerPieceCatalog(entries);
+    }
+
+    private static void add(List<Entry> entries, PieceRegistry registry, String path, String displayType,
+        int... colors) {
+        String id = "psi:" + path;
+        PieceBehavior behavior = registry.resolve(id);
+        if (behavior == null) {
+            throw new IllegalStateException("Missing implemented spell component: " + id);
+        }
+        entries.add(new Entry(id, behavior, "psi.datatype." + displayType, colors));
+    }
+
+    public List<Entry> all() {
+        return entries;
+    }
+
+    /** Accepts the registry's historical leading-underscore alias without changing any document. */
+    public Entry byId(String id) {
+        String canonical = PieceRegistry.canonicalId(id);
+        for (Entry entry : entries) {
+            if (entry.id.equals(canonical)) return entry;
+        }
+        return null;
+    }
+
+    public List<ConnectorPreset> connectorPresets() {
+        return connectorPresets;
+    }
+
+    public enum Arrow {
+        IN,
+        NONE
+    }
+
+    public static final class Entry {
+
+        private final String id;
+        private final PieceBehavior behavior;
+        private final String evaluationTypeKey;
+        private final List<Parameter> parameters;
+
+        private Entry(String id, PieceBehavior behavior, String evaluationTypeKey, int[] colors) {
+            this.id = id;
+            this.behavior = behavior;
+            this.evaluationTypeKey = evaluationTypeKey;
+            List<SpellParameter> semantics = behavior.parameters();
+            if (semantics.size() != colors.length) {
+                throw new IllegalStateException("Parameter display data does not match behavior: " + id);
+            }
+            List<Parameter> parameters = new ArrayList<>();
+            for (int index = 0; index < semantics.size(); index++) {
+                // Cross-connector output channels are lines, not input arrows.
+                Arrow arrow = id.equals("psi:cross_connector") && (index == 1 || index == 3) ? Arrow.NONE : Arrow.IN;
+                parameters.add(new Parameter(semantics.get(index), colors[index], arrow));
+            }
+            this.parameters = Collections.unmodifiableList(parameters);
+        }
+
+        public String id() {
+            return id;
+        }
+
+        public String nameKey() {
+            return "psi.spellpiece." + id.substring("psi:".length());
+        }
+
+        public String descriptionKey() {
+            return nameKey() + ".desc";
+        }
+
+        public String iconPath() {
+            return "psi:textures/spell/" + id.substring("psi:".length()) + ".png";
+        }
+
+        public PieceBehavior.Kind kind() {
+            return behavior.kind();
+        }
+
+        public Class<?> evaluationType() {
+            return behavior.evaluationType();
+        }
+
+        public String evaluationTypeKey() {
+            return evaluationTypeKey;
+        }
+
+        public List<Parameter> parameters() {
+            return parameters;
+        }
+
+        public boolean numberInput() {
+            return id.equals("psi:constant_number");
+        }
+
+        /** A fresh source default, including OFF for required parameters. */
+        public PieceDocument newPiece() {
+            NBTTagCompound data = new NBTTagCompound();
+            data.setString("key", id);
+            if (!parameters.isEmpty()) {
+                NBTTagCompound params = new NBTTagCompound();
+                for (Parameter parameter : parameters) {
+                    params.setInteger(shortKey(parameter.semantics.name()), SpellParameter.Side.OFF.ordinal());
+                }
+                data.setTag("params", params);
+            }
+            if (numberInput()) {
+                data.setString("constantValue", "0");
+            }
+            return new PieceDocument(data);
+        }
+
+        /** Edits the key the runtime reads, retaining other parameters and outer entry extensions. */
+        public PieceDocument withParameter(PieceDocument original, int index, SpellParameter.Side side) {
+            Objects.requireNonNull(original, "original");
+            Objects.requireNonNull(side, "side");
+            if (!id.equals(PieceRegistry.id(original))) {
+                throw new IllegalArgumentException("piece does not belong to this catalog entry");
+            }
+            String full = parameters.get(index).semantics.name();
+            NBTTagCompound data = original.data();
+            NBTTagCompound params = data.getCompoundTag("params");
+            String key = params.hasKey(full) ? full : shortKey(full);
+            params.setInteger(key, side.ordinal());
+            data.setTag("params", params);
+            return original.withData(data);
+        }
+
+        private static String shortKey(String full) {
+            if (!full.startsWith(PARAM_PREFIX)) {
+                throw new IllegalStateException("Unexpected parameter key in the source catalog: " + full);
+            }
+            return "_" + full.substring(PARAM_PREFIX.length());
+        }
+    }
+
+    public static final class Parameter {
+
+        private final SpellParameter semantics;
+        private final int color;
+        private final Arrow arrow;
+
+        private Parameter(SpellParameter semantics, int color, Arrow arrow) {
+            this.semantics = semantics;
+            this.color = color;
+            this.arrow = arrow;
+        }
+
+        public SpellParameter semantics() {
+            return semantics;
+        }
+
+        public int color() {
+            return color;
+        }
+
+        public Arrow arrow() {
+            return arrow;
+        }
+    }
+
+    public static final class ConnectorPreset {
+
+        private final Entry entry;
+        private final SpellParameter.Side side;
+
+        private ConnectorPreset(Entry entry, SpellParameter.Side side) {
+            this.entry = entry;
+            this.side = side;
+        }
+
+        public SpellParameter.Side side() {
+            return side;
+        }
+
+        public Entry entry() {
+            return entry;
+        }
+
+        public PieceDocument newPiece() {
+            return entry.withParameter(entry.newPiece(), 0, side);
+        }
+    }
+}
