@@ -34,6 +34,7 @@ public final class BasicSpellPieces {
         NumberSpellPieces.register(registry);
         ConstantSpellPieces.register(registry);
         FlowControlSpellPieces.register(registry);
+        ModifierSpellPieces.register(registry);
         return registry;
     }
 

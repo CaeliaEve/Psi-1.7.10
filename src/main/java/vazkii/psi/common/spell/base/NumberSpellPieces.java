@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 import vazkii.psi.api.internal.math.Gamma;
@@ -26,6 +27,8 @@ public final class NumberSpellPieces {
     private static final String BASE = PREFIX + "base";
     private static final String POWER = PREFIX + "power";
     private static final String ROOT = PREFIX + "root";
+    private static final String MAX = PREFIX + "max";
+    private static final String MIN = PREFIX + "min";
 
     private NumberSpellPieces() {}
 
@@ -113,9 +116,28 @@ public final class NumberSpellPieces {
         register(registry, "cos", execution -> Math.cos(number(execution, TARGET)), required(TARGET));
         register(registry, "asin", execution -> Math.asin(trigArgument(execution)), required(TARGET));
         register(registry, "acos", execution -> Math.acos(trigArgument(execution)), required(TARGET));
+        register(registry, "random", NumberSpellPieces::random, required(MAX), optional(MIN));
         registry.register("psi:constant_pi", new Constant(Math.PI));
         registry.register("psi:constant_e", new Constant(Math.E));
         registry.register("psi:constant_tau", new Constant(2 * Math.PI));
+    }
+
+    private static double random(PieceBehavior.Execution execution) {
+        int max = ((Number) execution.parameter(MAX)).intValue();
+        int min = randomMinimum(execution).intValue();
+        int span = max - min;
+        if (span <= 0) throw error("negativenumber");
+        return (double) (ThreadLocalRandom.current()
+            .nextInt(span) + min);
+    }
+
+    private static Number randomMinimum(PieceBehavior.Execution execution) {
+        try {
+            Number value = (Number) execution.parameter(MIN);
+            return value == null ? 0 : value;
+        } catch (SpellRuntimeException error) {
+            return 0;
+        }
     }
 
     private static double divide(PieceBehavior.Execution execution) {

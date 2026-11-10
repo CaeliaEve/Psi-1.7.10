@@ -13,11 +13,60 @@ import vazkii.psi.common.spell.SpellParameter;
 public final class FlowControlSpellPieces {
 
     private static final String TIME = "psi.spellparam.time";
+    private static final String TARGET = "psi.spellparam.target";
 
     private FlowControlSpellPieces() {}
 
     static void register(PieceRegistry registry) {
         registry.register("psi:trick_delay", new Delay());
+        registry.register("psi:trick_die", new Die());
+        registry.register("psi:trick_evaluate", new Evaluate());
+    }
+
+    private static final class Die implements PieceBehavior {
+
+        public Kind kind() {
+            return Kind.TRICK;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return Collections.singletonList(new SpellParameter(TARGET, Number.class, false, false));
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            metadata.addComplexity(1);
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            double target = ((Number) execution.parameter(TARGET)).doubleValue();
+            if (Math.abs(target) < 1) execution.stop();
+            return null;
+        }
+    }
+
+    private static final class Evaluate implements PieceBehavior {
+
+        public Kind kind() {
+            return Kind.TRICK;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return Collections.singletonList(new SpellParameter(TARGET, SpellParameter.Any.class, false, false));
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            return null;
+        }
     }
 
     private static final class Delay implements PieceBehavior {
