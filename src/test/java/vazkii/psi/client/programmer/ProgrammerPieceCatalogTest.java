@@ -85,19 +85,7 @@ class ProgrammerPieceCatalogTest {
                 assertEquals(colors[index], parameter.color());
                 assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
             }
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            try (InputStream icon = getClass().getResourceAsStream("/assets/psi/textures/spell/" + row[0] + ".png")) {
-                assertNotNull(icon, entry.iconPath());
-                byte[] buffer = new byte[1024];
-                for (int read; (read = icon.read(buffer)) != -1;) {
-                    digest.update(buffer, 0, read);
-                }
-            }
-            StringBuilder hash = new StringBuilder();
-            for (byte value : digest.digest()) {
-                hash.append(String.format("%02x", value & 0xff));
-            }
-            assertEquals(row[7], hash.toString(), entry.iconPath());
+            assertIconHash((String) row[7], "/assets/psi/textures/spell/" + row[0] + ".png", entry.iconPath());
         }
         String[][] text = { { "psi.spellpiece.error_suppressor", "Error Suppressor", "错误消除符" },
             { "psi.spellpiece.error_suppressor.desc", "Suppresses errors thrown by the spell", "消除魔法式产生的错误" },
@@ -204,19 +192,7 @@ class ProgrammerPieceCatalogTest {
                 assertEquals(colors[index], parameter.color());
                 assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
             }
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            try (InputStream icon = getClass().getResourceAsStream("/assets/psi/textures/spell/" + row[0] + ".png")) {
-                assertNotNull(icon, entry.iconPath());
-                byte[] buffer = new byte[1024];
-                for (int read; (read = icon.read(buffer)) != -1;) {
-                    digest.update(buffer, 0, read);
-                }
-            }
-            StringBuilder hash = new StringBuilder();
-            for (byte value : digest.digest()) {
-                hash.append(String.format("%02x", value & 0xff));
-            }
-            assertEquals(row[7], hash.toString(), entry.iconPath());
+            assertIconHash((String) row[7], "/assets/psi/textures/spell/" + row[0] + ".png", entry.iconPath());
         }
         String[][] text = { { "psi.spellpiece.constant_wrapper", "Constant: Wrapper", "常量:封装" },
             { "psi.spellpiece.constant_wrapper.desc", "A wrapper for a constant for stat calculation",
@@ -557,6 +533,22 @@ class ProgrammerPieceCatalogTest {
                 .getCompoundTag("data")
                 .getString("pieceAddon"));
         assertEquals(Collections.singletonList("0.0"), output(loaded, registry));
+    }
+
+    private static void assertIconHash(String expected, String resourcePath, String iconPath) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (InputStream icon = ProgrammerPieceCatalogTest.class.getResourceAsStream(resourcePath)) {
+            assertNotNull(icon, iconPath);
+            byte[] buffer = new byte[1024];
+            for (int read; (read = icon.read(buffer)) != -1;) {
+                digest.update(buffer, 0, read);
+            }
+        }
+        StringBuilder hash = new StringBuilder();
+        for (byte value : digest.digest()) {
+            hash.append(String.format("%02x", value & 0xff));
+        }
+        assertEquals(expected, hash.toString(), iconPath);
     }
 
     private static List<String> output(SpellDocument spell, PieceRegistry registry) {
