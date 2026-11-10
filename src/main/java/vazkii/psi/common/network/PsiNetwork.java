@@ -7,9 +7,11 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
 import vazkii.psi.Psi;
+import vazkii.psi.common.legacy.programmer.ProgrammerEditQueue;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
+import vazkii.psi.common.network.message.MessageSpellModified;
 
 public final class PsiNetwork {
 
@@ -23,6 +25,7 @@ public final class PsiNetwork {
         network.registerMessage(FullHandler.class, MessageDataSync.class, 0, Side.CLIENT);
         network.registerMessage(DeductionHandler.class, MessageDeductPsi.class, 1, Side.CLIENT);
         network.registerMessage(OverflowHandler.class, MessagePsiOverflow.class, 2, Side.CLIENT);
+        network.registerMessage(SpellModifiedHandler.class, MessageSpellModified.class, 3, Side.SERVER);
     }
 
     public static SimpleNetworkWrapper channel() {
@@ -49,6 +52,14 @@ public final class PsiNetwork {
 
         public IMessage onMessage(MessagePsiOverflow message, MessageContext context) {
             Psi.proxy.enqueue(context.netHandler, message);
+            return null;
+        }
+    }
+
+    public static final class SpellModifiedHandler implements IMessageHandler<MessageSpellModified, IMessage> {
+
+        public IMessage onMessage(MessageSpellModified message, MessageContext context) {
+            ProgrammerEditQueue.enqueue(context.getServerHandler(), message);
             return null;
         }
     }

@@ -10,6 +10,7 @@ package vazkii.psi;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.item.base.ModCADComponents;
@@ -18,6 +19,7 @@ import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.item.component.DefaultStats;
 import vazkii.psi.common.legacy.player.PsiPlayerGameplay;
 import vazkii.psi.common.legacy.player.PsiPlayerLifecycle;
+import vazkii.psi.common.legacy.programmer.ProgrammerEditQueue;
 import vazkii.psi.common.network.PsiNetwork;
 
 /** Forge identity for the independent 1.7.10 backport foundation. */
@@ -41,7 +43,13 @@ public final class Psi {
         DefaultStats.register();
         PsiPlayerLifecycle.register();
         PsiNetwork.initialize();
+        ProgrammerEditQueue.register();
         PsiPlayerGameplay.register();
         proxy.registerHandlers();
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(FMLServerStoppedEvent event) {
+        ProgrammerEditQueue.clear();
     }
 }

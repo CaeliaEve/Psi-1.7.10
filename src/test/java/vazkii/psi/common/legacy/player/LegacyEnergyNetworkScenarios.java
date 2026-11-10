@@ -204,7 +204,7 @@ public final class LegacyEnergyNetworkScenarios {
         FMLEmbeddedChannel client = NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT);
         FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
         assertEquals(3, handlerCount(client));
-        assertEquals(0, handlerCount(server));
+        assertEquals(1, handlerCount(server));
     }
 
     static int handlerCount(FMLEmbeddedChannel channel) {
