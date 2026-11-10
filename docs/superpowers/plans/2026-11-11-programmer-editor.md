@@ -42,7 +42,7 @@
 `Xplat/src/main/java/vazkii/psi/common/spell/constant/PieceConstantNumber.java:42–122`。
 使用已准备测试草稿，正式执行前确认它仍符合以下契约。
 
-- [ ] **1. 写两个测试和最少无行为声明。**
+- [x] **1. 写两个测试和最少无行为声明。**
 
 ```java
 @Test void draftEditsAndHistoryPreserveNativeExtensionsAndIsolation();
@@ -56,7 +56,7 @@
 第二个核对源数字输入，编辑 Debug+Number4 到7并实际编译得到7.0，
 undo恢复4.0；复制/shift/rotate/mirror只测试本入口历史，不复制既有矩阵。
 
-- [ ] **2. 运行真实 RED 并保存当前证据。**
+- [x] **2. 运行真实 RED 并保存当前证据。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*ProgrammerEditorTest'
@@ -65,7 +65,7 @@ undo恢复4.0；复制/shift/rotate/mirror只测试本入口历史，不复制�
 预期是缺失编辑/数字处理的 assertion failure；编译/环境错误不算RED。
 保存task-1-red.log、实际新鲜XML和当时完整src，不在之后重建历史。
 
-- [ ] **3. 实现最小编辑核心。**
+- [x] **3. 实现最小编辑核心。**
 
 ```java
 public SpellDocument withName(String name);
@@ -88,7 +88,7 @@ Codec write→read后用完整NBT相等判断；实际替换才push深拷贝/清
 返回文档独立；不新增公共可变栈、通用命令框架或仅测试用getter。
 数字helper无效/无变化返回current，完整复刻源Double.parseDouble与五字符规则。
 
-- [ ] **4. 聚焦 GREEN、打包、自审和任务提交。**
+- [x] **4. 聚焦 GREEN、打包、自审和任务提交。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerEditorTest' --tests '*SpellDocumentCodecTest' --tests '*SpellGridTransformsTest' reobfJar
@@ -101,6 +101,10 @@ task-1-report.md给命令、exit、真实数量、RED/GREEN和未验收边界。
 
 ## 审查和继续
 
-- [ ] 对本次单任务全部diff做独立规格/质量及整体集成审查，解决承重问题。
-- [ ] 更新进度与验证记录，保留已通过服务端验收及全部新证据。
+- [x] 对本次单任务全部diff做独立规格/质量及整体集成审查，解决承重问题。
+- [x] 更新进度与验证记录，保留已通过服务端验收及全部新证据。
 - [ ] 接实际客户端快照会话、源目录/屏幕和 Angelica 共享绘制；完整目标保持active。
+
+验收点 `e861a41`：真实RED2/2，定向GREEN24/24及reobfJar成功，
+106个Java8基础class。独立规格/质量及增量整体审查无Critical/Important；
+继承构建提示保留维护账本。后续会话与目录已有独立计划，不重复235项服务端验收。

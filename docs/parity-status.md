@@ -11,6 +11,21 @@ current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Independent Programmer drafts
+
+Renaming and piece edits preserve document extensions. The local draft validates
+complete NBT before replacement, returns independent snapshots, and supports
+25 undo steps and redo without changing UUIDs. Source numeric input rules are
+implemented independently of Minecraft or GL. Two new behavior tests exercise
+actual NBT, transforms and compiler output.
+
+At `e861a41`, **24 focused tests** and runtime packaging passed; the JAR contains
+106 Java8 base classes. Independent task and increment integration review passed
+without Critical/Important findings. The prior 235-test server run remains its
+own checkpoint; it was not repeated here. This core has no screen or client
+session integration yet. Coverage remains **30/173, 36/38 and 4/16**.
+See [editor validation](programmer-editor-validation.md).
+
 ## Programmer server
 
 Native metadata preserves four facings and the enabled bit; comparator output

@@ -18,13 +18,15 @@ The native Programmer block now stores independent spell/owner data, programs
 bullets and selected CAD sockets, imports/exports spell drives, and receives
 validated edits through a server END-tick queue. Its native tile packets carry
 a runtime instance identity so stale edits cannot target a replacement block.
+An independent Programmer draft core preserves extension NBT through edits,
+provides 25 undo steps and redo, and follows the source numeric input rules.
 The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
-and `docs/programmer-server-validation.md`
+and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor

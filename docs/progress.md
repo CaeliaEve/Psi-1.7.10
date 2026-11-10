@@ -3,7 +3,18 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The current Programmer server increment adds the registered block/tile,
+The independent Programmer draft core now preserves root/entry/piece extensions
+through renaming and data edits, validates replacements atomically, and keeps
+25 undo steps plus redo. Repeated values do not consume history; source number
+keystroke and Backspace rules are preserved.
+At `e861a41`, 24 focused tests passed (two new editor tests, 12 codec and ten
+transform tests); runtime packaging succeeded with 106 Java8 base classes.
+Independent specification, quality and increment integration review accepted
+the change with no Critical/Important findings. Existing build-log notices
+remain recorded. This did not repeat the preceding 235-test server acceptance.
+See [editor validation](programmer-editor-validation.md).
+
+The preceding Programmer server increment adds the registered block/tile,
 independent spell and owner persistence, comparator/facing state, native S35
 snapshots, bullet/CAD programming and drive import/export. A validated SERVER
 edit message queues immutable requests and applies them only at SERVER END,
