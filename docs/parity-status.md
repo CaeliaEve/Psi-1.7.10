@@ -5,8 +5,38 @@ The legacy backport supports real NBT documents, isolated compilation/execution,
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
+The registered Programmer stores spell/owner data, programs bullets/CADs and
+imports/exports drives. A fourth message applies edits at SERVER END after
+current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Programmer server
+
+Native metadata preserves four facings and the enabled bit; comparator output
+is 2 for compilable spells, 1 for nonempty uncompiled spells and 0 for empty.
+Persistence and S35 snapshots preserve independent documents and the owner lock.
+Only snapshots carry the live tile UUID; disk reload/replacement gets a new
+instance identity. Loaded-target, world, life, distance and owner checks protect
+writes.
+
+Real ItemInWorldManager paths reach ordinary and sneaking bullet/CAD programming
+and drive import/export. Compilation precedes a fresh spell UUID and the real
+void acceptor; normal return means delegation completed. CAD programming retains
+other sockets and its existing ten-tick cooldown. Source sounds and translated
+owner rejection are preserved.
+
+SERVER discriminator 3 validates independent document payloads; its handler
+only queues. END checks the current connection/player, dimension, bounds,
+loaded tile, live UUID and permissions before changing state. Failed decoding
+clears old payloads; server stop clears pending edits.
+
+The November 11, 2026 controller build at `7968d49` passed **235 tests / 38
+suites**, retaining all previous 228 tests. The JAR has 104 Java8 base classes
+and 64 Java8 native fixture classes. All three task reviews passed; overall
+stage review is pending. Coverage is **30/173, 36/38 and 4/16**.
+GUI/model/TESR, watcher broadcast, launched client/server and multiplayer
+acceptance remain open. See [Programmer server validation](programmer-server-validation.md).
 
 ## CAD casting and programming
 
@@ -57,8 +87,8 @@ saved bullets. Admission checks are separate from the low-level storage setter.
 The native round-trip fixture reloads a CAD, retrieves its selected spell and
 executes it through the existing compiler with literal output `4.0`.
 
-Programmer upload/download, special bullets and active bullet textures remain
-integration work; CAD casting, costs and programming cooldown are described
+Programmer upload/download is described above; special bullets and active
+bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Component coverage
 stays **30/173**, CAD component definitions **36/38**, messages **3/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
@@ -210,8 +240,9 @@ source ordering to player energy/cooldown and CAD batteries. Native overload
 damage occurs after payment and before marking overflow, synchronization and
 server snapshot saving; listener changes are read live.
 
-SimpleNetworkWrapper channel psi implements 3 of 16 baseline messages: full
-state, deduction and overflow. Actual registered codecs/handlers, native owner
+Three client messages on channel psi implement full state, deduction and
+overflow; the server Programmer edit message above brings total coverage to
+4 of 16. Actual registered codecs/handlers, native owner
 channels and real FML lifecycle/tick events are tested. Client network handlers
 snapshot into a connection FIFO; START ticks apply it, first-login data waits for
 the player, and stale handlers cannot erase new-connection messages. Source
@@ -245,7 +276,7 @@ execution when aliases/extension tags cause raw and canonical hashes to differ,
 using all real component behaviors. The independent sibling dependency tests prove
 that both siblings precede the consumer; complete permutation parity is deferred.
 
-Future Programmer/server packet adapters must pass untrusted NBT through the real
+Programmer/server packet adapters pass untrusted NBT through the real
 `SpellDocumentCodec` structural and direction validation before compilation, while
 preserving unknown component data and root/entry extensions. Publicly constructed
 `PieceDocument` instances do not imply Codec validation. See

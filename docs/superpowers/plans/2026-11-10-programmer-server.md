@@ -70,7 +70,7 @@
 `block/tile/TileProgrammer.java`、`block/base/ModProgrammerBlock.java`；
 复用现有 Codec/Compiler/BasicSpellPieces。
 
-- [ ] **1. 写三个原生测试和必要无行为声明。**
+- [x] **1. 写三个原生测试和必要无行为声明。**
   `test/.../legacy/player/ProgrammerTileTest.java` 与
   `LegacyProgrammerTileScenarios.java`，Runtime 分派 `programmer-tile-*`。
   先断言真实 preInit 注册存在，再取 block/tile，防止 lookup 异常冒充 RED。
@@ -94,7 +94,7 @@
   `onDataPacket` 的受控 client 接收同一服务器 editId。
   未启动客户端，明确记录受控逻辑侧。
 
-- [ ] **2. RED。**
+- [x] **2. RED。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*ProgrammerTileTest'
@@ -103,7 +103,7 @@
   保存 `task-1-red.log`、新鲜 XML 与实际 RED 源快照；应是注册缺失的
   AssertionFailedError，而非类/环境异常。若环境错，保留并单独修正后再 RED。
 
-- [ ] **3. 实现真实 tile 与注册。**
+- [x] **3. 实现真实 tile 与注册。**
 
 ```java
 public interface SpellProgrammer {
@@ -137,7 +137,7 @@ public boolean beginEditing(EntityPlayer player);
   拷贝源 programmer_bottom.png 到旧版 textures/blocks 路径作为静态入口，
   加 en_US/zh_CN 方块名；不引入空 GUI 或客户端类型。
 
-- [ ] **4. 聚焦 GREEN、自审、提交。**
+- [x] **4. 聚焦 GREEN、自审、提交。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerTileTest' --tests '*PsiCADCastingTest'
@@ -154,7 +154,7 @@ public boolean beginEditing(EntityPlayer player);
 ItemCAD.useOn 和 ItemSpellDrive.useOn。前序提供真实tile的copy/validation/identity。
 本任务两个场景，无编辑网络或 GUI。
 
-- [ ] **1. 先写测试和无行为 API 声明。**
+- [x] **1. 先写测试和无行为 API 声明。**
   `ProgrammerInteractionTest.java`、`LegacyProgrammerInteractionScenarios.java`，
   Runtime 分派 `programmer-interaction-*`。
 
@@ -180,7 +180,7 @@ ItemCAD.useOn 和 ItemSpellDrive.useOn。前序提供真实tile的copy/validatio
   其他owner且enabled拒绝并红色翻译，空tile可被新owner取得。
   读写后的盘/tile文档互不共享。保留已有空中潜行清空测试。
 
-- [ ] **2. RED。**
+- [x] **2. RED。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*ProgrammerInteractionTest'
@@ -188,7 +188,7 @@ ItemCAD.useOn 和 ItemSpellDrive.useOn。前序提供真实tile的copy/validatio
 
   保存 task-2-red.log/新鲜XML/任务RED源码；应为实际编程与onItemUse缺失断言。
 
-- [ ] **3. 实现。**
+- [x] **3. 实现。**
 
 ```java
 // SpellDocument: preserve every root/entry/piece extension while replacing UUID.
@@ -218,7 +218,7 @@ public boolean program(EntityPlayer player, ISpellAcceptor acceptor);
   增加en_US/zh_CN not_your_programmer源翻译；
   保留前序CAD最终修复的nan可读反馈，不增getter/常量测试。
 
-- [ ] **4. 聚焦 GREEN、自审、提交。**
+- [x] **4. 聚焦 GREEN、自审、提交。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerInteractionTest' --tests '*ProgrammerTileTest' --tests '*PsiCADProgrammingTest' --tests '*PsiSpellItemsTest'
@@ -234,7 +234,7 @@ public boolean program(EntityPlayer player, ISpellAcceptor acceptor);
 已接受的 TileProgrammer editId/权限入口、原生PsiNetwork handler风格。
 两个原生场景，不把队列改为通用执行框架。
 
-- [ ] **1. 写测试和无行为声明。**
+- [x] **1. 写测试和无行为声明。**
   `ProgrammerNetworkTest.java`、`LegacyProgrammerNetworkScenarios.java`，
   Runtime 分派 `programmer-network-*`。
 
@@ -255,7 +255,7 @@ public boolean program(EntityPlayer player, ISpellAcceptor acceptor);
   既有LegacyEnergyNetworkScenarios的SERVER handler数量预期0→1，
   不改CLIENT=3或transport；新场景验证新handler类型与discriminator3。
 
-- [ ] **2. RED。**
+- [x] **2. RED。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*ProgrammerNetworkTest'
@@ -263,7 +263,7 @@ public boolean program(EntityPlayer player, ISpellAcceptor acceptor);
 
   先断言注册/实际END写入后再读取内容。保存任务RED日志/XML/源码。
 
-- [ ] **3. 实现协议和权威处理。**
+- [x] **3. 实现协议和权威处理。**
 
 ```java
 // implements IMessage; plus required public no-argument native decoder constructor.
@@ -296,7 +296,7 @@ public static void clear();
   Psi的FMLServerStoppedEvent仅清队列，不改既有能源sync。
   上述权限检查判断END应用时状态，不额外记录owner/距离/维度的历史变化。
 
-- [ ] **4. 聚焦 GREEN、自审、提交。**
+- [x] **4. 聚焦 GREEN、自审、提交。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerNetworkTest' --tests '*ProgrammerInteractionTest' --tests '*ProgrammerTileTest' --tests '*PsiEnergyNetworkTest'
@@ -308,11 +308,11 @@ public static void clear();
 
 ## 最终验收与持续完整目标
 
-- [ ] 每任务独立规格/质量审查通过，无未解决Critical/Important。
-- [ ] 控制者一次离线
+- [x] 每任务独立规格/质量审查通过，无未解决Critical/Important。
+- [x] 控制者一次离线
   `./gradlew.bat --offline --no-daemon --max-workers=1 test --rerun build`；
   按实际新鲜XML核对原228项/35 suites保留，预期235项/38 suites。
-- [ ] 核对实际JAR/Java8/注册类/两语言/声音/纹理源hash和受保护文件，
+- [x] 核对实际JAR/Java8/注册类/两语言/声音/纹理源hash和受保护文件，
   归档原始失败尝试/RED/GREEN/完整验收，不重跑旧阶段。
 - [ ] 更新README、progress、parity、programmer-server-validation，
   整体审查并归档简明review，保留分支/workspace。

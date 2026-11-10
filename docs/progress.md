@@ -3,7 +3,28 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The current CAD casting increment connects ordinary bullets to the real
+The current Programmer server increment adds the registered block/tile,
+independent spell and owner persistence, comparator/facing state, native S35
+snapshots, bullet/CAD programming and drive import/export. A validated SERVER
+edit message queues immutable requests and applies them only at SERVER END,
+rechecking the current connection/player, loaded tile, runtime identity,
+distance and owner.
+
+At production commit `7968d49`, the controller's single offline
+`test --rerun build` exited 0 on November 11, 2026: **235 tests / 38 suites /
+zero failures/errors/skips**. All 228 preceding tests remain; this stage adds
+seven focused tests. The distributed JAR has 104 Java8 base classes; all 64
+native fixture classes are also Java8. Source resource hashes, ten source
+references, protected build/hooks and previous tests were checked. All three
+task reviews passed; the overall stage review is pending.
+See [Programmer server validation](programmer-server-validation.md).
+
+Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is the independent GUI draft/history, authoritative client
+snapshots, actual editor screen and shared Angelica rendering. Recipes, special
+bullets, prediction, particles and launched-game acceptance remain open.
+
+The preceding CAD casting increment connects ordinary bullets to the real
 server right-click path. Source metadata multipliers and CAD admission checks,
 efficiency/reservoir costs, cancellable Pre and noncancellable Post events,
 native energy payment, Debug delivery and suppressed runtime-error feedback are
@@ -24,10 +45,6 @@ reachable missing-CAD text. On November 11, 2026, three focused native tests,
 separate runtime packaging and the directed review passed; the original full
 run was retained. No unresolved Critical/Important issue remains in this stage.
 See [CAD casting validation](cad-casting-validation.md).
-
-Coverage remains **30/173 spell behaviors, 36/38 CAD components, 3/16 messages**.
-Programmer block/GUI/edit networking, recipes, special bullets, prediction,
-particles and actual game/Angelica acceptance remain open.
 
 The preceding storage increment registers ordinary spell bullets and spell drives,
 adds atomic spell programming through real player inventory/drop paths, and

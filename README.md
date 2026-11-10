@@ -14,12 +14,17 @@ automated Forge fixture coverage. CAD right-click now compiles the selected
 ordinary bullet, checks CAD limits, posts cancellable casting events, pays
 server-side energy and executes the spell. Programming updates the selected
 bullet and applies a transient ten-tick casting cooldown.
+The native Programmer block now stores independent spell/owner data, programs
+bullets and selected CAD sockets, imports/exports spell drives, and receives
+validated edits through a server END-tick queue. Its native tile packets carry
+a runtime instance identity so stale edits cannot target a replacement block.
 The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
-`docs/spell-items-magazine-validation.md` and `docs/cad-casting-validation.md`
+`docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
+and `docs/programmer-server-validation.md`
 for evidence and remaining acceptance.
 The Programmer GUI, launched-game casting and Angelica rendering have not been
 accepted. This is not a playable release or a complete Psi 110 port.
