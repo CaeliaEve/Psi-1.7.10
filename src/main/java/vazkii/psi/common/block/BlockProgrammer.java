@@ -15,16 +15,26 @@ import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.item.ItemSpellDrive;
 
-/** Native static block entry; the source's model and editor belong to the client port. */
+/** Native block entry with source geometry loaded by the client model system. */
 public class BlockProgrammer extends BlockContainer {
 
     public BlockProgrammer() {
         super(Material.iron);
         setBlockName("psi.programmer");
-        setBlockTextureName("psi:programmer_bottom");
+        setBlockTextureName("psi:cad_assembler_bottom");
         setHardness(5F);
         setResistance(10F);
         setStepSound(soundTypeMetal);
+    }
+
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
     }
 
     @Override

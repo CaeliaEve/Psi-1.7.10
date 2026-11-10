@@ -4,6 +4,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.INetHandler;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
+
+import com.gtnewhorizon.gtnhlib.blockstate.properties.BooleanBlockProperty;
+import com.gtnewhorizon.gtnhlib.blockstate.properties.DirectionBlockProperty;
+import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
+import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -13,6 +19,7 @@ import vazkii.psi.client.gui.GuiProgrammer;
 import vazkii.psi.client.programmer.ProgrammerClientSession;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.common.CommonProxy;
+import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.network.message.EnergyMessage;
 
@@ -52,6 +59,16 @@ public final class ClientProxy extends CommonProxy {
     @Override
     public synchronized void registerHandlers() {
         if (registered) return;
+        ModelRegistry.registerModid("psi");
+        BlockPropertyRegistry.registerBlockItemProperty(
+            ModProgrammerBlock.BLOCK,
+            DirectionBlockProperty.facing(
+                7,
+                ForgeDirection::ordinal,
+                meta -> meta >= 2 && meta <= 5 ? ForgeDirection.getOrientation(meta) : ForgeDirection.SOUTH),
+            ForgeDirection.SOUTH);
+        BlockPropertyRegistry
+            .registerBlockItemProperty(ModProgrammerBlock.BLOCK, BooleanBlockProperty.flag("enabled", 8), false);
         FMLCommonHandler.instance()
             .bus()
             .register(this);
