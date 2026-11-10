@@ -2,12 +2,19 @@ package vazkii.psi.client.programmer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Properties;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -26,12 +33,13 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
-    void freshSourceDefaultsCompileAfterConnectionAndEditsRespectStoredKeyPriority() {
+    void freshSourceDefaultsCompileAfterConnectionAndEditsRespectStoredKeyPriority() throws IOException {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         PieceRegistry registry = BasicSpellPieces.registry();
+        List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            30,
+            57,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -51,6 +59,14 @@ class ProgrammerPieceCatalogTest {
             assertEquals("psi.spellpiece." + suffix, entry.nameKey());
             assertEquals(entry.nameKey() + ".desc", entry.descriptionKey());
             assertEquals("psi:textures/spell/" + suffix + ".png", entry.iconPath());
+            try (InputStream icon = getClass().getResourceAsStream("/assets/psi/textures/spell/" + suffix + ".png")) {
+                assertNotNull(icon, entry.iconPath());
+            }
+            for (Properties language : languages) {
+                assertNotNull(language.getProperty(entry.nameKey()), entry.nameKey());
+                assertNotNull(language.getProperty(entry.descriptionKey()), entry.descriptionKey());
+                assertNotNull(language.getProperty(entry.evaluationTypeKey()), entry.evaluationTypeKey());
+            }
             assertEquals("psi:constant_number".equals(entry.id()), entry.numberInput());
             PieceDocument first = entry.newPiece();
             PieceDocument second = entry.newPiece();
@@ -73,6 +89,9 @@ class ProgrammerPieceCatalogTest {
                 assertEquals(parameter.requiredType(), described.requiredType());
                 assertEquals(parameter.canDisable(), described.canDisable());
                 assertEquals(parameter.requiresConstant(), described.requiresConstant());
+                for (Properties language : languages) {
+                    assertNotNull(language.getProperty(parameter.name()), parameter.name());
+                }
                 String key = "_" + parameter.name()
                     .substring("psi.spellparam.".length());
                 assertTrue(
@@ -102,6 +121,77 @@ class ProgrammerPieceCatalogTest {
                     actual.parameters()
                         .get(0)
                         .side(entry.newPiece()));
+            }
+        }
+        // Source ID, parameter order and arrow colors for the 27 additions.
+        Object[][] numericEntries = {
+            { "operator_subtract", "number1,number2,number3", new int[] { 0xD22A2A, 0x3ED22A, 0x3ED22A } },
+            { "operator_multiply", "number1,number2,number3", new int[] { 0x3ED22A, 0x3ED22A, 0x3ED22A } },
+            { "operator_divide", "number1,number2,number3", new int[] { 0xD22A2A, 0x3ED22A, 0xD2CC2A } },
+            { "operator_integer_divide", "number1,number2,number3", new int[] { 0xD22A2A, 0x3ED22A, 0xD2CC2A } },
+            { "operator_modulus", "number1,number2", new int[] { 0xD22A2A, 0x3ED22A } },
+            { "operator_min", "number1,number2,number3", new int[] { 0x3ED22A, 0x3ED22A, 0x3ED22A } },
+            { "operator_max", "number1,number2,number3", new int[] { 0x3ED22A, 0x3ED22A, 0x3ED22A } },
+            { "operator_absolute", "target", new int[] { 0x2A55D2 } },
+            { "operator_inverse", "target", new int[] { 0x2A55D2 } },
+            { "operator_extract_sign", "target", new int[] { 0x2A55D2 } },
+            { "operator_square", "number", new int[] { 0x3ED22A } },
+            { "operator_cube", "number", new int[] { 0x3ED22A } },
+            { "operator_power", "base,power", new int[] { 0x3ED22A, 0xD22A2A } },
+            { "operator_root", "number,root", new int[] { 0x3ED22A, 0xD22A2A } },
+            { "operator_square_root", "number", new int[] { 0x3ED22A } },
+            { "operator_log", "target,base", new int[] { 0x2A55D2, 0xD22A2A } },
+            { "operator_ceiling", "number", new int[] { 0x3ED22A } },
+            { "operator_floor", "number", new int[] { 0x3ED22A } },
+            { "operator_round", "number", new int[] { 0x3ED22A } },
+            { "operator_gamma_function", "number1", new int[] { 0x3ED22A } },
+            { "operator_sin", "target", new int[] { 0x2A55D2 } }, { "operator_cos", "target", new int[] { 0x2A55D2 } },
+            { "operator_asin", "target", new int[] { 0x2A55D2 } },
+            { "operator_acos", "target", new int[] { 0x2A55D2 } }, { "constant_pi", "", new int[0] },
+            { "constant_e", "", new int[0] }, { "constant_tau", "", new int[0] } };
+        Set<String> numericIds = new HashSet<>();
+        for (Object[] row : numericEntries) {
+            String id = "psi:" + row[0];
+            assertTrue(numericIds.add(id));
+            ProgrammerPieceCatalog.Entry entry = catalog.byId(id);
+            assertNotNull(entry, id);
+            assertEquals("psi.datatype.double", entry.evaluationTypeKey(), id);
+            String names = (String) row[1];
+            String[] parameters = names.isEmpty() ? new String[0] : names.split(",");
+            int[] colors = (int[]) row[2];
+            assertEquals(
+                parameters.length,
+                entry.parameters()
+                    .size(),
+                id);
+            for (int index = 0; index < parameters.length; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(index);
+                assertEquals(
+                    "psi.spellparam." + parameters[index],
+                    parameter.semantics()
+                        .name(),
+                    id);
+                assertEquals(
+                    Number.class,
+                    parameter.semantics()
+                        .requiredType(),
+                    id);
+                assertEquals(colors[index], parameter.color(), id);
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow(), id);
+            }
+        }
+        assertEquals(27, numericIds.size());
+        assertEquals(
+            numericIds,
+            catalog.all()
+                .subList(30, 57)
+                .stream()
+                .map(ProgrammerPieceCatalog.Entry::id)
+                .collect(Collectors.toSet()));
+        for (Properties language : languages) {
+            for (String error : Arrays.asList("negativenumber", "nthroot", "nonpositivevalue", "outsidetrigdomain")) {
+                assertNotNull(language.getProperty("psi.spellerror." + error), error);
             }
         }
         assertNull(catalog.byId("foreign:future_piece"));
@@ -272,5 +362,15 @@ class ProgrammerPieceCatalogTest {
         new SpellCompiler(registry).compile(SpellDocumentCodec.read(SpellDocumentCodec.write(spell)))
             .execute(output::add);
         return output;
+    }
+
+    private static Properties language(String locale) throws IOException {
+        Properties language = new Properties();
+        try (InputStream resource = ProgrammerPieceCatalogTest.class
+            .getResourceAsStream("/assets/psi/lang/" + locale + ".lang")) {
+            assertNotNull(resource, locale);
+            language.load(new InputStreamReader(resource, StandardCharsets.UTF_8));
+        }
+        return language;
     }
 }

@@ -17,6 +17,67 @@ import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
 class ProgrammerPiecePanelTest {
 
     @Test
+    void numericInputTypesDriveActualNumberSearch() {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        assertEquals(
+            "psi.datatype.number",
+            ProgrammerPiecePanel.inputTypeKey(
+                catalog.byId("psi:operator_sum")
+                    .parameters()
+                    .get(0)
+                    .semantics()));
+        assertEquals(
+            "psi.datatype.vector3",
+            ProgrammerPiecePanel.inputTypeKey(
+                catalog.byId("psi:operator_vector_sum")
+                    .parameters()
+                    .get(0)
+                    .semantics()));
+        assertEquals(
+            "psi.datatype.any",
+            ProgrammerPiecePanel.inputTypeKey(
+                catalog.byId("psi:connector")
+                    .parameters()
+                    .get(0)
+                    .semantics()));
+        ProgrammerPiecePanel panel = new ProgrammerPiecePanel(catalog, key -> {
+            if (key.equals("psi.datatype.number")) return "number";
+            if (key.equals("psi.datatype.any")) return "any";
+            if (key.equals("psi.datatype.vector3")) return "vector";
+            return key;
+        });
+        panel.search("in:number");
+        assertTrue(
+            panel.visible()
+                .stream()
+                .anyMatch(
+                    choice -> choice.entry()
+                        .id()
+                        .equals("psi:operator_sum")));
+        for (int page = 0; page < panel.pageCount(); page++) {
+            assertTrue(
+                panel.visible()
+                    .stream()
+                    .allMatch(
+                        choice -> choice.entry()
+                            .parameters()
+                            .stream()
+                            .anyMatch(
+                                parameter -> Number.class.isAssignableFrom(
+                                    parameter.semantics()
+                                        .requiredType()))));
+            assertFalse(
+                panel.visible()
+                    .stream()
+                    .anyMatch(
+                        choice -> choice.entry()
+                            .id()
+                            .equals("psi:operator_vector_sum")));
+            panel.turnPage(1);
+        }
+    }
+
+    @Test
     void visiblePageSelectionAndSearchKeepFreshNumericChoices() {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         ProgrammerPiecePanel panel = new ProgrammerPiecePanel(catalog, key -> key);
@@ -25,15 +86,15 @@ class ProgrammerPiecePanelTest {
             25,
             panel.visible()
                 .size()); // stub RED: expected 25, actual 0
-        assertEquals(2, panel.pageCount());
+        assertEquals(3, panel.pageCount());
         assertEquals(
             Arrays.asList(
                 "psi:connector",
                 "psi:connector",
                 "psi:connector",
                 "psi:connector",
-                "psi:constant_number",
-                "psi:cross_connector"),
+                "psi:constant_e",
+                "psi:constant_number"),
             panel.visible()
                 .subList(0, 6)
                 .stream()
@@ -54,17 +115,28 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(1, panel.page());
         assertEquals(
-            8,
+            25,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:selector_caster",
+            "psi:operator_multiply",
+            panel.selected()
+                .entry()
+                .id());
+        panel.turnPage(1);
+        assertEquals(2, panel.page());
+        assertEquals(
+            10,
+            panel.visible()
+                .size());
+        assertEquals(
+            "psi:operator_vector_subtract",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(7)
+            panel.selectVisible(9)
                 .entry()
                 .id());
         assertEquals(
@@ -74,7 +146,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:selector_caster",
+            "psi:operator_vector_subtract",
             panel.selected()
                 .entry()
                 .id());
@@ -146,7 +218,7 @@ class ProgrammerPiecePanelTest {
         assertEquals(
             "0",
             panel.visible()
-                .get(4)
+                .get(5)
                 .newPiece()
                 .data()
                 .getString("constantValue"));

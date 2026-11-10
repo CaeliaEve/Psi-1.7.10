@@ -161,7 +161,7 @@ public final class ProgrammerPiecePanel {
     }
 
     static String inputTypeKey(SpellParameter parameter) {
-        if (parameter.requiredType() == Double.class) return "psi.datatype.number";
+        if (Number.class.isAssignableFrom(parameter.requiredType())) return "psi.datatype.number";
         if (parameter.requiredType() == SpellParameter.Any.class) return "psi.datatype.any";
         return "psi.datatype.vector3";
     }

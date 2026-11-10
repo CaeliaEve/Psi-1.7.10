@@ -20,6 +20,7 @@ public final class ProgrammerPieceCatalog {
     private static final int RED = 0xD22A2A;
     private static final int GREEN = 0x3ED22A;
     private static final int BLUE = 0x2A55D2;
+    private static final int YELLOW = 0xD2CC2A;
     private static final int CYAN = 0x2AD0D2;
     private static final int GRAY = 0x767676;
     private static final int LINE_ONE = 0xA0A0A0;
@@ -73,6 +74,33 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "selector_time", "double");
         add(entries, registry, "selector_caster_energy", "double");
         add(entries, registry, "selector_caster_battery", "double");
+        add(entries, registry, "operator_subtract", "double", RED, GREEN, GREEN);
+        add(entries, registry, "operator_multiply", "double", GREEN, GREEN, GREEN);
+        add(entries, registry, "operator_divide", "double", RED, GREEN, YELLOW);
+        add(entries, registry, "operator_integer_divide", "double", RED, GREEN, YELLOW);
+        add(entries, registry, "operator_modulus", "double", RED, GREEN);
+        add(entries, registry, "operator_min", "double", GREEN, GREEN, GREEN);
+        add(entries, registry, "operator_max", "double", GREEN, GREEN, GREEN);
+        add(entries, registry, "operator_absolute", "double", BLUE);
+        add(entries, registry, "operator_inverse", "double", BLUE);
+        add(entries, registry, "operator_extract_sign", "double", BLUE);
+        add(entries, registry, "operator_square", "double", GREEN);
+        add(entries, registry, "operator_cube", "double", GREEN);
+        add(entries, registry, "operator_power", "double", GREEN, RED);
+        add(entries, registry, "operator_root", "double", GREEN, RED);
+        add(entries, registry, "operator_square_root", "double", GREEN);
+        add(entries, registry, "operator_log", "double", BLUE, RED);
+        add(entries, registry, "operator_ceiling", "double", GREEN);
+        add(entries, registry, "operator_floor", "double", GREEN);
+        add(entries, registry, "operator_round", "double", GREEN);
+        add(entries, registry, "operator_gamma_function", "double", GREEN);
+        add(entries, registry, "operator_sin", "double", BLUE);
+        add(entries, registry, "operator_cos", "double", BLUE);
+        add(entries, registry, "operator_asin", "double", BLUE);
+        add(entries, registry, "operator_acos", "double", BLUE);
+        add(entries, registry, "constant_pi", "double");
+        add(entries, registry, "constant_e", "double");
+        add(entries, registry, "constant_tau", "double");
         return new ProgrammerPieceCatalog(entries);
     }
 
