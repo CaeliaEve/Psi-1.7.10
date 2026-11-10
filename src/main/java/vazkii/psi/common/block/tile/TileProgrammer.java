@@ -25,6 +25,8 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
     private SpellDocument spell;
     private String playerLock = "";
     private UUID editId = UUID.randomUUID();
+    private long snapshotRevision;
+    private ClientSnapshot clientSnapshot;
 
     public boolean isEnabled() {
         if (spell == null) return false;
@@ -118,6 +120,7 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
         super.readFromNBT(tag);
         spell = nextSpell;
         playerLock = nextLock;
+        clientSnapshot = null;
         // The identity belongs to this live instance, never to the disk save.
     }
 
@@ -139,7 +142,8 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
 
     @Override
     public void onDataPacket(NetworkManager manager, S35PacketUpdateTileEntity packet) {
-        if (worldObj == null || !worldObj.isRemote) return;
+        World receivedWorld = worldObj;
+        if (receivedWorld == null || !receivedWorld.isRemote) return;
         NBTTagCompound tag = packet.func_148857_g();
         if (tag == null || !tag.hasKey("editIdMost", 4) || !tag.hasKey("editIdLeast", 4)) {
             throw new IllegalArgumentException("tile packet: missing runtime UUID longs");
@@ -147,9 +151,14 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
         SpellDocument nextSpell = readSpell(tag);
         String nextLock = readLock(tag);
         UUID nextId = new UUID(tag.getLong("editIdMost"), tag.getLong("editIdLeast"));
+        long nextRevision = snapshotRevision + 1;
+        ClientSnapshot nextSnapshot = manager == null ? null
+            : new ClientSnapshot(manager, receivedWorld, nextRevision, nextId, nextLock, nextSpell);
         spell = nextSpell;
         playerLock = nextLock;
         editId = nextId;
+        snapshotRevision = nextRevision;
+        clientSnapshot = nextSnapshot;
     }
 
     @Override
@@ -186,5 +195,67 @@ public class TileProgrammer extends TileEntity implements SpellProgrammer {
             throw new IllegalArgumentException("playerLock: expected NBT string");
         }
         return tag.getString("playerLock");
+    }
+
+    /** The latest coherent S35 source, never an activation or save acknowledgement. */
+    public ClientSnapshot getClientSnapshot() {
+        return clientSnapshot;
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        clientSnapshot = null;
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        clientSnapshot = null;
+    }
+
+    /** Runtime-only source and independent document committed after complete packet validation. */
+    public static final class ClientSnapshot {
+
+        private final NetworkManager manager;
+        private final World world;
+        private final long revision;
+        private final UUID editId;
+        private final String owner;
+        private final SpellDocument document;
+
+        private ClientSnapshot(NetworkManager manager, World world, long revision, UUID editId, String owner,
+            SpellDocument document) {
+            this.manager = manager;
+            this.world = world;
+            this.revision = revision;
+            this.editId = editId;
+            this.owner = owner;
+            this.document = document == null ? null : document.copy();
+        }
+
+        public NetworkManager manager() {
+            return manager;
+        }
+
+        public World world() {
+            return world;
+        }
+
+        public long revision() {
+            return revision;
+        }
+
+        public UUID editId() {
+            return editId;
+        }
+
+        public String owner() {
+            return owner;
+        }
+
+        public SpellDocument document() {
+            return document == null ? null : document.copy();
+        }
     }
 }
