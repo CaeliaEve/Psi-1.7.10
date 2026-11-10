@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Supplier;
 
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -66,8 +67,9 @@ public final class SpellCompiler {
         }
         if (entries.isEmpty()) throw new SpellCompilationException("psi.spellerror.notricks");
         Set<CompiledSpell.Action> redirections = new HashSet<>();
+        Set<CompiledSpell.Action> evaluating = new HashSet<>();
         for (CompiledSpell.Action entry : entries) {
-            build(compiled, entry, new HashSet<CompiledSpell.Action>(), redirections);
+            build(new ActionEvaluation(compiled, entry, evaluating), new HashSet<CompiledSpell.Action>(), redirections);
         }
         if (compiled.metadata.cost() < 0 || compiled.metadata.potency() < 0) {
             throw new SpellCompilationException("psi.spellerror.statoverflow");
@@ -77,33 +79,36 @@ public final class SpellCompiler {
         return compiled;
     }
 
-    private void build(CompiledSpell compiled, CompiledSpell.Action action, Set<CompiledSpell.Action> visited,
+    private void build(ActionEvaluation evaluation, Set<CompiledSpell.Action> visited,
         Set<CompiledSpell.Action> redirections) {
+        CompiledSpell compiled = evaluation.compiled;
+        CompiledSpell.Action action = evaluation.action;
         if (!visited.add(action)) throw error("loop", action.x, action.y);
         if (compiled.actions.remove(action)) {
             compiled.actions.add(action);
         } else {
             compiled.actions.add(action);
-            action.behavior.addToMetadata(action.piece, compiled.metadata);
+            action.behavior.addToMetadata(action.piece, compiled.metadata, evaluation);
         }
         EnumSet<SpellParameter.Side> usedSides = EnumSet.noneOf(SpellParameter.Side.class);
         Set<CompiledSpell.Action> dependencies = new HashSet<>();
         for (SpellParameter parameter : action.behavior.parameters()) {
             SpellParameter.Side side = parameter.side(action.piece);
             if (checkSideDisabled(parameter, action, usedSides)) continue;
-            CompiledSpell.Action target = resolveRedirects(compiled, action.x, action.y, side, redirections);
+            CompiledSpell.Action target = resolveRedirects(evaluation, action.x, action.y, side, redirections);
             if (target == null) throw error("nullparam", action.x, action.y);
             if (!parameter.canAccept(target.behavior)) throw error("invalidparam", action.x, action.y);
             action.parameters.put(parameter.name(), target);
             dependencies.add(target);
         }
         for (CompiledSpell.Action dependency : dependencies) {
-            build(compiled, dependency, new HashSet<>(visited), redirections);
+            build(evaluation.at(dependency), new HashSet<>(visited), redirections);
         }
     }
 
-    private CompiledSpell.Action resolveRedirects(CompiledSpell compiled, int x, int y, SpellParameter.Side side,
+    private CompiledSpell.Action resolveRedirects(ActionEvaluation evaluation, int x, int y, SpellParameter.Side side,
         Set<CompiledSpell.Action> redirections) {
+        CompiledSpell compiled = evaluation.compiled;
         Map<CompiledSpell.Action, EnumSet<SpellParameter.Side>> traversed = new HashMap<>();
         while (true) {
             x += side.offx;
@@ -118,8 +123,8 @@ public final class SpellCompiler {
                 throw new SpellCompilationException("psi.spellerror.loop");
             }
             // Source walker validates every parameter before remapSide, even an unused channel.
-            if (redirections.add(target)) {
-                target.behavior.addToMetadata(target.piece, compiled.metadata);
+            if (redirections != null && redirections.add(target)) {
+                target.behavior.addToMetadata(target.piece, compiled.metadata, evaluation.at(target));
                 EnumSet<SpellParameter.Side> usedSides = EnumSet.noneOf(SpellParameter.Side.class);
                 for (SpellParameter parameter : target.behavior.parameters()) {
                     checkSideDisabled(parameter, target, usedSides);
@@ -127,6 +132,52 @@ public final class SpellCompiler {
             }
             side = ((PieceRedirector) target.behavior).remapSide(target.piece, side);
             if (side == SpellParameter.Side.OFF) return null;
+        }
+    }
+
+    /** Bound to a snapshot cell; only explicit consumers request compile-time values. */
+    private final class ActionEvaluation implements PieceBehavior.Evaluation {
+
+        private final CompiledSpell compiled;
+        private final CompiledSpell.Action action;
+        private final Set<CompiledSpell.Action> evaluating;
+
+        private ActionEvaluation(CompiledSpell compiled, CompiledSpell.Action action,
+            Set<CompiledSpell.Action> evaluating) {
+            this.compiled = compiled;
+            this.action = action;
+            this.evaluating = evaluating;
+        }
+
+        private ActionEvaluation at(CompiledSpell.Action target) {
+            return new ActionEvaluation(compiled, target, evaluating);
+        }
+
+        public Object parameter(String name) {
+            for (SpellParameter parameter : action.behavior.parameters()) {
+                if (!parameter.name()
+                    .equals(name)) continue;
+                SpellParameter.Side side = parameter.side(action.piece);
+                if (side == SpellParameter.Side.OFF) return null;
+                // Metadata reads the real route without triggering the build walker.
+                CompiledSpell.Action target = resolveRedirects(this, action.x, action.y, side, null);
+                if (target == null || !parameter.canAccept(target.behavior)) return null;
+                return target.behavior.evaluate(target.piece, at(target));
+            }
+            throw new IllegalArgumentException("Unknown spell parameter: " + name);
+        }
+
+        public Object withReentryFallback(Object fallback, Supplier<Object> body) {
+            if (!evaluating.add(action)) return fallback;
+            try {
+                return body.get();
+            } finally {
+                evaluating.remove(action);
+            }
+        }
+
+        public SpellCompilationException error(String fullKey) {
+            return new SpellCompilationException(fullKey, action.x, action.y);
         }
     }
 

@@ -32,6 +32,7 @@ public final class BasicSpellPieces {
         VectorSpellPieces.register(registry);
         ContextSpellPieces.register(registry);
         NumberSpellPieces.register(registry);
+        ConstantSpellPieces.register(registry);
         return registry;
     }
 
@@ -126,6 +127,14 @@ public final class BasicSpellPieces {
         public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
 
         public Object execute(PieceDocument piece, Execution execution) {
+            return value(piece);
+        }
+
+        public Object evaluate(PieceDocument piece, Evaluation evaluation) {
+            return value(piece);
+        }
+
+        private double value(PieceDocument piece) {
             String value = piece.data()
                 .getString("constantValue");
             if (value.isEmpty() || value.length() > 5) return 0D;

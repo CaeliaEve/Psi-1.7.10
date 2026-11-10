@@ -262,5 +262,9 @@ public final class NumberSpellPieces {
         public Object execute(PieceDocument piece, Execution execution) {
             return value;
         }
+
+        public Object evaluate(PieceDocument piece, Evaluation evaluation) {
+            return value;
+        }
     }
 }

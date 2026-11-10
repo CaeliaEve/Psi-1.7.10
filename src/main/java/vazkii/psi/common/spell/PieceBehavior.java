@@ -1,6 +1,7 @@
 package vazkii.psi.common.spell;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import vazkii.psi.common.legacy.spell.PieceDocument;
 
@@ -24,7 +25,24 @@ public interface PieceBehavior {
 
     void addToMetadata(PieceDocument piece, SpellMetadata metadata);
 
+    default void addToMetadata(PieceDocument piece, SpellMetadata metadata, Evaluation evaluation) {
+        addToMetadata(piece, metadata);
+    }
+
+    default Object evaluate(PieceDocument piece, Evaluation evaluation) {
+        return null;
+    }
+
     Object execute(PieceDocument piece, Execution execution);
+
+    interface Evaluation {
+
+        Object parameter(String name);
+
+        Object withReentryFallback(Object fallback, Supplier<Object> body);
+
+        SpellCompilationException error(String fullKey);
+    }
 
     interface Execution {
 
