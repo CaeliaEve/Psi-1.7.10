@@ -29,6 +29,11 @@ previews share an Angelica renderer using 32 original PNGs and migrated English/
 Chinese text. Two focused data tests and final runtime packaging passed; actual
 GUI and GL acceptance remains open because the attempted client launch failed
 before opening a game.
+The Programmer block now selects its six-part source JSON model and active
+textures through GTNHLib, including independent inactive item rendering and
+the metadata needed to load models from the packaged mod. Source resources,
+locked-API compilation and final Java8 packaging are verified; model visuals
+and animation still require game acceptance.
 The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
@@ -37,6 +42,7 @@ explicit player/CAD selectors. See
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
 and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.md`,
 `docs/programmer-client-data-validation.md`, `docs/programmer-screen-validation.md`
+and `docs/programmer-block-model-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor

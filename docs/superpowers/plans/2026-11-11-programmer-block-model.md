@@ -56,7 +56,7 @@ screen 或 shared renderer。root 收尾维护验证文档。
 
 ## Task 1：接入来源模型和状态
 
-- [ ] **1.1 读取固定构件证据，记录实际源 hash。**
+- [x] **1.1 读取固定构件证据，记录实际源 hash。**
 
   先读本计划工作区 `prepared/programmer-world-render-next.md` 与
   `prepared/model-runtime-integration.md`；后者固定构件的方法体结果
@@ -64,7 +64,7 @@ screen 或 shared renderer。root 收尾维护验证文档。
   按文件职责表逐一读取来源四 JSON、七 PNG、两 mcmeta，
   保存来源/目标对应表与 SHA-256，不把准备报告当实际编译证据。
 
-- [ ] **1.2 原样复制来源资源，添加必要包 metadata。**
+- [x] **1.2 原样复制来源资源，添加必要包 metadata。**
 
   四 JSON 保持 `assets/psi/` 下相同路径。七 PNG 和两 mcmeta 从
   来源 `textures/block/` 复制到目标 `textures/blocks/`；
@@ -82,7 +82,7 @@ screen 或 shared renderer。root 收尾维护验证文档。
 }
 ```
 
-- [ ] **1.3 在既有客户端初始化中注册模型与属性。**
+- [x] **1.3 在既有客户端初始化中注册模型与属性。**
 
   在 `ClientProxy.registerHandlers()` 的 `if (registered) return;` 之后、
   既有 FML 总线注册之前添加以下实际接线，使用固定构件 public API。
@@ -113,7 +113,7 @@ BlockPropertyRegistry.registerBlockItemProperty(
   `vazkii.psi.common.block.base.ModProgrammerBlock`。
   不注册库自身 handler、不取 `ModelISBRH.INSTANCE`，不链接私有 pipeline。
 
-- [ ] **1.4 声明方块形态和来源 particle 回退。**
+- [x] **1.4 声明方块形态和来源 particle 回退。**
 
   `BlockProgrammer` 构造将纹理名设为 `psi:cad_assembler_bottom`，
   添加以下两个直接覆写，更新旧占位注释：
@@ -133,7 +133,7 @@ public boolean renderAsNormalBlock() {
   保留原生 renderType=0，由库的模型 mixin 接管；不要返回 -1。
   不改碰撞 bounds、激活、tile、metadata/比较器或协议。
 
-- [ ] **1.5 格式化与定向生产编译，保留完整结果。**
+- [x] **1.5 格式化与定向生产编译，保留完整结果。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply compileJava
@@ -148,7 +148,7 @@ public boolean renderAsNormalBlock() {
   报告写本计划工作区 `task-1-report.md`，回传 commit/命令结果/疑虑，
   释放生产与 Gradle 权。
 
-- [ ] **1.6 独立审查固定增量。**
+- [x] **1.6 独立审查固定增量。**
 
   root 生成 BASE..HEAD 审查包；新审查者核规格与质量，重点实际
   preInit 时序、metadata mask/item defaults、模型消费者、根 pack
@@ -156,7 +156,7 @@ public boolean renderAsNormalBlock() {
   不重复执行编译或旧测试。修复真实 Critical/Important 后定向复审。
   本计划只有一个生产任务；整体审查使用同一完整增量及任务验收记录。
 
-- [ ] **1.7 root 唯一最终打包并检查产物。**
+- [x] **1.7 root 唯一最终打包并检查产物。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 reobfJar

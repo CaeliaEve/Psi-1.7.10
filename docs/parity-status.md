@@ -11,6 +11,21 @@ current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Programmer world and item models
+
+Locked GTNHLib consumes the six-part/28-face source model and eight
+facing/enabled variants. Seven textures and two animation mcmeta files retain
+source bytes; independent item defaults select the inactive model.
+The local root pack metadata satisfies the fixed JAR blockstate format gate.
+
+At `9ef8464`, production compilation and final reobfJar passed. All thirteen
+source/live/JAR resource hashes match; 125 base classes remain Java8.
+Independent task and whole-increment reviews passed with no findings.
+No new tests or actual model/animation/reload/backend observations are claimed.
+TESR projection/name rendering and actual world/item visuals remain open.
+See [model validation](programmer-block-model-validation.md) and
+[review](reviews/programmer-block-model-review.md).
+
 ## Programmer screen and shared renderer
 
 Ordinary client activation opens a real guarded GuiScreen through the proxy.
@@ -27,7 +42,8 @@ increment reviews passed without Critical/Important findings. The actual client
 launch failed at downloadAssetManifest's onlyIf predicate before a game window;
 its inner cause was not shown. GUI/GL, fonts/scale/clipboard and multiplayer
 remain unaccepted; Chinese automatic Trick naming has a documented source
-spacing mismatch. Models/TESR, magical mode, tutorial and sharing remain open.
+spacing mismatch. The model source is covered above; TESR, magical mode,
+tutorial, sharing and model visual acceptance remain open.
 See [screen validation](programmer-screen-validation.md) and
 [review](reviews/programmer-screen-review.md).
 

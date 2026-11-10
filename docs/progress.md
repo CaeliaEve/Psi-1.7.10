@@ -3,6 +3,18 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Programmer block now uses locked GTNHLib model/property consumers:
+six source parts/28 faces, eight facing/enabled variants and original animated
+textures. Independent item defaults select the inactive model. Root pack
+metadata closes the fixed library's JAR blockstate format requirement.
+At `9ef8464`, focused production compilation and final packaging passed;
+13 source/live/JAR resource hashes match and all 125 base classes remain Java8.
+Independent task and whole-increment reviews passed with no findings.
+No new tests or game launch were run; visual/animation/reload/backend acceptance
+remains open. See [model validation](programmer-block-model-validation.md) and
+[review](reviews/programmer-block-model-review.md). TESR projection and names
+are the next implementation.
+
 The Programmer screen increment now opens a real guarded GuiScreen on ordinary
 client activation, consumes the accepted editor/session and implements actual
 editing, source search/paging, NBT import/export, compiler/CAD feedback and help.
@@ -15,7 +27,8 @@ The real client attempt failed before a game window at downloadAssetManifest's
 onlyIf predicate; the inner cause was not shown. Six GUI/GL observation groups
 remain unaccepted. A source-inherited Chinese automatic-name spacing mismatch
 remains a Minor. See [screen validation](programmer-screen-validation.md) and
-[review](reviews/programmer-screen-review.md). World models and TESR come next.
+[review](reviews/programmer-screen-review.md). The later model increment above
+supplies the block model source; TESR remains to implement.
 
 The Programmer client-data increment adds complete-packet snapshot provenance,
 an independent identity-checked client session, and a catalog derived from the
@@ -64,7 +77,7 @@ nonblocking environment Minor findings. See the
 [Programmer server validation](programmer-server-validation.md).
 
 Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is the Programmer world model and TESR. Recipes, special
+The next work is Programmer TESR. Recipes, special
 bullets, prediction, particles and launched-game acceptance remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real
