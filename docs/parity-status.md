@@ -11,6 +11,26 @@ current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Programmer screen and shared renderer
+
+Ordinary client activation opens a real guarded GuiScreen through the proxy.
+The accepted session/editor remain responsible for identity checks, independent
+history and validated replacements; actual sends check current identity again.
+The screen supplies focused text/number input, editing/transforms, NBT
+import/export, compiler/CAD feedback, help and the real 33-choice search panel.
+Grid and previews consume the same Angelica renderer and source-backed layout.
+All 32 migrated PNGs retain source bytes; each locale has 155 required keys.
+
+At `c9ea0f5` and `75a6215`, the two new focused data scenarios each passed.
+Final reobfJar passed with 125 Java8 base classes. Independent task and complete
+increment reviews passed without Critical/Important findings. The actual client
+launch failed at downloadAssetManifest's onlyIf predicate before a game window;
+its inner cause was not shown. GUI/GL, fonts/scale/clipboard and multiplayer
+remain unaccepted; Chinese automatic Trick naming has a documented source
+spacing mismatch. Models/TESR, magical mode, tutorial and sharing remain open.
+See [screen validation](programmer-screen-validation.md) and
+[review](reviews/programmer-screen-review.md).
+
 ## Programmer client sessions and catalog
 
 Complete S35 parsing publishes immutable runtime provenance; disk loading and
@@ -74,8 +94,10 @@ all 64 native fixture classes are also Java8. All three task reviews and the Nov
 message-count documentation Minor is corrected; two inherited environment Minor
 findings remain deferred. See the [review record](reviews/programmer-server-review.md).
 Coverage is **30/173, 36/38 and 4/16**.
-GUI/model/TESR, watcher broadcast, launched client/server and multiplayer
-acceptance remain open. See [Programmer server validation](programmer-server-validation.md).
+At that checkpoint GUI/model/TESR, watcher broadcast and launched client/server
+acceptance were open. The later screen increment supplies the GUI source;
+actual game and multiplayer acceptance remain open.
+See [Programmer server validation](programmer-server-validation.md).
 
 ## CAD casting and programming
 
@@ -136,11 +158,11 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 | Stable component ID | Isolated common behavior | Game/client integration still absent |
 | --- | --- | --- |
-| `psi:constant_number` | Reads `constantValue`; empty/missing, over five characters or failed parsing returns Double zero; parses other values with `Double.parseDouble`. Nonfinite Numbers fail at parameter consumption. | Number editor, keystrokes and presentation |
-| `psi:operator_sum` | Required Number inputs 1/2, optional input 3 defaults to zero; returns Double; contributes complexity 1. | Game registration, progression/unlock and editor presentation |
-| `psi:trick_debug` | Required Any target, optional Number label; uses `String.valueOf(target)`, source int-range label condition and `[label] target`; injected debug sink and native casting chat; no metadata contribution. | AQUA/reset label styles, editor presentation and launched-game acceptance |
-| `psi:connector` | Required Any target (`psi.spellparam.target`, historic `_target`); redirects lookup to that side; no metadata contribution or execution action. | Game registration, progression/unlock, connector presentation |
-| `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Game registration, progression/unlock, channel presentation |
+| `psi:constant_number` | Reads `constantValue`; empty/missing, over five characters or failed parsing returns Double zero; parses other values with `Double.parseDouble`. Nonfinite Numbers fail at parameter consumption. | Launched-game number input and rendering acceptance |
+| `psi:operator_sum` | Required Number inputs 1/2, optional input 3 defaults to zero; returns Double; contributes complexity 1. | Progression/unlock and launched-game acceptance |
+| `psi:trick_debug` | Required Any target, optional Number label; uses `String.valueOf(target)`, source int-range label condition and `[label] target`; injected debug sink and native casting chat; no metadata contribution. | AQUA/reset label styles and launched-game acceptance |
+| `psi:connector` | Required Any target (`psi.spellparam.target`, historic `_target`); redirects lookup to that side; no metadata contribution or execution action. | Progression/unlock and launched-game connector rendering |
+| `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Progression/unlock and launched-game channel rendering |
 
 `BasicSpellPieces.registry()` creates a fresh registry containing these five
 behaviors, the eighteen vector operators below and seven context selectors (30 of
@@ -195,8 +217,8 @@ The real codec/compiler/execution tests use Number and constructor inputs,
 including Debug output `Vector[2, -3, 6]`. They cover all declared parameter
 types, required OFF errors, enabled empty inputs, optional defaults, metadata,
 legacy aliases, repeated execution and independent result/input objects.
-These behaviors can run through ordinary-bullet casting. The in-game editor,
-unlock rules and launched-game acceptance remain open.
+These behaviors can run through ordinary-bullet casting. The screen source is
+implemented; unlock rules and launched-game acceptance remain open.
 All three tasks passed independent review. Whole-stage review's SERVER tick
 coverage gap was repaired with a real EntityPlayerMP and explicit native event
 side/phase assertions; targeted re-review accepted the repair. The final repeated

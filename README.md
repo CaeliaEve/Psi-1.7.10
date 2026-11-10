@@ -23,6 +23,12 @@ provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
 source-backed catalog exposes the 30 actual behaviors and four connector presets.
+Ordinary client activation now opens a guarded Programmer screen with editing,
+history, search/paging, compilation feedback and NBT import/export. Its grid and
+previews share an Angelica renderer using 32 original PNGs and migrated English/
+Chinese text. Two focused data tests and final runtime packaging passed; actual
+GUI and GL acceptance remains open because the attempted client launch failed
+before opening a game.
 The common compiler executes 30 of 173 source
 component behaviors in isolation, including 18 pure vector operators and seven
 explicit player/CAD selectors. See
@@ -30,7 +36,7 @@ explicit player/CAD selectors. See
 `docs/cast-selectors-validation.md` and
 `docs/spell-items-magazine-validation.md`, `docs/cad-casting-validation.md`
 and `docs/programmer-server-validation.md`, `docs/programmer-editor-validation.md`,
-`docs/programmer-client-data-validation.md`
+`docs/programmer-client-data-validation.md`, `docs/programmer-screen-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor

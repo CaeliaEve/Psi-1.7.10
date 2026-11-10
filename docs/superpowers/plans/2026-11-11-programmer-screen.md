@@ -62,7 +62,7 @@ session、catalog、Codec、Transforms、服务器队列/消息；不新增Conta
 
 ## Task 1：真实共享renderer、几何与源资源
 
-- [ ] **1.1 固定只含数据的最小API，创建无行为声明。**
+- [x] **1.1 固定只含数据的最小API，创建无行为声明。**
 
   采用`prepared/layout-handoff.md`的包内Cell/Arrow/Line。先让cell返回非null Cell和两个非null空列表；
   数据载体正常存字段但不计算任何布局。不得先复制完整布局后再声称RED。
@@ -79,7 +79,7 @@ static Cell cell(SpellDocument document, ProgrammerPieceCatalog catalog,
 // Line.side(): Side; color(): int
 ```
 
-- [ ] **1.2 写一个真实数据行为@Test，首个缺失行为必须是箭头数断言。**
+- [x] **1.2 写一个真实数据行为@Test，首个缺失行为必须是箭头数断言。**
 
   测试类同包。imports使用JUnit Assertions、java.util、Collectors、真实NBT/文档/目录/Side；
   不new Minecraft，不调用GL/compile/execute，不使用fixture launcher。
@@ -156,7 +156,7 @@ private static List<List<Object>> lines(SpellRenderLayout.Cell cell) {
   四个cross通道线中的重复条目有意保留。7,6的LEFT线来自6,6的NONE to1；
   不是根据箭头列表补线。期望是字面量，不能在测试里重写公式生成。
 
-- [ ] **1.3 唯一Gradle者运行定向RED，检查JUnit实际结果。**
+- [x] **1.3 唯一Gradle者运行定向RED，检查JUnit实际结果。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*SpellRenderLayoutTest'
@@ -166,7 +166,7 @@ private static List<List<Object>> lines(SpellRenderLayout.Cell cell) {
   若编译/类加载/启动失败，先修窄链接再重取此RED；它们不算行为RED。
   保留stub/helper/test源hash和XML；本任务不打包。
 
-- [ ] **1.4 实现真实布局，并创建实际消费它的renderer。**
+- [x] **1.4 实现真实布局，并创建实际消费它的renderer。**
 
   helper按renderer草案的源公式算邻边index/count/percent和minX/minY；
   读Parameter.semantics().side，不重写full/short优先级/方向变换表。
@@ -197,7 +197,7 @@ for (SpellRenderLayout.Arrow arrow : cell.arrows()) drawParameterArrow(arrow);
   texture/font/tessellator副作用处于保护内；不改projection、active unit或Java lightmap缓存。
   不导入Angelica内部pipeline，不取screen/session/tile。
 
-- [ ] **1.5 复制32张源PNG并合并本屏语言；核对源/目标hash。**
+- [x] **1.5 复制32张源PNG并合并本屏语言；核对源/目标hash。**
 
   路径逐项取source/API-evidence的32行PNG清单，不用整个源资源树覆盖目标。
   包含30目录图标、connector_lines、programmer，原样复制并保留许可。
@@ -207,7 +207,7 @@ for (SpellRenderLayout.Arrow arrow : cell.arrows()) drawParameterArrow(arrow);
   help枚举0…13、16…22，跳过上传/Reddit14/15；不加ctrl_for_stats空提示。
   保存32对hash及语言来源/补译差异，不能声称152个中文原文都存在。
 
-- [ ] **1.6 同次格式化与定向GREEN，再独立任务审查，不打包。**
+- [x] **1.6 同次格式化与定向GREEN，再独立任务审查，不打包。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*SpellRenderLayoutTest'
@@ -225,7 +225,7 @@ for (SpellRenderLayout.Arrow arrow : cell.arrows()) drawParameterArrow(arrow);
 
 ## Task 2：真实GuiScreen、纯数据面板与普通激活
 
-- [ ] **2.1 固定纯数据面板API，先给非null空列表stub。**
+- [x] **2.1 固定纯数据面板API，先给非null空列表stub。**
 
   构造仅存catalog和Function翻译器，不做任何筛选/排序行为。
   visible返回Collections.emptyList；page/pageCount/cursor可为0；
@@ -254,7 +254,7 @@ public final class ProgrammerPiecePanel {
 public List<Choice> visible() { return Collections.emptyList(); }
 ```
 
-- [ ] **2.2 写一个真实目录/NBT@Test，首个行为失败必须25对0。**
+- [x] **2.2 写一个真实目录/NBT@Test，首个行为失败必须25对0。**
 
   Identity-key翻译器按key排序，4个connector预设稳定放最前，随后constant/cross；
   19个operator后第26项是selector_caster，末项trick_debug。以下期望是手推字面量，
@@ -320,7 +320,7 @@ void visiblePageSelectionAndSearchKeepFreshNumericChoices() {
   一方法包含页2Enter/可见点击、Tab前后环绕、full-name前后_边界、孤立_、
   数字查询独立NBT与恢复0。没有完整方向矩阵、反射map、假目录或UI mock。
 
-- [ ] **2.3 唯一Gradle者取得真实断言RED。**
+- [x] **2.3 唯一Gradle者取得真实断言RED。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 test --tests '*ProgrammerPiecePanelTest'
@@ -329,7 +329,7 @@ void visiblePageSelectionAndSearchKeepFreshNumericChoices() {
   预期1 test / 1 failure / 0 errors / 0 skipped，expected25/actual0。
   catalog前置缺失或null dereference不算RED；先修实际链接，不能弱化断言。
 
-- [ ] **2.4 实现面板的实际数据流，供屏幕直接消费。**
+- [x] **2.4 实现面板的实际数据流，供屏幕直接消费。**
 
   catalog.all排除裸connector，插入4presets，共33不可变Choice描述；newPiece每次调用真实工厂，
   number查询用独立descriptor保存文字，不修改catalog模板。无查询按translate(nameKey)稳定排序，
@@ -343,7 +343,7 @@ void visiblePageSelectionAndSearchKeepFreshNumericChoices() {
   合法≤5字符数字查询将独立constant预设置首，清查询自动恢复工厂0。
   不调用compile/execute，不增加可用性/教程进度/registry event的伪适配。
 
-- [ ] **2.5 接真实屏幕与激活，签名与数据变更保持窄边界。**
+- [x] **2.5 接真实屏幕与激活，签名与数据变更保持窄边界。**
 
 ```java
 // CommonProxy为空server实现，不含client类型：
@@ -392,7 +392,7 @@ private void afterChange() {
   refreshDraftFieldsAndCompile仅同步本地控件并重编译session.document副本，不重新替换文档。
   undo/redo经session当前身份方法返回true才接afterChange。
 
-- [ ] **2.6 完成真实屏幕交互与本地反馈。**
+- [x] **2.6 完成真实屏幕交互与本地反馈。**
 
   具体坐标/输入分支按screen-task-draft逐项落地，不能仅贴背景：
   主体174×184/内边距7、9×9/18px、16px图标；名称20、注释500；
@@ -418,7 +418,7 @@ private void afterChange() {
   tooltip有name/desc、Shift参数/类型、Alt选格、分号注释及help有效条目；
   不显示空统计/教程/分享入口、不写“已保存”。
 
-- [ ] **2.7 定向GREEN、自审与代码提交。**
+- [x] **2.7 定向GREEN、自审与代码提交。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 spotlessApply test --tests '*ProgrammerPiecePanelTest'
@@ -430,7 +430,7 @@ private void afterChange() {
   `feat: open and edit Programmer spells through a guarded legacy screen`。
   报告保存到本计划工作区`task-2-report.md`；实际运行记录追加同一报告，完成后释放权。
 
-- [ ] **2.8 唯一Gradle者尝试现有固定offline runClient，记录真实启动结果。**
+- [x] **2.8 唯一Gradle者尝试现有固定offline runClient，记录真实启动结果。**
 
 ```powershell
 ./gradlew.bat --offline --no-daemon --max-workers=1 runClient
@@ -447,7 +447,7 @@ private void afterChange() {
   核对真实面板被屏幕消费、common无client链接、发送守卫、源交互覆盖与缺失项。
   修复Critical/Important后仅按影响重跑定向测试并复审；root记录Task2接受commit。
 
-- [ ] **2.9 固定整个阶段diff，整体审查后唯一打包。**
+- [x] **2.9 固定整个阶段diff，整体审查后唯一打包。**
 
   root固定Task1+Task2 BASE..HEAD及证据；独立整体审查核对跨任务消费/API/输入权限/GL恢复，
   Critical/Important处理完再作最终产物验证。没有第三实现任务；

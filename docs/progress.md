@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Programmer screen increment now opens a real guarded GuiScreen on ordinary
+client activation, consumes the accepted editor/session and implements actual
+editing, source search/paging, NBT import/export, compiler/CAD feedback and help.
+Its grid and previews share one Angelica renderer and source-backed layout.
+All 32 migrated PNGs match source bytes, with 155 required language keys per
+locale. The two new focused tests passed independently; final packaging at
+`75a6215` passed and contains 125 Java8 base classes. Both task reviews and the
+whole-increment review passed without Critical/Important findings.
+The real client attempt failed before a game window at downloadAssetManifest's
+onlyIf predicate; the inner cause was not shown. Six GUI/GL observation groups
+remain unaccepted. A source-inherited Chinese automatic-name spacing mismatch
+remains a Minor. See [screen validation](programmer-screen-validation.md) and
+[review](reviews/programmer-screen-review.md). World models and TESR come next.
+
 The Programmer client-data increment adds complete-packet snapshot provenance,
 an independent identity-checked client session, and a catalog derived from the
 30 actual spell behaviors. Ownership changes preserve the draft and history;
@@ -14,7 +28,8 @@ Both task reviews and the complete increment review through `ec69229` passed
 without Critical/Important findings; two nonblocking observations remain in the
 [review record](reviews/programmer-client-data-review.md).
 The preceding 235-test server acceptance was not repeated. Screen activation,
-message sending, resources and shared drawing remain the next implementation.
+message sending, resources and shared drawing are covered by the later
+screen increment above.
 See [client-data validation](programmer-client-data-validation.md).
 
 The independent Programmer draft core now preserves root/entry/piece extensions
@@ -49,8 +64,7 @@ nonblocking environment Minor findings. See the
 [Programmer server validation](programmer-server-validation.md).
 
 Coverage is **30/173 spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is the actual editor screen, source resources and shared Angelica
-rendering. Recipes, special
+The next work is the Programmer world model and TESR. Recipes, special
 bullets, prediction, particles and launched-game acceptance remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real
