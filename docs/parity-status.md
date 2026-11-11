@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-112 source-derived common component behaviors, registered CAD component/stat/battery/
+114 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,12 +14,40 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Overgrow and Till
+
+Overgrow and Till now invoke native bone meal and iron-hoe item use through the
+paid CAD path, preserving Forge cancellation/ALLOW and the actual held CAD.
+Original position validation precedes flooring and the focal-world chunk/permission
+gate; the player-bound tool operation uses caster world. Coverage is **114/173
+common behaviors, 36/38 CAD components, 6/16 messages**; Programmer has 114 entries/
+117 choices over 25/25/25/25/17 pages, with original icons and bilingual text.
+Four targeted methods passed together in 28s; independent reviews found C0/I0/M0.
+The single reobfJar at b21fe6c passed in 10s. Actual inspection confirmed 183 Java8
+base classes, 153 common/API/entry classes, 122 Java21 variants and 129 matching
+Source/live/JAR resources. See [validation](overgrow-till-validation.md).
+Full game/multiplayer/Angelica acceptance and the complete port remain open.
+
+Both pieces reject null/original-zero vectors, test the raw double radius, then
+floor to block coordinates. A nonzero fractional vector may reach block origin;
+negative fractions floor downward and nonfinite distances fail. The focal gate
+checks chunk existence without loading or adding a height guard, then native
+canMineBlock. The complete native onItemUse call supplies canPlayerEdit, item
+behavior and Forge events, with fresh temporary tools and no hand swap.
+
+The caster-world operation was verified against a fixed 1.21.1 ItemUsageContext
+constructor reference with matching class mappings; the Yarn-named mirror's
+constructor access widening is recorded. Native supported blocks, protection,
+growth and item effects are route A engine adapters. Tests do not establish real
+DedicatedServer spawn-protection rejection, modern world-border equivalence or
+Sable/SpatialHelper transformations. Neither trick opts into prediction.
+
 ## Nearby Smeltables and Smelt Item
 
 Nearby Smeltables and Smelt Item now use the native furnace recipe table and the
 existing authoritative CAD path. The selector reuses Nearby queries; the trick
 consumes one input, updates/deletes its entity, then spawns a copied recipe result.
-A rejected native spawn keeps the consumed input. Coverage is **112/173 common
+A rejected native spawn keeps the consumed input. At that checkpoint coverage was **112/173 common
 behaviors, 36/38 CAD components, 6/16 messages**; Programmer has 112 entries/115
 choices over 25/25/25/25/15 pages, with original icons and bilingual text.
 Five distinct targeted methods passed and independent reviews found C0/I0/M0.
@@ -664,7 +692,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **112/173**, CAD component definitions **36/38**, messages **6/16**.
+is **114/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -685,7 +713,7 @@ described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, eight Nearby selectors,
 all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink,
-Mass Exodus, Ignite and Smelt Item (112 of 173).
+Mass Exodus, Ignite, Smelt Item, Overgrow and Till (114 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -813,7 +841,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 112 of 173.
+from these isolated calculations. Current common component coverage is 114 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -845,7 +873,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 112 common behaviors do not establish a complete port. Remaining
+The 114 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
