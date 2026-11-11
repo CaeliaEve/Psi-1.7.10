@@ -288,3 +288,6 @@ psi.spellpiece.operator_vector_piecewise_maximum=Operator: Vector Piecewise Maxi
 psi.spellpiece.operator_vector_piecewise_maximum.desc=Constructs a vector from the biggest of each component of the inputs
 psi.spellpiece.operator_entity_motion=Operator: Entity Motion
 psi.spellpiece.operator_entity_motion.desc=Gets an Entity's motion vector
+psi.spellpiece.operator_closest_to_point=Operator: Closest to Point
+psi.spellpiece.operator_closest_to_point.desc=Gets the closest entity in a list to a point
+psi.spellparam.position=Position

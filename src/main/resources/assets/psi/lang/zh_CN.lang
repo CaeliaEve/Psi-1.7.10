@@ -288,3 +288,6 @@ psi.spellpiece.operator_vector_piecewise_maximum=运算符:矢量分段最大值
 psi.spellpiece.operator_vector_piecewise_maximum.desc=通过输入矢量各个对应参数的最大值构建矢量
 psi.spellpiece.operator_entity_motion=运算符:实体运动
 psi.spellpiece.operator_entity_motion.desc=获取一个实体的运动矢量
+psi.spellpiece.operator_closest_to_point=运算符:离点最近
+psi.spellpiece.operator_closest_to_point.desc=从列表中获取距离某一点最近的实体
+psi.spellparam.position=位置

@@ -38,6 +38,51 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void closestPointExposesSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
+            .byId("psi:operator_closest_to_point");
+        assertNotNull(entry);
+        assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+        assertEquals(Entity.class, entry.evaluationType());
+        assertEquals("psi.datatype.entity", entry.evaluationTypeKey());
+        String name = "psi.spellpiece.operator_closest_to_point";
+        assertEquals(name, entry.nameKey());
+        assertEquals(name + ".desc", entry.descriptionKey());
+        PieceDocument fresh = entry.newPiece();
+        assertFalse(entry.numberInput());
+        List<ProgrammerPieceCatalog.Parameter> parameters = entry.parameters();
+        assertEquals(2, parameters.size());
+        String[] names = { "position", "target" };
+        Class<?>[] types = { Vector3.class, EntityListWrapper.class };
+        int[] colors = { 0x2A55D2, 0xD2CC2A };
+        for (int index = 0; index < names.length; index++) {
+            ProgrammerPieceCatalog.Parameter parameter = parameters.get(index);
+            SpellParameter semantics = parameter.semantics();
+            assertEquals("psi.spellparam." + names[index], semantics.name());
+            assertEquals(types[index], semantics.requiredType());
+            assertFalse(semantics.canDisable());
+            assertFalse(semantics.requiresConstant());
+            assertEquals(colors[index], parameter.color());
+            assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+            assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+        }
+        assertEquals("psi:textures/spell/operator_closest_to_point.png", entry.iconPath());
+        assertIconHash(
+            "930677b0d992a2b239d1489958e77c862f9bd5f1976d2709ad86c4bc965216b5",
+            "/assets/psi/textures/spell/operator_closest_to_point.png",
+            entry.iconPath());
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] text = { { name, "Operator: Closest to Point", "运算符:离点最近" },
+            { name + ".desc", "Gets the closest entity in a list to a point", "从列表中获取距离某一点最近的实体" },
+            { "psi.spellparam.position", "Position", "位置" } };
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]));
+            assertEquals(row[2], chinese.getProperty(row[0]));
+        }
+    }
+
+    @Test
     void entityMotionExposesSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
             .byId("psi:operator_entity_motion");
@@ -725,7 +770,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            80,
+            81,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
