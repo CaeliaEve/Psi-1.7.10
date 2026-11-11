@@ -197,6 +197,66 @@ class ListSpellPiecesTest {
         assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "position"), reads);
     }
 
+    @Test
+    void closestLineValidatesEndpointsBeforeListAndKeepsSourceContract() {
+        PieceBehavior line = BasicSpellPieces.registry()
+            .resolve("psi:operator_closest_to_line");
+        assertNotNull(line);
+        PieceDocument piece = new PieceDocument(new NBTTagCompound());
+        assertEquals(PieceBehavior.Kind.OPERATOR, line.kind());
+        assertEquals(Entity.class, line.evaluationType());
+        assertNull(line.evaluate(piece, null));
+        List<String> names = Arrays.asList(PREFIX + "ray_start", PREFIX + "ray_end", PREFIX + "list");
+        Class<?>[] types = { Vector3.class, Vector3.class, EntityListWrapper.class };
+        assertEquals(
+            3,
+            line.parameters()
+                .size());
+        for (int i = 0; i < names.size(); i++) {
+            SpellParameter parameter = line.parameters()
+                .get(i);
+            assertEquals(names.get(i), parameter.name());
+            assertEquals(types[i], parameter.requiredType());
+            assertFalse(parameter.canDisable());
+            assertFalse(parameter.requiresConstant());
+            assertEquals(SpellParameter.Side.OFF, parameter.side(piece));
+        }
+        SpellMetadata metadata = new SpellMetadata();
+        line.addToMetadata(piece, metadata);
+        assertEquals(1, metadata.complexity());
+        assertEquals(0, metadata.potency() + metadata.cost() + metadata.projection() + metadata.bandwidth());
+        Vector3 start = new Vector3(1, 2, 3);
+        Vector3 end = new Vector3(4, 5, 6);
+        Object[][] rows = { { null, null, null, 1, "psi.spellerror.nullvector" },
+            { new Vector3(-0D, 0, -0D), end, EntityListWrapper.EMPTY, 1, "psi.spellerror.nullvector" },
+            { start, null, EntityListWrapper.EMPTY, 2, "psi.spellerror.nullvector" },
+            { start, new Vector3(), EntityListWrapper.EMPTY, 2, "psi.spellerror.nullvector" },
+            { start, end, null, 3, "psi.spellerror.nulltarget" }, { start, end, EntityListWrapper.EMPTY, 3, null },
+            { start, start.copy(), EntityListWrapper.EMPTY, 3, null } };
+        List<String> reads = new ArrayList<>();
+        for (Object[] row : rows) {
+            reads.clear();
+            Input input = name -> {
+                reads.add(name);
+                return row[names.indexOf(name)];
+            };
+            if (row[4] == null) assertNull(line.execute(piece, input));
+            else assertEquals(row[4], failure(line, input).getMessage());
+            assertEquals(names.subList(0, (Integer) row[3]), reads);
+        }
+        for (int i = 0; i < names.size(); i++) {
+            final String failing = names.get(i);
+            SpellRuntimeException error = new SpellRuntimeException("parameter read");
+            reads.clear();
+            assertSame(error, failure(line, name -> {
+                reads.add(name);
+                if (name.equals(failing)) throw error;
+                return start;
+            }));
+            assertEquals(names.subList(0, i + 1), reads);
+        }
+    }
+
     private static void nullTarget(PieceBehavior behavior, Input parameters) {
         SpellRuntimeException error = failure(behavior, parameters);
         assertEquals(SpellRuntimeException.NULL_TARGET, error.getMessage());

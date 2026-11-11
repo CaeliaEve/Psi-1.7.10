@@ -413,6 +413,84 @@ class LegacyEntitySpellPiecesTest {
                         assertThrows(SpellRuntimeException.class, () -> closest.execute(null, closestExecution))
                             .getMessage());
                     assertEquals(Arrays.asList("psi.spellparam.target", "psi.spellparam.position"), closestReads);
+                    closestGraph.put(1, 1, piece("operator_closest_to_line", "ray_start", 1, "ray_end", 2, "list", 4));
+                    for (int i = 0; i < 2; i++) {
+                        NBTTagCompound number = piece("constant_number").data();
+                        number.setString("constantValue", i == 0 ? "1" : "5");
+                        closestGraph.put(0, i * 2, new PieceDocument(number));
+                        closestGraph.put(1, i * 2, piece("operator_vector_construct", "x", 3));
+                    }
+                    player.setPosition(2, 1, 0);
+                    item.setPosition(9, 0, 0);
+                    assertSame(player, result(compile(closestGraph), dropped));
+
+                    PieceBehavior line = BasicSpellPieces.registry()
+                        .resolve("psi:operator_closest_to_line");
+                    Object[] lineInputs = { null, null, closestList };
+                    int[] worldReads = { 0 };
+                    SpellCastContext[] lineCast = { dropped };
+                    PieceBehavior.Execution lineExecution = new PieceBehavior.Execution() {
+
+                        public SpellCastContext castContext() {
+                            worldReads[0]++;
+                            return lineCast[0];
+                        }
+
+                        public Object parameter(String name) {
+                            return lineInputs[name.endsWith("ray_start") ? 0 : name.endsWith("ray_end") ? 1 : 2];
+                        }
+
+                        public void debug(String message) {}
+
+                        public void stop() {}
+                    };
+                    double[][] segments = { { 1, 1, 1, 5, 1, 1, 3, 2, 1, 2, 4, 1 },
+                        { 1, 1, 1, 5, 1, 1, -1, 1, 1, 2, 2, 1 }, { 1, 1, 1, 5, 1, 1, 7, 1, 1, 4, 2, 1 },
+                        { 5, 1, 1, 1, 1, 1, 3, 2, 1, 2, 4, 1 }, { 1, 1, 1, 1, 1, 1, 2, 1, 1, 3, 1, 1 },
+                        { 1, 1, 1, 5, 1, 1, 3, 2, 1, 3, 0, 1 }, { 1, 1, 1, 4, 5, 1, 2.5, 3, 2, 2.5, 3, 3 },
+                        { 0, 1, 0, 5e-5, 1, 0, 5e-5, 1, 0, 0, 1.00001, 0 },
+                        { 0, 1, 0, 1e-4, 1, 0, 1e-4, 1, 0, 0, 1.00001, 0 },
+                        { 1, 1, 1, 2, 1, 1, 1.000005, 1, 1, 1, 1.000001, 1 } };
+                    Entity[] winners = { player, item, item, player, player, closestList.get(0), player, item, player,
+                        player };
+                    for (int i = 0; i < segments.length; i++) {
+                        double[] row = segments[i];
+                        Vector3 start = new Vector3(row[0], row[1], row[2]);
+                        Vector3 end = new Vector3(row[3], row[4], row[5]);
+                        lineInputs[0] = start;
+                        lineInputs[1] = end;
+                        player.setPosition(row[6], row[7], row[8]);
+                        item.setPosition(row[9], row[10], row[11]);
+                        worldReads[0] = 0;
+                        assertSame(winners[i], line.execute(null, lineExecution), "segment row " + i);
+                        assertEquals(i == 4 ? 3 : 2, worldReads[0]);
+                        assertVector(start, row[0], row[1], row[2]);
+                        assertVector(end, row[3], row[4], row[5]);
+                        assertVector(Vector3.fromEntity(player), row[6], row[7], row[8]);
+                        assertVector(Vector3.fromEntity(item), row[9], row[10], row[11]);
+                    }
+                    for (int i = 0; i < closestOrder.length; i++) assertSame(closestOrder[i], closestList.get(i));
+                    for (double invalid : new double[] { Double.NaN, Double.POSITIVE_INFINITY,
+                        Double.NEGATIVE_INFINITY }) {
+                        player.posX = invalid;
+                        item.posX = 1;
+                        assertSame(item, line.execute(null, lineExecution));
+                        player.posX = 1;
+                        item.posX = invalid;
+                        assertSame(player, line.execute(null, lineExecution));
+                        ((Vector3) lineInputs[0]).x = invalid;
+                        assertEquals(
+                            "psi.spellerror.nulltarget",
+                            assertThrows(SpellRuntimeException.class, () -> line.execute(null, lineExecution))
+                                .getMessage());
+                        ((Vector3) lineInputs[0]).x = 1;
+                    }
+                    lineCast[0] = new SpellCastContext(player, null, 0);
+                    assertThrows(NullPointerException.class, () -> line.execute(null, lineExecution));
+                    lineInputs[2] = EntityListWrapper.EMPTY;
+                    worldReads[0] = 0;
+                    assertNull(line.execute(null, lineExecution));
+                    assertEquals(0, worldReads[0]);
                 } finally {
                     player.setPosition(closestPlayerPosition.x, closestPlayerPosition.y, closestPlayerPosition.z);
                     item.setPosition(closestItemPosition.x, closestItemPosition.y, closestItemPosition.z);

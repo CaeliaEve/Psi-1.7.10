@@ -135,6 +135,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "selector_nearby_animals", "entity_list_wrapper", BLUE, GREEN);
         add(entries, registry, "selector_nearby_enemies", "entity_list_wrapper", BLUE, GREEN);
         add(entries, registry, "selector_nearby_vehicles", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "operator_closest_to_line", "entity", RED, BLUE, GREEN);
         return new ProgrammerPieceCatalog(entries);
     }
 

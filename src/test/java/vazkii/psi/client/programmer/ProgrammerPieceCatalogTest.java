@@ -105,6 +105,57 @@ class ProgrammerPieceCatalogTest {
     }
 
     @Test
+    void closestLineExposesSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
+            .byId("psi:operator_closest_to_line");
+        assertNotNull(entry);
+        assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+        assertEquals(Entity.class, entry.evaluationType());
+        assertEquals("psi.datatype.entity", entry.evaluationTypeKey());
+        PieceDocument fresh = entry.newPiece();
+        String[] names = { "ray_start", "ray_end", "list" };
+        Class<?>[] types = { Vector3.class, Vector3.class, EntityListWrapper.class };
+        int[] colors = { 0xD22A2A, 0x2A55D2, 0x3ED22A };
+        assertEquals(
+            3,
+            entry.parameters()
+                .size());
+        for (int i = 0; i < names.length; i++) {
+            ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                .get(i);
+            assertEquals(
+                "psi.spellparam." + names[i],
+                parameter.semantics()
+                    .name());
+            assertEquals(
+                types[i],
+                parameter.semantics()
+                    .requiredType());
+            assertEquals(colors[i], parameter.color());
+            assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+            assertEquals(
+                SpellParameter.Side.OFF,
+                parameter.semantics()
+                    .side(fresh));
+        }
+        assertIconHash(
+            "28d9efcbf86fe8e1b3d43b5f234e49dc4c872d3536c33a0158e1a135eafebe48",
+            "/assets/psi/textures/spell/operator_closest_to_line.png",
+            entry.iconPath());
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] text = { { entry.nameKey(), "Operator: Closest To Line", "运算符:离线最近" },
+            { entry.descriptionKey(), "Select the closest entity to the line segment", "获取离指定线段最近的实体" },
+            { "psi.spellparam.ray_start", "Ray Start", "射线起点" }, { "psi.spellparam.ray_end", "Ray End", "射线终点" },
+            { "psi.spellerror.nullvector", "ERROR: Spell Operation Vector is non existent or null.",
+                "错误:术式运算矢量不存在或无效." } };
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]));
+            assertEquals(row[2], chinese.getProperty(row[0]));
+        }
+    }
+
+    @Test
     void closestPointExposesSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
             .byId("psi:operator_closest_to_point");
@@ -837,7 +888,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            88,
+            89,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

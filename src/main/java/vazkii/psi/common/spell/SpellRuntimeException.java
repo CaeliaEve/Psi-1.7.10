@@ -8,6 +8,7 @@ public class SpellRuntimeException extends RuntimeException {
     public static final String LOCKED_MEMORY = "psi.spellerror.lockedmemory";
     public static final String OUT_OF_BOUNDS = "psi.spellerror.out_of_bounds";
     public static final String NULL_TARGET = "psi.spellerror.nulltarget";
+    public static final String NULL_VECTOR = "psi.spellerror.nullvector";
 
     public SpellRuntimeException(String key) {
         super(key);

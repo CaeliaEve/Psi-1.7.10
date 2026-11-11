@@ -90,6 +90,7 @@ class ProgrammerPiecePanelTest {
         panel.search("in:entity");
         assertEquals(
             Arrays.asList(
+                "psi:operator_closest_to_line",
                 "psi:operator_closest_to_point",
                 "psi:operator_entity_health",
                 "psi:operator_entity_height",
@@ -115,9 +116,10 @@ class ProgrammerPiecePanelTest {
             .get(0);
         assertEquals("psi.datatype.entity_list_wrapper", ProgrammerPiecePanel.inputTypeKey(list.semantics()));
         panel.search("in:list");
-        String[] listInputs = { "psi:operator_closest_to_point", "psi:operator_list_add", "psi:operator_list_exclusion",
-            "psi:operator_list_index", "psi:operator_list_intersection", "psi:operator_list_remove",
-            "psi:operator_list_size", "psi:operator_list_union", "psi:operator_random_entity" };
+        String[] listInputs = { "psi:operator_closest_to_line", "psi:operator_closest_to_point",
+            "psi:operator_list_add", "psi:operator_list_exclusion", "psi:operator_list_index",
+            "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_size",
+            "psi:operator_list_union", "psi:operator_random_entity" };
         assertEquals(
             listInputs.length,
             panel.visible()
@@ -180,7 +182,7 @@ class ProgrammerPiecePanelTest {
                         .id())
                 .collect(Collectors.toList()));
         assertEquals(
-            "psi:operator_closest_to_point",
+            "psi:operator_closest_to_line",
             panel.visible()
                 .get(16)
                 .entry()
@@ -202,7 +204,7 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_floor",
+            "psi:operator_extract_sign",
             panel.selected()
                 .entry()
                 .id());
@@ -213,14 +215,14 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_subtract",
+            "psi:operator_square_root",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(11)
+            panel.selectVisible(12)
                 .entry()
                 .id());
         assertEquals(
@@ -230,32 +232,32 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(12)
+            panel.selectVisible(13)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
         assertEquals(
-            16,
+            17,
             panel.visible()
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(13)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_evaluate",
             panel.selectVisible(14)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_save_vector",
+            "psi:trick_evaluate",
             panel.selectVisible(15)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_save_vector",
+            panel.selectVisible(16)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:selector_loopcast_index",
+            "psi:selector_focal_point",
             panel.selected()
                 .entry()
                 .id());
