@@ -135,7 +135,10 @@ class ProgrammerPiecePanelTest {
             assertTrue(wrapperInput);
         }
         panel.search("out:list");
-        String[] listOutputs = { "add", "exclusion", "intersection", "remove", "union" };
+        String[] listOutputs = { "psi:operator_list_add", "psi:operator_list_exclusion",
+            "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_union",
+            "psi:selector_nearby_animals", "psi:selector_nearby_enemies", "psi:selector_nearby_falling_blocks",
+            "psi:selector_nearby_items", "psi:selector_nearby_living", "psi:selector_nearby_players" };
         assertEquals(
             listOutputs.length,
             panel.visible()
@@ -144,7 +147,7 @@ class ProgrammerPiecePanelTest {
             ProgrammerPiecePanel.Choice choice = panel.visible()
                 .get(index);
             ProgrammerPieceCatalog.Entry entry = choice.entry();
-            assertEquals("psi:operator_list_" + listOutputs[index], entry.id());
+            assertEquals(listOutputs[index], entry.id());
             assertEquals(wrapper, entry.evaluationType());
         }
 
@@ -216,7 +219,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(4)
+            panel.selectVisible(10)
                 .entry()
                 .id());
         assertEquals(
@@ -226,27 +229,27 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(5)
+            panel.selectVisible(11)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
         assertEquals(
-            9,
+            15,
             panel.visible()
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(6)
+            panel.selectVisible(12)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(7)
+            panel.selectVisible(13)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_save_vector",
-            panel.selectVisible(8)
+            panel.selectVisible(14)
                 .entry()
                 .id());
         panel.moveCursor(1);

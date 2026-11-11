@@ -38,6 +38,70 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void nearbySelectorsExposeSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        assertNotNull(catalog.byId("psi:selector_nearby_items"));
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] rows = {
+            { "items", "7b4611a4fdd0c1e2c44da9e09d25e222f4cdecf6319dc006fe3cfca9d2170716", "Selector: Nearby Items",
+                "选择符:附近物品", "Selects items near the given position", "获取指定位置附近的物品" },
+            { "living", "cda5048843c1c41d3693c6206c6b65f7a1fc3265d6b192c244aaa119ce95050e", "Selector: Nearby Living",
+                "选择符:附近生物", "Selects living beings near the given position", "获取指定位置附近的生物" },
+            { "players", "9519b095249683ce8878e60effb62fca3efa56fa6b9f010d7129696527171993", "Selector: Nearby Players",
+                "选择符:附近玩家", "Selects players near a given position", "获取指定位置附近的玩家" },
+            { "falling_blocks", "6c54b93268711062471b6adc8aaa78c9db58afe14450f8dfdfb0c5d8691405b0",
+                "Selector: Nearby Falling Blocks", "选择符:附近下落方块", "Selects falling blocks near a given position",
+                "获取指定位置附近的下落中的方块" },
+            { "animals", "78629c755531e23fe6bfce7b8b54088a7275cbfa86d93eaefcd2ae3dd6ef296d", "Selector: Nearby Animals",
+                "选择符:附近动物", "Selects animals near the given position", "获取指定位置附近的动物" },
+            { "enemies", "1d3541c76d7dde8612f0230ca7859c8627ba590c3f3089cd7f90c3b7742b7ff0", "Selector: Nearby Enemies",
+                "选择符:附近敌对生物", "Selects enemies near the given position", "获取指定位置附近的敌对生物" } };
+        String[] names = { "position", "radius" };
+        Class<?>[] types = { Vector3.class, Number.class };
+        int[] colors = { 0x2A55D2, 0x3ED22A };
+        for (String[] row : rows) {
+            String suffix = "selector_nearby_" + row[0];
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + suffix);
+            assertNotNull(entry);
+            assertEquals("psi:" + suffix, entry.id());
+            assertEquals(PieceBehavior.Kind.SELECTOR, entry.kind());
+            assertEquals(EntityListWrapper.class, entry.evaluationType());
+            assertEquals("psi.datatype.entity_list_wrapper", entry.evaluationTypeKey());
+            String name = "psi.spellpiece." + suffix;
+            assertEquals(name, entry.nameKey());
+            assertEquals(name + ".desc", entry.descriptionKey());
+            assertFalse(entry.numberInput());
+            PieceDocument fresh = entry.newPiece();
+            List<ProgrammerPieceCatalog.Parameter> parameters = entry.parameters();
+            assertEquals(2, parameters.size());
+            for (int index = 0; index < names.length; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = parameters.get(index);
+                SpellParameter semantics = parameter.semantics();
+                assertEquals("psi.spellparam." + names[index], semantics.name());
+                assertEquals(types[index], semantics.requiredType());
+                assertTrue(semantics.canDisable());
+                assertEquals(index == 1, semantics.requiresConstant());
+                assertEquals(colors[index], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+                assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+            }
+            assertEquals("psi:textures/spell/" + suffix + ".png", entry.iconPath());
+            assertIconHash(row[1], "/assets/psi/textures/spell/" + suffix + ".png", entry.iconPath());
+            assertEquals(row[2], english.getProperty(name));
+            assertEquals(row[3], chinese.getProperty(name));
+            assertEquals(row[4], english.getProperty(name + ".desc"));
+            assertEquals(row[5], chinese.getProperty(name + ".desc"));
+        }
+        String[][] text = { { "psi.spellparam.radius", "Radius", "半径" }, { "psi.spellerror.outsideradius",
+            "ERROR: Spell target is outside maximum 32 block radius.", "错误:术式的目标超出了32格半径限制。" } };
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]));
+            assertEquals(row[2], chinese.getProperty(row[0]));
+        }
+    }
+
+    @Test
     void closestPointExposesSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
             .byId("psi:operator_closest_to_point");
@@ -770,7 +834,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            81,
+            87,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

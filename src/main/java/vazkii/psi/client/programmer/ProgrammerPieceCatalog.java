@@ -128,6 +128,12 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_list_remove", "entity_list_wrapper", BLUE, YELLOW);
         add(entries, registry, "operator_vector_piecewise_minimum", "vector3", GREEN, GREEN);
         add(entries, registry, "operator_vector_piecewise_maximum", "vector3", GREEN, GREEN);
+        add(entries, registry, "selector_nearby_items", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_living", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_players", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_falling_blocks", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_animals", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_enemies", "entity_list_wrapper", BLUE, GREEN);
         return new ProgrammerPieceCatalog(entries);
     }
 
