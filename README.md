@@ -22,7 +22,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 80 actual behaviors and four connector presets.
+source-backed catalog exposes the 81 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -40,7 +40,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 80 of 173 source
+The common compiler executes 81 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -64,8 +64,8 @@ methods and independent reviews passed.
 Six list operators now preserve source entity references, duplicate entries,
 set-operation choices and error/read ordering. The Programmer displays their
 original icons, bilingual text and real list types over four pages. Twelve
-focused methods and independent reviews passed. The current JAR contains 155
-Java8 base classes and 90 matching source resources at that checkpoint.
+focused methods and independent reviews passed. That checkpoint contains 155
+Java8 base classes and 90 matching source resources.
 Random Entity now returns an original list reference; Remove From List copies
 the container and removes only the first equal entity. Their original resources
 and Programmer types are present. Thirteen focused methods and independent
@@ -78,8 +78,14 @@ resources.
 Entity Motion now uses independent target-player position samples at START ticks,
 with source threshold/velocity fallback and death, dimension and Clone clearing.
 Its original icon and bilingual Programmer text are included. Six focused methods
-and independent reviews passed. The final JAR contains 155 Java8 base classes
+and independent reviews passed. That checkpoint contains 155 Java8 base classes
 and 95 matching source resources; full Eidos rewind remains separate work.
+Closest To Point now returns the original entity nearest to a query point,
+using raw legacy coordinates, source tie behavior and error ordering. Its
+Programmer entry, original icon and bilingual text are present. Six focused
+methods and independent reviews passed; the final Java8 JAR contains 155 base
+classes and 96 matching source resources. Full Sable sublevel geometry remains
+open. Nearby entity selectors follow.
 Die's client prediction and launched-game acceptance remain open.
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
@@ -93,7 +99,7 @@ and `docs/wrapper-delay-validation.md`, `docs/execution-control-validation.md`,
 `docs/error-catch-validation.md`, `docs/memory-validation.md`,
 `docs/entity-readers-validation.md`, `docs/list-pieces-validation.md`,
 `docs/list-selection-validation.md`, `docs/vector-piecewise-validation.md`,
-`docs/entity-motion-validation.md`
+`docs/entity-motion-validation.md`, `docs/closest-point-validation.md`
 for evidence and remaining acceptance.
 The Programmer server stage passed independent overall review on November 11,
 2026 with no Critical/Important findings. The message-count documentation Minor

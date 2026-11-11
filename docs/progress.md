@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Closest To Point increment brings actual common behavior coverage to **81/173**,
+with 81 Programmer entries/84 choices over 25/25/25/9 pages. The operator reads
+list then position, returns an original entity reference and preserves strict
+less-than selection, first ties, raw coordinates and invalid-distance handling.
+Route A uses ordinary legacy Euclidean distance; complete Sable sublevel geometry
+remains open. Six distinct focused methods passed and independent task/overall
+reviews found no new findings. The sole reobfJar at `cccd142` passed in 9s;
+inspection accepted 155 Java8 base classes, 130 common/API/entry classes,
+99 Java21 variants and 96 matching Source resources. All 7468 protected tracked
+files and 11 Source references stayed unchanged through inspection.
+See [validation](closest-point-validation.md) and [review](reviews/closest-point-review.md).
+Nearby Items/Living/Players/FallingBlocks/Animals/Enemies follow; game/GL/Angelica
+acceptance and inherited observations remain open.
+
 The Entity Motion increment brings actual common behavior coverage to **80/173**,
 with 80 Programmer entries/83 choices over 25/25/25/8 pages. Each target player
 owns two nonpersistent START position samples; Motion uses the penultimate
@@ -15,8 +29,8 @@ inspection accepted 155 Java8 base classes, 130 common/API/entry classes,
 99 Java21 variants and 95 matching source resources. All 7461 protected tracked
 files and 14 Source references stayed unchanged through inspection.
 See [validation](entity-motion-validation.md) and [review](reviews/entity-motion-review.md).
-Closest To Point follows; actual game/GL/Angelica acceptance and inherited
-observations remain open.
+The subsequent Closest To Point increment is described above; actual
+game/GL/Angelica acceptance and inherited observations remain open.
 
 The vector-piecewise increment brings actual common behavior coverage to **79/173**,
 with 79 Programmer entries/82 choices over 25/25/25/7 pages. Minimum and maximum
@@ -249,8 +263,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **80/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Closest To Point.
+Current coverage is **81/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is the six Nearby entity selectors.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

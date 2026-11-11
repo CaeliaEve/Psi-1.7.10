@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-80 source-derived common component behaviors, registered CAD component/stat/battery/
+81 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,30 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Closest To Point
+
+The real operator declares required nonconstant position:Vector3 then
+target:EntityListWrapper, while execution reads target then position once each.
+It returns the original entity with the smallest raw-coordinate squared distance,
+using Double.MAX_VALUE and strict less-than; ties retain the first wrapper entry.
+Each candidate keeps Source's world access before coordinates. Empty/no-winning
+lists raise nulltarget; null inputs retain their Source error timing. NaN,
+infinity, finite overflow and distance exactly MAX_VALUE never win, without
+rejecting other finite candidates. No eye-height, alive, caster or dimension
+filter is added. Ordinary legacy Euclidean distance implements route A; complete
+Sable sublevel geometry is still open.
+
+At `d3b4fb4` and `cccd142`, six distinct focused methods passed. Independent task
+and whole-increment reviews found no new findings. The sole reobfJar passed in
+9s: 155 Java8 base classes, 130 common/API/entry classes, 99 Java21 variants and
+96 Source/live/JAR matches. All 7468 protected tracked files and 11 Source
+references stayed unchanged. The Programmer has 81 entries/84 choices over
+25/25/25/9 pages, one new original PNG and three appended Source values per locale.
+Current behavior/CAD/message counts are **81/173, 36/38 and 4/16**.
+See [validation](closest-point-validation.md) and [review](reviews/closest-point-review.md).
+The six Nearby selectors follow; game, continuous server/multiplayer, GL/fonts
+and Angelica remain unaccepted.
 
 ## Entity Motion
 
@@ -29,9 +53,9 @@ no new findings. The sole reobfJar passed in10s:155 Java8 base classes,
 130 common/API/entry classes,99 Java21 variants and95 Source/live/JAR matches.
 All7461 protected tracked files and14 Source references stayed unchanged.
 The Programmer has80 entries/83 choices over25/25/25/8 pages, one original PNG
-and two appended source values per locale. Current behavior/CAD/message counts
-are **80/173, 36/38 and 4/16**. See [validation](entity-motion-validation.md) and
-[review](reviews/entity-motion-review.md). Closest To Point follows; game,
+and two appended source values per locale. At that checkpoint, behavior/CAD/message counts
+were **80/173, 36/38 and 4/16**. See [validation](entity-motion-validation.md) and
+[review](reviews/entity-motion-review.md). The subsequent Closest To Point increment is described above; game,
 continuous server/multiplayer, GL/fonts and Angelica remain unaccepted.
 
 ## Vector piecewise minimum and maximum
@@ -420,7 +444,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **80/173**, CAD component definitions **36/38**, messages **4/16**.
+is **81/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -438,8 +462,8 @@ behaviors, the eighteen original vector operators below and two piecewise
 vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
-entity readers, Entity Motion, six list components and random entity/list removal
-(80 of 173).
+entity readers, Entity Motion, six list components, random entity/list removal
+and Closest To Point (81 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -567,7 +591,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 80 of 173.
+from these isolated calculations. Current common component coverage is 81 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -599,7 +623,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 80 common behaviors do not establish a complete port. Remaining
+The 81 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, client prediction, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

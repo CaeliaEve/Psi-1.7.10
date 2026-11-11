@@ -2,7 +2,9 @@
 
 2026-11-11。Motion 已于 b509781157f5e4d58d8c10ca1660a1022a8839ad 实际关闭。
 完整 Psi 110 移植、路线 A、旧版替代接口及 Angelica 必需依赖继续有效。
-本批只交付 psi:operator_closest_to_point；Source 主目录只读。
+本批交付 psi:operator_closest_to_point；Source 主目录只读。
+实际BASE为c2824c7e357b25ba007d46fb469434fc9150a12a，Task1为d3b4fb42f938f5d2286cb16b23e21b8e57e556e8，Task2及产物生产HEAD为cccd142c82c9fdcec4b0e4c69a28a2f06e946bcb。
+两个任务与整批独立审查均新增C0/I0/M0；六方法和唯一正式末包已实际通过，完整Sable及游戏/Angelica验收仍开放。
 
 ## 方案与边界
 
@@ -45,7 +47,7 @@ Catalog 仅新增一行 operator_closest_to_point/entity/BLUE/YELLOW，放在旧
 复制一张 Source 原 PNG；两语各追加名称、描述、psi.spellparam.position 三个 Source 原值，旧字节保持完整前缀。
 Panel 生产不改。in:entity/in:list 各新增该项；受影响 listInputs 使用完整 ID，out:list/in:number 不增加。
 Root 已由实际80项与排序规则推导预期81entries/84choices/pages25/25/25/9；页首 connector/floor/subtract/loopcast_index，ClosestPoint 全局16。
-末页 loopcast_index/saved_vector/sneak_status/time/debug/delay/die/evaluate/save_vector；五 action 索引4..8，向前回绕 loopcast_index。这是预期，实际以未来 GREEN XML 为准。
+末页 loopcast_index/saved_vector/sneak_status/time/debug/delay/die/evaluate/save_vector；五 action 索引4..8，向前回绕 loopcast_index。已由实际四个客户端相关方法的 GREEN XML 验证，详见[验证记录](../../closest-point-validation.md)。
 
 ## 最小验证与边界
 
@@ -59,4 +61,4 @@ Task2 一个新资源方法与原 Catalog 总数方法、原 Panel 两方法，�
 所有命令沿用原四环境、offline/no-daemon/max-workers1；不改 build/deps/locks/verification/heap/fork/native hooks/shared fixtures，不跑旧全套或重跑无变化成功项。
 最终唯一正式 reobfJar 必须在独立审查后由root执行，实际验 Java8/MR、common/API隔离、Source资源和无测试分发；游戏/持续server/多人/GL/fonts/Angelica、M1/M2及完整Psi仍开放。
 
-独立设计/计划审查已通过C0/I0/M0；完整原文保存在本批ignored design-review.md。正式BASE在两文档本地提交后捕获。本记录不代表未来测试或产物已通过。
+独立设计、工具、任务与整批审查完整原文已保存在本批ignored证据目录并由root全文读取。实际末包退出0/9s，检查155 base/130commonAPIentry/99MR/96Source资源与9GREEN字节。七docs收口另做独立审查；完整目标继续，下一批为六Nearby选择器。文档提交后不重跑本批audit/test/package。
