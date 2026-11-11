@@ -6,6 +6,7 @@ public class SpellRuntimeException extends RuntimeException {
     public static final String DIVIDE_BY_ZERO = "psi.spellerror.dividebyzero";
     public static final String NO_CAD = "psi.spellerror.nocad";
     public static final String LOCKED_MEMORY = "psi.spellerror.lockedmemory";
+    public static final String OUT_OF_BOUNDS = "psi.spellerror.out_of_bounds";
     public static final String NULL_TARGET = "psi.spellerror.nulltarget";
 
     public SpellRuntimeException(String key) {

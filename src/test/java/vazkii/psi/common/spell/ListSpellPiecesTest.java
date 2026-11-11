@@ -1,0 +1,114 @@
+package vazkii.psi.common.spell;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.nbt.NBTTagCompound;
+
+import org.junit.jupiter.api.Test;
+
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
+import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.base.BasicSpellPieces;
+
+class ListSpellPiecesTest {
+
+    private static final String PREFIX = "psi.spellparam.";
+
+    @Test
+    void registeredListOperatorsKeepSourceContracts() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        String[] operations = { "add", "union", "intersection", "exclusion", "size", "index" };
+        Class<?>[] types = { EntityListWrapper.class, EntityListWrapper.class, EntityListWrapper.class,
+            EntityListWrapper.class, Double.class, Entity.class };
+        String[][] names = { { "target", "list" }, { "list1", "list2" }, { "list1", "list2" }, { "list1", "list2" },
+            { "list" }, { "list", "number" } };
+        PieceDocument piece = new PieceDocument(new NBTTagCompound());
+        for (int i = 0; i < operations.length; i++) {
+            PieceBehavior behavior = registry.resolve("psi:operator_list_" + operations[i]);
+            assertNotNull(behavior);
+            assertEquals(PieceBehavior.Kind.OPERATOR, behavior.kind());
+            assertEquals(types[i], behavior.evaluationType());
+            assertNull(behavior.evaluate(piece, null));
+            List<SpellParameter> parameters = behavior.parameters();
+            assertEquals(names[i].length, parameters.size());
+            for (int j = 0; j < parameters.size(); j++) {
+                SpellParameter parameter = parameters.get(j);
+                String name = names[i][j];
+                Class<?> type = name.equals("target") ? Entity.class
+                    : name.equals("number") ? Number.class : EntityListWrapper.class;
+                assertEquals(PREFIX + name, parameter.name());
+                assertEquals(type, parameter.requiredType());
+                assertEquals(i == 0 && j == 1, parameter.canDisable());
+                assertFalse(parameter.requiresConstant());
+                assertEquals(SpellParameter.Side.OFF, parameter.side(piece));
+            }
+            SpellMetadata metadata = new SpellMetadata();
+            behavior.addToMetadata(piece, metadata);
+            assertEquals(i == 5 ? 2 : 1, metadata.complexity());
+            assertEquals(0, metadata.potency() + metadata.cost() + metadata.projection() + metadata.bandwidth());
+        }
+        SpellParameter list = new SpellParameter(PREFIX + "list", EntityListWrapper.class, false, false);
+        assertTrue(list.canAccept(registry.resolve("psi:operator_list_add")));
+    }
+
+    @Test
+    void listErrorsKeepParameterReadOrderAndOptionalFallback() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        PieceBehavior add = registry.resolve("psi:operator_list_add");
+        List<String> reads = new ArrayList<>();
+        nullTarget(add, name -> {
+            reads.add(name);
+            if (name.equals(PREFIX + "list")) throw new SpellRuntimeException("optional");
+            return null;
+        });
+        assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "list"), reads);
+        IllegalStateException unchecked = new IllegalStateException("unchecked");
+        assertSame(unchecked, assertThrows(IllegalStateException.class, () -> add.execute(null, (Input) name -> {
+            if (name.equals(PREFIX + "list")) throw unchecked;
+            return null;
+        })));
+        SpellRuntimeException target = new SpellRuntimeException("target");
+        assertSame(target, failure(add, name -> { throw target; }));
+        reads.clear();
+        PieceBehavior index = registry.resolve("psi:operator_list_index");
+        Input absent = name -> {
+            reads.add(name);
+            return null;
+        };
+        nullTarget(index, absent);
+        assertEquals(Arrays.asList(PREFIX + "number"), reads);
+        reads.clear();
+        nullTarget(index, name -> {
+            reads.add(name);
+            return name.equals(PREFIX + "number") ? .9D : null;
+        });
+        assertEquals(Arrays.asList(PREFIX + "number", PREFIX + "list"), reads);
+        for (String operation : new String[] { "size", "union", "intersection", "exclusion" }) {
+            reads.clear();
+            PieceBehavior behavior = registry.resolve("psi:operator_list_" + operation);
+            nullTarget(behavior, absent);
+            assertEquals(Arrays.asList(PREFIX + (operation.equals("size") ? "list" : "list1")), reads);
+        }
+    }
+
+    private static void nullTarget(PieceBehavior behavior, Input parameters) {
+        SpellRuntimeException error = failure(behavior, parameters);
+        assertEquals(SpellRuntimeException.NULL_TARGET, error.getMessage());
+    }
+
+    private static SpellRuntimeException failure(PieceBehavior behavior, Input parameters) {
+        return assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, parameters));
+    }
+
+    private interface Input extends PieceBehavior.Execution {
+
+        default void debug(String message) {}
+
+        default void stop() {}
+    }
+}
