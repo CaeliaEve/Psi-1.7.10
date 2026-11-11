@@ -3,7 +3,19 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Nearby Rideables brings actual common behavior coverage to **88/173**, with
+Closest To Line brings actual common behavior coverage to **89/173**,
+with 89 Programmer entries/92 choices over 25/25/25/17 pages. It preserves
+finite-segment clipping, nonzero endpoint validation, exact-point fallback,
+short-vector normalization and first-reference ties. Seven affected methods
+passed in 35s; independent specification/quality review found C0/I0/M0.
+The sole reobfJar at 93859ae passed in 11s; actual inspection accepted
+157 Java8 base classes, 132 common/API/entry classes, 101 Java21 variants
+and 104 matching Source resources. Two focused test methods were added;
+the existing native fixture was reused.
+See [validation](closest-line-validation.md). Entity Look/Axial Look follow;
+launched-game and Angelica acceptance remain open.
+
+Nearby Rideables brought actual common behavior coverage to **88/173**, with
 88 Programmer entries/91 choices over 25/25/25/16 pages. Ordinary minecarts,
 boats and currently saddled horses/pigs use the existing Nearby query.
 Other minecart types are excluded; saddle changes take effect immediately.
@@ -11,7 +23,7 @@ Six affected existing methods passed in 23s; independent review found C0/I0/M0.
 The sole reobfJar at `99aa014` passed in 10s. Actual inspection accepted
 157 Java8 base classes,132 common/API/entry classes,101 Java21 variants and
 103 Source/live/JAR matches. No new test method or fixture was added.
-See [validation](nearby-vehicles-validation.md). Closest To Line follows;
+See [validation](nearby-vehicles-validation.md). The line increment is recorded above;
 Projectiles awaits the real Psi projectile hierarchy. Game/GL/Angelica remain open.
 
 The six Nearby selectors brought actual common behavior coverage to **87/173**,
@@ -289,8 +301,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **88/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Closest To Line; Projectiles awaits the real Psi projectile hierarchy.
+Current coverage is **89/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is Entity Look and Entity Axial Look; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

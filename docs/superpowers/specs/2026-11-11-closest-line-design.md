@@ -34,3 +34,5 @@ ray_start、ray_end、nullvector 五个原值。保留旧语言字节前缀。
 仅修改 baseline.json 的十个代码/测试/资源路径，另更新本批规格、计划及进度文档。
 Root 唯一写者/Gradle/Git执行者；子代理只读审查。不改 build/deps/locks/verification/
 heap/fork/native hooks/共享 fixtures，不启动游戏，不下载 JAR/ZIP/mappings，不 push/merge。
+
+实际实现/产物 HEAD 93859ae18f4d833e1105ca118550fd6a27376b7e；七方法与一次末包均通过，独立审查 C0/I0/M0。详见 [验证记录](../../closest-line-validation.md)。

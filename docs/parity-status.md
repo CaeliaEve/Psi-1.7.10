@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-88 source-derived common component behaviors, registered CAD component/stat/battery/
+89 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,22 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Closest To Line
+
+psi:operator_closest_to_line selects an original entity nearest a finite
+segment using the approved legacy Euclidean adapter. It retains endpoint/read
+validation, empty-list null, exact-point fallback, double normalization and
+distance, endpoint clipping, IEEE behavior and first-reference ties.
+Programmer includes three typed/color inputs, the original PNG and five Source
+values per locale. Catalog coverage is 89 entries/92 choices over 25/25/25/17
+pages. Seven focused methods and independent C0/I0/M0 review passed.
+The single reobfJar at 93859ae passed in 11s; actual inspection accepted
+157 Java8 base classes, 132 common/API/entry classes, 101 Java21 variants
+and 104 matching Source resources.
+Current behavior/CAD/message counts are **89/173, 36/38 and 4/16**.
+See [validation](closest-line-validation.md). Full Sable geometry and launched
+game/Angelica acceptance remain open.
 
 ## Nearby Rideables
 
@@ -24,7 +40,7 @@ C0/I0/M0 review. Programmer coverage is88 entries/91 choices, pages25/25/25/16,
 out:list12 and action indices11..15. One original PNG and two Source values
 per locale were added. One reobfJar passed in10s; inspection accepted157 Java8
 base classes,132 common/API/entry classes,101 Java21 variants and103 matching
-Source/live/JAR resources. Current behavior/CAD/message counts are
+Source/live/JAR resources. At that checkpoint behavior/CAD/message counts were
 **88/173, 36/38 and 4/16**. See [validation](nearby-vehicles-validation.md).
 Game/server/multiplayer/GL/fonts/Angelica and complete Sable/Eidos remain open.
 
@@ -489,7 +505,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **88/173**, CAD component definitions **36/38**, messages **4/16**.
+is **89/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -508,7 +524,7 @@ vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
-and Closest To Point, plus the seven Nearby selectors (88 of 173).
+and Closest To Point/Line, plus the seven Nearby selectors (89 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -636,7 +652,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 88 of 173.
+from these isolated calculations. Current common component coverage is 89 of 173.
 
 ## Player energy runtime and synchronization
 
