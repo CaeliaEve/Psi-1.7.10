@@ -278,3 +278,7 @@ psi.spellparam.list1=列表A
 psi.spellparam.list2=列表B
 psi.datatype.entity_list_wrapper=实体列表
 psi.spellerror.out_of_bounds=错误：提供的索引不在列表范围内
+psi.spellpiece.operator_random_entity=运算符:随机实体
+psi.spellpiece.operator_random_entity.desc=从列表中随机获取一个实体
+psi.spellpiece.operator_list_remove=运算符:移出列表
+psi.spellpiece.operator_list_remove.desc=将指定实体移出列表

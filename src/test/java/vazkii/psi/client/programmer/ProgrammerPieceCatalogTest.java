@@ -38,6 +38,61 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void listSelectionPiecesExposeSourceResourcesAndTypes() throws Exception {
+        assertNotNull(
+            ProgrammerPieceCatalog.create()
+                .byId("psi:operator_random_entity"));
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        Class<?> wrapper = EntityListWrapper.class;
+        Object[][] rows = {
+            { "operator_random_entity", Entity.class, "entity", new int[] { 0xD2CC2A },
+                "35081c50ac074185c297ede08dda87beb9b33d665f7ee346a8ebf34784edc331" },
+            { "operator_list_remove", wrapper, "entity_list_wrapper", new int[] { 0x2A55D2, 0xD2CC2A },
+                "aab29ad4e57bc7b2aeb99de17956b5a67cb523ecb34cbed864dff59c45073491" } };
+        for (Object[] row : rows) {
+            String suffix = (String) row[0];
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + suffix);
+            assertNotNull(entry);
+            assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+            assertEquals(row[1], entry.evaluationType());
+            assertEquals("psi.datatype." + row[2], entry.evaluationTypeKey());
+            assertEquals("psi.spellpiece." + suffix, entry.nameKey());
+            assertEquals("psi.spellpiece." + suffix + ".desc", entry.descriptionKey());
+            PieceDocument fresh = entry.newPiece();
+            NBTTagCompound data = fresh.data();
+            assertEquals(entry.id(), data.getString("key"));
+            assertFalse(entry.numberInput());
+            assertFalse(data.hasKey("constantValue"));
+            List<ProgrammerPieceCatalog.Parameter> parameters = entry.parameters();
+            int[] colors = (int[]) row[3];
+            assertEquals(colors.length, parameters.size());
+            boolean random = suffix.equals("operator_random_entity");
+            for (int index = 0; index < parameters.size(); index++) {
+                ProgrammerPieceCatalog.Parameter parameter = parameters.get(index);
+                SpellParameter semantics = parameter.semantics();
+                assertEquals("psi.spellparam." + (index == 0 ? "target" : "list"), semantics.name());
+                assertEquals(random || index == 1 ? wrapper : Entity.class, semantics.requiredType());
+                assertFalse(semantics.canDisable());
+                assertFalse(semantics.requiresConstant());
+                assertEquals(colors[index], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+                assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+            }
+            assertIconHash((String) row[4], "/assets/psi/textures/spell/" + suffix + ".png", entry.iconPath());
+        }
+        String[][] text = { { "operator_random_entity", "Operator: Random Entity", "运算符:随机实体" },
+            { "operator_random_entity.desc", "Gets a random entity from a list", "从列表中随机获取一个实体" },
+            { "operator_list_remove", "Operator: Remove From List", "运算符:移出列表" },
+            { "operator_list_remove.desc", "Removes target entity from a list", "将指定实体移出列表" } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty("psi.spellpiece." + row[0]));
+            assertEquals(row[2], chinese.getProperty("psi.spellpiece." + row[0]));
+        }
+    }
+
+    @Test
     void listPiecesExposeSourceResourcesAndWrapperTypes() throws Exception {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         Class<?> wrapper = EntityListWrapper.class;
@@ -573,7 +628,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            75,
+            77,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

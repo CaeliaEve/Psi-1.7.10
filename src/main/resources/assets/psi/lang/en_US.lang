@@ -278,3 +278,7 @@ psi.spellparam.list1=List A
 psi.spellparam.list2=List B
 psi.datatype.entity_list_wrapper=Entity List
 psi.spellerror.out_of_bounds=ERROR: The provided index is not within the range of the list
+psi.spellpiece.operator_random_entity=Operator: Random Entity
+psi.spellpiece.operator_random_entity.desc=Gets a random entity from a list
+psi.spellpiece.operator_list_remove=Operator: Remove From List
+psi.spellpiece.operator_list_remove.desc=Removes target entity from a list

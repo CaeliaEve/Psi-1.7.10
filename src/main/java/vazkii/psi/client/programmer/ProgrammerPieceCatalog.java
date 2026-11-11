@@ -122,6 +122,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_list_exclusion", "entity_list_wrapper", BLUE, RED);
         add(entries, registry, "operator_list_size", "double", RED);
         add(entries, registry, "operator_list_index", "entity", CYAN, PURPLE);
+        add(entries, registry, "operator_random_entity", "entity", YELLOW);
+        add(entries, registry, "operator_list_remove", "entity_list_wrapper", BLUE, YELLOW);
         return new ProgrammerPieceCatalog(entries);
     }
 

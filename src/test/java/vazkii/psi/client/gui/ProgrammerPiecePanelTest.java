@@ -97,8 +97,10 @@ class ProgrammerPiecePanelTest {
                 "psi:operator_list_exclusion",
                 "psi:operator_list_index",
                 "psi:operator_list_intersection",
+                "psi:operator_list_remove",
                 "psi:operator_list_size",
-                "psi:operator_list_union"),
+                "psi:operator_list_union",
+                "psi:operator_random_entity"),
             panel.visible()
                 .stream()
                 .map(
@@ -111,7 +113,8 @@ class ProgrammerPiecePanelTest {
             .get(0);
         assertEquals("psi.datatype.entity_list_wrapper", ProgrammerPiecePanel.inputTypeKey(list.semantics()));
         panel.search("in:list");
-        String[] listInputs = { "add", "exclusion", "index", "intersection", "size", "union" };
+        String[] listInputs = { "add", "exclusion", "index", "intersection", "remove", "size", "union",
+            "random_entity" };
         assertEquals(
             listInputs.length,
             panel.visible()
@@ -120,7 +123,8 @@ class ProgrammerPiecePanelTest {
             ProgrammerPiecePanel.Choice choice = panel.visible()
                 .get(index);
             ProgrammerPieceCatalog.Entry entry = choice.entry();
-            assertEquals("psi:operator_list_" + listInputs[index], entry.id());
+            String prefix = listInputs[index].equals("random_entity") ? "psi:operator_" : "psi:operator_list_";
+            assertEquals(prefix + listInputs[index], entry.id());
             boolean wrapperInput = false;
             for (ProgrammerPieceCatalog.Parameter parameter : entry.parameters()) {
                 SpellParameter semantics = parameter.semantics();
@@ -129,7 +133,7 @@ class ProgrammerPiecePanelTest {
             assertTrue(wrapperInput);
         }
         panel.search("out:list");
-        String[] listOutputs = { "add", "exclusion", "intersection", "union" };
+        String[] listOutputs = { "add", "exclusion", "intersection", "remove", "union" };
         assertEquals(
             listOutputs.length,
             panel.visible()
@@ -139,6 +143,7 @@ class ProgrammerPiecePanelTest {
                 .get(index);
             ProgrammerPieceCatalog.Entry entry = choice.entry();
             assertEquals("psi:operator_list_" + listOutputs[index], entry.id());
+            assertEquals(wrapper, entry.evaluationType());
         }
 
     }
@@ -196,13 +201,14 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_cross_product",
+            "psi:operator_vector_absolute",
             panel.selected()
                 .entry()
                 .id());
+        panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(23)
+            panel.selectVisible(0)
                 .entry()
                 .id());
         assertEquals(
@@ -212,33 +218,32 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(24)
+            panel.selectVisible(1)
                 .entry()
                 .id());
-        panel.turnPage(1);
         assertEquals(3, panel.page());
         assertEquals(
-            3,
+            5,
             panel.visible()
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(0)
+            panel.selectVisible(2)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(1)
+            panel.selectVisible(3)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_save_vector",
-            panel.selectVisible(2)
+            panel.selectVisible(4)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_die",
+            "psi:trick_debug",
             panel.selected()
                 .entry()
                 .id());
