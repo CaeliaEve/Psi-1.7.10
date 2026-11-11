@@ -37,6 +37,7 @@ public final class BasicSpellPieces {
         ModifierSpellPieces.register(registry);
         ErrorHandlingSpellPieces.register(registry);
         MemorySpellPieces.register(registry);
+        EntitySpellPieces.register(registry);
         return registry;
     }
 
