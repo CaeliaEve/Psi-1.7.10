@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-126 source-derived common component behaviors, registered CAD component/stat/battery/
+129 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,10 +14,37 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Conjured blocks, lights and particles
+
+Conjure Block, Conjure Light and Conjure Block Sequence now create a native shared
+block with collision/light modes, scheduled expiry and synchronized colorizer data.
+Original Sparkle/Wisp particles use an Angelica GLSM path with restored draw state.
+Coverage is **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 129 entries/132 choices over 25/25/25/25/25/7 pages. Four distinct
+focused methods passed after one test-interface correction and a reproduced tile
+NBT snapshot-alias fix; only the failed CAD method was rerun after test execution.
+Production 9576010 was packaged once in 11s: 209 Java8 base classes, 175
+common/API/entry classes, 138 Java21 variants and 148 original resource matches.
+See [validation](conjure-validation.md). Actual client/GL/Angelica visuals,
+multiplayer and full-content acceptance remain open.
+
+A single block identity carries SOLID/LIGHT metadata. Repeated casts do not change
+mode, color or the first scheduled removal. Native tile NBT/S35 snapshots retain
+full colorizer data with independent mutable tags. Source spell parameter order,
+fractional sequence billing, per-block radius checks and skip/continue rules are
+preserved. No extra direct placement event is introduced. Static color definitions
+precede ICADColorizer fallback; the two dynamic physical colorizers remain pending.
+
+Particles use native display ticks, shared-edge suppression, Source sizes/lifetimes,
+world/fullbright light and additive blending. Their lit-particle batches use current
+interpolated camera position and restore GLSM/lightmap/client texture state. These
+paths have source/API and compile verification only; actual frame output is not
+verified. Modern waterlogging/beacon tint have no native 1.7.10 equivalent.
+
 ## Inventory slots and counting
 
 Change Slot, Item Presence and Item Count now share the live cast target-slot
-state, including Change Slot followed by Delay and native placement. Coverage is
+state, including Change Slot followed by Delay and native placement. Coverage at that checkpoint was
 **126/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer has
 126 entries/129 choices over 25/25/25/25/25/4 pages. Four focused methods passed
 in 40s. After review found a missing Change Slot ID in the existing prediction
@@ -816,7 +843,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **126/173**, CAD component definitions **36/38**, messages **6/16**.
+is **129/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -839,7 +866,8 @@ and Closest To Point/Line, Entity Look/Axial Look, eight Nearby selectors,
 all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink,
 Mass Exodus, Ignite, Smelt Item, Overgrow, Till, Explode, Smelt Block, Break Block,
 Break In Sequence, Smelt Block Sequence, Till Sequence, Place Block, Place In Sequence,
-Switch Target Slot, Change Slot, Item Presence and Item Count (126 of 173).
+Switch Target Slot, Change Slot, Item Presence, Item Count, Conjure Block, Conjure Light
+and Conjure Block Sequence (129 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -967,7 +995,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 126 of 173.
+from these isolated calculations. Current common component coverage is 129 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -999,7 +1027,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 126 common behaviors do not establish a complete port. The remaining 47
+The 129 common behaviors do not establish a complete port. The remaining 44
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

@@ -3,8 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Conjure Block, Conjure Light and Conjure Block Sequence now create a native shared
+block with collision/light modes, scheduled expiry and synchronized colorizer data.
+Original Sparkle/Wisp particles use an Angelica GLSM path with restored draw state.
+Coverage is **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 129 entries/132 choices over 25/25/25/25/25/7 pages. Four distinct
+focused methods passed after one test-interface correction and a reproduced tile
+NBT snapshot-alias fix; only the failed CAD method was rerun after test execution.
+Production 9576010 was packaged once in 11s: 209 Java8 base classes, 175
+common/API/entry classes, 138 Java21 variants and 148 original resource matches.
+See [validation](conjure-validation.md). Actual client/GL/Angelica visuals,
+multiplayer and full-content acceptance remain open.
+
 Change Slot, Item Presence and Item Count now share the live cast target-slot
-state, including Change Slot followed by Delay and native placement. Coverage is
+state, including Change Slot followed by Delay and native placement. Coverage at that checkpoint was
 **126/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer has
 126 entries/129 choices over 25/25/25/25/25/4 pages. Four focused methods passed
 in 40s. After review found a missing Change Slot ID in the existing prediction
@@ -447,7 +459,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **126/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **129/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.

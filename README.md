@@ -27,7 +27,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 126 actual behaviors and four connector presets.
+source-backed catalog exposes the 129 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -45,7 +45,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 126 of 173 source
+The common compiler executes 129 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -165,6 +165,11 @@ Change Slot, Item Presence and Item Count now preserve live target slots through
 Delay, Source slot arithmetic, item identity counting and legacy empty-stack
 semantics. Four focused methods and final artifact inspection passed; see
 [inventory validation](docs/inventory-slots-validation.md).
+Conjure Block, Light and Block Sequence now create real native blocks with original
+mode/repeat/lifetime rules and colorizer snapshots. Sparkle outlines and Wisp lights
+use the original textures through Angelica GLSM. Four focused methods, independent
+source/API reviews and artifact inspection passed; actual visuals remain unaccepted.
+See [conjure validation](docs/conjure-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
