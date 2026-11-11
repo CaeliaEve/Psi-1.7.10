@@ -3,8 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Blink and Mass Blink now execute immediate relative movement through CAD casting,
+with Source body-yaw direction, vertical rules and a separate prediction ledger.
+Coverage is **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
+Programmer exposes 108 entries/111 choices over 25/25/25/25/11 pages.
+Eight distinct targeted methods passed: initial 7/8, then one metadata-test setup
+correction and a passing one-method rerun. Independent reviews found C0/I0/M0.
+The single reobfJar at fd2ea18 passed in 10s; actual inspection accepted
+176 Java8 base classes, 146 common/API/entry classes, 115 Java21 variants and
+123 Source/live/JAR resource matches. No shared fixture/build/dependency changes,
+new native entry or full regression suite. See [validation](blink-validation.md).
+Full game/client/multiplayer/Angelica acceptance and the complete port remain open.
+
 Add Motion and Mass Add Motion now include actual CAD client prediction and
-server-authoritative motion synchronization. Coverage is **106/173 common behaviors,
+server-authoritative motion synchronization. At that checkpoint coverage was **106/173 common behaviors,
 36/38 CAD components and 5/16 messages**; Programmer exposes 106 entries/109 choices
 across 25/25/25/25/9 pages. The safe prediction prefix preserves Die, Save Vector and
 catcher behavior and stops before unsupported tricks. Server world-END batching,
@@ -342,7 +354,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **106/173 common spell behaviors, 36/38 CAD components, 5/16 messages**.
+Current coverage is **108/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.

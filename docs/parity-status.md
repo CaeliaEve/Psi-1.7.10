@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-106 source-derived common component behaviors, registered CAD component/stat/battery/
+108 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -9,9 +9,40 @@ with an explicitly opted-in client prediction prefix.
 The registered Programmer stores spell/owner data, programs bullets/CADs and
 imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks. A fifth message carries
-additive motion with client prediction reconciliation.
+additive motion with client prediction reconciliation. A sixth message reconciles
+relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Blink and Mass Blink
+
+Blink and Mass Blink now execute immediate relative movement through CAD casting,
+with Source body-yaw direction, vertical rules and a separate prediction ledger.
+Coverage is **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
+Programmer exposes 108 entries/111 choices over 25/25/25/25/11 pages.
+Eight distinct targeted methods passed: initial 7/8, then one metadata-test setup
+correction and a passing one-method rerun. Independent reviews found C0/I0/M0.
+The single reobfJar at fd2ea18 passed in 10s; actual inspection accepted
+176 Java8 base classes, 146 common/API/entry classes, 115 Java21 variants and
+123 Source/live/JAR resource matches. No shared fixture/build/dependency changes,
+new native entry or full regression suite. See [validation](blink-validation.md).
+Full game/client/multiplayer/Angelica acceptance and the complete port remain open.
+
+Both are TRICK/Void, with required entity/list and constant distance parameters.
+Metadata preserves signed/fractional/zero/nonfinite narrowing and has no minimum
+cost. Execution verifies the current entity/range, then uses body yaw/pitch float
+lookup arithmetic and setPosition. Vertical clamping uses entity equality, while
+prediction eligibility uses caster/focal identity. Groups retain order, duplicates
+and earlier effects after failure, and recheck updated positions. Zero still sets
+position and records/sends its offset. There is no destination collision check,
+velocity/fall reset, anti-fly change, END batching or custom tracker packet.
+
+MessageBlink carries three doubles and a boolean without entity ID. The client
+inbox applies a relative delta to the local player on START after same-tick bucket
+aggregation and FIFO subtraction; predicted reconciliation alone expires buckets
+strictly older than 100 ticks. Connection events isolate pending packets, while
+Source's ledger retention behavior remains. Client fixtures use controlled logical
+side and explicit drains; no rendered-client or live multiplayer claim follows.
 
 ## Add Motion and Mass Add Motion
 
@@ -30,7 +61,7 @@ and drains on client START; a tick-bucket FIFO subtracts earlier prediction befo
 applying the authoritative delta. It follows Source's existing ledger behavior.
 
 The two original PNGs, parameter colors and six Source values per locale are
-included. Current counts are **106/173 behaviors, 36/38 CAD definitions, 5/16 messages**;
+included. At that checkpoint counts were **106/173 behaviors, 36/38 CAD definitions, 5/16 messages**;
 Programmer has 106 entries/109 choices over 25/25/25/25/9 pages. Eleven distinct
 methods passed across initial 8/10, two local test setup corrections and the
 additional manifest-first check. Independent reviews found C0/I0/M0.
@@ -582,7 +613,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **106/173**, CAD component definitions **36/38**, messages **5/16**.
+is **108/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -602,7 +633,7 @@ vector operators above, seven context selectors and the
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, seven Nearby selectors
-all thirteen potion tricks and Add Motion/Mass Add Motion (106 of 173).
+all thirteen potion tricks, Add Motion/Mass Add Motion and Blink/Mass Blink (108 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -730,7 +761,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 106 of 173.
+from these isolated calculations. Current common component coverage is 108 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -762,7 +793,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 106 common behaviors do not establish a complete port. Remaining
+The 108 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
