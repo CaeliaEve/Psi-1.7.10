@@ -92,8 +92,10 @@ class ProgrammerPiecePanelTest {
             Arrays.asList(
                 "psi:operator_closest_to_line",
                 "psi:operator_closest_to_point",
+                "psi:operator_entity_axial_look",
                 "psi:operator_entity_health",
                 "psi:operator_entity_height",
+                "psi:operator_entity_look",
                 "psi:operator_entity_motion",
                 "psi:operator_entity_position",
                 "psi:operator_list_add",
@@ -204,7 +206,7 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_extract_sign",
+            "psi:operator_entity_motion",
             panel.selected()
                 .entry()
                 .id());
@@ -215,14 +217,14 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_square_root",
+            "psi:operator_sin",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(12)
+            panel.selectVisible(14)
                 .entry()
                 .id());
         assertEquals(
@@ -232,32 +234,32 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(13)
+            panel.selectVisible(15)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
         assertEquals(
-            17,
+            19,
             panel.visible()
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(14)
+            panel.selectVisible(16)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(15)
+            panel.selectVisible(17)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_save_vector",
-            panel.selectVisible(16)
+            panel.selectVisible(18)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:selector_focal_point",
+            "psi:selector_caster_battery",
             panel.selected()
                 .entry()
                 .id());

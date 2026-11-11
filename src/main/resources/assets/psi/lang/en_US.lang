@@ -312,3 +312,7 @@ psi.spellpiece.operator_closest_to_line.desc=Select the closest entity to the li
 psi.spellparam.ray_start=Ray Start
 psi.spellparam.ray_end=Ray End
 psi.spellerror.nullvector=ERROR: Spell Operation Vector is non existent or null.
+psi.spellpiece.operator_entity_look=Operator: Entity Look
+psi.spellpiece.operator_entity_look.desc=Gets an Entity's look vector
+psi.spellpiece.operator_entity_axial_look=Operator: Entity Axial Look
+psi.spellpiece.operator_entity_axial_look.desc=Gets an Entity's look vector, aligned to an axis

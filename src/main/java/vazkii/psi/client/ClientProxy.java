@@ -1,8 +1,10 @@
 package vazkii.psi.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
@@ -38,6 +40,12 @@ public final class ClientProxy extends CommonProxy {
     private int ticksInGame;
     private float partialTicks;
     private float total;
+
+    @Override
+    public float entityViewYaw(Entity entity) {
+        if (entity instanceof EntityPlayerSP && entity.ridingEntity == null) return entity.rotationYaw;
+        return super.entityViewYaw(entity);
+    }
 
     @Override
     public AxisAlignedBB programmerRenderBounds(TileProgrammer tile) {

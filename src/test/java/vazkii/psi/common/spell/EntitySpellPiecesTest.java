@@ -24,10 +24,12 @@ class EntitySpellPiecesTest {
         assertNotNull(registry.resolve("psi:operator_entity_height"), "missing source operator_entity_height");
         assertNotNull(registry.resolve("psi:operator_entity_health"), "missing source operator_entity_health");
 
-        String[] readers = { "operator_entity_position", "operator_entity_height", "operator_entity_health" };
-        Class<?>[] types = { Vector3.class, Double.class, Double.class };
+        String[] readers = { "operator_entity_position", "operator_entity_height", "operator_entity_health",
+            "operator_entity_look", "operator_entity_axial_look" };
+        Class<?>[] types = { Vector3.class, Double.class, Double.class, Vector3.class, Vector3.class };
         for (int i = 0; i < readers.length; i++) {
             PieceBehavior behavior = registry.resolve("psi:" + readers[i]);
+            assertNotNull(behavior, "missing source " + readers[i]);
             assertEquals(PieceBehavior.Kind.OPERATOR, behavior.kind());
             assertEquals(types[i], behavior.evaluationType());
             assertEquals(
@@ -40,6 +42,7 @@ class EntitySpellPiecesTest {
             assertEquals(Entity.class, target.requiredType());
             assertFalse(target.canDisable());
             assertFalse(target.requiresConstant());
+            assertEquals(SpellParameter.Side.OFF, target.side(piece(readers[i])));
             CompiledSpell compiled = compile(graph(readers[i]));
             assertEquals(
                 2,

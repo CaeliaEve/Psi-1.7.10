@@ -105,6 +105,59 @@ class ProgrammerPieceCatalogTest {
     }
 
     @Test
+    void entityLookOperatorsExposeSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] rows = {
+            { "look", "58b842a2aa46efcceb5517e733076ca3be513d092f226fed39586c002f2e68eb", "Operator: Entity Look",
+                "运算符:实体视线", "Gets an Entity's look vector", "获取一个实体的视线矢量" },
+            { "axial_look", "a36096c004fde8674b45100998bd10c9ed523cd65c1bd13112b4b02c16e42a8e",
+                "Operator: Entity Axial Look", "运算符:实体轴向视线", "Gets an Entity's look vector, aligned to an axis",
+                "获取一个实体的视线矢量，与某一轴对齐" } };
+        for (String[] row : rows) {
+            String suffix = "operator_entity_" + row[0];
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + suffix);
+            assertNotNull(entry, suffix);
+            assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+            assertEquals(Vector3.class, entry.evaluationType());
+            assertEquals("psi.datatype.vector3", entry.evaluationTypeKey());
+            assertEquals(
+                1,
+                entry.parameters()
+                    .size());
+            ProgrammerPieceCatalog.Parameter target = entry.parameters()
+                .get(0);
+            assertEquals(
+                "psi.spellparam.target",
+                target.semantics()
+                    .name());
+            assertEquals(
+                Entity.class,
+                target.semantics()
+                    .requiredType());
+            assertFalse(
+                target.semantics()
+                    .canDisable());
+            assertFalse(
+                target.semantics()
+                    .requiresConstant());
+            assertEquals(
+                SpellParameter.Side.OFF,
+                target.semantics()
+                    .side(entry.newPiece()));
+            assertEquals(0xD2CC2A, target.color());
+            assertEquals(ProgrammerPieceCatalog.Arrow.IN, target.arrow());
+            assertEquals("psi:textures/spell/" + suffix + ".png", entry.iconPath());
+            assertIconHash(row[1], "/assets/psi/textures/spell/" + suffix + ".png", entry.iconPath());
+            assertEquals(row[2], english.getProperty(entry.nameKey()));
+            assertEquals(row[3], chinese.getProperty(entry.nameKey()));
+            assertEquals(row[4], english.getProperty(entry.descriptionKey()));
+            assertEquals(row[5], chinese.getProperty(entry.descriptionKey()));
+        }
+    }
+
+    @Test
     void closestLineExposesSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
             .byId("psi:operator_closest_to_line");
@@ -888,7 +941,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            89,
+            91,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

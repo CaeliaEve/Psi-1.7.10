@@ -312,3 +312,7 @@ psi.spellpiece.operator_closest_to_line.desc=获取离指定线段最近的实�
 psi.spellparam.ray_start=射线起点
 psi.spellparam.ray_end=射线终点
 psi.spellerror.nullvector=错误:术式运算矢量不存在或无效.
+psi.spellpiece.operator_entity_look=运算符:实体视线
+psi.spellpiece.operator_entity_look.desc=获取一个实体的视线矢量
+psi.spellpiece.operator_entity_axial_look=运算符:实体轴向视线
+psi.spellpiece.operator_entity_axial_look.desc=获取一个实体的视线矢量，与某一轴对齐

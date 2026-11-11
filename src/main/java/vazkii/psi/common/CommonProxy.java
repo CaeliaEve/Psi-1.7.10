@@ -1,5 +1,7 @@
 package vazkii.psi.common;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
@@ -10,6 +12,11 @@ import vazkii.psi.common.network.message.EnergyMessage;
 
 /** Dedicated-server boundary; only the injected client proxy may accept client packets. */
 public class CommonProxy {
+
+    /** Modern living entities use their head yaw for the current view vector. */
+    public float entityViewYaw(Entity entity) {
+        return entity instanceof EntityLivingBase ? ((EntityLivingBase) entity).rotationYawHead : entity.rotationYaw;
+    }
 
     public void registerHandlers() {}
 

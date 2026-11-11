@@ -14,10 +14,13 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import net.minecraft.client.entity.EntityOtherPlayerMP;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.item.EntityFireworkRocket;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.item.EntityMinecartEmpty;
@@ -28,15 +31,22 @@ import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFishHook;
+import net.minecraft.entity.projectile.EntitySmallFireball;
+import net.minecraft.entity.projectile.EntitySnowball;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.Session;
 import net.minecraft.world.chunk.Chunk;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import com.mojang.authlib.GameProfile;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.discovery.ASMDataTable;
@@ -47,6 +57,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
+import vazkii.psi.client.ClientProxy;
+import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
@@ -192,6 +204,131 @@ class LegacyEntitySpellPiecesTest {
                 assertEquals(
                     "psi.spellerror.nulltarget",
                     assertThrows(SpellRuntimeException.class, () -> result(health, dropped)).getMessage());
+
+                CompiledSpell look = compile(graph("operator_entity_look"));
+                CompiledSpell axialLook = compile(graph("operator_entity_axial_look"));
+                float[] angles = { item.rotationYaw, item.rotationPitch, item.prevRotationYaw, item.prevRotationPitch,
+                    player.rotationYaw, player.rotationPitch, player.rotationYawHead };
+                CommonProxy originalProxy = Psi.proxy;
+                try {
+                    // Literal modern float results: live angles, both axis ties and zero-vector fallback.
+                    float[][] cases = { { 0, 0, 0, -0F, 1, 0, 0, 1 }, { 90, 0, -1, -0F, 0, -1, 0, 0 },
+                        { -45, 0, .70710677F, -0F, .70710677F, 0, 0, 1 },
+                        { 0, 45, 0, -.70710677F, .70710677F, 0, -1, 0 }, { 0, -45, 0, .70710677F, .70710677F, 0, 1, 0 },
+                        { Float.NaN, 0, 0, -0F, 0, 0, 0, -1 } };
+                    item.prevRotationYaw = 143;
+                    item.prevRotationPitch = 32;
+                    for (float[] row : cases) {
+                        item.rotationYaw = row[0];
+                        item.rotationPitch = row[1];
+                        Vector3 view = (Vector3) result(look, dropped);
+                        assertVector(view, row[2], row[3], row[4]);
+                        view.x = 99;
+                        Vector3 again = (Vector3) result(look, dropped);
+                        assertNotSame(view, again);
+                        assertVector(again, row[2], row[3], row[4]);
+                        assertVector((Vector3) result(axialLook, dropped), row[5], row[6], row[7]);
+                    }
+                    Entity[] moving = { new EntityArrow(player.worldObj), new EntitySnowball(player.worldObj),
+                        new EntitySmallFireball(player.worldObj), new EntityFishHook(player.worldObj),
+                        new EntityFireworkRocket(player.worldObj), new EntityFallingBlock(player.worldObj) };
+                    for (Entity entity : moving) {
+                        entity.motionX = .3;
+                        entity.motionY = -.6;
+                        entity.motionZ = .9;
+                        entity.rotationYaw = entity.rotationPitch = 0;
+                        SpellCastContext aimed = new SpellCastContext(player, entity, 0);
+                        Vector3 velocity = (Vector3) result(look, aimed);
+                        assertVector(velocity, .3, -.6, .9);
+                        velocity.x = 99;
+                        Vector3 again = (Vector3) result(look, aimed);
+                        assertNotSame(velocity, again);
+                        assertVector(again, .3, -.6, .9);
+                        assertVector(new Vector3(entity.motionX, entity.motionY, entity.motionZ), .3, -.6, .9);
+                        assertVector((Vector3) result(axialLook, aimed), 0, 0, 1);
+                    }
+                    Entity[] input = { moving[0] };
+                    int[] reads = { 0 };
+                    PieceBehavior.Execution execution = new PieceBehavior.Execution() {
+
+                        public Object parameter(String name) {
+                            assertEquals("psi.spellparam.target", name);
+                            reads[0]++;
+                            return input[0];
+                        }
+
+                        public SpellCastContext castContext() {
+                            throw new AssertionError("Unexpected context access");
+                        }
+
+                        public void debug(String message) {
+                            fail("Unexpected debug");
+                        }
+
+                        public void stop() {
+                            fail("Unexpected stop");
+                        }
+                    };
+                    PieceBehavior reader = BasicSpellPieces.registry()
+                        .resolve("psi:operator_entity_look");
+                    for (double[] row : new double[][] { { 0, -0D, 0 },
+                        { Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY } }) {
+                        input[0].motionX = row[0];
+                        input[0].motionY = row[1];
+                        input[0].motionZ = row[2];
+                        reads[0] = 0;
+                        assertVector((Vector3) reader.execute(null, execution), row[0], row[1], row[2]);
+                        assertEquals(1, reads[0]);
+                    }
+                    for (String id : new String[] { "operator_entity_look", "operator_entity_axial_look" }) {
+                        PieceBehavior behavior = BasicSpellPieces.registry()
+                            .resolve("psi:" + id);
+                        input[0] = moving[1];
+                        reads[0] = 0;
+                        assertNotNull(behavior.execute(null, execution));
+                        assertEquals(1, reads[0]);
+                        input[0] = null;
+                        reads[0] = 0;
+                        assertEquals(
+                            "psi.spellerror.nulltarget",
+                            assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, execution))
+                                .getMessage());
+                        assertEquals(1, reads[0]);
+                    }
+                    player.rotationYaw = player.rotationPitch = 0;
+                    player.rotationYawHead = 90;
+                    assertVector((Vector3) result(look, mp), -1, -0D, 0);
+                    assertVector((Vector3) result(axialLook, mp), -1, 0, 0);
+                    Session session = new Session("look-fixture", new UUID(0, 1).toString(), "", "legacy") {
+
+                        @Override
+                        public GameProfile func_148256_e() {
+                            return new GameProfile(new UUID(0, 1), "");
+                        }
+                    };
+                    EntityPlayerSP local = new EntityPlayerSP(null, player.worldObj, session, 0);
+                    EntityOtherPlayerMP remote = new EntityOtherPlayerMP(player.worldObj, session.func_148256_e());
+                    local.rotationYaw = local.rotationPitch = remote.rotationYaw = remote.rotationPitch = 0;
+                    local.rotationYawHead = remote.rotationYawHead = 90;
+                    Psi.proxy = new ClientProxy();
+                    assertVector((Vector3) result(look, mp), -1, -0D, 0);
+                    assertVector((Vector3) result(look, new SpellCastContext(player, remote, 0)), -1, -0D, 0);
+                    SpellCastContext localCast = new SpellCastContext(player, local, 0);
+                    assertVector((Vector3) result(look, localCast), 0, -0D, 1);
+                    assertVector((Vector3) result(axialLook, localCast), 0, 0, 1);
+                    local.ridingEntity = item;
+                    assertVector((Vector3) result(look, localCast), -1, -0D, 0);
+                    assertVector((Vector3) result(axialLook, localCast), -1, 0, 0);
+                } finally {
+                    Psi.proxy = originalProxy;
+                    item.rotationYaw = angles[0];
+                    item.rotationPitch = angles[1];
+                    item.prevRotationYaw = angles[2];
+                    item.prevRotationPitch = angles[3];
+                    player.rotationYaw = angles[4];
+                    player.rotationPitch = angles[5];
+                    player.rotationYawHead = angles[6];
+                }
 
                 Vector3 itemVelocity = new Vector3(item.motionX, item.motionY, item.motionZ);
                 int originalDimension = player.worldObj.provider.dimensionId;
