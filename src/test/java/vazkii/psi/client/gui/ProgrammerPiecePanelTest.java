@@ -272,22 +272,22 @@ class ProgrammerPiecePanelTest {
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_debug",
+            "psi:trick_conjure_block",
             panel.selectVisible(22)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_debug",
+            "psi:trick_conjure_block",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_delay",
+            "psi:trick_conjure_block_sequence",
             panel.selectVisible(23)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_die",
+            "psi:trick_conjure_light",
             panel.selectVisible(24)
                 .entry()
                 .id());
@@ -298,46 +298,46 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_evaluate",
+            "psi:trick_debug",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_fire_resistance",
-            panel.selectVisible(2)
+            panel.selectVisible(5)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_till",
+            "psi:trick_speed",
             panel.selectVisible(24)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_evaluate",
+            "psi:trick_debug",
             panel.selected()
                 .entry()
                 .id());
         panel.moveCursor(-1);
         assertEquals(
-            "psi:trick_till",
+            "psi:trick_speed",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(5, panel.page());
         assertEquals(
-            4,
+            7,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_till_sequence",
+            "psi:trick_strength",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(3)
+            panel.selectVisible(6)
                 .entry()
                 .id());
         String name = "psi.spellpiece.constant_number";

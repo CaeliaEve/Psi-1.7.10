@@ -47,6 +47,7 @@ public final class Psi {
         ModCADItem.register();
         ModSpellItems.register();
         ModProgrammerBlock.register();
+        vazkii.psi.common.block.base.ModConjuredBlock.register();
         DefaultStats.register();
         PsiPlayerLifecycle.register();
         PsiNetwork.initialize();

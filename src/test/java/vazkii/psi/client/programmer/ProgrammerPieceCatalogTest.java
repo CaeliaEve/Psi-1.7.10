@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            126,
+            129,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1215,6 +1215,17 @@ class ProgrammerPieceCatalogTest {
                 .parameters()
                 .get(0)
                 .color());
+        for (String id : new String[] { "trick_conjure_block", "trick_conjure_light",
+            "trick_conjure_block_sequence" }) {
+            int[] colors = id.endsWith("sequence") ? new int[] { 0x2A55D2, 0x3ED22A, 0xD22A2A, 0x752AD2 }
+                : new int[] { 0x2A55D2, 0xD22A2A };
+            for (int i = 0; i < colors.length; i++) assertEquals(
+                colors[i],
+                catalog.byId("psi:" + id)
+                    .parameters()
+                    .get(i)
+                    .color());
+        }
         // Source ID, parameter order and arrow colors for the 27 additions.
         Object[][] numericEntries = {
             { "operator_subtract", "number1,number2,number3", new int[] { 0xD22A2A, 0x3ED22A, 0x3ED22A } },

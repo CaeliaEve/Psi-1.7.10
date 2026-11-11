@@ -251,10 +251,259 @@ public final class LegacyCADCastingScenarios {
         blockSequences(player, data, cad, channel, events);
         placement(player, data, cad, channel, events);
         inventorySlots(player, data, cad, channel, events);
+        conjuration(player, data, cad, channel, events);
         harvesting(player, data, cad, channel, events, directory);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void conjuration(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        net.minecraft.world.WorldServer world = (net.minecraft.world.WorldServer) player.worldObj;
+        vazkii.psi.common.block.BlockConjured block = vazkii.psi.common.block.base.ModConjuredBlock.BLOCK;
+        NBTTagCompound saved = (NBTTagCompound) cad.getTagCompound()
+            .copy();
+        long originalTime = world.getTotalWorldTime();
+        vazkii.psi.api.cad.ICAD api = (vazkii.psi.api.cad.ICAD) cad.getItem();
+        PieceBehavior single = BasicSpellPieces.registry()
+            .resolve("psi:trick_conjure_block");
+        PieceBehavior sequence = BasicSpellPieces.registry()
+            .resolve("psi:trick_conjure_block_sequence");
+        class Inputs implements PieceBehavior.Execution {
+
+            Vector3 position = new Vector3(-.25, 64, 3), target = new Vector3(1, 0, 0);
+            Number time, max = 3;
+            String reads = "";
+
+            public Object parameter(String name) {
+                String key = name.substring("psi.spellparam.".length());
+                reads += key + ",";
+                return key.equals("position") ? position
+                    : key.equals("target") ? target : key.equals("max") ? max : time;
+            }
+
+            public SpellCastContext castContext() {
+                return new SpellCastContext(player);
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("conjure must not stop execution");
+            }
+        }
+        Inputs input = new Inputs();
+        try {
+            player.setPosition(0, 64, 3);
+            for (int x : new int[] { -1, 0, 1, 31, 32, 33 }) world.setBlockToAir(x, 64, 3);
+            events.place = event -> fail("Source conjure does not post placement events");
+            assertNull(net.minecraft.item.Item.getItemFromBlock(block));
+            api.setCADComponent(cad, component("cad_colorizer_red"));
+            SpellDocument timed = toolSpell("trick_conjure_block", "-0.25", "64", "3");
+            timed.put(4, 4, piece("psi:trick_conjure_block", "position", 4, "time", 1));
+            timed.put(4, 3, number("3.75"));
+            castBlockSpell(player, data, cad, channel, events, timed, null, 28);
+            assertSame(block, world.getBlock(-1, 64, 3));
+            assertEquals(1, world.getBlockMetadata(-1, 64, 3));
+            vazkii.psi.common.block.tile.TileConjured tile = assertInstanceOf(
+                vazkii.psi.common.block.tile.TileConjured.class,
+                world.getTileEntity(-1, 64, 3));
+            assertFalse(tile.canUpdate());
+            assertEquals(0xFFFF0000, vazkii.psi.api.cad.CADComponentLookup.color(tile.colorizer));
+            assertEquals(0, block.getLightValue(world, -1, 64, 3));
+            net.minecraft.util.AxisAlignedBB box = block.getCollisionBoundingBoxFromPool(world, -1, 64, 3);
+            assertEquals(-1D, box.minX);
+            assertEquals(0D, box.maxX);
+            assertEquals(65D, box.maxY);
+            assertTrue(block.isSideSolid(world, -1, 64, 3, net.minecraftforge.common.util.ForgeDirection.UP));
+            assertFalse(block.isNormalCube(world, -1, 64, 3));
+            assertFalse(block.isOpaqueCube());
+            assertEquals(0, block.quantityDropped(world.rand));
+            api.setCADComponent(cad, component("cad_colorizer_blue"));
+            world.getWorldInfo()
+                .incrementTotalWorldTime(originalTime + 1);
+            SpellDocument repeat = toolSpell("trick_conjure_light", "-0.25", "64", "3");
+            repeat.put(4, 4, piece("psi:trick_conjure_light", "position", 4, "time", 1));
+            repeat.put(4, 3, number("40"));
+            castBlockSpell(player, data, cad, channel, events, repeat, null, 142);
+            assertSame(tile, world.getTileEntity(-1, 64, 3));
+            assertEquals(1, world.getBlockMetadata(-1, 64, 3));
+            assertEquals(0xFFFF0000, vazkii.psi.api.cad.CADComponentLookup.color(tile.colorizer));
+            world.getWorldInfo()
+                .incrementTotalWorldTime(originalTime + 2);
+            world.tickUpdates(false);
+            assertSame(block, world.getBlock(-1, 64, 3));
+            world.getWorldInfo()
+                .incrementTotalWorldTime(originalTime + 3);
+            world.tickUpdates(false);
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            assertNull(world.getTileEntity(-1, 64, 3));
+            SpellDocument light = toolSpell("trick_conjure_light", "0", "64", "3");
+            light.put(4, 4, piece("psi:trick_conjure_light", "position", 4, "time", 1));
+            light.put(4, 3, number("0.75"));
+            castBlockSpell(player, data, cad, channel, events, light, null, 142);
+            assertEquals(2, world.getBlockMetadata(0, 64, 3));
+            assertEquals(15, block.getLightValue(world, 0, 64, 3));
+            assertNull(block.getCollisionBoundingBoxFromPool(world, 0, 64, 3));
+            box = block.getSelectedBoundingBoxFromPool(world, 0, 64, 3);
+            assertEquals(.25D, box.minX);
+            assertEquals(.75D, box.maxX);
+            assertFalse(block.isSideSolid(world, 0, 64, 3, net.minecraftforge.common.util.ForgeDirection.UP));
+            world.getWorldInfo()
+                .incrementTotalWorldTime(originalTime + 4);
+            world.tickUpdates(false);
+            assertSame(block, world.getBlock(0, 64, 3));
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                toolSpell("trick_conjure_block", "0", "64", "3"),
+                null,
+                28);
+            assertEquals(2, world.getBlockMetadata(0, 64, 3), "solid cannot replace the light mode");
+            for (int x = -1; x <= 1; x++) world.setBlockToAir(x, 64, 3);
+            world.setBlock(0, 64, 3, Blocks.stone, 0, 2);
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                blockSequenceSpell("trick_conjure_block_sequence", "-0.25", "3"),
+                null,
+                74);
+            assertSame(block, world.getBlock(-1, 64, 3));
+            assertSame(Blocks.stone, world.getBlock(0, 64, 3));
+            assertSame(block, world.getBlock(1, 64, 3));
+            for (int x = -1; x <= 1; x++) world.setBlockToAir(x, 64, 3);
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                blockSequenceSpell("trick_conjure_block_sequence", "-0.25", "1.25"),
+                null,
+                38);
+            assertSame(block, world.getBlock(-1, 64, 3));
+            assertSame(Blocks.air, world.getBlock(0, 64, 3));
+            input.position = null;
+            assertEquals(
+                SpellRuntimeException.NULL_VECTOR,
+                assertThrows(SpellRuntimeException.class, () -> single.execute(null, input)).getMessage());
+            assertEquals("position,time,", input.reads);
+            input.reads = "";
+            assertEquals(
+                SpellRuntimeException.NULL_VECTOR,
+                assertThrows(SpellRuntimeException.class, () -> sequence.execute(null, input)).getMessage());
+            assertEquals("position,target,max,time,", input.reads);
+            input.position = new Vector3(31.25, 64, 3);
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertThrows(SpellRuntimeException.class, () -> sequence.execute(null, input)).getMessage());
+            assertSame(block, world.getBlock(31, 64, 3));
+            assertSame(block, world.getBlock(32, 64, 3));
+            assertSame(Blocks.air, world.getBlock(33, 64, 3));
+            input.position = new Vector3(5000, 64, 3);
+            input.max = .25;
+            assertNull(sequence.execute(null, input));
+            input.position = new Vector3(-.25, 64, 3);
+            input.target = new Vector3();
+            input.max = 1;
+            world.setBlockToAir(0, 64, 3);
+            assertNull(sequence.execute(null, input));
+            assertSame(block, world.getBlock(0, 64, 3), "zero ray keeps Source integer truncation rather than floor");
+            assertNull(channel.readOutbound());
+            // Serialized snapshots must not retain ItemStack's mutable legacy tag reference.
+            tile = new vazkii.psi.common.block.tile.TileConjured();
+            tile.colorizer = new ItemStack(net.minecraft.init.Items.dye, 2, 14);
+            tile.colorizer.setTagCompound(new NBTTagCompound());
+            tile.colorizer.getTagCompound()
+                .setString("note", "original");
+            NBTTagCompound disk = new NBTTagCompound();
+            tile.writeToNBT(disk);
+            net.minecraft.network.play.server.S35PacketUpdateTileEntity packet = (net.minecraft.network.play.server.S35PacketUpdateTileEntity) tile
+                .getDescriptionPacket();
+            tile.colorizer.getTagCompound()
+                .setString("note", "changed");
+            assertEquals(
+                "original",
+                packet.func_148857_g()
+                    .getCompoundTag("colorizer")
+                    .getCompoundTag("tag")
+                    .getString("note"),
+                "packet snapshot is independent");
+            assertEquals(
+                "original",
+                disk.getCompoundTag("colorizer")
+                    .getCompoundTag("tag")
+                    .getString("note"));
+            vazkii.psi.common.block.tile.TileConjured restored = new vazkii.psi.common.block.tile.TileConjured();
+            restored.readFromNBT(disk);
+            assertEquals(2, restored.colorizer.stackSize);
+            assertEquals(14, restored.colorizer.getItemDamage());
+            restored.colorizer.getTagCompound()
+                .setString("note", "restored");
+            assertEquals(
+                "original",
+                disk.getCompoundTag("colorizer")
+                    .getCompoundTag("tag")
+                    .getString("note"));
+            restored.onDataPacket(null, packet);
+            assertEquals(
+                "original",
+                restored.colorizer.getTagCompound()
+                    .getString("note"));
+            restored.colorizer.getTagCompound()
+                .setString("note", "client change");
+            assertEquals(
+                "original",
+                packet.func_148857_g()
+                    .getCompoundTag("colorizer")
+                    .getCompoundTag("tag")
+                    .getString("note"));
+            restored.readFromNBT(new NBTTagCompound());
+            assertNull(restored.colorizer);
+            assertEquals(0xFF13C5FF, vazkii.psi.api.cad.CADComponentLookup.color(null));
+            class ColorItem extends net.minecraft.item.Item implements vazkii.psi.api.cad.ICADColorizer {
+
+                public int getColor(ItemStack stack) {
+                    return stack.getTagCompound()
+                        .getInteger("color");
+                }
+
+                public int getCADStatValue(ItemStack stack, EnumCADStat stat) {
+                    return 0;
+                }
+
+                public String getContributorName(ItemStack stack) {
+                    return "";
+                }
+
+                public void setContributorName(ItemStack stack, String name) {}
+            }
+            ItemStack custom = new ItemStack(new ColorItem());
+            custom.setTagCompound(new NBTTagCompound());
+            custom.getTagCompound()
+                .setInteger("color", 0xFF123456);
+            assertEquals(0xFF123456, vazkii.psi.api.cad.CADComponentLookup.color(custom));
+            assertEquals(
+                vazkii.psi.api.cad.EnumCADComponent.DYE,
+                vazkii.psi.api.cad.CADComponentLookup.componentType(custom));
+
+        } finally {
+            events.place = null;
+            cad.setTagCompound(saved);
+            world.getWorldInfo()
+                .incrementTotalWorldTime(originalTime);
+            for (int x : new int[] { -1, 0, 1, 31, 32, 33 }) world.setBlockToAir(x, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
     }
 
     private static void inventorySlots(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -2362,7 +2611,8 @@ public final class LegacyCADCastingScenarios {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
                     "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block", "trick_break_block",
                     "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence", "trick_place_block",
-                    "trick_place_in_sequence", "trick_switch_target_slot", "trick_change_slot" }) {
+                    "trick_place_in_sequence", "trick_switch_target_slot", "trick_change_slot", "trick_conjure_block",
+                    "trick_conjure_light", "trick_conjure_block_sequence" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -2382,7 +2632,10 @@ public final class LegacyCADCastingScenarios {
                         || trick.equals("trick_smelt_block_sequence")
                         || trick.equals("trick_till_sequence")
                         || trick.equals("trick_place_block")
-                        || trick.equals("trick_place_in_sequence")) {
+                        || trick.equals("trick_place_in_sequence")
+                        || trick.equals("trick_conjure_block")
+                        || trick.equals("trick_conjure_light")
+                        || trick.equals("trick_conjure_block_sequence")) {
                         barrier.put(0, 2, piece("psi:" + trick, "position", 4));
                         barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
                         barrier.put(1, 1, number("64"));
@@ -2391,7 +2644,8 @@ public final class LegacyCADCastingScenarios {
                         }
                         if (trick.equals("trick_break_in_sequence") || trick.equals("trick_smelt_block_sequence")
                             || trick.equals("trick_till_sequence")
-                            || trick.equals("trick_place_in_sequence")) {
+                            || trick.equals("trick_place_in_sequence")
+                            || trick.equals("trick_conjure_block_sequence")) {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "target", 1, "max", 2));
                             barrier.put(0, 1, piece("psi:operator_vector_construct"));
                         }

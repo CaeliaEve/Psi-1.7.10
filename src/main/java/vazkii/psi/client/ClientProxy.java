@@ -92,6 +92,11 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void conjuredParticles(vazkii.psi.common.block.tile.TileConjured tile) {
+        vazkii.psi.client.fx.ConjuredParticles.emit(tile);
+    }
+
+    @Override
     public synchronized void registerHandlers() {
         if (registered) return;
         ModelRegistry.registerModid("psi");

@@ -29,6 +29,14 @@ public final class CADComponentLookup {
             : null;
     }
 
+    public static int color(ItemStack stack) {
+        if (empty(stack)) return ICADColorizer.DEFAULT_SPELL_COLOR;
+        CADComponentDefinition definition = definition(stack);
+        if (definition != null && definition.color() != null) return definition.color();
+        return stack.getItem() instanceof ICADColorizer ? ((ICADColorizer) stack.getItem()).getColor(stack)
+            : ICADColorizer.DEFAULT_SPELL_COLOR;
+    }
+
     public static int statValue(ItemStack stack, EnumCADStat stat) {
         if (empty(stack)) return 0;
         CADComponentDefinition d = definition(stack);

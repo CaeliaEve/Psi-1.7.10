@@ -22,6 +22,8 @@ public class CommonProxy {
 
     public void registerHandlers() {}
 
+    public void conjuredParticles(vazkii.psi.common.block.tile.TileConjured tile) {}
+
     public void recordPredictedBlink(double x, double y, double z) {}
 
     public void enqueue(INetHandler connection, MessageBlink message) {

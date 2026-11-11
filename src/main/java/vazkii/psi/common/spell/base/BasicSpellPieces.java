@@ -48,6 +48,7 @@ public final class BasicSpellPieces {
         HarvestBlockSpellPieces.register(registry);
         PlacementSpellPieces.register(registry);
         InventorySpellPieces.register(registry);
+        ConjureSpellPieces.register(registry);
         return registry;
     }
 
