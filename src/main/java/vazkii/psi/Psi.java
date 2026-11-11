@@ -59,6 +59,11 @@ public final class Psi {
     }
 
     @Mod.EventHandler
+    public void init(cpw.mods.fml.common.event.FMLInitializationEvent event) {
+        vazkii.psi.common.core.handler.ContributorSpellCircleHandler.firstStart();
+    }
+
+    @Mod.EventHandler
     public void serverStopped(FMLServerStoppedEvent event) {
         ProgrammerEditQueue.clear();
         DelayedSpellHandler.clear();

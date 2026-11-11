@@ -20,6 +20,14 @@ public class CommonProxy {
         return entity instanceof EntityLivingBase ? ((EntityLivingBase) entity).rotationYawHead : entity.rotationYaw;
     }
 
+    public float colorizerTime() {
+        return 0F;
+    }
+
+    public net.minecraft.util.IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
+        return null;
+    }
+
     public void registerHandlers() {}
 
     public void conjuredParticles(vazkii.psi.common.block.tile.TileConjured tile) {}

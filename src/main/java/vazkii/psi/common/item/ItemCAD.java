@@ -99,6 +99,20 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
     }
 
     @Override
+    public void onUpdate(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
+        String name = entity.getCommandSenderName();
+        String key = vazkii.psi.common.item.component.ItemCADColorizer.CONTRIBUTOR_TAG;
+        if (!world.isRemote && getComponentInSlot(stack, EnumCADComponent.DYE) != null
+            && vazkii.psi.common.core.handler.ContributorSpellCircleHandler
+                .isContributor(name.toLowerCase(java.util.Locale.ROOT))
+            && !name.equalsIgnoreCase(
+                stack.hasTagCompound() ? stack.getTagCompound()
+                    .getString(key) : "")) {
+            tagForWrite(stack).setString(key, name);
+        }
+    }
+
+    @Override
     public ISpellAcceptor getSpellAcceptor(ItemStack stack) {
         return new LegacyCADSpellAcceptor(stack);
     }
@@ -155,6 +169,18 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
 
     @Override
     public ItemStack getComponentInSlot(ItemStack cad, EnumCADComponent slot) {
+        ItemStack component = readComponent(cad, slot);
+        if (slot == EnumCADComponent.DYE && component != null
+            && component.getItem() instanceof vazkii.psi.api.cad.ICADColorizer) {
+            String name = cad.getTagCompound()
+                .getString(vazkii.psi.common.item.component.ItemCADColorizer.CONTRIBUTOR_TAG);
+            if (!name.isEmpty())
+                ((vazkii.psi.api.cad.ICADColorizer) component.getItem()).setContributorName(component, name);
+        }
+        return component;
+    }
+
+    private ItemStack readComponent(ItemStack cad, EnumCADComponent slot) {
         if (cad == null || cad.stackSize <= 0 || !cad.hasTagCompound()) return null;
         NBTTagCompound root = cad.getTagCompound();
         if (root.hasKey(SLOTS, 10)) {

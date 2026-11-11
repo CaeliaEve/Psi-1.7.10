@@ -99,6 +99,8 @@ public final class ClientProxy extends CommonProxy {
     @Override
     public synchronized void registerHandlers() {
         if (registered) return;
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS
+            .register(new vazkii.psi.client.core.handler.ColorizerTextures());
         ModelRegistry.registerModid("psi");
         BlockPropertyRegistry.registerBlockItemProperty(
             ModProgrammerBlock.BLOCK,
@@ -178,6 +180,16 @@ public final class ClientProxy extends CommonProxy {
         if (event.phase != TickEvent.Phase.START) return;
         partialTicks = event.renderTickTime;
         total = (float) ticksInGame + partialTicks;
+    }
+
+    @Override
+    public float colorizerTime() {
+        return total;
+    }
+
+    @Override
+    public net.minecraft.util.IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
+        return vazkii.psi.client.core.handler.ColorizerTextures.get(item.texture(pass));
     }
 
     public float programmerRenderTime() {
