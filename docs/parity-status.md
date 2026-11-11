@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-116 source-derived common component behaviors, registered CAD component/stat/battery/
+118 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,13 +14,37 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Break Block and Break In Sequence
+
+Break Block and Break In Sequence now execute through the native harvesting manager,
+with CAD harvest tiers, explicit tools and original Forge events/drops/XP/durability.
+Delay resumes observe tool replacement. Coverage is **118/173 common behaviors,
+36/38 CAD components, 6/16 messages**; Programmer has 118 entries/121 choices over
+25/25/25/25/21 pages, with original icons and bilingual text. Five distinct focused
+methods passed after one API compile correction and two CAD test-graph corrections;
+only the affected CAD method was rerun. Independent reviews found C0/I0/M0.
+One reobfJar at 1e2d31c passed in 10s; archive inspection confirmed 190 Java8 base
+classes, 160 common/API/entry classes, 127 Java21 variants and 133 matching resources.
+See [validation](harvesting-validation.md). Full game/multiplayer/Angelica acceptance
+and the complete port remain open.
+
+Single-block filtering permits either the explicit tool or configured CAD tier;
+actual native drops still depend on the temporarily equipped tool. Sequence skips
+that preliminary filter, uses Source DDA and block-corner radius, and retains earlier
+changes on a later range error. The temporary harvest flag and held stack restore
+in finally, including mod callback exceptions. This strengthens Source cleanup.
+Native wood/stone/iron/diamond tiers replace modern tiers; higher config values clamp
+to diamond. Old hoe mining tags/netherite have no exact equivalent; the old no-meta
+CAD fallback uses metadata zero. The manager is caster-bound while prechecks use
+focal world, and it does not add network-dig spawn-protection checks.
+
 ## Explode and Smelt Block
 
 Explode and Smelt Block now execute through paid CAD casting. Explode preserves
 raw runtime power, default-liquid block-damage suppression and native Forge
 Start/Detonate handling. Smelt Block posts a direct BreakEvent before furnace
 lookup and replaces the output block with native metadata zero and effect 2001.
-Coverage is **116/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+At that checkpoint coverage was **116/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 116 entries/119 choices over 25/25/25/25/19 pages, original icons
 and bilingual text. Five distinct targeted methods passed: first 4/4 in 37s, then
 Panel 2/2 in 13s after restoring one unrelated test expectation. Final independent
@@ -725,7 +749,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **116/173**, CAD component definitions **36/38**, messages **6/16**.
+is **118/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -746,7 +770,8 @@ described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, eight Nearby selectors,
 all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink,
-Mass Exodus, Ignite, Smelt Item, Overgrow, Till, Explode and Smelt Block (116 of 173).
+Mass Exodus, Ignite, Smelt Item, Overgrow, Till, Explode, Smelt Block, Break Block
+and Break In Sequence (118 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -874,7 +899,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 116 of 173.
+from these isolated calculations. Current common component coverage is 118 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -906,7 +931,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 116 common behaviors do not establish a complete port. Remaining
+The 118 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
