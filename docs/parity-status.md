@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-64 source-derived common component behaviors, registered CAD component/stat/battery/
+66 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,30 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## CAD vector-memory components
+
+`psi:selector_saved_vector` reads the real unique inventory CAD.
+`psi:trick_save_vector` writes through the original ICAD/NBT path, then locks
+the slot for that cast. Both preserve source parameters and metadata.
+Locks survive Delay, repeated writes to a locked slot skip after parameter
+reads, and locked reads fail before CAD lookup. A fresh cast gets new locks.
+The Programmer exposes the actual entries, original PNGs and six additional
+source text values per locale.
+
+At `f8c2698` and `62fc1e8`, ten distinct focused methods passed with no
+failures/errors/skips. A real paid cast asserts energy1000→875 and events1/1,
+then END lockedmemory after removing its CAD. Same compiled/input new casts
+store 2A/3A, preserve read/write copies and native NBT, and failed bounds writes
+leave their slot unlocked. Independent reviews found no new code findings.
+One final reobfJar at `62fc1e8` passed in 10s: 150 Java8 base classes,
+125 inspected common/API/entry classes, 95 Java21 variants and 81 matching
+resources. All 7416 protected tracked files stayed unchanged through inspection.
+The catalog has 66 entries/69 choices over 25/25/19 pages.
+Current behavior/CAD/message counts are **66/173, 36/38 and 4/16**.
+See [validation](memory-validation.md) and [review](reviews/memory-review.md).
+Entity readers and remaining content follow; actual game/GL/Angelica acceptance
+remains open.
 
 ## Error Catcher
 
@@ -30,10 +54,10 @@ All 7408 protected tracked files stayed unchanged. A mistaken multi-release
 byte-freeze in the inspector was corrected and the same artifact accepted.
 The catalog has 64 entries/67 choices over 25/25/17 pages, with original
 Error Catcher PNG and three added source values per locale.
-Current behavior/CAD/message counts are **64/173, 36/38 and 4/16**.
+At that checkpoint, behavior/CAD/message counts were **64/173, 36/38 and 4/16**.
 See [validation](error-catch-validation.md) and
-[review](reviews/error-catch-review.md). CAD memory behaviors and actual
-game/GL/Angelica acceptance remain open.
+[review](reviews/error-catch-review.md). CAD memory components are described
+above; actual game/GL/Angelica acceptance remains open.
 
 ## Execution controls and integer random
 
@@ -280,7 +304,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **64/173**, CAD component definitions **36/38**, messages **4/16**.
+is **66/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -454,9 +478,9 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 64 common behaviors do not establish a complete port. Remaining
+The 66 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, client prediction, extended error handlers,
-outer loop casting, memory behaviors, permissions and live config/unlock adapters
+outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
 There has been no client or dedicated-server launch verification for this chain.
 

@@ -3,6 +3,24 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The CAD vector-memory increment brings actual common behavior coverage to
+**66/173**, with 66 Programmer entries/69 choices over 25/25/19 pages.
+Saved Vector reads the real inventory CAD; Save Vector locks a slot only after
+a successful write. The lock belongs to the cast, survives Delay and is fresh
+for the next cast. A real paid cast preserves its lock after removing the CAD;
+the repeated write skips and an independent reader reports lockedmemory.
+New casts, vector-copy isolation, native NBT reload and failed writes leaving
+the slot unlocked passed focused verification.
+Ten distinct methods passed; task and whole-increment reviews found no new
+findings, retaining the inherited environment M1.
+The sole final reobfJar at `62fc1e8` passed in 10s. Inspection accepted 150
+Java8 base classes, 125 common/API/entry classes, 95 Java21 variants and
+81 matching source/live/JAR resources. All 7416 protected tracked files and
+inherited untracked evidence stayed unchanged through the artifact check.
+See [validation](memory-validation.md) and [review](reviews/memory-review.md).
+Entity position/height/health readers are next; game/GL/Angelica acceptance
+and inherited observations remain open.
+
 The Error Catcher increment brings actual common behavior coverage to
 **64/173**, with 64 Programmer entries/67 choices and original icons/text.
 Compilation selects the reachable handler, checks fallback types and prevents
@@ -19,7 +37,8 @@ multi-release implementations. A narrow inspector correction passed against
 the same JAR, retaining old names and exact bytes outside reviewed families;
 no rebuild or unchanged successful tests were repeated.
 See [validation](error-catch-validation.md) and
-[review](reviews/error-catch-review.md). CAD vector-memory behaviors follow.
+[review](reviews/error-catch-review.md). The later CAD memory increment is
+described above.
 Actual game/GL/Angelica acceptance and inherited observations remain open.
 
 The execution-control increment brings actual common behavior coverage to
@@ -155,8 +174,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **64/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is CAD vector-memory behaviors.
+Current coverage is **66/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is entity position/height/health readers.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

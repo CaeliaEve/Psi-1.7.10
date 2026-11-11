@@ -2,6 +2,12 @@
 
 2026-11-11，Asia/Hong_Kong。正式设计；root已全文接受独立设计/计划审计C0/I0/M0。完整Psi110→Forge1.7.10、路线A、Angelica必需与持续实施授权保持，不重复请求批准。
 
+已按正式BASE `ac4b6538a7b9debdc6906752dc7a4f675d70f620` 实施并收口：
+Task1 `f8c2698`、Task2/实际artifact HEAD `62fc1e8`。两任务及整批独立
+审查无新增C/I/M，保留既有M1；实际10个聚焦方法全0。唯一末包及静态检查通过，
+真实common66/173、目录66/choices69。详见[memory validation](../../memory-validation.md)。
+下列基线与目标保留原设计时点，不替代实际验证记录。
+
 ## 基线与前置
 
 目标根 `E:/codex/Psi-1.7.10`，只读来源 `E:/codex/Psi-master/Xplat/src`。前期静态准备读取45b941b对象；正式实施以包含本设计/计划的完整commit为BASE，由root写入本计划账本后捕获，不以旧准备对象代替。
