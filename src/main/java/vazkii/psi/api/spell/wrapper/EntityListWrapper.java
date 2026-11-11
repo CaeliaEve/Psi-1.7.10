@@ -88,6 +88,12 @@ public class EntityListWrapper implements Iterable<Entity> {
         return new EntityListWrapper(list);
     }
 
+    public static EntityListWrapper withRemoved(EntityListWrapper base, Entity toRemove) {
+        List<Entity> list = new ArrayList<>(base.list);
+        list.remove(toRemove);
+        return new EntityListWrapper(list);
+    }
+
     public static int compareEntities(Entity l, Entity r) {
         return Integer.compare(l.getEntityId(), r.getEntityId());
     }

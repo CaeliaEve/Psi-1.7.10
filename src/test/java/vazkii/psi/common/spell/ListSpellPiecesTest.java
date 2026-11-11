@@ -21,6 +21,9 @@ class ListSpellPiecesTest {
 
     @Test
     void registeredListOperatorsKeepSourceContracts() {
+        assertNotNull(
+            BasicSpellPieces.registry()
+                .resolve("psi:operator_random_entity"));
         PieceRegistry registry = BasicSpellPieces.registry();
         String[] operations = { "add", "union", "intersection", "exclusion", "size", "index" };
         Class<?>[] types = { EntityListWrapper.class, EntityListWrapper.class, EntityListWrapper.class,
@@ -54,6 +57,29 @@ class ListSpellPiecesTest {
         }
         SpellParameter list = new SpellParameter(PREFIX + "list", EntityListWrapper.class, false, false);
         assertTrue(list.canAccept(registry.resolve("psi:operator_list_add")));
+        Object[][] selections = { { "random_entity", Entity.class, new Class<?>[] { EntityListWrapper.class } },
+            { "list_remove", EntityListWrapper.class, new Class<?>[] { Entity.class, EntityListWrapper.class } } };
+        for (Object[] row : selections) {
+            PieceBehavior behavior = registry.resolve("psi:operator_" + row[0]);
+            assertEquals(PieceBehavior.Kind.OPERATOR, behavior.kind());
+            assertEquals(row[1], behavior.evaluationType());
+            assertNull(behavior.evaluate(piece, null));
+            Class<?>[] parameterTypes = (Class<?>[]) row[2];
+            List<SpellParameter> parameters = behavior.parameters();
+            assertEquals(parameterTypes.length, parameters.size());
+            for (int index = 0; index < parameters.size(); index++) {
+                SpellParameter parameter = parameters.get(index);
+                assertEquals(PREFIX + (index == 0 ? "target" : "list"), parameter.name());
+                assertEquals(parameterTypes[index], parameter.requiredType());
+                assertFalse(parameter.canDisable());
+                assertFalse(parameter.requiresConstant());
+                assertEquals(SpellParameter.Side.OFF, parameter.side(piece));
+            }
+            SpellMetadata metadata = new SpellMetadata();
+            behavior.addToMetadata(piece, metadata);
+            assertEquals(1, metadata.complexity());
+            assertEquals(0, metadata.potency() + metadata.cost() + metadata.projection() + metadata.bandwidth());
+        }
     }
 
     @Test
@@ -94,6 +120,18 @@ class ListSpellPiecesTest {
             nullTarget(behavior, absent);
             assertEquals(Arrays.asList(PREFIX + (operation.equals("size") ? "list" : "list1")), reads);
         }
+        reads.clear();
+        PieceBehavior remove = registry.resolve("psi:operator_list_remove");
+        assertSame(target, failure(remove, name -> {
+            reads.add(name);
+            if (name.equals(PREFIX + "list")) throw target;
+            return null;
+        }));
+        assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "list"), reads);
+        nullTarget(remove, name -> name.equals(PREFIX + "list") ? EntityListWrapper.EMPTY : null);
+        PieceBehavior random = registry.resolve("psi:operator_random_entity");
+        nullTarget(random, name -> EntityListWrapper.EMPTY);
+        assertThrows(NullPointerException.class, () -> random.execute(null, (Input) name -> null));
     }
 
     private static void nullTarget(PieceBehavior behavior, Input parameters) {

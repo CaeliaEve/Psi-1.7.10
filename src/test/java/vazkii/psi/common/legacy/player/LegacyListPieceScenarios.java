@@ -24,6 +24,7 @@ import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellCompiler;
+import vazkii.psi.common.spell.SpellExecutionContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
@@ -114,6 +115,44 @@ final class LegacyListPieceScenarios {
         CompiledSpell focal = compile(index);
         fails("psi.spellerror.nulltarget", focal, new SpellCastContext(player, null, 0));
         assertSame(player, result(focal, cast));
+        Entity[] originalReferences = { low, left, right, left };
+        EntityListWrapper repeated = EntityListWrapper.make(Arrays.asList(originalReferences));
+        EntityListWrapper firstRemoved = EntityListWrapper.withRemoved(repeated, right);
+        assertNotSame(repeated, firstRemoved);
+        assertEquals(3, firstRemoved.size());
+        assertSame(low, firstRemoved.get(0));
+        assertSame(right, firstRemoved.get(1));
+        assertSame(left, firstRemoved.get(2));
+        assertEquals(originalReferences.length, repeated.size());
+        EntityListWrapper absent = EntityListWrapper.withRemoved(repeated, player);
+        assertNotSame(repeated, absent);
+        assertEquals(originalReferences.length, absent.size());
+        for (int position = 0; position < originalReferences.length; position++) {
+            assertSame(originalReferences[position], repeated.get(position));
+            assertSame(originalReferences[position], absent.get(position));
+        }
+        SpellDocument selection = graph(null);
+        selection.put(1, 0, piece("operator_random_entity", "target", 4));
+        SpellExecutionContext picked = compile(selection).execute(cast, ignored -> {});
+        EntityListWrapper singleton = (EntityListWrapper) picked.result(2, 0);
+        assertEquals(1, singleton.size());
+        assertSame(player, singleton.get(0));
+        assertSame(player, picked.result(1, 0));
+        selection.put(1, 0, piece("operator_list_remove", "target", 2, "list", 4));
+        selection.put(1, 1, piece("selector_caster"));
+        SpellExecutionContext removed = compile(selection).execute(cast, ignored -> {});
+        EntityListWrapper original = (EntityListWrapper) removed.result(2, 0);
+        EntityListWrapper empty = (EntityListWrapper) removed.result(1, 0);
+        assertNotSame(original, empty);
+        assertEquals(0, empty.size());
+        assertEquals(1, original.size());
+        assertSame(player, original.get(0));
+        selection.put(1, 0, piece("operator_random_entity", "target", 4));
+        selection.put(2, 0, piece("operator_list_remove", "target", 2, "list", 4));
+        selection.put(3, 0, piece("operator_list_add", "target", 4, "list", 0));
+        selection.put(4, 0, piece("selector_caster"));
+        selection.put(2, 1, piece("selector_caster"));
+        fails(SpellRuntimeException.NULL_TARGET, compile(selection), cast);
     }
 
     private static Object result(CompiledSpell spell, SpellCastContext cast) {

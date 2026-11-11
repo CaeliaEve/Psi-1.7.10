@@ -3,6 +3,7 @@ package vazkii.psi.common.spell.base;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 import net.minecraft.entity.Entity;
@@ -64,6 +65,31 @@ public final class ListSpellPieces {
                 Arrays.asList(param(LIST, EntityListWrapper.class, false), param(NUMBER, Number.class, false)),
                 2,
                 ListSpellPieces::index));
+        registry.register(
+            "psi:operator_random_entity",
+            new Operator(
+                Entity.class,
+                Collections.singletonList(param(TARGET, EntityListWrapper.class, false)),
+                1,
+                e -> {
+                    EntityListWrapper list = (EntityListWrapper) e.parameter(TARGET);
+                    if (list.size() == 0) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
+                    return list.get(
+                        ThreadLocalRandom.current()
+                            .nextInt(list.size()));
+                }));
+        registry.register(
+            "psi:operator_list_remove",
+            new Operator(
+                EntityListWrapper.class,
+                Arrays.asList(param(TARGET, Entity.class, false), param(LIST, EntityListWrapper.class, false)),
+                1,
+                e -> {
+                    Entity target = (Entity) e.parameter(TARGET);
+                    EntityListWrapper list = (EntityListWrapper) e.parameter(LIST);
+                    if (target == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
+                    return EntityListWrapper.withRemoved(list, target);
+                }));
     }
 
     private static SpellParameter param(String name, Class<?> type, boolean optional) {
