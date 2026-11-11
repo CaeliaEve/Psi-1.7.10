@@ -7,10 +7,14 @@ import java.util.function.Predicate;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityAnimal;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.AxisAlignedBB;
@@ -49,6 +53,12 @@ public final class NearbySpellPieces {
                 entity -> (entity instanceof EntityAnimal || entity instanceof EntityWaterMob)
                     && !(entity instanceof IMob)));
         registry.register("psi:selector_nearby_enemies", new Nearby(entity -> entity instanceof IMob));
+        registry.register(
+            "psi:selector_nearby_vehicles",
+            new Nearby(
+                entity -> entity instanceof EntityMinecartEmpty || entity instanceof EntityBoat
+                    || (entity instanceof EntityHorse && ((EntityHorse) entity).isHorseSaddled())
+                    || (entity instanceof EntityPig && ((EntityPig) entity).getSaddled())));
     }
 
     private static Object optional(PieceBehavior.Execution execution, String name, Object fallback) {

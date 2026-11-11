@@ -305,3 +305,5 @@ psi.spellpiece.selector_nearby_enemies=Selector: Nearby Enemies
 psi.spellpiece.selector_nearby_enemies.desc=Selects enemies near the given position
 psi.spellparam.radius=Radius
 psi.spellerror.outsideradius=ERROR: Spell target is outside maximum 32 block radius.
+psi.spellpiece.selector_nearby_vehicles=Selector: Nearby Rideables
+psi.spellpiece.selector_nearby_vehicles.desc=Selects rideable entities near a given position

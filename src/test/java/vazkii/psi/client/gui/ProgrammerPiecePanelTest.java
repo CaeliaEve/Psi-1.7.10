@@ -138,7 +138,8 @@ class ProgrammerPiecePanelTest {
         String[] listOutputs = { "psi:operator_list_add", "psi:operator_list_exclusion",
             "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_union",
             "psi:selector_nearby_animals", "psi:selector_nearby_enemies", "psi:selector_nearby_falling_blocks",
-            "psi:selector_nearby_items", "psi:selector_nearby_living", "psi:selector_nearby_players" };
+            "psi:selector_nearby_items", "psi:selector_nearby_living", "psi:selector_nearby_players",
+            "psi:selector_nearby_vehicles" };
         assertEquals(
             listOutputs.length,
             panel.visible()
@@ -219,7 +220,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(10)
+            panel.selectVisible(11)
                 .entry()
                 .id());
         assertEquals(
@@ -229,27 +230,27 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(11)
+            panel.selectVisible(12)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
         assertEquals(
-            15,
+            16,
             panel.visible()
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(12)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_evaluate",
             panel.selectVisible(13)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_save_vector",
+            "psi:trick_evaluate",
             panel.selectVisible(14)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_save_vector",
+            panel.selectVisible(15)
                 .entry()
                 .id());
         panel.moveCursor(1);

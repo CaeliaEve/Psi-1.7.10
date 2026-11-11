@@ -305,3 +305,5 @@ psi.spellpiece.selector_nearby_enemies=选择符:附近敌对生物
 psi.spellpiece.selector_nearby_enemies.desc=获取指定位置附近的敌对生物
 psi.spellparam.radius=半径
 psi.spellerror.outsideradius=错误:术式的目标超出了32格半径限制。
+psi.spellpiece.selector_nearby_vehicles=选择符:附近可骑乘实体
+psi.spellpiece.selector_nearby_vehicles.desc=获取指定位置附近可骑乘的实体

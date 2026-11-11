@@ -228,7 +228,7 @@ class CompileConstantsTest {
             BasicSpellPieces.registry()
                 .resolve("psi:selector_nearby_items"));
         PieceRegistry registry = BasicSpellPieces.registry();
-        String[] suffixes = { "items", "living", "players", "falling_blocks", "animals", "enemies" };
+        String[] suffixes = { "items", "living", "players", "falling_blocks", "animals", "enemies", "vehicles" };
         for (String suffix : suffixes) {
             String id = "psi:selector_nearby_" + suffix;
             PieceBehavior nearby = registry.resolve(id);

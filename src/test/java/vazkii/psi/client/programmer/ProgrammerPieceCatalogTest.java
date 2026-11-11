@@ -56,7 +56,10 @@ class ProgrammerPieceCatalogTest {
             { "animals", "78629c755531e23fe6bfce7b8b54088a7275cbfa86d93eaefcd2ae3dd6ef296d", "Selector: Nearby Animals",
                 "选择符:附近动物", "Selects animals near the given position", "获取指定位置附近的动物" },
             { "enemies", "1d3541c76d7dde8612f0230ca7859c8627ba590c3f3089cd7f90c3b7742b7ff0", "Selector: Nearby Enemies",
-                "选择符:附近敌对生物", "Selects enemies near the given position", "获取指定位置附近的敌对生物" } };
+                "选择符:附近敌对生物", "Selects enemies near the given position", "获取指定位置附近的敌对生物" },
+            { "vehicles", "5984bbe065cc54cf8d388d4f999632a8acbc7574d652a04f6f68c02fae6e1cd5",
+                "Selector: Nearby Rideables", "选择符:附近可骑乘实体", "Selects rideable entities near a given position",
+                "获取指定位置附近可骑乘的实体" } };
         String[] names = { "position", "radius" };
         Class<?>[] types = { Vector3.class, Number.class };
         int[] colors = { 0x2A55D2, 0x3ED22A };
@@ -834,7 +837,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            87,
+            88,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

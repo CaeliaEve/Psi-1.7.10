@@ -16,10 +16,14 @@ import java.util.function.Consumer;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.item.EntityMinecartEmpty;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.passive.EntityBat;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
@@ -475,6 +479,45 @@ class LegacyEntitySpellPiecesTest {
                             .execute(null, nearbyExecution);
                         assertEquals(nearbyExpected[i].length, selected.size(), nearbySuffixes[i]);
                         for (int j = 0; j < selected.size(); j++) assertSame(nearbyExpected[i][j], selected.get(j));
+                    }
+                    PieceBehavior nearbyVehicles = BasicSpellPieces.registry()
+                        .resolve("psi:selector_nearby_vehicles");
+                    assertNotNull(nearbyVehicles);
+                    EntityHorse rideHorse = new EntityHorse(player.worldObj);
+                    EntityPig ridePig = (EntityPig) nearbyPool[5];
+                    boolean oldPigSaddle = ridePig.getSaddled();
+                    Entity[] rideEntities = new Entity[9];
+                    rideEntities[0] = new EntityMinecartEmpty(player.worldObj, 9, 64, 8);
+                    rideEntities[1] = new EntityBoat(player.worldObj, 9, 64, 8);
+                    rideEntities[2] = rideHorse;
+                    for (int type = 1; type <= 6; type++)
+                        rideEntities[type + 2] = EntityMinecart.createMinecart(player.worldObj, 9, 64, 8, type);
+                    Chunk[] rideChunks = new Chunk[rideEntities.length];
+                    try {
+                        for (int i = 0; i < rideEntities.length; i++) {
+                            rideEntities[i].setEntityId(3000 + i);
+                            rideEntities[i].setPosition(9, 64, 8);
+                            rideChunks[i] = player.worldObj.getChunkFromChunkCoords(0, 0);
+                            rideChunks[i].addEntity(rideEntities[i]);
+                        }
+                        boolean[][] saddles = { { false, false }, { true, false }, { true, true }, { false, true },
+                            { false, false } };
+                        Entity[][] rideExpected = { { rideEntities[0], rideEntities[1] },
+                            { rideEntities[0], rideEntities[1], rideHorse },
+                            { ridePig, rideEntities[0], rideEntities[1], rideHorse },
+                            { ridePig, rideEntities[0], rideEntities[1] }, { rideEntities[0], rideEntities[1] } };
+                        for (int i = 0; i < saddles.length; i++) {
+                            rideHorse.setHorseSaddled(saddles[i][0]);
+                            ridePig.setSaddled(saddles[i][1]);
+                            EntityListWrapper selected = (EntityListWrapper) nearbyVehicles
+                                .execute(null, nearbyExecution);
+                            assertEquals(rideExpected[i].length, selected.size());
+                            for (int j = 0; j < selected.size(); j++) assertSame(rideExpected[i][j], selected.get(j));
+                        }
+                    } finally {
+                        ridePig.setSaddled(oldPigSaddle);
+                        for (int i = 0; i < rideEntities.length; i++)
+                            if (rideChunks[i] != null) rideChunks[i].removeEntity(rideEntities[i]);
                     }
                     SpellDocument nearbyGraph = new SpellDocument("nearby raw focal", new UUID(0, 98));
                     nearbyGraph.put(0, 1, piece("trick_debug", "target", 4));
