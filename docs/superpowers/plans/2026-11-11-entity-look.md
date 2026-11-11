@@ -35,8 +35,8 @@
   只在失败、修复或新变更时补必要验证，不跑全量。
   实际初轮5/6通过；图标SHA预期字符交换修正后，仅资源方法重跑通过。
 - [x] 保存命令/环境/exit/log/XML/源快照；固定diff独立规格与质量审查，再本地提交。
-- [ ] 一次reobfJar并检查真实JAR的Java8/MR/common隔离、原资源、语言和源快照。
-- [ ] 更新README/progress/parity/validation，独立核文档并提交，关闭本批账本。
+- [x] 一次reobfJar并检查真实JAR的Java8/MR/common隔离、原资源、语言和源快照。
+- [x] 更新README/progress/parity/validation，独立核文档并提交，关闭本批账本。
 
 Gradle固定JDK25.0.2、JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC、
 GRADLE_USER_HOME=C:/Users/Caelia/.gradle、

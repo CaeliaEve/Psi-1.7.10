@@ -22,7 +22,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 89 actual behaviors and four connector presets.
+source-backed catalog exposes the 91 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -40,7 +40,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 89 of 173 source
+The common compiler executes 91 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -101,6 +101,13 @@ Its original icon and bilingual Programmer entry are present. Seven focused
 methods and independent review passed; the inspected Java8 JAR contains 157
 base classes and 104 matching Source resources.
 See [validation](docs/closest-line-validation.md).
+Entity Look and Entity Axial Look now preserve raw projectile/falling-block
+motion, modern float view angles and axis ties. The existing proxies retain
+living-head yaw and local-player body/head behavior while keeping client types
+out of common code. Both original icons and bilingual Programmer text are present.
+Six affected methods passed across the initial run and one resource-only rerun;
+independent reviews and the single final JAR inspection passed.
+See [validation](docs/entity-look-validation.md).
 Die's client prediction and launched-game acceptance remain open.
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,

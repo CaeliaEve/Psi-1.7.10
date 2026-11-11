@@ -3,7 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Closest To Line brings actual common behavior coverage to **89/173**,
+Entity Look and Entity Axial Look bring actual common behavior coverage to
+**91/173**, with 91 Programmer entries/94 choices over 25/25/25/19 pages.
+Both preserve modern direction semantics through the existing client/server
+proxies; six native projectile/falling-block families retain raw motion.
+One focused resource test was added, with existing contract/native/panel methods
+extended in place. All six affected methods passed across the initial run and
+one resource-only correction rerun; independent reviews found C0/I0/M0.
+The sole reobfJar at e3b2219 passed in 10s. Actual inspection accepted 157 Java8
+base classes, 132 common/API/entry classes, 101 Java21 variants and 106 matching
+Source resources. No shared fixture, build or dependency changes.
+See [validation](entity-look-validation.md). Full Psi projectile entities and
+launched-game/Angelica acceptance remain open.
+
+Closest To Line brought actual common behavior coverage to **89/173**,
 with 89 Programmer entries/92 choices over 25/25/25/17 pages. It preserves
 finite-segment clipping, nonzero endpoint validation, exact-point fallback,
 short-vector normalization and first-reference ties. Seven affected methods
@@ -12,7 +25,7 @@ The sole reobfJar at 93859ae passed in 11s; actual inspection accepted
 157 Java8 base classes, 132 common/API/entry classes, 101 Java21 variants
 and 104 matching Source resources. Two focused test methods were added;
 the existing native fixture was reused.
-See [validation](closest-line-validation.md). Entity Look/Axial Look follow;
+See [validation](closest-line-validation.md). Entity Look/Axial Look are recorded above;
 launched-game and Angelica acceptance remain open.
 
 Nearby Rideables brought actual common behavior coverage to **88/173**, with
@@ -301,8 +314,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **89/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Entity Look and Entity Axial Look; Projectiles awaits the real Psi projectile hierarchy.
+Current coverage is **91/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+Entity Look and Entity Axial Look are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

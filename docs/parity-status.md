@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-89 source-derived common component behaviors, registered CAD component/stat/battery/
+91 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,27 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Entity Look and Entity Axial Look
+
+Both operators read one required Entity target and return an independent Vector3.
+Look uses raw motion for the six legacy projectile/falling-block families;
+Axial Look always uses the view vector. Living entities use head yaw, except an
+unmounted local client player uses body yaw. The existing proxy boundary keeps
+client classes out of common code. Source float table arithmetic, axis order,
+strict comparison, signed zero and NORTH fallback are preserved.
+Programmer has both original PNGs and four appended Source values per locale.
+
+Six distinct affected methods passed; a transposed expected icon hash was corrected
+after the initial five passes, then only the failed resource method was rerun.
+Independent specification, quality and semantic reviews found C0/I0/M0.
+The sole reobfJar at e3b2219 passed in 10s. Actual inspection accepted 157 Java8
+base classes, 132 common/API/entry classes, 101 Java21 variants and 106 matching
+Source resources. Twelve final source snapshots match the package.
+Current behavior/CAD/message counts are **91/173, 36/38 and 4/16**;
+the catalog has 91 entries/94 choices, pages 25/25/25/19.
+See [validation](entity-look-validation.md). Full Psi projectile entities,
+Sable/Eidos and game/Angelica acceptance remain open.
 
 ## Closest To Line
 
@@ -23,7 +44,7 @@ pages. Seven focused methods and independent C0/I0/M0 review passed.
 The single reobfJar at 93859ae passed in 11s; actual inspection accepted
 157 Java8 base classes, 132 common/API/entry classes, 101 Java21 variants
 and 104 matching Source resources.
-Current behavior/CAD/message counts are **89/173, 36/38 and 4/16**.
+At that checkpoint, behavior/CAD/message counts were **89/173, 36/38 and 4/16**.
 See [validation](closest-line-validation.md). Full Sable geometry and launched
 game/Angelica acceptance remain open.
 
@@ -505,7 +526,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **89/173**, CAD component definitions **36/38**, messages **4/16**.
+is **91/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -524,7 +545,8 @@ vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
-and Closest To Point/Line, plus the seven Nearby selectors (89 of 173).
+and Closest To Point/Line, Entity Look/Axial Look, plus the seven Nearby selectors
+(91 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -652,7 +674,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 89 of 173.
+from these isolated calculations. Current common component coverage is 91 of 173.
 
 ## Player energy runtime and synchronization
 
