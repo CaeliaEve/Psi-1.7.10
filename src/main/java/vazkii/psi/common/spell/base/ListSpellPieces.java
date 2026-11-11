@@ -7,7 +7,9 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
 
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
@@ -19,6 +21,7 @@ import vazkii.psi.common.spell.SpellRuntimeException;
 public final class ListSpellPieces {
 
     private static final String TARGET = "psi.spellparam.target";
+    private static final String POSITION = "psi.spellparam.position";
     private static final String LIST = "psi.spellparam.list";
     private static final String LIST1 = "psi.spellparam.list1";
     private static final String LIST2 = "psi.spellparam.list2";
@@ -90,6 +93,41 @@ public final class ListSpellPieces {
                     if (target == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
                     return EntityListWrapper.withRemoved(list, target);
                 }));
+        registry.register(
+            "psi:operator_closest_to_point",
+            new Operator(
+                Entity.class,
+                Arrays.asList(param(POSITION, Vector3.class, false), param(TARGET, EntityListWrapper.class, false)),
+                1,
+                ListSpellPieces::closestToPoint));
+    }
+
+    private static Object closestToPoint(PieceBehavior.Execution execution) {
+        EntityListWrapper list = (EntityListWrapper) execution.parameter(TARGET);
+        Vector3 position = (Vector3) execution.parameter(POSITION);
+        double closest = Double.MAX_VALUE;
+        Entity found = null;
+        for (Entity entity : list) {
+            // Legacy Euclidean adapter: retain Source's per-candidate world access before coordinates.
+            World level = execution.castContext()
+                .focalPoint().worldObj;
+            double x = position.x;
+            double y = position.y;
+            double z = position.z;
+            double entityX = entity.posX;
+            double entityY = entity.posY;
+            double entityZ = entity.posZ;
+            double dx = x - entityX;
+            double dy = y - entityY;
+            double dz = z - entityZ;
+            double distance = dx * dx + dy * dy + dz * dz;
+            if (distance < closest) {
+                closest = distance;
+                found = entity;
+            }
+        }
+        if (found == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
+        return found;
     }
 
     private static SpellParameter param(String name, Class<?> type, boolean optional) {

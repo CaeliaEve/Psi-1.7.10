@@ -6,6 +6,7 @@ import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -34,10 +35,12 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
 import vazkii.psi.common.spell.CompiledSpell;
+import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellRuntimeException;
@@ -285,6 +288,123 @@ class LegacyEntitySpellPiecesTest {
                     item.motionY = itemVelocity.y;
                     item.motionZ = itemVelocity.z;
                     player.worldObj.provider.dimensionId = originalDimension;
+                }
+
+                Vector3 closestPlayerPosition = Vector3.fromEntity(player);
+                Vector3 closestItemPosition = Vector3.fromEntity(item);
+                try {
+                    SpellDocument closestGraph = new SpellDocument("closest to point", new UUID(0, 97));
+                    closestGraph.put(0, 1, piece("trick_debug", "target", 4));
+                    closestGraph.put(1, 1, piece("operator_closest_to_point", "position", 2, "target", 4));
+                    closestGraph.put(1, 2, piece("operator_vector_construct"));
+                    closestGraph.put(2, 1, piece("operator_list_add", "target", 4, "list", 2));
+                    closestGraph.put(3, 1, piece("selector_focal_point"));
+                    closestGraph.put(2, 2, piece("operator_list_add", "target", 4));
+                    closestGraph.put(3, 2, piece("selector_caster"));
+                    CompiledSpell closestSpell = compile(closestGraph);
+                    player.setPosition(0, 1, 0);
+                    item.setPosition(0, 2, 0);
+                    assertSame(player, result(closestSpell, dropped));
+                    item.setPosition(0, .5, 0);
+                    assertSame(item, result(closestSpell, dropped));
+                    item.setPosition(0, -1, 0);
+                    EntityListWrapper closestList = EntityListWrapper.make(Arrays.asList(item, null, player, item));
+                    assertSame(closestList.get(0), result(closestSpell, dropped));
+                    Object[] closestOrder = { closestList.get(0), closestList.get(1), closestList.get(2) };
+                    Vector3 closestPosition = new Vector3();
+                    Object[] closestInputs = { closestList, closestPosition };
+                    SpellCastContext[] closestCast = { dropped };
+                    java.util.List<String> closestReads = new java.util.ArrayList<>();
+                    IllegalStateException closestWorldFailure = new IllegalStateException("world access");
+                    PieceBehavior closest = BasicSpellPieces.registry()
+                        .resolve("psi:operator_closest_to_point");
+                    PieceBehavior.Execution closestExecution = new PieceBehavior.Execution() {
+
+                        public SpellCastContext castContext() {
+                            closestReads.add("world");
+                            if (closestCast[0] == null) throw closestWorldFailure;
+                            return closestCast[0];
+                        }
+
+                        public Object parameter(String name) {
+                            closestReads.add(name);
+                            return closestInputs[name.equals("psi.spellparam.target") ? 0 : 1];
+                        }
+
+                        public void debug(String message) {}
+
+                        public void stop() {}
+                    };
+                    closestPosition.y = 1;
+                    assertSame(player, closest.execute(null, closestExecution));
+                    assertEquals(
+                        Arrays.asList("psi.spellparam.target", "psi.spellparam.position", "world", "world", "world"),
+                        closestReads);
+                    assertVector(closestPosition, 0, 1, 0);
+                    closestPosition.y = -1;
+                    assertSame(item, closest.execute(null, closestExecution));
+                    assertVector(closestPosition, 0, -1, 0);
+                    closestPosition.y = 0;
+                    for (int i = 0; i < closestOrder.length; i++) assertSame(closestOrder[i], closestList.get(i));
+                    assertVector(Vector3.fromEntity(player), 0, 1, 0);
+                    assertVector(Vector3.fromEntity(item), 0, -1, 0);
+                    EntityListWrapper single = EntityListWrapper.make(Collections.singletonList(item));
+                    for (double x : new double[] { Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
+                        Double.MAX_VALUE }) {
+                        item.posX = x;
+                        item.posY = 0;
+                        closestInputs[0] = closestList;
+                        assertSame(player, closest.execute(null, closestExecution));
+                        player.posX = x;
+                        item.posX = 0;
+                        assertSame(item, closest.execute(null, closestExecution));
+                        player.posX = 0;
+                        item.posX = x;
+                        closestInputs[0] = single;
+                        assertEquals(
+                            "psi.spellerror.nulltarget",
+                            assertThrows(SpellRuntimeException.class, () -> closest.execute(null, closestExecution))
+                                .getMessage());
+                    }
+                    item.posX = 0;
+                    for (double x : new double[] { Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY }) {
+                        closestPosition.x = x;
+                        assertEquals(
+                            "psi.spellerror.nulltarget",
+                            assertThrows(SpellRuntimeException.class, () -> closest.execute(null, closestExecution))
+                                .getMessage());
+                        assertEquals(x, closestPosition.x);
+                    }
+                    closestPosition.x = 0;
+                    item.posX = 0x1.fffffffffffffp511;
+                    item.posY = 0x1.6a09e667f3bcdp485;
+                    assertEquals(Double.MAX_VALUE, item.posX * item.posX + item.posY * item.posY);
+                    assertEquals(
+                        "psi.spellerror.nulltarget",
+                        assertThrows(SpellRuntimeException.class, () -> closest.execute(null, closestExecution))
+                            .getMessage());
+                    item.posY = 0;
+                    assertSame(item, closest.execute(null, closestExecution));
+                    closestInputs[1] = null;
+                    assertThrows(NullPointerException.class, () -> closest.execute(null, closestExecution));
+                    closestCast[0] = null;
+                    assertSame(
+                        closestWorldFailure,
+                        assertThrows(IllegalStateException.class, () -> closest.execute(null, closestExecution)));
+                    closestInputs[1] = closestPosition;
+                    closestCast[0] = new SpellCastContext(player, null, 0);
+                    assertThrows(NullPointerException.class, () -> closest.execute(null, closestExecution));
+                    closestInputs[0] = EntityListWrapper.EMPTY;
+                    closestInputs[1] = null;
+                    closestReads.clear();
+                    assertEquals(
+                        "psi.spellerror.nulltarget",
+                        assertThrows(SpellRuntimeException.class, () -> closest.execute(null, closestExecution))
+                            .getMessage());
+                    assertEquals(Arrays.asList("psi.spellparam.target", "psi.spellparam.position"), closestReads);
+                } finally {
+                    player.setPosition(closestPlayerPosition.x, closestPlayerPosition.y, closestPlayerPosition.z);
+                    item.setPosition(closestItemPosition.x, closestItemPosition.y, closestItemPosition.z);
                 }
 
                 SpellDocument finite = new SpellDocument("finite consumer", new UUID(0, 96));

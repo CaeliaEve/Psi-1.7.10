@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.junit.jupiter.api.Test;
 
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
@@ -132,6 +133,68 @@ class ListSpellPiecesTest {
         PieceBehavior random = registry.resolve("psi:operator_random_entity");
         nullTarget(random, name -> EntityListWrapper.EMPTY);
         assertThrows(NullPointerException.class, () -> random.execute(null, (Input) name -> null));
+    }
+
+    @Test
+    void closestPointKeepsSourceContractAndReadOrder() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        PieceBehavior closest = registry.resolve("psi:operator_closest_to_point");
+        assertNotNull(closest);
+        PieceDocument piece = new PieceDocument(new NBTTagCompound());
+        assertEquals(PieceBehavior.Kind.OPERATOR, closest.kind());
+        assertEquals(Entity.class, closest.evaluationType());
+        assertNull(closest.evaluate(piece, null));
+        List<SpellParameter> parameters = closest.parameters();
+        assertEquals(2, parameters.size());
+        String[] names = { "position", "target" };
+        Class<?>[] types = { Vector3.class, EntityListWrapper.class };
+        for (int index = 0; index < names.length; index++) {
+            SpellParameter parameter = parameters.get(index);
+            assertEquals(PREFIX + names[index], parameter.name());
+            assertEquals(types[index], parameter.requiredType());
+            assertFalse(parameter.canDisable());
+            assertFalse(parameter.requiresConstant());
+            assertEquals(SpellParameter.Side.OFF, parameter.side(piece));
+        }
+        assertTrue(
+            parameters.get(0)
+                .canAccept(registry.resolve("psi:operator_vector_construct")));
+        assertTrue(
+            parameters.get(1)
+                .canAccept(registry.resolve("psi:operator_list_add")));
+        SpellMetadata metadata = new SpellMetadata();
+        closest.addToMetadata(piece, metadata);
+        assertEquals(1, metadata.complexity());
+        assertEquals(0, metadata.potency() + metadata.cost() + metadata.projection() + metadata.bandwidth());
+        List<String> reads = new ArrayList<>();
+        Input empty = name -> {
+            reads.add(name);
+            return name.equals(PREFIX + "target") ? EntityListWrapper.EMPTY : null;
+        };
+        nullTarget(closest, empty);
+        assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "position"), reads);
+        nullTarget(closest, name -> name.equals(PREFIX + "target") ? EntityListWrapper.EMPTY : new Vector3());
+        reads.clear();
+        assertThrows(NullPointerException.class, () -> closest.execute(piece, (Input) name -> {
+            reads.add(name);
+            return null;
+        }));
+        assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "position"), reads);
+        reads.clear();
+        SpellRuntimeException target = new SpellRuntimeException("target read");
+        assertSame(target, failure(closest, name -> {
+            reads.add(name);
+            throw target;
+        }));
+        assertEquals(Arrays.asList(PREFIX + "target"), reads);
+        reads.clear();
+        SpellRuntimeException position = new SpellRuntimeException("position read");
+        assertSame(position, failure(closest, name -> {
+            reads.add(name);
+            if (name.equals(PREFIX + "position")) throw position;
+            return null;
+        }));
+        assertEquals(Arrays.asList(PREFIX + "target", PREFIX + "position"), reads);
     }
 
     private static void nullTarget(PieceBehavior behavior, Input parameters) {
