@@ -112,6 +112,9 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "error_catch", "void", BROWN, GRAY);
         add(entries, registry, "selector_saved_vector", "vector3", BLUE);
         add(entries, registry, "trick_save_vector", "void", BLUE, RED);
+        add(entries, registry, "operator_entity_position", "vector3", YELLOW);
+        add(entries, registry, "operator_entity_height", "double", YELLOW);
+        add(entries, registry, "operator_entity_health", "double", YELLOW);
         return new ProgrammerPieceCatalog(entries);
     }
 

@@ -44,6 +44,7 @@ class ProgrammerPiecePanelTest {
             if (key.equals("psi.datatype.number")) return "number";
             if (key.equals("psi.datatype.any")) return "any";
             if (key.equals("psi.datatype.vector3")) return "vector";
+            if (key.equals("psi.datatype.entity")) return "entity";
             return key;
         });
         panel.search("in:number");
@@ -76,6 +77,22 @@ class ProgrammerPiecePanelTest {
             panel.turnPage(1);
         }
         assertTrue(sumFound);
+        assertEquals(
+            "psi.datatype.entity",
+            ProgrammerPiecePanel.inputTypeKey(
+                catalog.byId("psi:operator_entity_position")
+                    .parameters()
+                    .get(0)
+                    .semantics()));
+        panel.search("in:entity");
+        assertEquals(
+            Arrays.asList("psi:operator_entity_health", "psi:operator_entity_height", "psi:operator_entity_position"),
+            panel.visible()
+                .stream()
+                .map(
+                    choice -> choice.entry()
+                        .id())
+                .collect(Collectors.toList()));
     }
 
     @Test
@@ -120,24 +137,24 @@ class ProgrammerPiecePanelTest {
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_max",
+            "psi:operator_integer_divide",
             panel.selected()
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(2, panel.page());
         assertEquals(
-            19,
+            22,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_negate",
+            "psi:operator_vector_extract_z",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(14)
+            panel.selectVisible(17)
                 .entry()
                 .id());
         assertEquals(
@@ -147,27 +164,27 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(15)
+            panel.selectVisible(18)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(16)
+            panel.selectVisible(19)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(17)
+            panel.selectVisible(20)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_save_vector",
-            panel.selectVisible(18)
+            panel.selectVisible(21)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:operator_vector_negate",
+            "psi:operator_vector_extract_z",
             panel.selected()
                 .entry()
                 .id());

@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
@@ -162,6 +163,7 @@ public final class ProgrammerPiecePanel {
     static String inputTypeKey(SpellParameter parameter) {
         if (Number.class.isAssignableFrom(parameter.requiredType())) return "psi.datatype.number";
         if (parameter.requiredType() == SpellParameter.Any.class) return "psi.datatype.any";
+        if (Entity.class.isAssignableFrom(parameter.requiredType())) return "psi.datatype.entity";
         return "psi.datatype.vector3";
     }
 

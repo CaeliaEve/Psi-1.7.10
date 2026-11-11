@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
@@ -34,6 +35,85 @@ import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 class ProgrammerPieceCatalogTest {
+
+    @Test
+    void entityReadersExposeActualBehaviorAndSourceResources() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        assertNotNull(catalog.byId("psi:operator_entity_position"));
+        assertNotNull(catalog.byId("psi:operator_entity_height"));
+        assertNotNull(catalog.byId("psi:operator_entity_health"));
+        Object[][] rows = {
+            { "operator_entity_position", Vector3.class, "vector3",
+                "57ae8adba5dd01b99e408c07465a738f5647369dfd20d9142b52cd5fa00746ba" },
+            { "operator_entity_height", Double.class, "double",
+                "6198eba06aab532eb336c612a66f50b57d2ae03f50acff3d49f304ffe4693826" },
+            { "operator_entity_health", Double.class, "double",
+                "9594dd47718b0081f37d84a48f510d7183d9ed75684c440cf1eaebd73d655596" } };
+        for (Object[] row : rows) {
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + row[0]);
+            assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+            assertEquals(row[1], entry.evaluationType());
+            assertEquals("psi.datatype." + row[2], entry.evaluationTypeKey());
+            assertEquals(
+                1,
+                entry.parameters()
+                    .size());
+            ProgrammerPieceCatalog.Parameter target = entry.parameters()
+                .get(0);
+            assertEquals(
+                "psi.spellparam.target",
+                target.semantics()
+                    .name());
+            assertEquals(
+                Entity.class,
+                target.semantics()
+                    .requiredType());
+            assertFalse(
+                target.semantics()
+                    .canDisable());
+            assertFalse(
+                target.semantics()
+                    .requiresConstant());
+            assertEquals(0xD2CC2A, target.color());
+            assertEquals(ProgrammerPieceCatalog.Arrow.IN, target.arrow());
+            assertEquals(
+                SpellParameter.Side.OFF,
+                target.semantics()
+                    .side(entry.newPiece()));
+            assertFalse(entry.numberInput());
+            assertFalse(
+                entry.newPiece()
+                    .data()
+                    .hasKey("constantValue"));
+            assertIconHash((String) row[3], "/assets/psi/textures/spell/" + row[0] + ".png", entry.iconPath());
+            ProgrammerPieceCatalog.Entry debug = catalog.byId("psi:trick_debug");
+            SpellDocument graph = new SpellDocument("entity catalog", new UUID(0, 97));
+            graph.put(0, 1, debug.withParameter(debug.newPiece(), 0, SpellParameter.Side.RIGHT));
+            graph.put(1, 1, entry.withParameter(entry.newPiece(), 0, SpellParameter.Side.RIGHT));
+            graph.put(
+                2,
+                1,
+                catalog.byId("psi:selector_focal_point")
+                    .newPiece());
+            assertDoesNotThrow(
+                () -> new SpellCompiler(BasicSpellPieces.registry())
+                    .compile(SpellDocumentCodec.read(SpellDocumentCodec.write(graph))));
+        }
+        String[][] text = { { "psi.spellpiece.operator_entity_position", "Operator: Entity Position", "运算符:实体位置" },
+            { "psi.spellpiece.operator_entity_position.desc", "Gets an Entity's position", "获取一个实体的位置" },
+            { "psi.spellpiece.operator_entity_height", "Operator: Entity Height", "运算符:实体高度" },
+            { "psi.spellpiece.operator_entity_height.desc", "Gets an entity's height", "获取指定实体的高度" },
+            { "psi.spellpiece.operator_entity_health", "Operator: Entity Health", "运算符:实体生命值" },
+            { "psi.spellpiece.operator_entity_health.desc", "Gets an entity's current health percentage",
+                "获取指定实体当前生命值百分比" },
+            { "psi.spellerror.nulltarget", "ERROR: Spell Entity target is non existent.", "错误:术式目标实体不存在." } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]), row[0]);
+            assertEquals(row[2], chinese.getProperty(row[0]), row[0]);
+        }
+    }
 
     @Test
     void memoryPiecesExposeActualBehaviorAndSourceResources() throws Exception {
@@ -415,7 +495,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            66,
+            69,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
