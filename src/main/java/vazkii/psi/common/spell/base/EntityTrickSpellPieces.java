@@ -5,13 +5,15 @@ import java.util.Collections;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.item.ItemStack;
 
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
-/** Entity effects using the existing motion path and native legacy burning rules. */
+/** Entity effects using the existing motion path and native legacy item/burning rules. */
 public final class EntityTrickSpellPieces {
 
     private static final String TARGET = "psi.spellparam.target";
@@ -24,6 +26,7 @@ public final class EntityTrickSpellPieces {
     static void register(PieceRegistry registry) {
         registry.register("psi:trick_mass_exodus", new Exodus());
         registry.register("psi:trick_ignite", new Ignite());
+        registry.register("psi:trick_smelt_item", new SmeltItem());
     }
 
     private abstract static class Trick implements PieceBehavior {
@@ -71,6 +74,44 @@ public final class EntityTrickSpellPieces {
                 Vector3 direction = position.copy()
                     .subtract(Vector3.fromEntity(target));
                 AddMotionSpellPieces.addMotion(execution.castContext(), target, direction, speed);
+            }
+            return null;
+        }
+    }
+
+    private static final class SmeltItem extends Trick {
+
+        public List<SpellParameter> parameters() {
+            return Collections.singletonList(new SpellParameter(TARGET, Entity.class, false, false));
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            super.addToMetadata(piece, metadata);
+            metadata.addPotency(80);
+            metadata.addCost(240);
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            Entity target = (Entity) execution.parameter(TARGET);
+            if (!(target instanceof EntityItem) || !target.isEntityAlive())
+                throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
+            EntityItem item = (EntityItem) target;
+            ItemStack stack = item.getEntityItem();
+            ItemStack result = NearbySpellPieces.simulateSmelt(item.worldObj, stack);
+            if (result != null) {
+                stack.stackSize--;
+                item.setEntityItemStack(stack);
+                if (stack.stackSize == 0) item.setDead();
+                EntityItem output = new EntityItem(
+                    execution.castContext()
+                        .focalPoint().worldObj,
+                    item.posX,
+                    item.posY,
+                    item.posZ,
+                    result.copy());
+                // Native spawn failure deliberately keeps Source's already-consumed input.
+                execution.castContext()
+                    .focalPoint().worldObj.spawnEntityInWorld(output);
             }
             return null;
         }

@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            110,
+            112,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1139,6 +1139,24 @@ class ProgrammerPieceCatalogTest {
         assertEquals(
             0xD22A2A,
             catalog.byId("psi:trick_ignite")
+                .parameters()
+                .get(1)
+                .color());
+        assertEquals(
+            0xD2CC2A,
+            catalog.byId("psi:trick_smelt_item")
+                .parameters()
+                .get(0)
+                .color());
+        assertEquals(
+            0x2A55D2,
+            catalog.byId("psi:selector_nearby_smeltables")
+                .parameters()
+                .get(0)
+                .color());
+        assertEquals(
+            0x3ED22A,
+            catalog.byId("psi:selector_nearby_smeltables")
                 .parameters()
                 .get(1)
                 .color());

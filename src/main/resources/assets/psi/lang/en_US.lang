@@ -359,3 +359,7 @@ psi.spellpiece.trick_mass_exodus=Trick: Mass Exodus
 psi.spellpiece.trick_mass_exodus.desc=Moves all entities in target Entity List to target position
 psi.spellpiece.trick_ignite=Trick: Ignite
 psi.spellpiece.trick_ignite.desc=Sets an entity on fire
+psi.spellpiece.selector_nearby_smeltables=Selector: Nearby Smeltables
+psi.spellpiece.selector_nearby_smeltables.desc=Selects smeltable items near the given position
+psi.spellpiece.trick_smelt_item=Trick: Smelt Item
+psi.spellpiece.trick_smelt_item.desc=Smelts an item entity into its smelted counterpart

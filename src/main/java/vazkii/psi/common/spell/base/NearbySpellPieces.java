@@ -17,6 +17,8 @@ import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
@@ -43,6 +45,11 @@ public final class NearbySpellPieces {
 
     static void register(PieceRegistry registry) {
         registry.register("psi:selector_nearby_items", new Nearby(entity -> entity instanceof EntityItem));
+        registry.register(
+            "psi:selector_nearby_smeltables",
+            new Nearby(
+                entity -> entity instanceof EntityItem
+                    && simulateSmelt(entity.worldObj, ((EntityItem) entity).getEntityItem()) != null));
         registry.register("psi:selector_nearby_living", new Nearby(entity -> entity instanceof EntityLivingBase));
         registry.register("psi:selector_nearby_players", new Nearby(entity -> entity instanceof EntityPlayer));
         registry
@@ -59,6 +66,15 @@ public final class NearbySpellPieces {
                 entity -> entity instanceof EntityMinecartEmpty || entity instanceof EntityBoat
                     || (entity instanceof EntityHorse && ((EntityHorse) entity).isHorseSaddled())
                     || (entity instanceof EntityPig && ((EntityPig) entity).getSaddled())));
+    }
+
+    // Route A uses the native global furnace registry; null represents an empty legacy stack.
+    // Matching/order belong to FurnaceRecipes. The returned recipe result remains shared until spawning.
+    static ItemStack simulateSmelt(World world, ItemStack input) {
+        if (input == null || input.getItem() == null || input.stackSize <= 0) return null;
+        ItemStack result = FurnaceRecipes.smelting()
+            .getSmeltingResult(input);
+        return result == null || result.getItem() == null || result.stackSize <= 0 ? null : result;
     }
 
     private static Object optional(PieceBehavior.Execution execution, String name, Object fallback) {

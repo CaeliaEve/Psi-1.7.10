@@ -129,6 +129,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_vector_piecewise_minimum", "vector3", GREEN, GREEN);
         add(entries, registry, "operator_vector_piecewise_maximum", "vector3", GREEN, GREEN);
         add(entries, registry, "selector_nearby_items", "entity_list_wrapper", BLUE, GREEN);
+        add(entries, registry, "selector_nearby_smeltables", "entity_list_wrapper", BLUE, GREEN);
         add(entries, registry, "selector_nearby_living", "entity_list_wrapper", BLUE, GREEN);
         add(entries, registry, "selector_nearby_players", "entity_list_wrapper", BLUE, GREEN);
         add(entries, registry, "selector_nearby_falling_blocks", "entity_list_wrapper", BLUE, GREEN);
@@ -157,6 +158,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_mass_blink", "void", YELLOW, RED);
         add(entries, registry, "trick_mass_exodus", "void", YELLOW, GREEN, RED);
         add(entries, registry, "trick_ignite", "void", YELLOW, RED);
+        add(entries, registry, "trick_smelt_item", "void", YELLOW);
         return new ProgrammerPieceCatalog(entries);
     }
 

@@ -92,6 +92,55 @@ class EntityTrickSpellPiecesTest {
         }
     }
 
+    @Test
+    void smeltingHasSourceContractsAndFixedMetadata() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        PieceBehavior smelt = registry.resolve("psi:trick_smelt_item");
+        assertNotNull(smelt);
+        assertEquals(PieceBehavior.Kind.TRICK, smelt.kind());
+        assertEquals(Void.class, smelt.evaluationType());
+        assertFalse(smelt instanceof IClientPredictable);
+        assertEquals(
+            1,
+            smelt.parameters()
+                .size());
+        SpellParameter target = smelt.parameters()
+            .get(0);
+        assertEquals("psi.spellparam.target", target.name());
+        assertEquals(Entity.class, target.requiredType());
+        assertFalse(target.canDisable());
+        assertFalse(target.requiresConstant());
+        assertEquals(SpellParameter.Side.OFF, target.side(piece("trick_smelt_item")));
+        SpellDocument doc = spell("smelting");
+        doc.put(4, 4, piece("trick_smelt_item", "_target", 4));
+        doc.put(5, 4, piece("operator_list_index", "_list", 4, "_number", 2));
+        doc.put(6, 4, piece("selector_nearby_smeltables"));
+        doc.put(5, 5, piece("constant_number"));
+        SpellMetadata metadata = new SpellCompiler(registry).compile(doc)
+            .metadata();
+        assertEquals(80, metadata.potency());
+        assertEquals(240, metadata.cost());
+        assertEquals(1, metadata.projection());
+        PieceBehavior nearby = registry.resolve("psi:selector_nearby_smeltables");
+        assertEquals(PieceBehavior.Kind.SELECTOR, nearby.kind());
+        assertEquals(EntityListWrapper.class, nearby.evaluationType());
+        assertEquals(
+            2,
+            nearby.parameters()
+                .size());
+        for (int i = 0; i < 2; i++) {
+            SpellParameter param = nearby.parameters()
+                .get(i);
+            assertEquals(i == 0 ? "psi.spellparam.position" : "psi.spellparam.radius", param.name());
+            assertEquals(i == 0 ? Vector3.class : Number.class, param.requiredType());
+            assertTrue(param.canDisable());
+            assertEquals(i == 1, param.requiresConstant());
+        }
+        SpellMetadata selectorMetadata = new SpellMetadata();
+        nearby.addToMetadata(null, selectorMetadata);
+        assertEquals(1, selectorMetadata.complexity());
+    }
+
     private static SpellDocument graph(boolean exodus, String value) {
         SpellDocument doc = spell("entity trick");
         doc.put(

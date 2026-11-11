@@ -133,6 +133,7 @@ class ProgrammerPiecePanelTest {
                 "psi:trick_regeneration",
                 "psi:trick_resistance",
                 "psi:trick_slowness",
+                "psi:trick_smelt_item",
                 "psi:trick_speed",
                 "psi:trick_strength",
                 "psi:trick_water_breathing",
@@ -171,7 +172,7 @@ class ProgrammerPiecePanelTest {
             "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_union",
             "psi:selector_nearby_animals", "psi:selector_nearby_enemies", "psi:selector_nearby_falling_blocks",
             "psi:selector_nearby_items", "psi:selector_nearby_living", "psi:selector_nearby_players",
-            "psi:selector_nearby_vehicles" };
+            "psi:selector_nearby_smeltables", "psi:selector_nearby_vehicles" };
         assertEquals(
             listOutputs.length,
             panel.visible()
@@ -252,7 +253,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(16)
+            panel.selectVisible(17)
                 .entry()
                 .id());
         assertEquals(
@@ -262,7 +263,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(17)
+            panel.selectVisible(18)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
@@ -272,38 +273,38 @@ class ProgrammerPiecePanelTest {
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(18)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_evaluate",
             panel.selectVisible(19)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_fire_resistance",
+            "psi:trick_evaluate",
             panel.selectVisible(20)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_fire_resistance",
+            panel.selectVisible(21)
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            13,
+            15,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_mass_add_motion",
+            "psi:trick_jump_boost",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(12)
+            panel.selectVisible(14)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_mass_add_motion",
+            "psi:trick_jump_boost",
             panel.selected()
                 .entry()
                 .id());

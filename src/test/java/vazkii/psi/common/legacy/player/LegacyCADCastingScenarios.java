@@ -236,9 +236,220 @@ public final class LegacyCADCastingScenarios {
             assertInstanceOf(S1EPacketRemoveEntityEffect.class, channel.readOutbound());
             assertNull(channel.readOutbound());
         }
+        smelting(player, data, cad, channel, events);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void smelting(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        player.setPosition(0, 64, 0);
+        player.worldObj.getChunkFromChunkCoords(0, 0);
+        java.util.Map<ItemStack, ItemStack> recipes = net.minecraft.item.crafting.FurnaceRecipes.smelting()
+            .getSmeltingList();
+        ItemStack recipe = new ItemStack(net.minecraft.init.Items.stick, 1, 8123);
+        ItemStack result = new ItemStack(net.minecraft.init.Items.paper, 2, 8124);
+        result.setTagCompound(new NBTTagCompound());
+        NBTTagCompound payload = new NBTTagCompound();
+        payload.setString("value", "recipe");
+        result.getTagCompound()
+            .setTag("payload", payload);
+        ItemStack input = recipe.copy();
+        input.stackSize = 2;
+        input.setTagCompound(new NBTTagCompound());
+        input.getTagCompound()
+            .setString("input", "ignored by native recipe matching");
+        EntityItem target = new EntityItem(player.worldObj, 2, 64, 2, input);
+        target.age = 100;
+        target.delayBeforeCanPickup = 60;
+        target.motionY = -1;
+        EntityItem noRecipe = new EntityItem(
+            player.worldObj,
+            3,
+            64,
+            2,
+            new ItemStack(net.minecraft.init.Items.stick, 1, 8122));
+        PieceBehavior smelt = BasicSpellPieces.registry()
+            .resolve("psi:trick_smelt_item");
+        PieceBehavior nearby = BasicSpellPieces.registry()
+            .resolve("psi:selector_nearby_smeltables");
+        class Inputs implements PieceBehavior.Execution {
+
+            Entity selected = noRecipe;
+            boolean allowContext;
+
+            public Object parameter(String name) {
+                return name.endsWith("target") ? selected : null;
+            }
+
+            public SpellCastContext castContext() {
+                assertTrue(allowContext, "no-recipe/error paths must not access the focal context");
+                return new SpellCastContext(player);
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs inputs = new Inputs();
+        SmeltingSpawns spawns = new SmeltingSpawns();
+        spawns.consumed = target;
+        recipes.put(recipe, result);
+        MinecraftForge.EVENT_BUS.register(spawns);
+        try {
+            assertNull(smelt.execute(null, inputs));
+            assertEquals(1, noRecipe.getEntityItem().stackSize);
+            EntityItem dead = new EntityItem(player.worldObj, 0, 64, 0, recipe.copy());
+            dead.setDead();
+            for (Entity invalid : new Entity[] { null, player, dead }) {
+                inputs.selected = invalid;
+                assertEquals(
+                    SpellRuntimeException.NULL_TARGET,
+                    assertThrows(SpellRuntimeException.class, () -> smelt.execute(null, inputs)).getMessage());
+            }
+            assertTrue(player.worldObj.spawnEntityInWorld(target));
+            assertTrue(player.worldObj.spawnEntityInWorld(noRecipe));
+            inputs.allowContext = true;
+            assertSame(target, ((EntityListWrapper) nearby.execute(null, inputs)).get(0));
+            input.setItemDamage(8125);
+            assertEquals(0, ((EntityListWrapper) nearby.execute(null, inputs)).size());
+            recipe.setItemDamage(32767);
+            assertEquals(
+                2,
+                ((EntityListWrapper) nearby.execute(null, inputs)).size(),
+                "native wildcard matches both metadata values");
+            recipe.setItemDamage(8123);
+            input.setItemDamage(8123);
+            input.stackSize = 0;
+            assertEquals(0, ((EntityListWrapper) nearby.execute(null, inputs)).size());
+            input.stackSize = 2;
+            result.stackSize = 0;
+            assertEquals(0, ((EntityListWrapper) nearby.execute(null, inputs)).size());
+            inputs.allowContext = false;
+            inputs.selected = target;
+            assertNull(smelt.execute(null, inputs));
+            assertEquals(2, input.stackSize, "empty recipe output must not consume input");
+            result.stackSize = 2;
+            SpellDocument doc = new SpellDocument("smelting", new UUID(0, 112));
+            doc.put(4, 4, piece("psi:trick_smelt_item", "target", 4));
+            doc.put(5, 4, piece("psi:operator_list_index", "list", 4, "number", 2));
+            doc.put(6, 4, piece("psi:selector_nearby_smeltables"));
+            doc.put(5, 5, number("0"));
+            ItemStack bullet = selected(cad);
+            ItemSpellDrive.setSpell(bullet, doc);
+            ISocketable.socketable(cad)
+                .setBulletInSocket(1, bullet);
+            events.cost = null;
+            for (int remaining = 1; remaining >= 0; remaining--) {
+                spawns.remaining = remaining;
+                target.getDataWatcher()
+                    .getChanged();
+                data.state()
+                    .availablePsi(1000);
+                assertTrue(
+                    ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                        .isPresent());
+                assertEquals(
+                    80,
+                    events.postContext.cspell.metadata()
+                        .potency());
+                assertEquals(
+                    240,
+                    events.postContext.cspell.metadata()
+                        .cost());
+                assertEquals(
+                    1,
+                    events.postContext.cspell.metadata()
+                        .projection());
+                deduction(channel, 1000, 658, 40);
+                assertNull(channel.readOutbound());
+                assertSame(input, target.getEntityItem());
+                assertEquals(remaining, input.stackSize);
+                assertEquals(remaining == 0, target.isDead);
+                assertEquals(2 - remaining, spawns.outputs.size());
+                EntityItem output = spawns.outputs.get(spawns.outputs.size() - 1);
+                assertTrue(player.worldObj.loadedEntityList.contains(output));
+                assertSame(player.worldObj, output.worldObj);
+                assertEquals(target.posX, output.posX);
+                assertEquals(target.posY, output.posY);
+                assertEquals(target.posZ, output.posZ);
+                assertEquals(0, output.age);
+                assertEquals(0, output.delayBeforeCanPickup);
+                assertEquals((double) 0.2F, output.motionY);
+                ItemStack made = output.getEntityItem();
+                assertNotSame(result, made);
+                assertEquals(2, made.stackSize);
+                assertEquals(8124, made.getItemDamage());
+                assertEquals(result.getTagCompound(), made.getTagCompound());
+                made.getTagCompound()
+                    .getCompoundTag("payload")
+                    .setString("value", "output");
+                assertEquals("recipe", payload.getString("value"), "recipe NBT is deeply copied");
+            }
+            assertEquals(
+                "ignored by native recipe matching",
+                input.getTagCompound()
+                    .getString("input"));
+            class ImmuneItem extends EntityItem implements vazkii.psi.api.spell.ISpellImmune {
+
+                ImmuneItem() {
+                    super(player.worldObj, 80, 64, 0, recipe.copy());
+                }
+
+                public boolean isImmune() {
+                    return true;
+                }
+            }
+            EntityItem far = new ImmuneItem();
+            player.worldObj.getChunkFromChunkCoords(5, 0);
+            inputs.selected = far;
+            inputs.allowContext = true;
+            spawns.consumed = far;
+            spawns.remaining = 0;
+            spawns.cancel = true;
+            assertNull(smelt.execute(null, inputs));
+            assertEquals(0, far.getEntityItem().stackSize);
+            assertTrue(far.isDead);
+            assertEquals(3, spawns.outputs.size(), "far immune item reaches native spawn event");
+            assertFalse(
+                player.worldObj.loadedEntityList.contains(spawns.outputs.get(2)),
+                "canceled spawn is not forced or refunded");
+        } finally {
+            recipes.remove(recipe);
+            MinecraftForge.EVENT_BUS.unregister(spawns);
+            player.worldObj.removeEntity(target);
+            player.worldObj.removeEntity(noRecipe);
+            for (EntityItem output : spawns.outputs) player.worldObj.removeEntity(output);
+        }
+    }
+
+    public static final class SmeltingSpawns {
+
+        final java.util.List<EntityItem> outputs = new java.util.ArrayList<>();
+        EntityItem consumed;
+        int remaining;
+        boolean cancel;
+
+        @SubscribeEvent
+        public void join(net.minecraftforge.event.entity.EntityJoinWorldEvent event) {
+            if (!(event.entity instanceof EntityItem)) return;
+            EntityItem item = (EntityItem) event.entity;
+            if (item.getEntityItem()
+                .getItem() != net.minecraft.init.Items.paper) return;
+            assertEquals(remaining, consumed.getEntityItem().stackSize, "input changes before the spawn event");
+            assertEquals(remaining == 0, consumed.isDead);
+            assertTrue(
+                consumed.getDataWatcher()
+                    .hasChanges(),
+                "input stack update marks the watcher");
+            outputs.add(item);
+            if (cancel) event.setCanceled(true);
+        }
     }
 
     private static void entityTricks(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -683,20 +894,13 @@ public final class LegacyCADCastingScenarios {
             api.setCADComponent(cad, component("cad_core_overclocked"));
             api.setCADComponent(cad, component("cad_socket_large"));
             try {
-                for (boolean exodus : new boolean[] { true, false }) {
+                for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item" }) {
+                    boolean exodus = trick.equals("trick_mass_exodus");
+                    boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
-                    barrier.put(
-                        0,
-                        2,
-                        piece(
-                            exodus ? "psi:trick_mass_exodus" : "psi:trick_ignite",
-                            "target",
-                            4,
-                            exodus ? "speed" : "time",
-                            2,
-                            "position",
-                            1));
-                    barrier.put(1, 2, piece(exodus ? "psi:operator_list_add" : "psi:selector_caster", "target", 4));
+                    barrier.put(0, 2, piece("psi:" + trick, "target", 4, exodus ? "speed" : "time", 2, "position", 1));
+                    barrier
+                        .put(1, 2, piece(exodus ? "psi:operator_list_add" : "psi:selector_focal_point", "target", 4));
                     if (exodus) {
                         barrier.put(2, 2, piece("psi:selector_caster"));
                         barrier.put(0, 1, piece("psi:operator_vector_construct"));
@@ -709,8 +913,32 @@ public final class LegacyCADCastingScenarios {
                     data.state()
                         .availablePsi(1000);
                     int beforePost = events.post;
-                    cad.getItem()
-                        .onItemRightClick(cad, player.worldObj, player);
+                    EntityItem clientInput = new EntityItem(
+                        player.worldObj,
+                        player.posX,
+                        player.posY,
+                        player.posZ,
+                        new ItemStack(net.minecraft.init.Blocks.iron_ore));
+                    if (smeltItem) {
+                        assertTrue(
+                            ItemCAD
+                                .cast(
+                                    player.worldObj,
+                                    player,
+                                    data,
+                                    selected(cad),
+                                    cad,
+                                    1,
+                                    0,
+                                    0,
+                                    ctx -> ctx.focalPoint = clientInput)
+                                .isPresent());
+                        assertEquals(1, clientInput.getEntityItem().stackSize);
+                        assertFalse(clientInput.isDead);
+                    } else {
+                        cad.getItem()
+                            .onItemRightClick(cad, player.worldObj, player);
+                    }
                     assertEquals(beforePost + 1, events.post, "barrier spell was admitted and cast");
                     assertEquals(1.5, player.motionY, 1e-12, "nonpredictable trick also stops later motion");
                     assertEquals(1.5, recorded[0], 1e-12);
