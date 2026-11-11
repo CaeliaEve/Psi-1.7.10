@@ -27,7 +27,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 110 actual behaviors and four connector presets.
+source-backed catalog exposes the 112 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -45,7 +45,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 110 of 173 source
+The common compiler executes 112 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -136,6 +136,10 @@ Their original icons/text are available. Five distinct targeted methods, indepen
 reviews and final artifact inspection passed. Ignite follows native 1.7.10 burning
 and Fire Protection rather than adding modern BURNING_TIME attributes.
 See [validation](docs/exodus-ignite-validation.md).
+Nearby Smeltables and Smelt Item now share native furnace lookup, with one-input
+consumption and independent output stacks through authoritative CAD casting.
+Original icons/text, five focused methods, independent reviews and the final JAR
+inspection passed. See [validation](docs/smelting-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and

@@ -3,10 +3,22 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Nearby Smeltables and Smelt Item now use the native furnace recipe table and the
+existing authoritative CAD path. The selector reuses Nearby queries; the trick
+consumes one input, updates/deletes its entity, then spawns a copied recipe result.
+A rejected native spawn keeps the consumed input. Coverage is **112/173 common
+behaviors, 36/38 CAD components, 6/16 messages**; Programmer has 112 entries/115
+choices over 25/25/25/25/15 pages, with original icons and bilingual text.
+Five distinct targeted methods passed and independent reviews found C0/I0/M0.
+The single reobfJar at 1642860 passed in 11s; actual inspection confirmed 181 Java8
+base classes, 151 common/API/entry classes, 120 Java21 variants and 127 matching
+Source/live/JAR resources. See [validation](smelting-validation.md).
+The full port and launched-game/multiplayer/Angelica acceptance remain open.
+
 Mass Exodus and Ignite now execute through the existing authoritative CAD path.
 Exodus applies per-entity attraction/repulsion through the motion handler; Ignite
 uses native legacy burning and Fire Protection. Both stop the client prediction
-prefix. Coverage is **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+prefix. At that checkpoint coverage was **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 110 entries/113 choices over 25/25/25/25/13 pages.
 Five distinct targeted methods passed after local test-setup corrections, and
 independent reviews found C0/I0/M0. The single reobfJar at 1791d57 passed in 10s;
@@ -366,7 +378,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **110/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **112/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.

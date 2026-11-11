@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-110 source-derived common component behaviors, registered CAD component/stat/battery/
+112 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,12 +14,34 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Nearby Smeltables and Smelt Item
+
+Nearby Smeltables and Smelt Item now use the native furnace recipe table and the
+existing authoritative CAD path. The selector reuses Nearby queries; the trick
+consumes one input, updates/deletes its entity, then spawns a copied recipe result.
+A rejected native spawn keeps the consumed input. Coverage is **112/173 common
+behaviors, 36/38 CAD components, 6/16 messages**; Programmer has 112 entries/115
+choices over 25/25/25/25/15 pages, with original icons and bilingual text.
+Five distinct targeted methods passed and independent reviews found C0/I0/M0.
+The single reobfJar at 1642860 passed in 11s; actual inspection confirmed 181 Java8
+base classes, 151 common/API/entry classes, 120 Java21 variants and 127 matching
+Source/live/JAR resources. See [validation](smelting-validation.md).
+The full port and launched-game/multiplayer/Angelica acceptance remain open.
+
+The route A adapter uses global FurnaceRecipes rather than per-world data packs.
+It retains native item/metadata matching, recipe wildcard 32767 and first-match
+iteration; input NBT does not participate. Null, item-null and nonpositive-count
+input/results are treated as empty under the legacy stack convention, without a
+claim about malformed modern stacks. The shared recipe result is copied only
+when spawning. The trick has no extra radius or immunity gate and no client
+prediction; missing recipes return without input mutation or focal access.
+
 ## Mass Exodus and Ignite
 
 Mass Exodus and Ignite now execute through the existing authoritative CAD path.
 Exodus applies per-entity attraction/repulsion through the motion handler; Ignite
 uses native legacy burning and Fire Protection. Both stop the client prediction
-prefix. Coverage is **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+prefix. At that checkpoint coverage was **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 110 entries/113 choices over 25/25/25/25/13 pages.
 Five distinct targeted methods passed after local test-setup corrections, and
 independent reviews found C0/I0/M0. The single reobfJar at 1791d57 passed in 10s;
@@ -642,7 +664,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **110/173**, CAD component definitions **36/38**, messages **6/16**.
+is **112/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -661,8 +683,9 @@ vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
-and Closest To Point/Line, Entity Look/Axial Look, seven Nearby selectors
-all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink, Mass Exodus and Ignite (110 of 173).
+and Closest To Point/Line, Entity Look/Axial Look, eight Nearby selectors,
+all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink,
+Mass Exodus, Ignite and Smelt Item (112 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -790,7 +813,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 110 of 173.
+from these isolated calculations. Current common component coverage is 112 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -822,7 +845,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 110 common behaviors do not establish a complete port. Remaining
+The 112 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
