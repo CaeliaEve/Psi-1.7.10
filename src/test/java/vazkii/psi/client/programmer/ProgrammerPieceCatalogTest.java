@@ -22,16 +22,115 @@ import net.minecraft.nbt.NBTTagList;
 
 import org.junit.jupiter.api.Test;
 
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
+import vazkii.psi.common.spell.SpellCompilationException;
 import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 class ProgrammerPieceCatalogTest {
+
+    @Test
+    void memoryPiecesExposeActualBehaviorAndSourceResources() throws Exception {
+        assertNotNull(
+            ProgrammerPieceCatalog.create()
+                .byId("psi:selector_saved_vector"));
+        assertNotNull(
+            ProgrammerPieceCatalog.create()
+                .byId("psi:trick_save_vector"));
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        for (boolean writer : new boolean[] { false, true }) {
+            String id = writer ? "trick_save_vector" : "selector_saved_vector";
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + id);
+            assertEquals(writer ? PieceBehavior.Kind.TRICK : PieceBehavior.Kind.SELECTOR, entry.kind());
+            assertEquals(writer ? Void.class : Vector3.class, entry.evaluationType());
+            assertEquals(writer ? "psi.datatype.void" : "psi.datatype.vector3", entry.evaluationTypeKey());
+            assertFalse(entry.numberInput());
+            assertFalse(
+                entry.newPiece()
+                    .data()
+                    .hasKey("constantValue"));
+            assertEquals(
+                writer ? 2 : 1,
+                entry.parameters()
+                    .size());
+            for (int index = 0; index < entry.parameters()
+                .size(); index++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(index);
+                assertEquals(
+                    index == 0 ? "psi.spellparam.number" : "psi.spellparam.target",
+                    parameter.semantics()
+                        .name());
+                assertEquals(
+                    index == 0 ? Number.class : Vector3.class,
+                    parameter.semantics()
+                        .requiredType());
+                assertFalse(
+                    parameter.semantics()
+                        .canDisable());
+                assertEquals(
+                    index == 0,
+                    parameter.semantics()
+                        .requiresConstant());
+                assertEquals(
+                    SpellParameter.Side.OFF,
+                    parameter.semantics()
+                        .side(entry.newPiece()));
+                assertEquals(index == 0 ? 0x2A55D2 : 0xD22A2A, parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+            }
+            assertIconHash(
+                writer ? "5d7e7905cf03e0ad6f4b59ec0efb387b1a920dc1149fd19279d4d0e5613b2ff6"
+                    : "f5c9aa82dc226265d46d8d25f240282d9b8bb28e16097ffaea5419d898b85e88",
+                "/assets/psi/textures/spell/" + id + ".png",
+                entry.iconPath());
+            SpellDocument spell = new SpellDocument("memory catalog", new UUID(0, writer ? 96 : 95));
+            PieceDocument connected = entry.withParameter(entry.newPiece(), 0, SpellParameter.Side.TOP);
+            if (writer) {
+                connected = entry.withParameter(connected, 1, SpellParameter.Side.LEFT);
+                spell.put(
+                    0,
+                    1,
+                    catalog.byId("psi:operator_vector_construct")
+                        .newPiece());
+            } else {
+                ProgrammerPieceCatalog.Entry debug = catalog.byId("psi:trick_debug");
+                spell.put(0, 1, debug.withParameter(debug.newPiece(), 0, SpellParameter.Side.RIGHT));
+            }
+            spell.put(1, 1, connected);
+            PieceDocument number = catalog.byId("psi:constant_number")
+                .newPiece();
+            NBTTagCompound data = number.data();
+            data.setString("constantValue", "1.5");
+            spell.put(1, 0, number.withData(data));
+            SpellCompilationException error = assertThrows(
+                SpellCompilationException.class,
+                () -> new SpellCompiler(BasicSpellPieces.registry())
+                    .compile(SpellDocumentCodec.read(SpellDocumentCodec.write(spell))));
+            assertEquals("psi.spellerror.nonpositiveinteger", error.getMessage());
+            assertEquals(1, error.x());
+            assertEquals(1, error.y());
+        }
+        String[][] text = { { "psi.spellpiece.selector_saved_vector", "Selector: Saved Vector", "选择符:读取矢量" },
+            { "psi.spellpiece.selector_saved_vector.desc", "Selects a saved vector from CAD Memory",
+                "从CAD内存中读取一个储存的矢量" },
+            { "psi.spellpiece.trick_save_vector", "Trick: Save Vector", "启动式:储存矢量" },
+            { "psi.spellpiece.trick_save_vector.desc", "Saves a vector to CAD Memory", "将一个矢量存入CAD的内存中" },
+            { "psi.spellerror.memoryoutofbounds", "ERROR: Memory access out of bounds.", "错误:内存访问越界." },
+            { "psi.spellerror.lockedmemory", "ERROR: Memory slot is locked.", "错误:内存槽位被锁定." } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty(row[0]), row[0]);
+            assertEquals(row[2], chinese.getProperty(row[0]), row[0]);
+        }
+    }
 
     @Test
     void errorCatcherExposesActualBehaviorAndSourceResources() throws Exception {
@@ -316,7 +415,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            64,
+            66,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

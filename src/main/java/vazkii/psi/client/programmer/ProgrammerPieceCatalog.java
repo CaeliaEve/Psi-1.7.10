@@ -110,6 +110,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_evaluate", "void", BLUE);
         add(entries, registry, "operator_random", "double", BLUE, RED);
         add(entries, registry, "error_catch", "void", BROWN, GRAY);
+        add(entries, registry, "selector_saved_vector", "vector3", BLUE);
+        add(entries, registry, "trick_save_vector", "void", BLUE, RED);
         return new ProgrammerPieceCatalog(entries);
     }
 
