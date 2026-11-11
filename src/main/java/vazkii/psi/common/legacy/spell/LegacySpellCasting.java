@@ -21,7 +21,7 @@ import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellContext;
 
-/** Server authority for admission, event adjustments, payment and item-owned spell dispatch. */
+/** Shared admission/payment with authoritative server execution and opt-in client prediction. */
 public final class LegacySpellCasting {
 
     private LegacySpellCasting() {}
@@ -29,7 +29,7 @@ public final class LegacySpellCasting {
     public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
         ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure,
         int reservoir) {
-        if (world.isRemote || data.state()
+        if (data.state()
             .overflowed()
             || data.state()
                 .availablePsi() <= 0
@@ -47,7 +47,7 @@ public final class LegacySpellCasting {
         if (!context.isValid()) return Optional.empty();
         if (!context.cspell.metadata()
             .evaluateAgainst(cad)) {
-            feedback(player, "psimisc.weak_cad");
+            if (!world.isRemote) feedback(player, "psimisc.weak_cad");
             return Optional.empty();
         }
         int cost = Math.max(
@@ -80,9 +80,11 @@ public final class LegacySpellCasting {
         spell = event.getSpell();
         context = event.getContext();
         if (cost > 0) PsiEnergyRuntime.deduct(data, cost, cooldown, true, false, false, NetworkPlayerPsiSync.INSTANCE);
-        if (cost != 0 && sound > 0)
+        if (!world.isRemote && cost != 0 && sound > 0)
             world.playSoundAtEntity(player, "psi:cad_shoot", sound, (float) (0.5 + Math.random() * 0.5));
-        ArrayList<Entity> entities = acceptor.castSpell(context);
+        ArrayList<Entity> entities = new ArrayList<>();
+        if (world.isRemote) acceptor.predictSpell(context);
+        else entities = acceptor.castSpell(context);
         MinecraftForge.EVENT_BUS.post(new SpellCastEvent(spell, context, player, data, cad, bullet));
         return Optional.of(entities);
     }

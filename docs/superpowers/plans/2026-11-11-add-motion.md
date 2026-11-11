@@ -1,10 +1,10 @@
 # Add Motion implementation plan
 
 - [x] Close potion increment and verify clean inherited state; preserve Source references/baseline.
-- [ ] Independent design check and RED registration/metadata contract.
-- [ ] Both tricks, aggregation/network/accessor, real CAD prediction and opt-in safe prefix.
-- [ ] Two original textures/localization/catalog and affected selection expectations.
-- [ ] Focused native/codec/client/prefix validation and independent implementation review.
+- [x] Independent design check and RED registration/metadata contract.
+- [x] Both tricks, aggregation/network/accessor, real CAD prediction and opt-in safe prefix.
+- [x] Two original textures/localization/catalog and affected selection expectations.
+- [x] Focused native/codec/client/prefix validation and independent implementation review.
 - [ ] Local implementation commit, one reobfJar and artifact inspection.
 - [ ] Current coverage/validation documentation and final review/closure.
 

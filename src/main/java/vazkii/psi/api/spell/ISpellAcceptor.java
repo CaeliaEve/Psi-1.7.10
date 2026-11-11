@@ -64,6 +64,8 @@ public interface ISpellAcceptor {
         return null;
     }
 
+    default void predictSpell(SpellContext context) {}
+
     default double getCostModifier() {
         return 1.0;
     }

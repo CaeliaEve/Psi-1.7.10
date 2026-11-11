@@ -20,5 +20,5 @@ Root is the only writer/build executor. Review agents are read-only. Existing fi
 
 ## Validation and limits
 
-RED one focused metadata/registration test, then implement. Extend existing native readers, CAD success/denied, client network handlers and codec, catalog and panel methods only where affected. Test actual mixin-transformed handler in CAD scenario. Add a focused safe-prefix test in the same small motion test class. No new native launch entry, fixtures or broad regression suite.
+RED one focused metadata/registration test, then implement. Extend existing native readers, CAD success/denied, client network handlers and codec, catalog and panel methods only where affected. Test the actual mixin-transformed handler and complete CAD→END→owner chain inside the existing LegacyDamageHookScenarios.run path; ordinary CAD scenarios validate client admission/prediction without an MP flush. Update the two existing fixed client handler counts for id 4. Add a focused safe-prefix test in the same small motion test class. No new native launch entry, fixtures or broad regression suite.
 One format pass and targeted GREEN; repeat only failed/changed cases. Independent specification and quality review, local commit, one reobfJar and actual artifact/resource/class inspection. Game/Angelica/multiplayer visual acceptance remains open and will not be claimed.

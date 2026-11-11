@@ -13,6 +13,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
+import vazkii.psi.common.core.handler.AdditiveMotionHandler;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModSpellItems;
@@ -47,6 +48,7 @@ public final class Psi {
         ProgrammerEditQueue.register();
         PsiPlayerGameplay.register();
         DelayedSpellHandler.register();
+        AdditiveMotionHandler.register();
         proxy.registerHandlers();
     }
 

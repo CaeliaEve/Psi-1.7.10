@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.network.message.EnergyMessage;
+import vazkii.psi.common.network.message.MessageAdditiveMotion;
 
 /** Dedicated-server boundary; only the injected client proxy may accept client packets. */
 public class CommonProxy {
@@ -19,6 +20,12 @@ public class CommonProxy {
     }
 
     public void registerHandlers() {}
+
+    public void recordPredictedMotion(double x, double y, double z) {}
+
+    public void enqueue(INetHandler connection, MessageAdditiveMotion message) {
+        throw new IllegalStateException("Client motion packet received through the server proxy");
+    }
 
     public void openProgrammer(World world, EntityPlayer player, TileProgrammer tile) {}
 

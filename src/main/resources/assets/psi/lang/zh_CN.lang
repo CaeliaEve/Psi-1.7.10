@@ -343,3 +343,10 @@ psi.spellpiece.trick_slowness.desc=赋予缓慢效果
 psi.spellpiece.trick_weakness=启动式:虚弱
 psi.spellpiece.trick_weakness.desc=赋予虚弱效果
 psi.spellerror.immunetarget=错误:目标实体免疫伤害或为boss.
+
+psi.spellpiece.trick_add_motion=启动式:附加运动
+psi.spellpiece.trick_add_motion.desc=给予实体一个特定方向上的速度
+psi.spellpiece.trick_mass_add_motion=启动式:群体运动
+psi.spellpiece.trick_mass_add_motion.desc=给予实体列表内的所有实体一个速度
+psi.spellparam.direction=方向
+psi.spellparam.speed=速度

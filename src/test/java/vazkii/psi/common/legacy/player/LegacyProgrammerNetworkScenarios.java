@@ -59,7 +59,7 @@ public final class LegacyProgrammerNetworkScenarios {
         assertNotNull(server);
         assertEquals(1, LegacyEnergyNetworkScenarios.handlerCount(server), "register exactly one SERVER edit handler");
         assertEquals(
-            3,
+            4,
             LegacyEnergyNetworkScenarios.handlerCount(NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT)));
         handlerName(server);
         EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);

@@ -5,7 +5,7 @@
   "refmap": "mixins.psi.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(PREINIT)",
-  "mixins": ["EntityPlayerDamageMixin"],
+  "mixins": ["EntityPlayerDamageMixin", "NetHandlerPlayServerAccessor"],
   "injectors": {
     "defaultRequire": 1
   }

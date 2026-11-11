@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 
@@ -43,15 +44,39 @@ public final class CompiledSpell {
         return new SpellExecutionContext(this, cast, debug);
     }
 
+    public void safePredict(SpellCastContext cast) {
+        if (!cast.caster().worldObj.isRemote) return;
+        SpellExecutionContext context = begin(cast, ignored -> {});
+        try {
+            resume(context, true);
+        } catch (SpellRuntimeException ignored) {
+            // Authoritative execution supplies runtime feedback.
+        } finally {
+            context.current = null;
+            context.finish();
+        }
+    }
+
     void resume(SpellExecutionContext context) {
+        resume(context, false);
+    }
+
+    private void resume(SpellExecutionContext context, boolean prediction) {
         if (context.owner != this) throw new IllegalArgumentException("Execution belongs to another spell");
         if (context.terminal || context.delayTicks > 0) return;
         try {
             while (!context.remaining.isEmpty()) {
                 Action action = context.remaining.removeLast();
+                if (prediction && action.behavior.kind() == PieceBehavior.Kind.TRICK
+                    && !(action.behavior instanceof IClientPredictable)) {
+                    context.finish();
+                    return;
+                }
                 context.current = action;
                 try {
-                    Object result = action.behavior.execute(action.piece, context);
+                    Object result = prediction && action.behavior instanceof IClientPredictable
+                        ? ((IClientPredictable) action.behavior).executePrediction(action.piece, context)
+                        : action.behavior.execute(action.piece, context);
                     Class<?> type = action.behavior.evaluationType();
                     if (type != null && type != Void.class) context.results[action.x][action.y] = result;
                 } catch (SpellRuntimeException error) {

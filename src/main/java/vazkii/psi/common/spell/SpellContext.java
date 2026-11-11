@@ -51,6 +51,10 @@ public final class SpellContext {
         return owner != null && owner.metadata().errorsSuppressed;
     }
 
+    public void safePredict() {
+        cspell.safePredict(new SpellCastContext(caster, focalPoint, loopcastIndex));
+    }
+
     public void safeExecute() {
         if (caster.worldObj.isRemote) return;
         try {

@@ -50,6 +50,10 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         return ItemSpellDrive.clearIfSneaking(stack, world, player);
     }
 
+    public void predictSpell(ItemStack stack, SpellContext context) {
+        context.safePredict();
+    }
+
     public ArrayList<Entity> castSpell(ItemStack stack, SpellContext context) {
         context.safeExecute();
         return new ArrayList<>();
@@ -86,6 +90,11 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         @Override
         public ArrayList<Entity> castSpell(SpellContext context) {
             return ((ItemSpellBullet) stack.getItem()).castSpell(stack, context);
+        }
+
+        @Override
+        public void predictSpell(SpellContext context) {
+            ((ItemSpellBullet) stack.getItem()).predictSpell(stack, context);
         }
 
         @Override

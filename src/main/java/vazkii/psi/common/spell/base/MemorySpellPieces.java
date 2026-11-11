@@ -9,6 +9,7 @@ import net.minecraft.item.ItemStack;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
@@ -84,7 +85,7 @@ public final class MemorySpellPieces {
         }
     }
 
-    private static final class SaveVector extends MemoryPiece {
+    private static final class SaveVector extends MemoryPiece implements IClientPredictable {
 
         SaveVector() {
             super(
@@ -101,6 +102,10 @@ public final class MemorySpellPieces {
 
         public Class<?> evaluationType() {
             return Void.class;
+        }
+
+        public Object executePrediction(PieceDocument piece, Execution execution) {
+            return execute(piece, execution);
         }
 
         public Object execute(PieceDocument piece, Execution execution) {

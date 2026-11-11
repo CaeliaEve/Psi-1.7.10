@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            104,
+            106,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1089,6 +1089,15 @@ class ProgrammerPieceCatalogTest {
                         .get(0)
                         .side(entry.newPiece()));
             }
+        }
+        for (String id : new String[] { "trick_add_motion", "trick_mass_add_motion" }) {
+            ProgrammerPieceCatalog.Entry motion = catalog.byId("psi:" + id);
+            int[] colors = { 0xD2CC2A, 0x3ED22A, 0xD22A2A };
+            for (int i = 0; i < 3; i++) assertEquals(
+                colors[i],
+                motion.parameters()
+                    .get(i)
+                    .color());
         }
         // Source ID, parameter order and arrow colors for the 27 additions.
         Object[][] numericEntries = {

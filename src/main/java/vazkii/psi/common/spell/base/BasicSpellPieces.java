@@ -41,6 +41,7 @@ public final class BasicSpellPieces {
         ListSpellPieces.register(registry);
         NearbySpellPieces.register(registry);
         PotionSpellPieces.register(registry);
+        AddMotionSpellPieces.register(registry);
         return registry;
     }
 

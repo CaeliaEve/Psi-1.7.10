@@ -1,6 +1,6 @@
 package vazkii.psi.common.legacy.loading;
 
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,7 +20,7 @@ public final class PsiEarlyMixinLoader implements IFMLLoadingPlugin, IEarlyMixin
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
-        return Collections.singletonList("EntityPlayerDamageMixin");
+        return Arrays.asList("EntityPlayerDamageMixin", "NetHandlerPlayServerAccessor");
     }
 
     @Override

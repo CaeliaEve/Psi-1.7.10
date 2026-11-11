@@ -66,14 +66,13 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if (world.isRemote) return stack;
         PsiPlayerProperties data = PsiPlayerProperties.get(player);
         if (data.getCADProgrammingCooldown() > 0) return stack;
         if (PsiAPI.getPlayerCAD(player) != stack) {
             ChatComponentTranslation message = new ChatComponentTranslation("psimisc.multiple_cads");
             message.getChatStyle()
                 .setColor(EnumChatFormatting.RED);
-            player.addChatMessage(message);
+            if (!world.isRemote) player.addChatMessage(message);
             return stack;
         }
         ItemStack bullet = ISocketable.socketable(stack)

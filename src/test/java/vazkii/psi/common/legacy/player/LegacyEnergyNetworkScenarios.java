@@ -27,8 +27,10 @@ import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
 import vazkii.psi.Psi;
 import vazkii.psi.client.ClientEnergyInbox;
+import vazkii.psi.client.ClientMotionInbox;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.EnergyMessage;
+import vazkii.psi.common.network.message.MessageAdditiveMotion;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
@@ -60,8 +62,12 @@ public final class LegacyEnergyNetworkScenarios {
                 EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "clientenergy");
                 PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
                 if (scenario.endsWith("application")) application(properties);
-                else if (scenario.endsWith("handlers")) handlers(player, properties);
-                else inbox(player, properties);
+                else if (scenario.endsWith("handlers")) {
+                    EntityPlayer nativePlayer = LegacyEnergyServerFixture.player(directory);
+                    ((net.minecraft.world.WorldServer) nativePlayer.worldObj).onEntityAdded(nativePlayer);
+                    nativePlayer.worldObj.isRemote = true;
+                    handlers(nativePlayer, PsiPlayerProperties.attach(nativePlayer));
+                } else inbox(player, properties);
             }
             System.out.println(
                 "ENERGY_NETWORK_EVIDENCE " + scenario
@@ -203,7 +209,7 @@ public final class LegacyEnergyNetworkScenarios {
         }
         FMLEmbeddedChannel client = NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT);
         FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
-        assertEquals(3, handlerCount(client));
+        assertEquals(4, handlerCount(client));
         assertEquals(1, handlerCount(server));
     }
 
@@ -526,8 +532,10 @@ public final class LegacyEnergyNetworkScenarios {
             null,
             manager);
         manager.setNetHandler(connection);
-        proxy.registerHandlers();
-        proxy.registerHandlers();
+        // Register native event subscribers without bootstrapping the unrelated GTNHLib rendering/model loader.
+        FMLCommonHandler.instance()
+            .bus()
+            .register(proxy);
         FMLCommonHandler.instance()
             .bus()
             .post(new FMLNetworkEvent.ClientConnectedToServerEvent(manager, "MODDED"));
@@ -594,6 +602,58 @@ public final class LegacyEnergyNetworkScenarios {
             packet.payload()
                 .release();
         }
+        java.lang.reflect.Field motionField = proxy.getClass()
+            .getDeclaredField("motionInbox");
+        motionField.setAccessible(true);
+        ClientMotionInbox motion = (ClientMotionInbox) motionField.get(proxy);
+        player.motionX = player.motionY = player.motionZ = 0;
+        player.isAirBorne = false;
+        player.ticksExisted = 200;
+        motion.record(200, 0.1, 0, 0);
+        motion.record(200, 0.2, 0, 0);
+        player.motionX = 0.3;
+        packet = (FMLProxyPacket) PsiNetwork.channel()
+            .getPacketFrom(new MessageAdditiveMotion(player.getEntityId(), 0.3, 0.125, 9.75, true));
+        try {
+            final FMLProxyPacket incoming = packet;
+            Thread worker = new Thread(() -> client.writeInbound(incoming), "psi-motion-codec-thread");
+            worker.start();
+            worker.join();
+            client.checkException();
+            assertEquals(0.3, player.motionX);
+            assertEquals(0D, player.motionY);
+            motion.drain(connection, player);
+            assertEquals(0.3, player.motionX, 1e-12);
+            assertEquals(0.125, player.motionY);
+            assertEquals(9.75, player.motionZ);
+            assertFalse(player.isAirBorne, "packet application must not call addVelocity");
+        } finally {
+            packet.payload()
+                .release();
+        }
+        // Reused decoder objects cannot mutate queued payloads; ordinary packets do not consume predictions.
+        MessageAdditiveMotion decoder = new MessageAdditiveMotion(player.getEntityId(), 1, 0, 0, false);
+        motion.record(200, 2, 0, 0);
+        motion.enqueue(connection, decoder);
+        ByteBuf replacement = Unpooled.buffer();
+        try {
+            new MessageAdditiveMotion(-1, 99, 0, 0, true).toBytes(replacement);
+            decoder.fromBytes(replacement);
+        } finally {
+            replacement.release();
+        }
+        motion.enqueue(connection, decoder); // Missing entity does not consume the ledger.
+        motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 2, 0, 0, true));
+        motion.drain(connection, null);
+        assertEquals(0.3, player.motionX, 1e-12);
+        motion.drain(connection, player);
+        assertEquals(1.3, player.motionX, 1e-12);
+        motion.record(99, 9, 0, 0); // Age 101: discarded at reconciliation only.
+        motion.record(100, 4, 0, 0); // Exact age 100: retained.
+        motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 5, 0, 0, true));
+        motion.drain(connection, player);
+        assertEquals(2.3, player.motionX, 1e-12);
+        motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 7, 0, 0, false));
         FMLCommonHandler.instance()
             .bus()
             .post(new FMLNetworkEvent.ClientDisconnectionFromServerEvent(manager));
@@ -602,6 +662,20 @@ public final class LegacyEnergyNetworkScenarios {
             30,
             properties.state()
                 .availablePsi());
+        motion.drain(connection, player);
+        assertEquals(2.3, player.motionX, 1e-12, "disconnect discards queued packets");
+        INetHandler fresh = new net.minecraft.client.network.NetHandlerPlayClient(
+            null,
+            null,
+            new net.minecraft.network.NetworkManager(true));
+        motion.connected(fresh);
+        motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 99, 0, 0, false));
+        motion.enqueue(fresh, new MessageAdditiveMotion(player.getEntityId(), 1, 0, 0, true));
+        motion.disconnected(connection);
+        motion.drain(connection, player);
+        assertEquals(2.3, player.motionX, 1e-12);
+        motion.drain(fresh, player);
+        assertEquals(3.3, player.motionX, 1e-12, "no prediction applies the full authoritative delta");
         FMLCommonHandler.instance()
             .bus()
             .unregister(proxy);

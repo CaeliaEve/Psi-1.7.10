@@ -31,11 +31,13 @@ import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.network.message.EnergyMessage;
+import vazkii.psi.common.network.message.MessageAdditiveMotion;
 
 /** The only boundary that links Minecraft's client singleton. */
 public final class ClientProxy extends CommonProxy {
 
     private final ClientEnergyInbox inbox = new ClientEnergyInbox();
+    private final ClientMotionInbox motionInbox = new ClientMotionInbox();
     private boolean registered;
     private int ticksInGame;
     private float partialTicks;
@@ -112,14 +114,27 @@ public final class ClientProxy extends CommonProxy {
         inbox.enqueue(connection, message);
     }
 
+    @Override
+    public void recordPredictedMotion(double x, double y, double z) {
+        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+        motionInbox.record(player == null ? 0 : player.ticksExisted, x, y, z);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageAdditiveMotion message) {
+        motionInbox.enqueue(connection, message);
+    }
+
     @SubscribeEvent
     public void connected(FMLNetworkEvent.ClientConnectedToServerEvent event) {
         inbox.connected(event.handler);
+        motionInbox.connected(event.handler);
     }
 
     @SubscribeEvent
     public void disconnected(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         inbox.disconnected(event.handler);
+        motionInbox.disconnected(event.handler);
     }
 
     @SubscribeEvent
@@ -127,6 +142,7 @@ public final class ClientProxy extends CommonProxy {
         Minecraft minecraft = Minecraft.getMinecraft();
         if (event.phase == TickEvent.Phase.START) {
             inbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
+            motionInbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
         } else {
             if (!minecraft.isGamePaused()) {
                 ++ticksInGame;

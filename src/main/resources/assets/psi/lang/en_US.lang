@@ -343,3 +343,10 @@ psi.spellpiece.trick_slowness.desc=Applies a Slowness effect
 psi.spellpiece.trick_weakness=Trick: Weakness
 psi.spellpiece.trick_weakness.desc=Applies a Weakness effect
 psi.spellerror.immunetarget=ERROR: Target entity is immune or a boss.
+
+psi.spellpiece.trick_add_motion=Trick: Add Motion
+psi.spellpiece.trick_add_motion.desc=Adds motion to target Entity
+psi.spellpiece.trick_mass_add_motion=Trick: Mass Add Motion
+psi.spellpiece.trick_mass_add_motion.desc=Adds motion to all entities in target Entity List
+psi.spellparam.direction=Direction
+psi.spellparam.speed=Speed

@@ -3,6 +3,7 @@ package vazkii.psi.common.spell.base;
 import java.util.Collections;
 import java.util.List;
 
+import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
@@ -23,7 +24,7 @@ public final class FlowControlSpellPieces {
         registry.register("psi:trick_evaluate", new Evaluate());
     }
 
-    private static final class Die implements PieceBehavior {
+    private static final class Die implements PieceBehavior, IClientPredictable {
 
         public Kind kind() {
             return Kind.TRICK;
@@ -39,6 +40,10 @@ public final class FlowControlSpellPieces {
 
         public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
             metadata.addComplexity(1);
+        }
+
+        public Object executePrediction(PieceDocument piece, Execution execution) {
+            return execute(piece, execution);
         }
 
         public Object execute(PieceDocument piece, Execution execution) {

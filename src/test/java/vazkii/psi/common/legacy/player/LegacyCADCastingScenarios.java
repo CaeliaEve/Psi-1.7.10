@@ -227,6 +227,99 @@ public final class LegacyCADCastingScenarios {
             assertInstanceOf(S1EPacketRemoveEntityEffect.class, channel.readOutbound());
             assertNull(channel.readOutbound());
         }
+        clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void clientMotion(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        vazkii.psi.common.CommonProxy previous = Psi.proxy;
+        double[] recorded = { 0 };
+        Psi.proxy = new vazkii.psi.common.CommonProxy() {
+
+            public void recordPredictedMotion(double x, double y, double z) {
+                recorded[0] += y;
+            }
+        };
+        player.worldObj.isRemote = true;
+        player.motionX = player.motionY = player.motionZ = 0;
+        events.cost = null;
+        try {
+            int pre = events.pre, post = events.post;
+            for (int cast = 0; cast < 2; cast++) {
+                data.state()
+                    .availablePsi(1000);
+                ItemStack bullet = selected(cad);
+                ItemSpellDrive.setSpell(bullet, motionSpell());
+                ISocketable.socketable(cad)
+                    .setBulletInSocket(1, bullet);
+                cad.getItem()
+                    .onItemRightClick(cad, player.worldObj, player);
+                assertEquals(
+                    876,
+                    data.state()
+                        .availablePsi()); // 87 / 70% = 124, source truncation.
+            }
+            assertEquals(pre + 2, events.pre);
+            assertEquals(post + 2, events.post);
+            assertEquals(0.6, player.motionY, 1e-12);
+            assertEquals(0.6, recorded[0], 1e-12);
+            assertNull(channel.readOutbound(), "prediction neither dispatches server effects nor sends owner packets");
+            for (String control : new String[] { "trick_debug", "trick_delay", "trick_evaluate", "trick_die" }) {
+                SpellDocument doc = motionSpell();
+                doc.put(0, 0, piece("psi:" + control, control.equals("trick_delay") ? "time" : "target", 4));
+                doc.put(1, 0, number(control.equals("trick_die") ? "0" : "1"));
+                SpellContext context = new SpellContext().setPlayer(player)
+                    .setSpell(doc);
+                assertTrue(context.isValid());
+                context.safePredict();
+                assertEquals(0.6, player.motionY, 1e-12, control);
+            }
+            SpellDocument doc = motionSpell();
+            doc.put(0, 0, piece("psi:trick_save_vector", "number", 4, "target", 2));
+            doc.put(1, 0, number("1"));
+            doc.put(0, 1, piece("psi:operator_vector_construct"));
+            ((vazkii.psi.api.cad.ICAD) cad.getItem())
+                .setStoredVector(cad, 0, new vazkii.psi.api.internal.Vector3(9, 9, 9));
+            SpellContext context = new SpellContext().setPlayer(player)
+                .setSpell(doc);
+            assertTrue(context.isValid());
+            context.safePredict();
+            assertEquals(0D, ((vazkii.psi.api.cad.ICAD) cad.getItem()).getStoredVector(cad, 0).x);
+            assertEquals(0.9, player.motionY, 1e-12, "Save Vector opts in and permits later motion");
+            doc = motionSpell();
+            doc.put(4, 3, piece("psi:operator_vector_divide", "vector1", 3, "number2", 4));
+            doc.put(3, 3, piece("psi:operator_vector_construct"));
+            doc.put(5, 3, number("0"));
+            doc.put(4, 2, piece("psi:error_catch", "target", 2, "fallback", 4));
+            doc.put(5, 2, piece("psi:operator_vector_construct", "y", 1));
+            doc.put(5, 1, number("1"));
+            context = new SpellContext().setPlayer(player)
+                .setSpell(doc);
+            assertTrue(context.isValid());
+            context.safePredict();
+            context.safePredict();
+            assertEquals(1.5, player.motionY, 1e-12, "catcher replacement and fresh prediction state");
+            assertNull(channel.readOutbound());
+        } finally {
+            player.worldObj.isRemote = false;
+            Psi.proxy = previous;
+        }
+    }
+
+    static SpellDocument motionSpell() {
+        SpellDocument doc = new SpellDocument("motion", new UUID(0, 104));
+        doc.put(4, 4, piece("psi:trick_add_motion", "target", 4, "direction", 1, "speed", 2));
+        doc.put(5, 4, piece("psi:selector_caster"));
+        doc.put(4, 3, piece("psi:operator_vector_construct", "y", 1));
+        doc.put(4, 2, number("1"));
+        doc.put(4, 5, number("1"));
+        return doc;
+    }
+
+    private static PieceDocument number(String value) {
+        NBTTagCompound tag = piece("psi:constant_number").data();
+        tag.setString("constantValue", value);
+        return new PieceDocument(tag);
     }
 
     // Cancel and each literal guard must leave energy, cooldown, magazine, execution and post event unchanged.
@@ -258,7 +351,9 @@ public final class LegacyCADCastingScenarios {
                 .onItemRightClick(cad, player.worldObj, player));
         translated(channel, "psimisc.multiple_cads");
         player.inventory.setInventorySlotContents(20, null);
-        // Controlled logical side only; this does not start a client or assert prediction/particles.
+        // Client admission still rejects an overflowed player without events/payment.
+        data.state()
+            .overflowed(true);
         player.worldObj.isRemote = true;
         cad.getItem()
             .onItemRightClick(cad, player.worldObj, player);

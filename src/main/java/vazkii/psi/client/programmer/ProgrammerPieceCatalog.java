@@ -151,6 +151,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_wither", "void", YELLOW, RED, BLUE);
         add(entries, registry, "trick_slowness", "void", YELLOW, RED, BLUE);
         add(entries, registry, "trick_weakness", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_add_motion", "void", YELLOW, GREEN, RED);
+        add(entries, registry, "trick_mass_add_motion", "void", YELLOW, GREEN, RED);
         return new ProgrammerPieceCatalog(entries);
     }
 
