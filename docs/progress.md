@@ -3,6 +3,21 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The list-selection increment brings actual common behavior coverage to **77/173**,
+with 77 Programmer entries/80 choices over 25/25/25/5 pages. Random Entity
+returns an original reference and rejects empty lists before drawing an index.
+Remove From List reads both inputs before checking its target and copies the
+container, removing only its first equal entity. Thirteen distinct focused
+methods passed; independent task and whole-increment reviews found no new
+findings. The sole reobfJar at `6580ef1` passed in 10s; inspection accepted
+155 Java8 base classes, 130 common/API/entry classes, 99 Java21 variants and
+92 matching source resources. All 7450 protected files and 16 Source references
+stayed unchanged through inspection. The first Task1 GREEN compile failure
+and the successful green-2 evidence are both preserved.
+See [validation](list-selection-validation.md) and
+[review](reviews/list-selection-review.md). Vector piecewise minimum/maximum
+follow; actual game/GL/Angelica acceptance and inherited observations remain open.
+
 The six list components bring actual common behavior coverage to **75/173**,
 with 75 Programmer entries/78 choices over 25/25/25/3 pages. The new wrapper
 preserves source copying, duplicate entries, ID ordering and reference choices;
@@ -14,7 +29,8 @@ inspection accepted 155 Java8 base classes, 130 common/API/entry classes,
 99 Java21 variants and 90 matching source resources. All 7436 protected files
 and 22 Source references stayed unchanged through artifact inspection.
 See [validation](list-pieces-validation.md) and
-[review](reviews/list-pieces-review.md). Random entity and list removal follow;
+[review](reviews/list-pieces-review.md). The subsequent list-selection increment
+is described above;
 actual game/GL/Angelica acceptance and inherited observations remain open.
 
 The three entity readers bring actual common behavior coverage to **69/173**,
@@ -201,8 +217,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **75/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is the six list components.
+Current coverage is **77/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is vector piecewise minimum and maximum.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

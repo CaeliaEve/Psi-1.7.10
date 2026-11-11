@@ -1,6 +1,6 @@
 # 实体列表选择与移除正式设计
 
-状态：正式设计，前置已实际关闭；2026-11-11；本批尚未实施。以下future准备语境保留，下方实际交接优先。工作根 E:/codex/Psi-1.7.10；source 根 E:/codex/Psi-master/Xplat/src/main 只读。此轮仅准备 design-draft.md、plan-draft.md、design-preparation-report.md。这是既有列表 family 的 bounded 扩展；用户/root 已指定写未来草稿，沿用完整移植、路线A、旧版替代、Angelica必需及持续推进授权，不重复提问。技能的默认正式docs/commit/实施交接不适用于本轮仅ignored草稿的明确范围。
+状态：本批已实际关闭；2026-11-11。下文保留准备与正式交接语境，末尾实际验收优先。工作根 E:/codex/Psi-1.7.10；source 根 E:/codex/Psi-master/Xplat/src/main 只读。此轮仅准备 design-draft.md、plan-draft.md、design-preparation-report.md。这是既有列表 family 的 bounded 扩展；用户/root 已指定写未来草稿，沿用完整移植、路线A、旧版替代、Angelica必需及持续推进授权，不重复提问。技能的默认正式docs/commit/实施交接不适用于本轮仅ignored草稿的明确范围。
 
 ## 启动硬前置
 
@@ -78,3 +78,7 @@ root独占一次末包与Angelica必要集成审计。当前仅静态草稿检�
 memory、entity和六list均已实际整体关闭。六list docs关闭HEAD为7781ba322ef14828d008f7ba25a749991e2eee30；原production/artifact HEAD为842173c7bd2796ec3fe900b27e1467f50df2dad7。原artifact JSON逐bytes继承，JAR SHA ABF7F6594046C195607A73F1955FFD5FEB7987D58C593A34604F0E2933912CD4；155 base52/130commonAPIentry/99MR65/90resources。最后真实Catalog7/Panel2 XML均全0，对应四份GREEN原bytes已逐路径hash及无-w Git blob绑定原production HEAD；prepared不改原身份。
 
 实际75/173common、75Catalog/78choices、25/25/25/3，两个selection ID尚缺。现有wrapper/family、两个普通方法和native helper已按原签名复核，可原位扩展。候选实施后77/80、25/25/25/5；in:list8/out:list5，in:entity因译名匹配从9至11；这是新行为预期，真实结果由实际GREEN证明。native复用原low/left/right，新增容器[low,left,right,left]删除right后必须[low,right,left]，可区分首个equals与identity/全删，保持原容器。root为唯一生产/Gradle/HEAD/index执行者，子代理只读协作；不重跑前批成功测试/末包。正式BASE为本spec/plan提交后的真实40位HEAD，随后仅一次capture。
+
+## 2026-11-11 实际验收
+
+正式BASE e80219da1d3c63b0a98918c39b3836ca6cbdf916；Task1 dbd27bb6485ced1839cb826c54aa1bac2a429954；Task2/原artifact HEAD 6580ef11ecd0c8a843bfecbd1fc3caef7b45c203。两任务和整批独立审查新C0/I0/M0；13不同方法实际通过。Task1首次GREEN编译失败保留，green-2通过；Task2唯一GREEN通过。实际77/173common、77/80目录/选择、25/25/25/5分页。唯一末包exit0/10s，155base52/130commonAPIentry/99MR65/92resources，7450protected/16Source与11GREEN路径通过；SHA256 1FC36234F5ED1BD7CD319FB126C0CCAED044C59A574AC4D1E1D373800A49906A。详见docs/list-selection-validation.md；游戏/Angelica及继承M1/M2仍open，完整移植继续。

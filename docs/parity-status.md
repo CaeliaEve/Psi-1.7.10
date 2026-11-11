@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-75 source-derived common component behaviors, registered CAD component/stat/battery/
+77 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,28 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## List selection and removal
+
+Random Entity returns an original entity reference, raises nulltarget for an
+empty wrapper before using ThreadLocalRandom, and preserves null-wrapper NPE.
+Remove From List reads target then list before its null-target check. Its new
+wrapper copies the container and removes only the first equals match, preserving
+remaining references/order and the input, including when the target is absent.
+
+At `dbd27bb` and `6580ef1`, thirteen distinct focused methods passed. Task1's
+first GREEN had a duplicate local-name compile failure; the retained green-2
+passed in 18s. Task2 passed in 29s. Independent task and increment reviews found
+no new findings. The sole final reobfJar passed in 10s: 155 Java8 base classes,
+130 common/API/entry classes, 99 Java21 variants and 92 Source/live/JAR resource
+matches. All 7450 protected files and 16 Source references stayed unchanged.
+The Programmer has 77 entries/80 choices over 25/25/25/5 pages, two original
+PNGs and four appended original values per locale. Actual list/entity input
+search and result types are verified. Current behavior/CAD/message counts are
+**77/173, 36/38 and 4/16**.
+See [validation](list-selection-validation.md) and
+[review](reviews/list-selection-review.md). Vector piecewise minimum/maximum
+follow; game, persistent server/multiplayer, GL/fonts and Angelica remain open.
 
 ## Six list components
 
@@ -27,9 +49,10 @@ variants and 90 matching source/live/JAR resources. All 7436 protected files
 and 22 Source references stayed unchanged. The Programmer has 75 entries and
 78 choices over 25/25/25/3 pages; both locales append 17 source values and the
 six original PNGs are packaged. Wrapper input types feed search and tooltips.
-Current behavior/CAD/message counts are **75/173, 36/38 and 4/16**.
+At that checkpoint, behavior/CAD/message counts were **75/173, 36/38 and 4/16**.
 See [validation](list-pieces-validation.md) and
-[review](reviews/list-pieces-review.md). Random entity and list removal follow;
+[review](reviews/list-pieces-review.md). The subsequent list-selection increment
+is described above;
 game, persistent server/multiplayer, GL/fonts and Angelica remain unaccepted.
 
 ## Entity position, height and health
@@ -348,7 +371,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **75/173**, CAD component definitions **36/38**, messages **4/16**.
+is **77/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -365,7 +388,7 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 behaviors, the eighteen vector operators below, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
-entity readers and six list components (75 of 173).
+entity readers, six list components and random entity/list removal (77 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -491,7 +514,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 75 of 173.
+from these isolated calculations. Current common component coverage is 77 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -523,7 +546,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 75 common behaviors do not establish a complete port. Remaining
+The 77 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, client prediction, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
