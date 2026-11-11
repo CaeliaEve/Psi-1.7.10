@@ -3,6 +3,21 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The Entity Motion increment brings actual common behavior coverage to **80/173**,
+with 80 Programmer entries/83 choices over 25/25/25/8 pages. Each target player
+owns two nonpersistent START position samples; Motion uses the penultimate
+sample only below the source magnitude threshold and otherwise copies native
+velocity. Death, dimension changes and both Clone paths clear history while
+same-owner attach preserves it. Full Eidos rewind remains separate work.
+Six distinct focused methods passed; independent task and whole-increment
+reviews found no new findings. The sole reobfJar at `8119e1f` passed in 10s;
+inspection accepted 155 Java8 base classes, 130 common/API/entry classes,
+99 Java21 variants and 95 matching source resources. All 7461 protected tracked
+files and 14 Source references stayed unchanged through inspection.
+See [validation](entity-motion-validation.md) and [review](reviews/entity-motion-review.md).
+Closest To Point follows; actual game/GL/Angelica acceptance and inherited
+observations remain open.
+
 The vector-piecewise increment brings actual common behavior coverage to **79/173**,
 with 79 Programmer entries/82 choices over 25/25/25/7 pages. Minimum and maximum
 read both inputs before using Math.min/max on the shared Vector3.zero object;
@@ -15,7 +30,8 @@ reobfJar at `f423739` passed in 10s; inspection accepted 155 Java8 base classes,
 130 common/API/entry classes, 99 Java21 variants and 94 matching source resources.
 All 7458 protected tracked files and eight Source references stayed unchanged.
 See [validation](vector-piecewise-validation.md) and
-[review](reviews/vector-piecewise-review.md). Entity Motion follows; actual
+[review](reviews/vector-piecewise-review.md). The subsequent Entity Motion
+increment is described above; actual
 game/GL/Angelica acceptance and inherited observations remain open.
 
 The list-selection increment brings actual common behavior coverage to **77/173**,
@@ -233,8 +249,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **79/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Entity Motion.
+Current coverage is **80/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is Closest To Point.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

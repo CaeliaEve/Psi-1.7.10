@@ -1,6 +1,6 @@
 # Entity Motion 最小移植设计（formal）
 
-**状态：**2026-11-11，vector-piecewise 已于 f44621940028f327f569c5987646c43e955244a4 实际关闭；本批设计经独立审查 C0/I0/M0。既定完整移植、路线A、Angelica必需依赖与旧版替代接口继续有效。正式BASE将在本次两文档提交后捕获，不替换上一批产物生产HEAD。
+**状态：**2026-11-11，vector-piecewise 已于 f44621940028f327f569c5987646c43e955244a4 实际关闭；本批设计经独立审查 C0/I0/M0。既定完整移植、路线A、Angelica必需依赖与旧版替代接口继续有效。实际BASE为8802a106a3a81c81091c211fd41006c50cb1c238；Task1为3e7d953a6098cdd75e1ee7f31f0e4212064fe67a；Task2及正式产物生产HEAD为8119e1f65afe57ad10fbd010d5d46e22b00afc68。独立任务/整批审查均新增C0/I0/M0，六方法和唯一正式末包已通过。完整Eidos及游戏/Angelica验收仍开放。
 
 **目标：**新增真实组件 `psi:operator_entity_motion`，包括其玩家历史分支和 Programmer 资源。仅实现当前 Motion 所需的两位置样本；完整 Eidos 轨迹及回溯另批交付。
 
@@ -126,7 +126,7 @@ psi.spellpiece.operator_entity_motion.desc=获取一个实体的运动矢量
 
 复制唯一 Source 原 PNG。复用既有 Entity、Vector3、target、NULL_TARGET 资源。
 
-Panel 生产代码不改。Catalog 的既有总数断言增加1；数字组件区间不受 entity 区域新增影响。两条 Panel 方法只修改受到新项影响的 entity 搜索列表和分页常量。正式 BASE 确定后重新推导实际数量、各页首项和选中下标；不沿用本轮尚未关闭 vector 批的数字。
+Panel 生产代码不改。Catalog 的既有总数断言增加1；数字组件区间不受 entity 区域新增影响。两条 Panel 方法只修改受到新项影响的 entity 搜索列表和分页常量。已依据正式 BASE 重推实际数量、各页首项和选中下标，并由四个客户端相关方法的实际 GREEN XML 验证；具体结果见[验证记录](../../entity-motion-validation.md)。
 
 
 

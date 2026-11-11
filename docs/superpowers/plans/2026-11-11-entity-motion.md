@@ -12,15 +12,15 @@
 
 - [x] 当前 vector 批真实整体关闭：f44621940028f327f569c5987646c43e955244a4。
 - [x] Root 保存上一批原artifact JSON、九路径GREEN字节与三个实际XML，绑定原生产HEAD。
-- [ ] Root 将设计/计划作为正式文档保存，并在正式文档提交后捕获实际40位 BASE。
-- [ ] 基于该 BASE 记录上述11路径、非 allowed 保护项、原 lang 字节、Source 引用指纹与继承状态。
+- [x] Root 将设计/计划作为正式文档保存，并在正式文档提交后捕获实际40位 BASE。
+- [x] 基于该 BASE 记录上述11路径、非 allowed 保护项、原 lang 字节、Source 引用指纹与继承状态。
 - [x] 从已关闭Catalog79与未改Panel规则重算预期：80entries/83choices/pages25/25/25/8；page-first为connector,operator_gamma_function,operator_sum,selector_saved_vector。这是预期，实际以未来XML为准。
 
 ### Task1：Motion、两样本与原生生命周期
 
 文件为 allowed 前五项。
 
-- [ ] 新增普通方法 `entityMotionCompilesWithSourceContract`，首句先断言真实 ID：
+- [x] 新增普通方法 `entityMotionCompilesWithSourceContract`，首句先断言真实 ID：
 
 ```java
 assertNotNull(
@@ -30,11 +30,11 @@ assertNotNull(
 
 在实现前运行该精确方法，取得缺失真实 ID 的 RED。
 
-- [ ] 在生产修改前完成同一普通方法和原 native 方法 `nativeReadersObserveLiveServerEntities` 的扩展测试。
-- [ ] 普通方法复用现有 graph/compile/piece，检查 kind/type、单目标参数、复杂度及真实图 metadata；默认 OFF 报 unsetparam、数字目标报 invalidparam。
-- [ ] Native 原方法及既有 Runtime helper 原位扩展，保留 loader/bootstrap 分派字节，不新增场景参数、native @Test 或新业务 helper。随扩展原方法一次执行既有三个 reader 的短观察，勿另外运行旧suite。
-- [ ] 在原 WorldServer/MP caster 中增加一个 `LegacyPlayerFixture.player(caster.worldObj, "motion-target")`，作为独立 target；不增加服务器或世界。
-- [ ] 用现有 graph→codec→compiler→execute 和 result/assertVector 核实以下行为，预期值使用字面量：
+- [x] 在生产修改前完成同一普通方法和原 native 方法 `nativeReadersObserveLiveServerEntities` 的扩展测试。
+- [x] 普通方法复用现有 graph/compile/piece，检查 kind/type、单目标参数、复杂度及真实图 metadata；默认 OFF 报 unsetparam、数字目标报 invalidparam。
+- [x] Native 原方法及既有 Runtime helper 原位扩展，保留 loader/bootstrap 分派字节，不新增场景参数、native @Test 或新业务 helper。随扩展原方法一次执行既有三个 reader 的短观察，勿另外运行旧suite。
+- [x] 在原 WorldServer/MP caster 中增加一个 `LegacyPlayerFixture.player(caster.worldObj, "motion-target")`，作为独立 target；不增加服务器或世界。
+- [x] 用现有 graph→codec→compiler→execute 和 result/assertVector 核实以下行为，预期值使用字面量：
 
 | 场景 | 必须捕获的破坏 |
 |---|---|
@@ -51,27 +51,27 @@ assertNotNull(
 
 采样与 END 通过实际 FML bus；维度通过实际事件。END 使用非 MP target，避免新增网络连接 fixture。恢复世界 provider 的维度和改动的实体字段；沿用 RegionFileCache/LegacyEnergyServerFixture 清理。
 
-- [ ] 实现三个生产文件中的最小算法和状态。不增加完整 Eidos 字段或回溯接口。
-- [ ] 格式化后一次 Task1 GREEN，仅过滤一个新普通方法和一个原位扩展的 native 方法：
+- [x] 实现三个生产文件中的最小算法和状态。不增加完整 Eidos 字段或回溯接口。
+- [x] 格式化后一次 Task1 GREEN，仅过滤一个新普通方法和一个原位扩展的 native 方法：
 
 ```text
 vazkii.psi.common.spell.EntitySpellPiecesTest.entityMotionCompilesWithSourceContract
 vazkii.psi.common.legacy.player.LegacyEntitySpellPiecesTest.nativeReadersObserveLiveServerEntities
 ```
 
-- [ ] 保存真实日志、退出码、XML、源码字节及哈希；实际 XML 必须恰为这两个方法且无 failure/error/skip。
-- [ ] 固定 Task1 提交，完成独立审查后进入 Task2。
+- [x] 保存真实日志、退出码、XML、源码字节及哈希；实际 XML 必须恰为这两个方法且无 failure/error/skip。
+- [x] 固定 Task1 提交，完成独立审查后进入 Task2。
 
 ### Task2：Motion Catalog 与原资源
 
 文件为 allowed 后六项。
 
-- [ ] 新增 `entityMotionExposesSourceResourcesAndTypes`，首句断言 Catalog 中缺失的真实 Motion ID；只运行此方法取得 RED。
-- [ ] 增加一条 Catalog、一张原 PNG、两份 lang 各两个精确键。
-- [ ] 同一新方法检查唯一项的类型、参数、颜色/箭头、OFF、名称/描述、原 PNG SHA；真实编译图已由Task1覆盖，不在资源方法重复搭图。
-- [ ] 现有 `freshSourceDefaultsCompileAfterConnectionAndEditsRespectStoredKeyPriority` 只修改总数。
-- [ ] 两条现有 Panel 方法只更新受影响的 entity 搜索结果及实际分页断言。
-- [ ] Task2 GREEN **只运行以下四个受影响方法**：
+- [x] 新增 `entityMotionExposesSourceResourcesAndTypes`，首句断言 Catalog 中缺失的真实 Motion ID；只运行此方法取得 RED。
+- [x] 增加一条 Catalog、一张原 PNG、两份 lang 各两个精确键。
+- [x] 同一新方法检查唯一项的类型、参数、颜色/箭头、OFF、名称/描述、原 PNG SHA；真实编译图已由Task1覆盖，不在资源方法重复搭图。
+- [x] 现有 `freshSourceDefaultsCompileAfterConnectionAndEditsRespectStoredKeyPriority` 只修改总数。
+- [x] 两条现有 Panel 方法只更新受影响的 entity 搜索结果及实际分页断言。
+- [x] Task2 GREEN **只运行以下四个受影响方法**：
 
 ```text
 vazkii.psi.client.programmer.ProgrammerPieceCatalogTest.entityMotionExposesSourceResourcesAndTypes
@@ -82,13 +82,13 @@ vazkii.psi.client.gui.ProgrammerPiecePanelTest.visiblePageSelectionAndSearchKeep
 
 这是必要配额：第二项含实际修改的 Catalog 总数，不能改完却不验证。无需运行其他旧 Catalog 方法或 native suite。
 
-- [ ] 保存四方法真实 XML与对应源码字节；独立审查固定 Task2 提交。
+- [x] 保存四方法真实 XML与对应源码字节；独立审查固定 Task2 提交。
 
 ### Root 整体收尾
 
-- [ ] 核对11路径、旧资源/语言原字节、Source 指纹、两个 Task 的 GREEN 源码与固定提交。
-- [ ] 完成整体审查后，root 执行唯一正式末包；保存真实产物及留存副本 SHA。
-- [ ] 按既有规则验实际 JAR、base/MR 字节码、common/API 客户端隔离、无测试分发；只在真实输出支持后关闭批次。
+- [x] 核对11路径、旧资源/语言原字节、Source 指纹、两个 Task 的 GREEN 源码与固定提交。
+- [x] 完成整体审查后，root 执行唯一正式末包；保存真实产物及留存副本 SHA。
+- [x] 按既有规则验实际 JAR、base/MR 字节码、common/API 客户端隔离、无测试分发；只在真实输出支持后关闭批次。
 
 所有 Gradle 命令继续明确设置原有四环境值、offline/no-daemon/max-workers1；不改变 build/deps/locks/heap/fork/hooks/fixture 类，不重跑无变化的成功场景。
 
@@ -98,3 +98,8 @@ vazkii.psi.client.gui.ProgrammerPiecePanelTest.visiblePageSelectionAndSearchKeep
 
 
 独立future设计审查完整原文保留在ignored design-review.md。本批允许一个仅post真实START事件的方法内Consumer；阈值fallback循环加入NaN，不扩展测试方法数。Task2 Catalog测试总增量<=46（资源方法45+旧总数断言1）/删除<=1。此正式化阶段没有运行未来测试或包。
+
+
+## 实际关闭记录
+
+BASE8802a106a3a81c81091c211fd41006c50cb1c238；Task1/Task2固定提交与六个实际成功方法见[验证](../../entity-motion-validation.md)。唯一reobfJar在8119e1f65afe57ad10fbd010d5d46e22b00afc68退出0/10s；实际产物验收155 base/130commonAPIentry/99MR/95Source资源。独立审查新增C0/I0/M0。完整移植目标继续，下一项Closest To Point。文档收口后不重复运行本批audit/test/package。
