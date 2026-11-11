@@ -3,9 +3,19 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Place Block, Place In Sequence and Switch Target Slot now use native placement
+callbacks and per-cast target-slot state, including real Delay continuation.
+Coverage is **123/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 123 entries/126 choices over 25/25/25/25/25/1 pages. Five distinct
+focused methods ultimately passed; only failing methods were rerun. Production
+5a9e887 was packaged once in 10s: 194 Java8 base classes, 164 common/API/entry
+classes, 131 Java21 variants and 138 original resource matches. See
+[validation](placement-validation.md). Full game/multiplayer/Angelica acceptance
+and the complete port remain open.
+
 Smelt Block Sequence and Till Sequence now share the verified native single-block
 operations while preserving their different stop/skip and radius rules. Coverage
-is **120/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer
+at that checkpoint was **120/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer
 has 120 entries/123 choices over 25/25/25/25/23 pages with original icons and text.
 Six focused methods passed together in 1m 34s; independent production and test
 reviews found C0/I0/M0. A single reobfJar at 02f10d4 passed in 12s. Actual archive
@@ -426,7 +436,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **120/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **123/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.
