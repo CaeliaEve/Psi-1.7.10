@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-91 source-derived common component behaviors, registered CAD component/stat/battery/
+104 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,33 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## All thirteen potion tricks
+
+Speed, Haste, Strength, Jump Boost, Water Breathing, Fire Resistance, Invisibility,
+Regeneration, Resistance, Night Vision, Wither, Slowness and Weakness now share a
+real TRICK implementation. Typed constant parameters, source metadata evaluation,
+integer arithmetic and runtime narrowing are preserved. Native PotionEffect
+application supplies merging, attributes and MP synchronization.
+
+The new entity check reproduces modern portal eligibility before custom immunity:
+Throwable is allowed; FishingHook, Dragon and Wither are rejected; ordinary
+entities must be alive, unmounted and, for Living entities, awake. The old-platform
+adapter uses a psi:spell_immune IEEP ahead of an entity-interface fallback.
+This precedence is an explicit compatibility choice. Range checking preserves
+caster/focal identity exceptions and the approved legacy 32-block geometry.
+
+Every effect passed the existing real CAD/MP/channel path: source metadata,
+actual iron-CAD payment, effect duration/amplifier, S1D addition and removal packet.
+Eight distinct methods passed: initial six, then two metadata methods after fixing
+premature null unboxing. Independent specification/quality/semantic reviews found
+C0/I0/M0. One reobfJar at d18ec33 passed in 11s; actual inspection accepted
+160 Java8 base classes, 135 common/API/entry classes, 103 Java21 variants and
+119 Source/live/JAR resource matches. The catalog has 104 entries/107 choices
+over 25/25/25/25/7 pages; thirteen PNGs and 27 values per locale were added.
+Current behavior/CAD/message counts are **104/173, 36/38 and 4/16**.
+See [validation](potion-tricks-validation.md). Actual launched-game/Angelica
+acceptance, the complete projectile hierarchy and Sable/Eidos remain open.
 
 ## Entity Look and Entity Axial Look
 
@@ -27,7 +54,7 @@ Independent specification, quality and semantic reviews found C0/I0/M0.
 The sole reobfJar at e3b2219 passed in 10s. Actual inspection accepted 157 Java8
 base classes, 132 common/API/entry classes, 101 Java21 variants and 106 matching
 Source resources. Twelve final source snapshots match the package.
-Current behavior/CAD/message counts are **91/173, 36/38 and 4/16**;
+At that checkpoint, behavior/CAD/message counts were **91/173, 36/38 and 4/16**;
 the catalog has 91 entries/94 choices, pages 25/25/25/19.
 See [validation](entity-look-validation.md). Full Psi projectile entities,
 Sable/Eidos and game/Angelica acceptance remain open.
@@ -526,7 +553,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **91/173**, CAD component definitions **36/38**, messages **4/16**.
+is **104/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -545,8 +572,8 @@ vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
-and Closest To Point/Line, Entity Look/Axial Look, plus the seven Nearby selectors
-(91 of 173).
+and Closest To Point/Line, Entity Look/Axial Look, seven Nearby selectors
+and all thirteen potion tricks (104 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -674,7 +701,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 91 of 173.
+from these isolated calculations. Current common component coverage is 104 of 173.
 
 ## Player energy runtime and synchronization
 

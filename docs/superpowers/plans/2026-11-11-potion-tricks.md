@@ -17,8 +17,8 @@
   不跑全量，不重复成功项；若失败只修复并补必要项。
   实际初轮6/8通过；修复空值提前拆箱后仅两个metadata方法重跑通过。
 - [x] 固定diff/源码快照与保护核对、独立实现审查、本地提交。
-- [ ] 一次reobfJar；实际Java8/MR/公共隔离/源资源/快照核对。
-- [ ] 更新当前进度/validation，独立核文档后关闭本批账本。
+- [x] 一次reobfJar；实际Java8/MR/公共隔离/源资源/快照核对。
+- [x] 更新当前进度/validation，独立核文档后关闭本批账本。
 
 固定JDK25.0.2、JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC、
 GRADLE_USER_HOME=C:/Users/Caelia/.gradle、

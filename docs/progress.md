@@ -3,7 +3,21 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-Entity Look and Entity Axial Look bring actual common behavior coverage to
+The complete thirteen-effect potion group brings common behavior coverage to
+**104/173** and Programmer coverage to 104 entries/107 choices over five pages
+(25/25/25/25/7). Shared execution preserves source arithmetic, immunity,
+range and native effect merging. Each effect passed real CAD payment,
+native effect state and S1D synchronization/removal checks.
+Eight affected methods passed across the initial six passes and a two-method
+metadata fix rerun; independent reviews found C0/I0/M0.
+One reobfJar at d18ec33 passed in 11s. Actual inspection accepted 160 Java8
+base classes, 135 common/API/entry classes, 103 Java21 variants and 119 matching
+Source resources. No new fixture, loader, bootstrap or native test entry.
+See [validation](potion-tricks-validation.md). Next is the complete additive
+motion path, including aggregation, prediction and synchronization;
+game/Angelica acceptance and full-mod parity remain open.
+
+Entity Look and Entity Axial Look brought actual common behavior coverage to
 **91/173**, with 91 Programmer entries/94 choices over 25/25/25/19 pages.
 Both preserve modern direction semantics through the existing client/server
 proxies; six native projectile/falling-block families retain raw motion.
@@ -314,8 +328,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **91/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-Entity Look and Entity Axial Look are implemented; Projectiles awaits the real Psi projectile hierarchy.
+Current coverage is **104/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 
