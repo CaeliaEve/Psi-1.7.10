@@ -18,6 +18,8 @@ import net.minecraft.client.entity.EntityOtherPlayerMP;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.boss.EntityDragon;
+import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.item.EntityFireworkRocket;
@@ -40,8 +42,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.Session;
+import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+import net.minecraftforge.common.IExtendedEntityProperties;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -56,6 +62,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.ISpellImmune;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.ClientProxy;
 import vazkii.psi.common.CommonProxy;
@@ -204,6 +211,178 @@ class LegacyEntitySpellPiecesTest {
                 assertEquals(
                     "psi.spellerror.nulltarget",
                     assertThrows(SpellRuntimeException.class, () -> result(health, dropped)).getMessage());
+
+                class ImmunePig extends EntityPig implements ISpellImmune {
+
+                    boolean immune;
+                    int reads;
+
+                    ImmunePig() {
+                        super(player.worldObj);
+                    }
+
+                    public boolean isImmune() {
+                        reads++;
+                        return immune;
+                    }
+                }
+                class Immunity implements IExtendedEntityProperties, ISpellImmune {
+
+                    boolean immune;
+                    int reads;
+
+                    public boolean isImmune() {
+                        reads++;
+                        return immune;
+                    }
+
+                    public void init(Entity entity, World world) {}
+
+                    public void saveNBTData(NBTTagCompound tag) {}
+
+                    public void loadNBTData(NBTTagCompound tag) {}
+                }
+                ImmunePig potionTarget = new ImmunePig();
+                potionTarget.setPosition(player.posX, player.posY, player.posZ);
+                Object[] potionInputs = { potionTarget, 2D, 3D };
+                java.util.List<String> potionReads = new java.util.ArrayList<>();
+                SpellCastContext potionCast = new SpellCastContext(player);
+                PieceBehavior.Execution potionExecution = new PieceBehavior.Execution() {
+
+                    public Object parameter(String name) {
+                        potionReads.add(name);
+                        if (name.equals("psi.spellparam.target")) return potionInputs[0];
+                        if (name.equals("psi.spellparam.power")) return potionInputs[1];
+                        assertEquals("psi.spellparam.time", name);
+                        return potionInputs[2];
+                    }
+
+                    public SpellCastContext castContext() {
+                        return potionCast;
+                    }
+
+                    public void debug(String text) {
+                        fail("Unexpected debug");
+                    }
+
+                    public void stop() {
+                        fail("Unexpected stop");
+                    }
+                };
+                PieceBehavior jump = BasicSpellPieces.registry()
+                    .resolve("psi:trick_jump_boost");
+                assertNull(jump.execute(null, potionExecution));
+                assertEquals(
+                    Arrays.asList("psi.spellparam.target", "psi.spellparam.power", "psi.spellparam.time"),
+                    potionReads);
+                assertEquals(
+                    1,
+                    potionTarget.getActivePotionEffect(Potion.jump)
+                        .getAmplifier());
+                assertEquals(
+                    60,
+                    potionTarget.getActivePotionEffect(Potion.jump)
+                        .getDuration());
+                potionInputs[1] = 1D;
+                potionInputs[2] = 1D;
+                jump.execute(null, potionExecution);
+                assertEquals(
+                    1,
+                    potionTarget.getActivePotionEffect(Potion.jump)
+                        .getAmplifier());
+                assertEquals(
+                    60,
+                    potionTarget.getActivePotionEffect(Potion.jump)
+                        .getDuration());
+                potionTarget.removePotionEffect(Potion.jump.id);
+                Object[][] narrowed = { { 2.9D, 3.9D, 1, 60 }, { Double.NaN, Double.NaN, 0, 20 },
+                    { Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Integer.MAX_VALUE, -20 },
+                    { 2147483648L, 1L, Integer.MAX_VALUE - 1, 20 } };
+                for (Object[] row : narrowed) {
+                    potionInputs[1] = row[0];
+                    potionInputs[2] = row[1];
+                    jump.execute(null, potionExecution);
+                    PotionEffect effect = potionTarget.getActivePotionEffect(Potion.jump);
+                    assertEquals(row[2], effect.getAmplifier());
+                    assertEquals(row[3], effect.getDuration());
+                    potionTarget.removePotionEffect(Potion.jump.id);
+                }
+                potionInputs[1] = potionInputs[2] = 1D;
+                EntitySnowball thrown = new EntitySnowball(player.worldObj);
+                thrown.isDead = true;
+                thrown.ridingEntity = item;
+                EntityPig sleeping = new EntityPig(player.worldObj) {
+
+                    @Override
+                    public boolean isPlayerSleeping() {
+                        return true;
+                    }
+                };
+                Object[][] rejected = { { null, "nulltarget" }, { item, "nulltarget" },
+                    { new EntityFishHook(player.worldObj), "immunetarget" },
+                    { new EntityDragon(player.worldObj), "immunetarget" },
+                    { new EntityWither(player.worldObj), "immunetarget" }, { thrown, "nulltarget" },
+                    { sleeping, "immunetarget" } };
+                for (Object[] row : rejected) {
+                    potionInputs[0] = row[0];
+                    potionReads.clear();
+                    assertEquals(
+                        "psi.spellerror." + row[1],
+                        assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution))
+                            .getMessage());
+                    assertEquals(Collections.singletonList("psi.spellparam.target"), potionReads);
+                }
+                potionInputs[0] = potionTarget;
+                potionTarget.immune = true;
+                assertEquals(
+                    "psi.spellerror.immunetarget",
+                    assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution)).getMessage());
+                Immunity extension = new Immunity();
+                assertEquals(
+                    ISpellImmune.PROPERTY_KEY,
+                    potionTarget.registerExtendedProperties(ISpellImmune.PROPERTY_KEY, extension));
+                int interfaceReads = potionTarget.reads;
+                assertNull(jump.execute(null, potionExecution)); // Explicit IEEP false overrides interface fallback.
+                assertEquals(interfaceReads, potionTarget.reads);
+                assertEquals(1, extension.reads);
+                extension.immune = true;
+                assertEquals(
+                    "psi.spellerror.immunetarget",
+                    assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution)).getMessage());
+                extension.immune = false;
+                int extensionReads = extension.reads;
+                potionTarget.ridingEntity = new EntityItem(player.worldObj) {
+
+                    @Override
+                    public boolean shouldRiderSit() {
+                        return false;
+                    }
+                };
+                assertFalse(potionTarget.isRiding());
+                assertEquals(
+                    "psi.spellerror.immunetarget",
+                    assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution)).getMessage());
+                potionTarget.ridingEntity = null;
+                potionTarget.setHealth(0);
+                assertEquals(
+                    "psi.spellerror.immunetarget",
+                    assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution)).getMessage());
+                assertEquals(extensionReads, extension.reads);
+                potionTarget.setHealth(20);
+                assertFalse(potionCast.isInRadius(null));
+                assertTrue(new SpellCastContext(player, item, 0).isInRadius(player));
+                assertTrue(new SpellCastContext(player, item, 0).isInRadius(item));
+                potionTarget.setPosition(player.posX + 32, player.posY, player.posZ);
+                assertNull(jump.execute(null, potionExecution));
+                for (double x : new double[] { player.posX + 32.001, Double.NaN }) {
+                    potionTarget.setPosition(x, player.posY, player.posZ);
+                    potionReads.clear();
+                    assertEquals(
+                        "psi.spellerror.outsideradius",
+                        assertThrows(SpellRuntimeException.class, () -> jump.execute(null, potionExecution))
+                            .getMessage());
+                    assertEquals(Collections.singletonList("psi.spellparam.target"), potionReads);
+                }
 
                 CompiledSpell look = compile(graph("operator_entity_look"));
                 CompiledSpell axialLook = compile(graph("operator_entity_axial_look"));

@@ -40,6 +40,7 @@ public final class BasicSpellPieces {
         EntitySpellPieces.register(registry);
         ListSpellPieces.register(registry);
         NearbySpellPieces.register(registry);
+        PotionSpellPieces.register(registry);
         return registry;
     }
 

@@ -105,6 +105,71 @@ class ProgrammerPieceCatalogTest {
     }
 
     @Test
+    void potionTricksExposeSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] rows = {
+            { "trick_speed", "af75d77e8741af5fab64172bce75440ad9dc28e584df319783ee660f8ba1b2ca", "Trick: Speed",
+                "启动式:速度", "Applies a Speed effect", "赋予速度效果" },
+            { "trick_haste", "467650997e6f87868133ef3d16b7aac14b76e7cf645684e0df09bf85003055f1", "Trick: Haste",
+                "启动式:急迫", "Applies a Haste effect", "赋予急迫效果" },
+            { "trick_strength", "1fe6152179af4eaad1f7db4b12252947d9b954036e8f05086bfac95d38008a0b", "Trick: Strength",
+                "启动式:力量", "Applies a Strength effect", "赋予力量效果" },
+            { "trick_jump_boost", "9a914ca33562917f75848683dcbe4aa4b022e3c0d1aed3d658d54027e99ed8a8",
+                "Trick: Jump Boost", "启动式:跳跃提升", "Applies a Jump Boost effect", "赋予跳跃提升效果" },
+            { "trick_water_breathing", "e0efeb55a3c5bafdc45f07415c2d205683c761d5eacd2f97d105bd463e6645f9",
+                "Trick: Water Breathing", "启动式:水肺", "Applies a Water Breathing effect", "赋予水下呼吸效果" },
+            { "trick_fire_resistance", "120c2f559c19ed152ae54859c1ad356e3a1908478cb15cfcb70c2b8392d4812f",
+                "Trick: Fire Resistance", "启动式:抗火", "Applies a Fire Resistance effect", "赋予抗火效果" },
+            { "trick_invisibility", "df42b1d5e03de6036b575a586541fd92dd836c81cae6b80a3c9bd09b820450dd",
+                "Trick: Invisibility", "启动式:隐形", "Applies an Invisibility effect", "赋予隐身效果" },
+            { "trick_regeneration", "930d796c60aed45b6a05eb9be7011ca29a8ab3dfe2ae52e36d50756a9e707fcc",
+                "Trick: Regeneration", "启动式:再生", "Applies a Regeneration effect", "赋予再生效果" },
+            { "trick_resistance", "17bf866b5fe71bd05917a83bf3d1c38bc7589682a8a67ed91ae0e2faa128d66c",
+                "Trick: Resistance", "启动式:抗性", "Applies a Resistance effect", "赋予抗性效果" },
+            { "trick_night_vision", "237fd5c943f8c651ad1c7b86ac25b0e40bebea4cdec42d03537f5ba08bfb6b69",
+                "Trick: Night Vision", "启动式:夜视", "Applies a Night Vision effect", "赋予夜视效果" },
+            { "trick_wither", "6f1d0274258959c17b7681c5791c5f1a65ca815b0f49df023c4ee2d00342ddb0", "Trick: Wither",
+                "启动式:凋零", "Applies a Wither effect", "赋予凋零效果" },
+            { "trick_slowness", "ba02328a48a649bab7def5bac3a5ac1d4dc3d7dd579df0772a7ab43c43507467", "Trick: Slowness",
+                "启动式:缓慢", "Applies a Slowness effect", "赋予缓慢效果" },
+            { "trick_weakness", "8697e0826fb5d3538b3b9b3256f6e3301c575ac861f71fd1277f15c6bbf192e4", "Trick: Weakness",
+                "启动式:虚弱", "Applies a Weakness effect", "赋予虚弱效果" } };
+        for (String[] row : rows) {
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + row[0]);
+            assertNotNull(entry, row[0]);
+            assertEquals(PieceBehavior.Kind.TRICK, entry.kind());
+            assertEquals(Void.class, entry.evaluationType());
+            assertEquals("psi.datatype.void", entry.evaluationTypeKey());
+            boolean power = !Arrays
+                .asList("trick_water_breathing", "trick_fire_resistance", "trick_invisibility", "trick_night_vision")
+                .contains(row[0]);
+            assertEquals(
+                power ? 3 : 2,
+                entry.parameters()
+                    .size());
+            int[] colors = power ? new int[] { 0xD2CC2A, 0xD22A2A, 0x2A55D2 } : new int[] { 0xD2CC2A, 0x2A55D2 };
+            for (int i = 0; i < colors.length; i++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(i);
+                assertEquals(colors[i], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+                assertEquals(
+                    SpellParameter.Side.OFF,
+                    parameter.semantics()
+                        .side(entry.newPiece()));
+            }
+            assertEquals("psi:textures/spell/" + row[0] + ".png", entry.iconPath());
+            assertIconHash(row[1], "/assets/psi/textures/spell/" + row[0] + ".png", entry.iconPath());
+            assertEquals(row[2], english.getProperty(entry.nameKey()));
+            assertEquals(row[3], chinese.getProperty(entry.nameKey()));
+            assertEquals(row[4], english.getProperty(entry.descriptionKey()));
+            assertEquals(row[5], chinese.getProperty(entry.descriptionKey()));
+        }
+    }
+
+    @Test
     void entityLookOperatorsExposeSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         Properties english = language("en_US");
@@ -941,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            91,
+            104,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

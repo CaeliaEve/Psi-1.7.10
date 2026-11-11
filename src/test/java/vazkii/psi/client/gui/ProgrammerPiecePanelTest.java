@@ -3,8 +3,10 @@ package vazkii.psi.client.gui;
 import static org.junit.jupiter.api.Assertions.*;
 import static vazkii.psi.common.spell.SpellParameter.Side.TOP;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -88,6 +90,17 @@ class ProgrammerPiecePanelTest {
                     .get(0)
                     .semantics()));
         panel.search("in:entity");
+        List<String> entityInputs = new ArrayList<>();
+        for (int page = 0; page < panel.pageCount(); page++) {
+            entityInputs.addAll(
+                panel.visible()
+                    .stream()
+                    .map(
+                        choice -> choice.entry()
+                            .id())
+                    .collect(Collectors.toList()));
+            panel.turnPage(1);
+        }
         assertEquals(
             Arrays.asList(
                 "psi:operator_closest_to_line",
@@ -105,13 +118,21 @@ class ProgrammerPiecePanelTest {
                 "psi:operator_list_remove",
                 "psi:operator_list_size",
                 "psi:operator_list_union",
-                "psi:operator_random_entity"),
-            panel.visible()
-                .stream()
-                .map(
-                    choice -> choice.entry()
-                        .id())
-                .collect(Collectors.toList()));
+                "psi:operator_random_entity",
+                "psi:trick_fire_resistance",
+                "psi:trick_haste",
+                "psi:trick_invisibility",
+                "psi:trick_jump_boost",
+                "psi:trick_night_vision",
+                "psi:trick_regeneration",
+                "psi:trick_resistance",
+                "psi:trick_slowness",
+                "psi:trick_speed",
+                "psi:trick_strength",
+                "psi:trick_water_breathing",
+                "psi:trick_weakness",
+                "psi:trick_wither"),
+            entityInputs);
         Class<?> wrapper = EntityListWrapper.class;
         ProgrammerPieceCatalog.Entry size = catalog.byId("psi:operator_list_size");
         ProgrammerPieceCatalog.Parameter list = size.parameters()
@@ -167,7 +188,7 @@ class ProgrammerPiecePanelTest {
             25,
             panel.visible()
                 .size()); // stub RED: expected 25, actual 0
-        assertEquals(4, panel.pageCount());
+        assertEquals(5, panel.pageCount());
         assertEquals(
             Arrays.asList(
                 "psi:connector",
@@ -239,7 +260,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(3, panel.page());
         assertEquals(
-            19,
+            25,
             panel.visible()
                 .size());
         assertEquals(
@@ -253,19 +274,35 @@ class ProgrammerPiecePanelTest {
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_save_vector",
+            "psi:trick_fire_resistance",
             panel.selectVisible(18)
+                .entry()
+                .id());
+        panel.turnPage(1);
+        assertEquals(4, panel.page());
+        assertEquals(
+            7,
+            panel.visible()
+                .size());
+        assertEquals(
+            "psi:trick_save_vector",
+            panel.selected()
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_wither",
+            panel.selectVisible(6)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:selector_caster_battery",
+            "psi:trick_save_vector",
             panel.selected()
                 .entry()
                 .id());
         panel.moveCursor(-1);
         assertEquals(
-            "psi:trick_save_vector",
+            "psi:trick_wither",
             panel.selected()
                 .entry()
                 .id());

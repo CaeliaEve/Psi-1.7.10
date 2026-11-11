@@ -138,6 +138,19 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_closest_to_line", "entity", RED, BLUE, GREEN);
         add(entries, registry, "operator_entity_look", "vector3", YELLOW);
         add(entries, registry, "operator_entity_axial_look", "vector3", YELLOW);
+        add(entries, registry, "trick_speed", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_haste", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_strength", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_jump_boost", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_water_breathing", "void", YELLOW, BLUE);
+        add(entries, registry, "trick_fire_resistance", "void", YELLOW, BLUE);
+        add(entries, registry, "trick_invisibility", "void", YELLOW, BLUE);
+        add(entries, registry, "trick_regeneration", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_resistance", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_night_vision", "void", YELLOW, BLUE);
+        add(entries, registry, "trick_wither", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_slowness", "void", YELLOW, RED, BLUE);
+        add(entries, registry, "trick_weakness", "void", YELLOW, RED, BLUE);
         return new ProgrammerPieceCatalog(entries);
     }
 

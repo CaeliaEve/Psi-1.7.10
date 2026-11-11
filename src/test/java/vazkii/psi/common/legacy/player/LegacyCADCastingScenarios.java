@@ -10,6 +10,10 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S02PacketChat;
+import net.minecraft.network.play.server.S1DPacketEntityEffect;
+import net.minecraft.network.play.server.S1EPacketRemoveEntityEffect;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StringTranslate;
@@ -166,6 +170,63 @@ public final class LegacyCADCastingScenarios {
             data.state()
                 .regenCooldown());
         assertNull(channel.readOutbound());
+
+        // Every potion goes through the existing paid CAD and real MP effect packet path.
+        String[] tricks = { "speed", "haste", "strength", "jump_boost", "water_breathing", "fire_resistance",
+            "invisibility", "regeneration", "resistance", "night_vision", "wither", "slowness", "weakness" };
+        Potion[] effects = { Potion.moveSpeed, Potion.digSpeed, Potion.damageBoost, Potion.jump, Potion.waterBreathing,
+            Potion.fireResistance, Potion.invisibility, Potion.regeneration, Potion.resistance, Potion.nightVision,
+            Potion.wither, Potion.moveSlowdown, Potion.weakness };
+        events.cost = null;
+        for (int index = 0; index < tricks.length; index++) {
+            String trick = tricks[index];
+            boolean powered = index != 4 && index != 5 && index != 6 && index != 9;
+            SpellDocument spell = new SpellDocument("potion " + trick, new UUID(0, 18));
+            spell.put(4, 4, piece("psi:trick_" + trick, "target", 4, "power", 1, "time", 2));
+            spell.put(5, 4, piece("psi:selector_caster"));
+            NBTTagCompound one = piece("psi:constant_number").data();
+            one.setString("constantValue", "1");
+            if (powered) spell.put(4, 3, new PieceDocument(one));
+            spell.put(4, 5, new PieceDocument(one));
+            ItemStack potionBullet = selected(cad);
+            ItemSpellDrive.setSpell(potionBullet, spell);
+            ISocketable.socketable(cad)
+                .setBulletInSocket(1, potionBullet);
+            data.state()
+                .availablePsi(1000);
+            assertTrue(
+                ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                    .isPresent(),
+                trick);
+            int paid = index == 10 ? 200 : 92; // Iron assembly efficiency is 70%.
+            assertEquals(
+                index == 10 ? 40 : 25,
+                events.postContext.cspell.metadata()
+                    .potency());
+            assertEquals(
+                index == 10 ? 140 : 65,
+                events.postContext.cspell.metadata()
+                    .cost());
+            assertEquals(
+                1,
+                events.postContext.cspell.metadata()
+                    .projection());
+            assertEquals(1000 - paid, events.postEnergy);
+            deduction(channel, 1000, 1000 - paid, 40);
+            S1DPacketEntityEffect packet = assertInstanceOf(S1DPacketEntityEffect.class, channel.readOutbound());
+            assertEquals(player.getEntityId(), packet.func_149426_d());
+            assertEquals(effects[index].id, packet.func_149427_e());
+            assertEquals(0, packet.func_149428_f());
+            assertEquals(20, packet.func_149425_g());
+            PotionEffect effect = player.getActivePotionEffect(effects[index]);
+            assertNotNull(effect, trick);
+            assertEquals(20, effect.getDuration());
+            assertEquals(0, effect.getAmplifier());
+            assertNull(channel.readOutbound());
+            player.removePotionEffect(effects[index].id);
+            assertInstanceOf(S1EPacketRemoveEntityEffect.class, channel.readOutbound());
+            assertNull(channel.readOutbound());
+        }
     }
 
     // Cancel and each literal guard must leave energy, cooldown, magazine, execution and post event unchanged.
