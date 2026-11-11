@@ -170,6 +170,9 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_place_block", "void", BLUE, GREEN);
         add(entries, registry, "trick_place_in_sequence", "void", BLUE, GREEN, RED, CYAN);
         add(entries, registry, "trick_switch_target_slot", "void", BLUE, GREEN);
+        add(entries, registry, "trick_change_slot", "void", RED);
+        add(entries, registry, "selector_item_presence", "double", BLUE);
+        add(entries, registry, "selector_item_count", "double");
         return new ProgrammerPieceCatalog(entries);
     }
 

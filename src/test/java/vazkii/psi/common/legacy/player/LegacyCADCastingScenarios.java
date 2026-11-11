@@ -250,10 +250,152 @@ public final class LegacyCADCastingScenarios {
         blockEffects(player, data, cad, channel, events);
         blockSequences(player, data, cad, channel, events);
         placement(player, data, cad, channel, events);
+        inventorySlots(player, data, cad, channel, events);
         harvesting(player, data, cad, channel, events, directory);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void inventorySlots(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        ItemStack[] saved = player.inventory.mainInventory.clone();
+        ItemStack armor = player.inventory.armorInventory[0];
+        NBTTagCompound cadBefore = (NBTTagCompound) cad.getTagCompound()
+            .copy();
+        class Inputs implements PieceBehavior.Execution {
+
+            Number slot, position, shift;
+            SpellCastContext cast = new SpellCastContext(player);
+
+            public SpellCastContext castContext() {
+                return cast;
+            }
+
+            public Object parameter(String name) {
+                return name.endsWith("slot") ? slot : name.endsWith("position") ? position : shift;
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs input = new Inputs();
+        PieceBehavior presence = BasicSpellPieces.registry()
+            .resolve("psi:selector_item_presence");
+        PieceBehavior count = BasicSpellPieces.registry()
+            .resolve("psi:selector_item_count");
+        PieceBehavior change = BasicSpellPieces.registry()
+            .resolve("psi:trick_change_slot");
+        PieceBehavior shift = BasicSpellPieces.registry()
+            .resolve("psi:trick_switch_target_slot");
+        try {
+            for (int i = 1; i < player.inventory.mainInventory.length; i++) player.inventory.mainInventory[i] = null;
+            player.inventory.mainInventory[1] = new ItemStack(Blocks.wool, 4, 0);
+            player.inventory.mainInventory[18] = new ItemStack(Blocks.wool, 2, 0);
+            ItemStack colored = new ItemStack(Blocks.wool, 5, 14);
+            colored.setTagCompound(new NBTTagCompound());
+            colored.getTagCompound()
+                .setString("different", "NBT");
+            player.inventory.mainInventory[19] = colored;
+            player.inventory.mainInventory[20] = new ItemStack(Blocks.wool, 0, 5);
+            player.inventory.mainInventory[21] = new ItemStack(Blocks.wool, -7, 5);
+            player.inventory.mainInventory[22] = new ItemStack(Blocks.dirt, 13);
+            player.inventory.mainInventory[4] = new ItemStack(Blocks.dirt, 9);
+            player.inventory.armorInventory[0] = new ItemStack(Blocks.wool, 31, 0);
+            assertEquals(4D, assertInstanceOf(Double.class, presence.execute(null, input)));
+            assertEquals(11, assertInstanceOf(Integer.class, count.execute(null, input)));
+            for (double[] row : new double[][] { { 19, 2 }, { 19.9, 2 }, { 55, 2 }, { 0, 4 }, { -1, 0 }, { 21, 0 },
+                { 22, 0 } }) {
+                input.slot = row[0];
+                assertEquals(row[1], presence.execute(null, input));
+            }
+            input.slot = 19D;
+            player.inventory.mainInventory[0] = null;
+            assertEquals(2D, presence.execute(null, input));
+            input.slot = null;
+            assertEquals(
+                SpellRuntimeException.NO_CAD,
+                assertThrows(SpellRuntimeException.class, () -> presence.execute(null, input)).getMessage());
+            assertEquals(
+                SpellRuntimeException.NO_CAD,
+                assertThrows(SpellRuntimeException.class, () -> count.execute(null, input)).getMessage());
+            player.inventory.mainInventory[0] = cad;
+            SpellContext owner = input.cast.slotContext();
+            owner.shiftTargetSlot = false;
+            owner.targetSlot = -1;
+            assertEquals(9D, presence.execute(null, input));
+            assertThrows(IndexOutOfBoundsException.class, () -> count.execute(null, input));
+            input.slot = 18.9;
+            change.execute(null, input);
+            assertTrue(owner.customTargetSlot);
+            assertFalse(owner.shiftTargetSlot);
+            assertEquals(18, owner.targetSlot);
+            input.shift = 1;
+            shift.execute(null, input);
+            assertTrue(owner.customTargetSlot);
+            assertTrue(owner.shiftTargetSlot);
+            assertEquals(1, owner.targetSlot);
+            input.shift = null;
+            input.position = 19;
+            shift.execute(null, input);
+            assertTrue(owner.customTargetSlot);
+            assertFalse(owner.shiftTargetSlot);
+            assertEquals(19, owner.getTargetSlot());
+            assertEquals(11, count.execute(null, input));
+            owner.targetSlot = 20;
+            assertEquals(0, count.execute(null, input));
+            owner.targetSlot = 1;
+            player.inventory.mainInventory[1].stackSize = Integer.MAX_VALUE;
+            player.inventory.mainInventory[18].stackSize = 1;
+            player.inventory.mainInventory[19] = null;
+            assertEquals(Integer.MIN_VALUE, count.execute(null, input));
+            player.inventory.mainInventory[1].stackSize = 0;
+            assertEquals(0, count.execute(null, input));
+            input.slot = (double) (Integer.MIN_VALUE + 1);
+            assertThrows(IndexOutOfBoundsException.class, () -> presence.execute(null, input));
+            // Actual paid Change Slot -> Delay -> Place uses a main-backpack slot beyond the hotbar.
+            ((vazkii.psi.api.cad.ICAD) cad.getItem()).setCADComponent(cad, component("cad_core_overclocked"));
+            player.inventory.mainInventory[18] = new ItemStack(Blocks.wool, 2, 0);
+            player.inventory.mainInventory[19] = colored;
+            player.setPosition(0, 64, 3);
+            player.worldObj.setBlockToAir(-1, 64, 3);
+            SpellDocument doc = toolSpell("trick_place_block", "-0.25", "64", "3");
+            doc.put(4, 1, piece("psi:trick_change_slot", "slot", 4));
+            doc.put(5, 1, number("18"));
+            doc.put(4, 2, piece("psi:trick_delay", "time", 4));
+            doc.put(5, 2, number("1"));
+            castBlockSpell(player, data, cad, channel, events, doc, null, 11);
+            assertEquals(18, events.postContext.targetSlot);
+            assertTrue(events.postContext.customTargetSlot);
+            assertTrue(events.postContext.shiftTargetSlot);
+            assertSame(Blocks.air, player.worldObj.getBlock(-1, 64, 3));
+            events.postContext.targetSlot = 19;
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .bus()
+                .post(
+                    new cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent(
+                        cpw.mods.fml.common.gameevent.TickEvent.Phase.END));
+            assertSame(Blocks.wool, player.worldObj.getBlock(-1, 64, 3));
+            assertEquals(14, player.worldObj.getBlockMetadata(-1, 64, 3));
+            assertEquals(4, colored.stackSize);
+            assertEquals(2, player.inventory.mainInventory[18].stackSize);
+            assertNull(channel.readOutbound());
+            input.cast = new SpellCastContext(player, player, 0, () -> null, events.postContext);
+            input.slot = null;
+            assertEquals(4D, presence.execute(null, input));
+            assertEquals(6, count.execute(null, input));
+        } finally {
+            System.arraycopy(saved, 0, player.inventory.mainInventory, 0, saved.length);
+            player.inventory.armorInventory[0] = armor;
+            cad.setTagCompound(cadBefore);
+            player.worldObj.setBlockToAir(-1, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
     }
 
     private static void placement(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -2220,7 +2362,7 @@ public final class LegacyCADCastingScenarios {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
                     "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block", "trick_break_block",
                     "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence", "trick_place_block",
-                    "trick_place_in_sequence", "trick_switch_target_slot" }) {
+                    "trick_place_in_sequence", "trick_switch_target_slot", "trick_change_slot" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -2255,6 +2397,7 @@ public final class LegacyCADCastingScenarios {
                         }
                     }
                     if (trick.equals("trick_switch_target_slot")) barrier.put(0, 2, piece("psi:" + trick));
+                    if (trick.equals("trick_change_slot")) barrier.put(0, 2, piece("psi:" + trick, "slot", 2));
                     ItemStack bullet = selected(cad);
                     ItemSpellDrive.setSpell(bullet, barrier);
                     ISocketable.socketable(cad)
