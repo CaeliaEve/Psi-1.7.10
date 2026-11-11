@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-77 source-derived common component behaviors, registered CAD component/stat/battery/
+79 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,29 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Vector piecewise minimum and maximum
+
+Both real operators take two required nonconstant Vector3 inputs and contribute
+complexity1. They read both inputs before dereferencing, modify the actual shared
+Vector3.zero x/y/z with Math.min/max and return that same object. Earlier results
+change on later calls; NaN, raw signed zero, infinity and null NPE remain Source
+behavior. The CAD unset-slot zero.copy() can consequently observe this global
+value. These two operators are explicit exceptions to the independent results
+of the original eighteen vector operators below.
+
+At `48fc9e0` and `f423739`, thirteen distinct focused methods passed. Task2's first
+GREEN exposed a shifted old numeric range; moving only the new Catalog lines to
+the end preserved that assertion, then green-2 passed. Independent task and
+whole-increment reviews found no new findings. The sole reobfJar passed in 10s:
+155 Java8 base classes, 130 common/API/entry classes, 99 Java21 variants and 94
+Source/live/JAR resource matches. All 7458 protected tracked files and eight
+Source references stayed unchanged. The Programmer has 79 entries/82 choices
+over 25/25/25/7 pages; each locale appends four source values and the two PNGs
+match Source. Current behavior/CAD/message counts are **79/173, 36/38 and 4/16**.
+See [validation](vector-piecewise-validation.md) and
+[review](reviews/vector-piecewise-review.md). Entity Motion follows; game,
+continuous server/multiplayer, GL/fonts and Angelica remain unaccepted.
 
 ## List selection and removal
 
@@ -27,11 +50,12 @@ no new findings. The sole final reobfJar passed in 10s: 155 Java8 base classes,
 matches. All 7450 protected files and 16 Source references stayed unchanged.
 The Programmer has 77 entries/80 choices over 25/25/25/5 pages, two original
 PNGs and four appended original values per locale. Actual list/entity input
-search and result types are verified. Current behavior/CAD/message counts are
+search and result types are verified. At that checkpoint, behavior/CAD/message counts were
 **77/173, 36/38 and 4/16**.
 See [validation](list-selection-validation.md) and
-[review](reviews/list-selection-review.md). Vector piecewise minimum/maximum
-follow; game, persistent server/multiplayer, GL/fonts and Angelica remain open.
+[review](reviews/list-selection-review.md). The subsequent vector-piecewise
+increment is described above; game, persistent server/multiplayer, GL/fonts
+and Angelica remain open.
 
 ## Six list components
 
@@ -371,7 +395,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **77/173**, CAD component definitions **36/38**, messages **4/16**.
+is **79/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -385,10 +409,11 @@ See [spell item/magazine validation](spell-items-magazine-validation.md).
 | `psi:cross_connector` | Required distinct from1/to1/from2/to2 sides; an incoming lookup opposite to to1 follows from1, opposite to to2 follows from2, otherwise OFF; contributes complexity 1 once when reached; no execution action. | Progression/unlock and launched-game channel rendering |
 
 `BasicSpellPieces.registry()` creates a fresh registry containing these five
-behaviors, the eighteen vector operators below, seven context selectors and the
+behaviors, the eighteen original vector operators below and two piecewise
+vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
-entity readers, six list components and random entity/list removal (77 of 173).
+entity readers, six list components and random entity/list removal (79 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -411,7 +436,7 @@ fixture classes are Java8. Whole-stage review passed with no Critical/Important
 findings. Original evidence and hash manifests are in `docs/reviews/cast-selectors`;
 the validation document records the precise environment and remaining boundaries.
 
-All eighteen operators are isolated common behaviors, with kind OPERATOR and
+The original eighteen operators below are isolated common behaviors, with kind OPERATOR and
 complexity 1. Vector results use `Vector3`; magnitude, coordinate extraction and
 dot product return `Double`. Names below abbreviate `psi.spellparam.` and IDs
 abbreviate `psi:operator_`. Every parameter accepts nonconstant expressions;
@@ -452,7 +477,9 @@ verified Git blobs and unique binaries retained locally. See
 [vector/CAD validation](vector-cad-validation.md) for artifact checks, the original
 failed coverage evidence and the limits of automated fixture acceptance.
 
-Operators copy or allocate their mutable vector results. They add no global
+The original eighteen operators copy or allocate their mutable vector results;
+the two piecewise operators above instead return the shared Vector3.zero.
+There is no global
 finite-vector validation: finite arithmetic can produce vector infinity or NaN,
 and a finite coordinate can still be extracted from such a vector. Nonfinite
 Number results fail with `psi.spellerror.nan` when consumed downstream.
@@ -514,7 +541,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 77 of 173.
+from these isolated calculations. Current common component coverage is 79 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -546,7 +573,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 77 common behaviors do not establish a complete port. Remaining
+The 79 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, client prediction, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

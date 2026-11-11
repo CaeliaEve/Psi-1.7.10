@@ -12,6 +12,19 @@ Task2 only Catalog + two lang + two original PNG + existing CatalogTest/PanelTes
 
 Preserve all real RED/GREEN/failed evidence, original production artifact HEAD, previous outputs, build/cache/native hooks and .mixin.out. Root is sole production/Gradle/HEAD/index executor. Read-only candidate authors cannot review their own changes. Each task gets independent specification/quality review; final single package/bytecode/resources review follows both. Game/continuous server/multiplayer/GL/fonts/Angelica and inherited M1/M2 remain open.
 
-## Actual handoff (2026-11-11)
+## Preimplementation handoff (historical, 2026-11-11)
 
 Preceding artifact production HEAD remains 6580ef11ecd0c8a843bfecbd1fc3caef7b45c203, SHA256 1FC36234F5ED1BD7CD319FB126C0CCAED044C59A574AC4D1E1D373800A49906A, 155base52/130commonAPIentry/99MR65/92resources. Actual preceding Catalog8/Panel2 XML are all zero failure/error/skip. Four corresponding GREEN byte snapshots have been retained and bound to that original HEAD; Panel production was transitively protected from the earlier GREEN snapshot, not invented as part of Task2 sourceRoot. Current catalog77/choices80/pages25/25/25/5 and both missing IDs have been verified. New formal BASE is the actual two-doc commit, captured exactly once after commit. Tools independent review I2/M1 have been fixed and accepted C0/I0/M0; no future mode/test/package has yet run. Plan-review wording Minor was corrected before promotion.
+
+## Actual closure (2026-11-11)
+
+BASE 908ba6f7811e30c863d34b81f6775e4f280a0bbb; Task1 48fc9e06cfc0bfea8fce76587c41150753a4eeff;
+Task2/artifact production HEAD f42373983f48190da25812b16df03178f3269e6d.
+Both tasks and whole-increment independent reviews accepted new C0/I0/M0.
+Successful XML covers13 distinct methods; Task2's first GREEN failure and its
+Catalog-only relocation repair are preserved. Actual sole reobfJar exited0/10s;
+artifact inspection accepted155base52/130commonAPIentry/99MR65/94resources,
+7458 protected tracked files and8 Source references. JAR SHA256
+42604B95B4BFB578C3C97EBF79479D8EBC99128F5F28F099FB2B5716579689BA.
+Common79/173, Catalog79/82choices/pages25/25/25/7. See the validation/review docs
+for evidence and still-open game/GL/Angelica/M1/M2 boundaries. Full port active.

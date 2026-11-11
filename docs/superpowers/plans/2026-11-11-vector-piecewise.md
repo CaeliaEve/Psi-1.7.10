@@ -11,10 +11,23 @@ List-selection actually closed at 040a78cb25d8548e8f9cc5a4126d6097d729b7e1; this
 
 Every Gradle invocation explicitly sets JAVA_HOME=E:/codex/.tools/java/jdk-25.0.2, JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC, GRADLE_USER_HOME=C:/Users/Caelia/.gradle, GRADLE_RO_DEP_CACHE=E:/codex/Thalia/Thalia/.gradle-run/caches. No changes to build/deps/locks/verification/heap/fork/hooks/fixtures; no game launch/download/push/merge/release. Root is authorized to carry the accepted route forward; no new approval checkpoint is introduced.
 
-## Actual handoff (2026-11-11)
+## Preimplementation handoff (historical, 2026-11-11)
 
 Preceding artifact production HEAD remains 6580ef11ecd0c8a843bfecbd1fc3caef7b45c203, SHA256 1FC36234F5ED1BD7CD319FB126C0CCAED044C59A574AC4D1E1D373800A49906A, 155base52/130commonAPIentry/99MR65/92resources. Actual preceding Catalog8/Panel2 XML are all zero failure/error/skip. Four corresponding GREEN byte snapshots have been retained and bound to that original HEAD; Panel production was transitively protected from the earlier GREEN snapshot, not invented as part of Task2 sourceRoot. Current catalog77/choices80/pages25/25/25/5 and both missing IDs have been verified. New formal BASE is the actual two-doc commit, captured exactly once after commit. Tools independent review I2/M1 have been fixed and accepted C0/I0/M0; no future mode/test/package has yet run. Plan-review wording Minor was corrected before promotion.
 
-- [ ] Task1 genuine RED, two-method GREEN, fixed commit and independent review.
-- [ ] Task2 genuine RED, client GREEN, fixed commit and independent review.
-- [ ] Whole-increment review, sole package, actual artifact inspection and seven-doc closure.
+- [x] Task1 genuine RED, two-method GREEN, fixed commit and independent review.
+- [x] Task2 genuine RED, client GREEN, fixed commit and independent review.
+- [x] Whole-increment review, sole package, actual artifact inspection and seven-doc closure.
+
+## Actual closure (2026-11-11)
+
+BASE 908ba6f7811e30c863d34b81f6775e4f280a0bbb; Task1 48fc9e06cfc0bfea8fce76587c41150753a4eeff;
+Task2/artifact production HEAD f42373983f48190da25812b16df03178f3269e6d.
+Both tasks and whole-increment independent reviews accepted new C0/I0/M0.
+Successful XML covers13 distinct methods; Task2's first GREEN failure and its
+Catalog-only relocation repair are preserved. Actual sole reobfJar exited0/10s;
+artifact inspection accepted155base52/130commonAPIentry/99MR65/94resources,
+7458 protected tracked files and8 Source references. JAR SHA256
+42604B95B4BFB578C3C97EBF79479D8EBC99128F5F28F099FB2B5716579689BA.
+Common79/173, Catalog79/82choices/pages25/25/25/7. See the validation/review docs
+for evidence and still-open game/GL/Angelica/M1/M2 boundaries. Full port active.
