@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-108 source-derived common component behaviors, registered CAD component/stat/battery/
+110 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,11 +14,40 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Mass Exodus and Ignite
+
+Mass Exodus and Ignite now execute through the existing authoritative CAD path.
+Exodus applies per-entity attraction/repulsion through the motion handler; Ignite
+uses native legacy burning and Fire Protection. Both stop the client prediction
+prefix. Coverage is **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 110 entries/113 choices over 25/25/25/25/13 pages.
+Five distinct targeted methods passed after local test-setup corrections, and
+independent reviews found C0/I0/M0. The single reobfJar at 1791d57 passed in 10s;
+actual inspection accepted 180 Java8 base classes, 150 common/API/entry classes,
+119 Java21 variants and 125 Source/live/JAR resources.
+See [validation](exodus-ignite-validation.md). Full game/multiplayer/Angelica
+acceptance and the complete port remain open.
+
+Exodus reads target list, position and speed, then copies position for each raw
+entity coordinate subtraction. It preserves order, duplicates and queued effects
+before a later failure. Only entity radius is checked, not the given position;
+the existing public motion helper supplies normalization, fall handling and the
+nonpredicted server-END path. Empty lists read inputs without dereferencing position.
+Ignite reads target then integer time before immunity validation; it has no extra
+radius or LivingEntity gate. Its compile-time positive-integer check and ordinary
+integer multiplication for 40/65 metadata factors match Source.
+
+The approved route A maps ignition to native 1.7.10 setFire: integer seconds-to-ticks,
+highest Fire Protection equipment adjustment and only extending existing burning.
+Modern float tick conversion and BURNING_TIME attributes are engine differences;
+large-number and attribute boundaries are not claimed bit-exact. Native vanilla
+burn state, damage, persistence and fire-flag tracking remain in charge.
+
 ## Blink and Mass Blink
 
 Blink and Mass Blink now execute immediate relative movement through CAD casting,
 with Source body-yaw direction, vertical rules and a separate prediction ledger.
-Coverage is **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
+At that checkpoint coverage was **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
 Programmer exposes 108 entries/111 choices over 25/25/25/25/11 pages.
 Eight distinct targeted methods passed: initial 7/8, then one metadata-test setup
 correction and a passing one-method rerun. Independent reviews found C0/I0/M0.
@@ -613,7 +642,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **108/173**, CAD component definitions **36/38**, messages **6/16**.
+is **110/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -633,7 +662,7 @@ vector operators above, seven context selectors and the
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, seven Nearby selectors
-all thirteen potion tricks, Add Motion/Mass Add Motion and Blink/Mass Blink (108 of 173).
+all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink, Mass Exodus and Ignite (110 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -761,7 +790,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 108 of 173.
+from these isolated calculations. Current common component coverage is 110 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -793,7 +822,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 108 common behaviors do not establish a complete port. Remaining
+The 110 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

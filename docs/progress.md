@@ -3,9 +3,21 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Mass Exodus and Ignite now execute through the existing authoritative CAD path.
+Exodus applies per-entity attraction/repulsion through the motion handler; Ignite
+uses native legacy burning and Fire Protection. Both stop the client prediction
+prefix. Coverage is **110/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 110 entries/113 choices over 25/25/25/25/13 pages.
+Five distinct targeted methods passed after local test-setup corrections, and
+independent reviews found C0/I0/M0. The single reobfJar at 1791d57 passed in 10s;
+actual inspection accepted 180 Java8 base classes, 150 common/API/entry classes,
+119 Java21 variants and 125 Source/live/JAR resources.
+See [validation](exodus-ignite-validation.md). Full game/multiplayer/Angelica
+acceptance and the complete port remain open.
+
 Blink and Mass Blink now execute immediate relative movement through CAD casting,
 with Source body-yaw direction, vertical rules and a separate prediction ledger.
-Coverage is **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
+At that checkpoint coverage was **108/173 common behaviors, 36/38 CAD components and 6/16 messages**;
 Programmer exposes 108 entries/111 choices over 25/25/25/25/11 pages.
 Eight distinct targeted methods passed: initial 7/8, then one metadata-test setup
 correction and a passing one-method rerun. Independent reviews found C0/I0/M0.
@@ -354,7 +366,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **108/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **110/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.

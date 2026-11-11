@@ -27,7 +27,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 108 actual behaviors and four connector presets.
+source-backed catalog exposes the 110 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -45,7 +45,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 108 of 173 source
+The common compiler executes 110 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -130,6 +130,12 @@ checks, zero offsets and ordered group effects. Both original icons and bilingua
 text are available in Programmer. Eight focused methods and independent reviews
 passed, followed by the single final JAR inspection.
 See [validation](docs/blink-validation.md).
+Mass Exodus and Ignite now use the authoritative motion and native legacy burning
+paths, preserving parameter/metadata ordering and blocking client prediction.
+Their original icons/text are available. Five distinct targeted methods, independent
+reviews and final artifact inspection passed. Ignite follows native 1.7.10 burning
+and Fire Protection rather than adding modern BURNING_TIME attributes.
+See [validation](docs/exodus-ignite-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
