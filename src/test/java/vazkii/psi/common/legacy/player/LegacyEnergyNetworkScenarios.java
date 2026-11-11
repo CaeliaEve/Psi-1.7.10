@@ -26,11 +26,13 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
 import vazkii.psi.Psi;
+import vazkii.psi.client.ClientBlinkInbox;
 import vazkii.psi.client.ClientEnergyInbox;
 import vazkii.psi.client.ClientMotionInbox;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.EnergyMessage;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
+import vazkii.psi.common.network.message.MessageBlink;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
@@ -193,7 +195,7 @@ public final class LegacyEnergyNetworkScenarios {
                     .overflowed());
         }
         // Catches a truncated payload being accepted as a usable default-valued message.
-        for (int discriminator : new int[] { 0, 1, 2 }) {
+        for (int discriminator : new int[] { 0, 1, 2, 5 }) {
             EmbeddedChannel channel = codecChannel();
             ByteBuf wire = Unpooled.buffer()
                 .writeByte(discriminator);
@@ -209,7 +211,7 @@ public final class LegacyEnergyNetworkScenarios {
         }
         FMLEmbeddedChannel client = NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT);
         FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
-        assertEquals(4, handlerCount(client));
+        assertEquals(5, handlerCount(client));
         assertEquals(1, handlerCount(server));
     }
 
@@ -653,6 +655,56 @@ public final class LegacyEnergyNetworkScenarios {
         motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 5, 0, 0, true));
         motion.drain(connection, player);
         assertEquals(2.3, player.motionX, 1e-12);
+        Field blinkField = proxy.getClass()
+            .getDeclaredField("blinkInbox");
+        blinkField.setAccessible(true);
+        ClientBlinkInbox blink = (ClientBlinkInbox) blinkField.get(proxy);
+        player.setPosition(0, 64, 0);
+        blink.record(200, 0.5, 0, 0);
+        blink.record(200, 1.5, 0, 0);
+        motion.record(200, 7, 0, 0);
+        player.setPosition(2, 64, 0);
+        player.motionX += 7;
+        packet = (FMLProxyPacket) PsiNetwork.channel()
+            .getPacketFrom(new MessageBlink(3, 0.125, -2, true));
+        try {
+            final FMLProxyPacket incoming = packet;
+            Thread worker = new Thread(() -> client.writeInbound(incoming), "psi-blink-codec-thread");
+            worker.start();
+            worker.join();
+            client.checkException();
+            assertEquals(2D, player.posX, "network thread only enqueues");
+            blink.drain(connection, null);
+            assertEquals(2D, player.posX);
+            blink.drain(connection, player);
+            assertEquals(3D, player.posX);
+            assertEquals(64.125, player.posY);
+            assertEquals(-2D, player.posZ);
+            assertEquals(9.3, player.motionX, 1e-12);
+            assertFalse(player.isAirBorne);
+        } finally {
+            packet.payload()
+                .release();
+        }
+        motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 8, 0, 0, true));
+        motion.drain(connection, player);
+        assertEquals(10.3, player.motionX, 1e-12, "Blink cannot consume motion's prediction");
+        player.motionX = 2.3;
+        blink.record(99, 90, 0, 0);
+        blink.record(100, 4, 0, 0);
+        MessageBlink blinkDecoder = new MessageBlink(1, 0, 0, false);
+        blink.enqueue(connection, blinkDecoder);
+        replacement = Unpooled.buffer();
+        try {
+            new MessageBlink(5, 0, 0, true).toBytes(replacement);
+            blinkDecoder.fromBytes(replacement);
+        } finally {
+            replacement.release();
+        }
+        blink.enqueue(connection, blinkDecoder);
+        blink.drain(connection, player);
+        assertEquals(5D, player.posX, "snapshot + nonpredicted does not consume + exact age100 retained");
+        blink.enqueue(connection, new MessageBlink(9, 0, 0, false));
         motion.enqueue(connection, new MessageAdditiveMotion(player.getEntityId(), 7, 0, 0, false));
         FMLCommonHandler.instance()
             .bus()
@@ -664,6 +716,8 @@ public final class LegacyEnergyNetworkScenarios {
                 .availablePsi());
         motion.drain(connection, player);
         assertEquals(2.3, player.motionX, 1e-12, "disconnect discards queued packets");
+        blink.drain(connection, player);
+        assertEquals(5D, player.posX, "disconnect discards queued Blink");
         INetHandler fresh = new net.minecraft.client.network.NetHandlerPlayClient(
             null,
             null,
@@ -676,6 +730,14 @@ public final class LegacyEnergyNetworkScenarios {
         assertEquals(2.3, player.motionX, 1e-12);
         motion.drain(fresh, player);
         assertEquals(3.3, player.motionX, 1e-12, "no prediction applies the full authoritative delta");
+        blink.connected(fresh);
+        blink.enqueue(connection, new MessageBlink(99, 0, 0, false));
+        blink.enqueue(fresh, new MessageBlink(1, 0, 0, true));
+        blink.disconnected(connection);
+        blink.drain(connection, player);
+        assertEquals(5D, player.posX);
+        blink.drain(fresh, player);
+        assertEquals(6D, player.posX, "fresh connection applies full delta without prediction");
         FMLCommonHandler.instance()
             .bus()
             .unregister(proxy);

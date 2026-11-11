@@ -120,11 +120,13 @@ class ProgrammerPiecePanelTest {
                 "psi:operator_list_union",
                 "psi:operator_random_entity",
                 "psi:trick_add_motion",
+                "psi:trick_blink",
                 "psi:trick_fire_resistance",
                 "psi:trick_haste",
                 "psi:trick_invisibility",
                 "psi:trick_jump_boost",
                 "psi:trick_mass_add_motion",
+                "psi:trick_mass_blink",
                 "psi:trick_night_vision",
                 "psi:trick_regeneration",
                 "psi:trick_resistance",
@@ -144,7 +146,8 @@ class ProgrammerPiecePanelTest {
         String[] listInputs = { "psi:operator_closest_to_line", "psi:operator_closest_to_point",
             "psi:operator_list_add", "psi:operator_list_exclusion", "psi:operator_list_index",
             "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_size",
-            "psi:operator_list_union", "psi:operator_random_entity", "psi:trick_mass_add_motion" };
+            "psi:operator_list_union", "psi:operator_random_entity", "psi:trick_mass_add_motion",
+            "psi:trick_mass_blink" };
         assertEquals(
             listInputs.length,
             panel.visible()
@@ -247,7 +250,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(15)
+            panel.selectVisible(16)
                 .entry()
                 .id());
         assertEquals(
@@ -257,7 +260,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(16)
+            panel.selectVisible(17)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
@@ -267,38 +270,38 @@ class ProgrammerPiecePanelTest {
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(17)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_evaluate",
             panel.selectVisible(18)
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_fire_resistance",
+            "psi:trick_evaluate",
             panel.selectVisible(19)
+                .entry()
+                .id());
+        assertEquals(
+            "psi:trick_fire_resistance",
+            panel.selectVisible(20)
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            9,
+            11,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_regeneration",
+            "psi:trick_mass_blink",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(8)
+            panel.selectVisible(10)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_regeneration",
+            "psi:trick_mass_blink",
             panel.selected()
                 .entry()
                 .id());

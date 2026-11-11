@@ -9,6 +9,7 @@ import cpw.mods.fml.relauncher.Side;
 import vazkii.psi.Psi;
 import vazkii.psi.common.legacy.programmer.ProgrammerEditQueue;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
+import vazkii.psi.common.network.message.MessageBlink;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
@@ -28,10 +29,19 @@ public final class PsiNetwork {
         network.registerMessage(OverflowHandler.class, MessagePsiOverflow.class, 2, Side.CLIENT);
         network.registerMessage(SpellModifiedHandler.class, MessageSpellModified.class, 3, Side.SERVER);
         network.registerMessage(MotionHandler.class, MessageAdditiveMotion.class, 4, Side.CLIENT);
+        network.registerMessage(BlinkHandler.class, MessageBlink.class, 5, Side.CLIENT);
     }
 
     public static SimpleNetworkWrapper channel() {
         return network;
+    }
+
+    public static final class BlinkHandler implements IMessageHandler<MessageBlink, IMessage> {
+
+        public IMessage onMessage(MessageBlink message, MessageContext context) {
+            Psi.proxy.enqueue(context.netHandler, message);
+            return null;
+        }
     }
 
     public static final class MotionHandler implements IMessageHandler<MessageAdditiveMotion, IMessage> {

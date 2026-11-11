@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.util.UUID;
 
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -32,15 +33,22 @@ import vazkii.psi.api.cad.CADStatEvent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.spell.EnumSpellStat;
+import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.PieceBehavior;
+import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellContext;
+import vazkii.psi.common.spell.SpellRuntimeException;
+import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.common.spell.base.BlinkSpellPieces;
 
 /** Real MP, transport, default compiler, stack magazine and transformed Forge events. */
 public final class LegacyCADCastingScenarios {
@@ -227,7 +235,186 @@ public final class LegacyCADCastingScenarios {
             assertInstanceOf(S1EPacketRemoveEntityEffect.class, channel.readOutbound());
             assertNull(channel.readOutbound());
         }
+        blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void blink(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad, EmbeddedChannel channel,
+        Events events) {
+        events.cost = null;
+        player.setPosition(0, 64, 0);
+        player.rotationYaw = player.rotationPitch = 0;
+        player.rotationYawHead = 90;
+        player.motionX = 0.25;
+        player.motionY = -0.5;
+        player.motionZ = 0.75;
+        player.fallDistance = 7;
+        player.isAirBorne = player.velocityChanged = false;
+        for (boolean mass : new boolean[] { false, true }) {
+            for (String distance : new String[] { "1", "0" }) {
+                ItemStack bullet = selected(cad);
+                ItemSpellDrive.setSpell(bullet, blinkSpell(mass, distance));
+                ISocketable.socketable(cad)
+                    .setBulletInSocket(1, bullet);
+                data.state()
+                    .availablePsi(1000);
+                data.state()
+                    .regenCooldown(11);
+                double z = player.posZ;
+                assertTrue(
+                    ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                        .isPresent());
+                boolean zero = distance.equals("0");
+                int paid = zero ? 0 : mass ? 142 : 57;
+                assertEquals(z + (zero ? 0 : 1), player.posZ);
+                assertEquals(0D, player.posX, "body yaw, not head yaw");
+                assertEquals(player.posZ, (player.boundingBox.minZ + player.boundingBox.maxZ) / 2);
+                assertEquals(
+                    1000 - paid,
+                    data.state()
+                        .availablePsi());
+                assertEquals(
+                    zero ? 11 : 40,
+                    data.state()
+                        .regenCooldown());
+                if (!zero) deduction(channel, 1000, 1000 - paid, 40);
+                blinkPacket(channel, 0, 0, zero ? 0 : 1, true);
+                assertNull(channel.readOutbound(), "immediate owner delta without S08 or deferred flush");
+            }
+        }
+        assertEquals(0.25, player.motionX);
+        assertEquals(-0.5, player.motionY);
+        assertEquals(0.75, player.motionZ);
+        assertEquals(7F, player.fallDistance);
+        assertFalse(player.isAirBorne);
+        assertFalse(player.velocityChanged);
+
+        SpellCastContext context = new SpellCastContext(player);
+        EntityItem near = new EntityItem(player.worldObj), outside = new EntityItem(player.worldObj);
+        near.setEntityId(100000);
+        outside.setEntityId(100001);
+        near.setPosition(0, 64, 0);
+        outside.setPosition(40, 64, 0);
+        near.rotationYaw = outside.rotationYaw = 0;
+        near.rotationPitch = 90;
+        BlinkSpellPieces.blink(context, near, 1);
+        assertEquals(64D, near.posY, "noncaster cannot move down");
+        BlinkSpellPieces.blink(context, near, -1);
+        assertEquals(65D, near.posY, "clamp follows signed multiplication");
+        near.setEntityId(player.getEntityId());
+        BlinkSpellPieces.blink(context, near, 1);
+        assertEquals(64D, near.posY, "vertical rule uses equals, not identity");
+        near.setEntityId(100000);
+        near.rotationPitch = 0;
+        near.setPosition(0, 64, 0);
+        player.setPosition(0, 64, 0);
+        PieceBehavior group = BasicSpellPieces.registry()
+            .resolve("psi:trick_mass_blink");
+        class Inputs implements PieceBehavior.Execution {
+
+            Object target;
+            int distanceReads;
+
+            public Object parameter(String name) {
+                if (name.endsWith("target")) return target;
+                distanceReads++;
+                return 1D;
+            }
+
+            public SpellCastContext castContext() {
+                return context;
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs inputs = new Inputs();
+        inputs.target = EntityListWrapper.make(java.util.Arrays.asList(near, near, outside));
+        assertThrows(SpellRuntimeException.class, () -> group.execute(null, inputs));
+        assertEquals(2D, near.posZ, "ordered duplicates persist before a later failure");
+        assertEquals(0D, outside.posZ);
+        near.setPosition(0, 64, 31.5);
+        inputs.target = EntityListWrapper.make(java.util.Arrays.asList(near, near));
+        assertThrows(SpellRuntimeException.class, () -> group.execute(null, inputs));
+        assertEquals(32.5, near.posZ, "recheck radius after each move; destination may leave radius");
+        assertThrows(SpellRuntimeException.class, () -> BlinkSpellPieces.blink(context, null, 1));
+
+        vazkii.psi.common.CommonProxy previous = Psi.proxy;
+        double[] predicted = { 0, 0 };
+        Psi.proxy = new vazkii.psi.common.CommonProxy() {
+
+            public void recordPredictedBlink(double x, double y, double z) {
+                predicted[0] += z;
+                predicted[1]++;
+            }
+        };
+        player.worldObj.isRemote = true;
+        try {
+            for (boolean mass : new boolean[] { false, true }) {
+                data.state()
+                    .availablePsi(1000);
+                ItemStack bullet = selected(cad);
+                ItemSpellDrive.setSpell(bullet, blinkSpell(mass, "1"));
+                ISocketable.socketable(cad)
+                    .setBulletInSocket(1, bullet);
+                cad.getItem()
+                    .onItemRightClick(cad, player.worldObj, player);
+                assertEquals(
+                    mass ? 858 : 943,
+                    data.state()
+                        .availablePsi());
+            }
+            assertEquals(2D, player.posZ);
+            assertEquals(2D, predicted[0]);
+            assertNull(channel.readOutbound());
+            inputs.target = EntityListWrapper.make(java.util.Arrays.asList(player, player, near));
+            ((IClientPredictable) group).executePrediction(null, inputs);
+            assertEquals(3D, player.posZ, "only first caster identity is predicted");
+            int reads = inputs.distanceReads;
+            inputs.target = EntityListWrapper.make(java.util.Arrays.asList(near, outside));
+            ((IClientPredictable) group).executePrediction(null, inputs);
+            assertEquals(reads, inputs.distanceReads, "prediction must read distance lazily");
+            BlinkSpellPieces.blink(context, player, 0);
+            assertEquals(4D, predicted[1], "zero delta still records a prediction");
+            BlinkSpellPieces.blink(new SpellCastContext(player, near, 0), player, 1);
+            assertEquals(4D, player.posZ, "noncaster focal point does not cancel the move");
+            assertEquals(4D, predicted[1], "different focal point is not prediction eligible");
+            blinkPacket(channel, 0, 0, 1, false); // Controlled client MP still takes Source's else-if MP branch.
+            assertNull(channel.readOutbound());
+        } finally {
+            player.worldObj.isRemote = false;
+            Psi.proxy = previous;
+        }
+    }
+
+    private static SpellDocument blinkSpell(boolean mass, String distance) {
+        SpellDocument doc = new SpellDocument("blink", new UUID(0, 105));
+        doc.put(4, 4, piece(mass ? "psi:trick_mass_blink" : "psi:trick_blink", "target", 4, "distance", 1));
+        doc.put(5, 4, piece(mass ? "psi:operator_list_add" : "psi:selector_caster", "target", 4));
+        if (mass) doc.put(6, 4, piece("psi:selector_caster"));
+        doc.put(4, 3, number(distance));
+        return doc;
+    }
+
+    private static void blinkPacket(EmbeddedChannel channel, double x, double y, double z, boolean eligible) {
+        FMLProxyPacket packet = assertInstanceOf(FMLProxyPacket.class, channel.readOutbound());
+        try {
+            io.netty.buffer.ByteBuf wire = packet.payload();
+            assertEquals(5, wire.readUnsignedByte());
+            assertEquals(25, wire.readableBytes(), "three doubles and boolean, no entity ID");
+            assertEquals(x, wire.readDouble(), 0D);
+            assertEquals(y, wire.readDouble(), 0D);
+            assertEquals(z, wire.readDouble(), 0D);
+            assertEquals(eligible, wire.readBoolean());
+        } finally {
+            packet.payload()
+                .release();
+        }
     }
 
     private static void clientMotion(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,

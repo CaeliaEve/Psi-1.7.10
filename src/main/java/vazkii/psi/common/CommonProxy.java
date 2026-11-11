@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.network.message.EnergyMessage;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
+import vazkii.psi.common.network.message.MessageBlink;
 
 /** Dedicated-server boundary; only the injected client proxy may accept client packets. */
 public class CommonProxy {
@@ -20,6 +21,12 @@ public class CommonProxy {
     }
 
     public void registerHandlers() {}
+
+    public void recordPredictedBlink(double x, double y, double z) {}
+
+    public void enqueue(INetHandler connection, MessageBlink message) {
+        throw new IllegalStateException("Client blink packet received through the server proxy");
+    }
 
     public void recordPredictedMotion(double x, double y, double z) {}
 
