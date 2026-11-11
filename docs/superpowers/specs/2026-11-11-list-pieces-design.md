@@ -1,6 +1,6 @@
 # 列表六组件正式设计
 
-状态：正式设计，前置已关闭，实施与实际结果由下方交接及执行证据确定。日期 2026-11-11。工作根 `E:/codex/Psi-1.7.10`；Source 根 `E:/codex/Psi-master/Xplat/src/main` 只读。目标生产/测试只查固定对象 `d0f48c45e1f5b96a9f14bd85cff7f4362fc4e8ee`。该对象 Catalog 实有 63 项，不能称当前已经完成 69 项。
+状态：本批实现、独立审查与实际末包均已完成；完整移植与游戏验收继续。日期 2026-11-11。工作根 `E:/codex/Psi-1.7.10`；Source 根 `E:/codex/Psi-master/Xplat/src/main` 只读。目标生产/测试只查固定对象 `d0f48c45e1f5b96a9f14bd85cff7f4362fc4e8ee`。该对象 Catalog 实有 63 项，不能称当前已经完成 69 项。
 
 本批只能在 catch → memory 两项 → entity-readers 三项各自整体审查、实际末包、关闭收口文档之后启动。root 届时交接包含正式设计/计划的完整 40 位 BASE、真实 production head、Catalog/Panel XML 与对应源码 bytes/hash。当前三个文件只供准备，不替换上述交接。用户已批准完整 Psi110→1.7.10 路线 A、旧版替代与 Angelica 必需，不重复要求批准。
 
@@ -115,3 +115,10 @@ Angelica 仍是最终集成必要条件；本准备未启动 Java/Gradle/游戏�
 ## 实际正式交接
 
 2026-11-11：Entity已由docs 194d23c50227b8f7176995145d12994c775f5852整体关闭；原production/artifact HEAD保持 0edb675870e1af408d24d899f7969ebd8e3627dd。真实69/173common、69Catalog/72choices、25/25/22；最后实际Catalog6/Panel2 XML全0，四份最后GREEN原bytes已path-aware绑定原production HEAD。原JAR152base52/127commonAPIentry/97MR65/84资源，SHA AD15A698DA2D87ACF8B2957AE1394E0688A8B386A14CFE1F3684EFA9E52D5D91。NULL_TARGET及Entity输入分支已核实；六listID仍缺，现有Execution/参数/真实MP接口足够。以下原准备期固定d0f48c4保留历史语境，不代替正式BASE；正式BASE是包含本设计/计划的新commit，root随后唯一capture。既有成功测试/末包不重跑。独立设计审计C0/I0/M2已接受，两Minor已采用；本次独立来源/API交接未发现阻塞。用户持续授权、单一生产写者/Gradle执行者和root唯一末包保持。
+
+
+## 实际实施与验收记录
+
+2026-11-11：正式BASE为07fb81876c42f0b5585efec1132b2cf4b691753e；Task1为fa9eba7e82c14750ffbde0a4a1415d8b5b5eeb1b；Task2及原artifact生产HEAD为842173c7bd2796ec3fe900b27e1467f50df2dad7。以上准备期投影由实际75/173common、75Catalog/78choices、25/25/25/3页确认。两个真实RED各exit1/12s；四份GREEN实际2/1/7/2，12不同方法全0。Task2测试143新增行，Panel原2方法保持；in:entity因Entity List译名自然匹配增至9，未改搜索算法。两任务及整批独立审查新C0/I0/M0；root逐份阅读接受。
+
+唯一reobfJar exit0/10s，实际155 Java8 base52、130 common/API/entry、99 Java21 MR65、90 Source/live/JAR资源；19 GREEN路径、22 Source引用、7436 protected均核通过。JAR SHA256 ABF7F6594046C195607A73F1955FFD5FEB7987D58C593A34604F0E2933912CD4。原产物HEAD保持842173c，不随docs提交改写。实际证据在.superpowers/sdd/2026-11-11-list-pieces/；详见docs/list-pieces-validation.md与docs/reviews/list-pieces-review.md。未重跑历史套件/成功同源码，未开游戏。继承M1/M2及游戏/持续server/多人/GL/字体/Angelica、Source registry tie、Die prediction、client/modded pose几何仍open；完整移植继续。

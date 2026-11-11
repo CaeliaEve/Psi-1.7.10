@@ -3,6 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The six list components bring actual common behavior coverage to **75/173**,
+with 75 Programmer entries/78 choices over 25/25/25/3 pages. The new wrapper
+preserves source copying, duplicate entries, ID ordering and reference choices;
+add, union, intersection, exclusion, size and indexed access use real compiler
+execution. List type display drives actual search and parameter tooltips.
+Twelve distinct focused methods passed. Independent task and whole-increment
+reviews found no new findings. The sole reobfJar at `842173c` passed in 10s;
+inspection accepted 155 Java8 base classes, 130 common/API/entry classes,
+99 Java21 variants and 90 matching source resources. All 7436 protected files
+and 22 Source references stayed unchanged through artifact inspection.
+See [validation](list-pieces-validation.md) and
+[review](reviews/list-pieces-review.md). Random entity and list removal follow;
+actual game/GL/Angelica acceptance and inherited observations remain open.
+
 The three entity readers bring actual common behavior coverage to **69/173**,
 with 69 Programmer entries/72 choices over 25/25/22 pages. Position copies raw
 coordinates and adds native eye height only for players; height and health
@@ -187,7 +201,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **69/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+Current coverage is **75/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
 The next work is the six list components.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
