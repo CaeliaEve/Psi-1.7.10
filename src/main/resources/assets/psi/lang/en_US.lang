@@ -363,3 +363,7 @@ psi.spellpiece.selector_nearby_smeltables=Selector: Nearby Smeltables
 psi.spellpiece.selector_nearby_smeltables.desc=Selects smeltable items near the given position
 psi.spellpiece.trick_smelt_item=Trick: Smelt Item
 psi.spellpiece.trick_smelt_item.desc=Smelts an item entity into its smelted counterpart
+psi.spellpiece.trick_overgrow=Trick: Overgrow
+psi.spellpiece.trick_overgrow.desc=Fertilizes a block at the given point
+psi.spellpiece.trick_till=Trick: Till
+psi.spellpiece.trick_till.desc=Tills a block

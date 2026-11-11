@@ -44,6 +44,7 @@ public final class BasicSpellPieces {
         AddMotionSpellPieces.register(registry);
         BlinkSpellPieces.register(registry);
         EntityTrickSpellPieces.register(registry);
+        BlockTrickSpellPieces.register(registry);
         return registry;
     }
 

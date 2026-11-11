@@ -237,9 +237,222 @@ public final class LegacyCADCastingScenarios {
             assertNull(channel.readOutbound());
         }
         smelting(player, data, cad, channel, events);
+        blockTools(player, data, cad, channel, events);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void blockTools(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        net.minecraft.world.World world = player.worldObj;
+        player.setPosition(0, 64, 0);
+        world.getChunkFromChunkCoords(-1, 0);
+        ToolEvents tools = new ToolEvents(player, cad);
+        MinecraftForge.EVENT_BUS.register(tools);
+        try {
+            for (boolean grow : new boolean[] { false, true }) {
+                String id = grow ? "trick_overgrow" : "trick_till";
+                for (int mode = 0; mode < 3; mode++) {
+                    tools.mode = mode;
+                    if (grow) {
+                        world.setBlock(-1, 64, 3, net.minecraft.init.Blocks.farmland, 7, 3);
+                        assertTrue(
+                            net.minecraft.init.Items.wheat_seeds.onItemUse(
+                                new ItemStack(net.minecraft.init.Items.wheat_seeds),
+                                player,
+                                world,
+                                -1,
+                                64,
+                                3,
+                                1,
+                                0,
+                                0,
+                                0));
+                        world.setBlockMetadataWithNotify(-1, 65, 3, 6, 2);
+                    } else {
+                        world.setBlockToAir(-1, 65, 3);
+                        world.setBlock(-1, 64, 3, net.minecraft.init.Blocks.grass, 0, 3);
+                    }
+                    ItemStack bullet = selected(cad);
+                    ItemSpellDrive.setSpell(bullet, toolSpell(id, "-0.25", grow ? "65" : "64", "3"));
+                    ISocketable.socketable(cad)
+                        .setBulletInSocket(1, bullet);
+                    NBTTagCompound before = (NBTTagCompound) cad.getTagCompound()
+                        .copy();
+                    int damage = cad.getItemDamage(), calls = tools.calls;
+                    data.state()
+                        .availablePsi(1000);
+                    events.cost = null;
+                    assertTrue(
+                        ItemCAD.cast(world, player, data, selected(cad), cad, 1, 0, 0, null)
+                            .isPresent());
+                    assertEquals(calls + 1, tools.calls);
+                    assertEquals(
+                        grow ? 100 : 10,
+                        events.postContext.cspell.metadata()
+                            .potency());
+                    assertEquals(
+                        grow ? 200 : 10,
+                        events.postContext.cspell.metadata()
+                            .cost());
+                    assertEquals(
+                        1,
+                        events.postContext.cspell.metadata()
+                            .projection());
+                    deduction(channel, 1000, grow ? 715 : 986, 40);
+                    assertNull(channel.readOutbound());
+                    assertSame(cad, player.getHeldItem());
+                    assertEquals(before, cad.getTagCompound());
+                    assertEquals(damage, cad.getItemDamage());
+                    if (grow) {
+                        assertEquals(mode == 0 ? 7 : 6, world.getBlockMetadata(-1, 65, 3));
+                        world.setBlockToAir(-1, 65, 3);
+                    } else {
+                        assertSame(
+                            mode == 0 ? net.minecraft.init.Blocks.farmland : net.minecraft.init.Blocks.grass,
+                            world.getBlock(-1, 64, 3));
+                        assertEquals(mode == 1 ? 0 : 1, tools.hoe.getItemDamage(), "only the temporary hoe is damaged");
+                    }
+                }
+            }
+            class Inputs implements PieceBehavior.Execution {
+
+                vazkii.psi.api.internal.Vector3 position;
+                boolean allowContext;
+
+                public Object parameter(String name) {
+                    return position;
+                }
+
+                public SpellCastContext castContext() {
+                    assertTrue(allowContext, "null/zero position rejects before context access");
+                    return new SpellCastContext(player);
+                }
+
+                public void debug(String message) {
+                    fail(message);
+                }
+
+                public void stop() {
+                    fail("unexpected stop");
+                }
+            }
+            Inputs input = new Inputs();
+            tools.mode = 0;
+            for (String id : new String[] { "trick_overgrow", "trick_till" }) {
+                PieceBehavior behavior = BasicSpellPieces.registry()
+                    .resolve("psi:" + id);
+                input.allowContext = false;
+                for (vazkii.psi.api.internal.Vector3 vector : new vazkii.psi.api.internal.Vector3[] { null,
+                    new vazkii.psi.api.internal.Vector3(-0D, 0D, 0D) }) {
+                    input.position = vector;
+                    assertEquals(
+                        SpellRuntimeException.NULL_VECTOR,
+                        assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                }
+                input.allowContext = true;
+                player.setPosition(0, 64, 0);
+                for (double x : new double[] { 32.01, Double.NaN, Double.POSITIVE_INFINITY }) {
+                    input.position = new vazkii.psi.api.internal.Vector3(x, 64, 0);
+                    assertEquals(
+                        SpellRuntimeException.OUTSIDE_RADIUS,
+                        assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                }
+                int calls = tools.calls;
+                player.setPosition(5000, 64, 0);
+                assertFalse(
+                    world.getChunkProvider()
+                        .chunkExists(5000 >> 4, 0));
+                int loaded = world.getChunkProvider()
+                    .getLoadedChunkCount();
+                ItemStack bullet = selected(cad);
+                ItemSpellDrive.setSpell(bullet, toolSpell(id, "5000", "64", "0"));
+                ISocketable.socketable(cad)
+                    .setBulletInSocket(1, bullet);
+                data.state()
+                    .availablePsi(1000);
+                assertTrue(
+                    ItemCAD.cast(world, player, data, selected(cad), cad, 1, 0, 0, null)
+                        .isPresent());
+                deduction(channel, 1000, id.equals("trick_overgrow") ? 715 : 986, 40);
+                assertNull(channel.readOutbound());
+                assertEquals(calls, tools.calls);
+                assertFalse(
+                    world.getChunkProvider()
+                        .chunkExists(5000 >> 4, 0));
+                assertEquals(
+                    loaded,
+                    world.getChunkProvider()
+                        .getLoadedChunkCount());
+            }
+            // A nonzero vector flooring to block origin is valid; native bedrock use is a no-op.
+            MinecraftForge.EVENT_BUS.unregister(tools);
+            player.setPosition(0, 0, 0);
+            input.position = new vazkii.psi.api.internal.Vector3(0.1, 0.1, 0.1);
+            for (String id : new String[] { "trick_overgrow", "trick_till" }) {
+                assertEquals(
+                    false,
+                    BasicSpellPieces.registry()
+                        .resolve("psi:" + id)
+                        .execute(null, input));
+            }
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(tools);
+            world.setBlockToAir(-1, 65, 3);
+            world.setBlockToAir(-1, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
+    }
+
+    private static SpellDocument toolSpell(String id, String x, String y, String z) {
+        SpellDocument doc = new SpellDocument("native tool", new UUID(0, 114));
+        doc.put(4, 4, piece("psi:" + id, "position", 4));
+        doc.put(5, 4, piece("psi:operator_vector_construct", "x", 4, "y", 1, "z", 2));
+        doc.put(6, 4, number(x));
+        doc.put(5, 3, number(y));
+        doc.put(5, 5, number(z));
+        return doc;
+    }
+
+    public static final class ToolEvents {
+
+        private final EntityPlayerMP player;
+        private final ItemStack cad;
+        int mode, calls;
+        ItemStack hoe;
+
+        ToolEvents(EntityPlayerMP player, ItemStack cad) {
+            this.player = player;
+            this.cad = cad;
+        }
+
+        private void handle(cpw.mods.fml.common.eventhandler.Event event, net.minecraft.world.World world, int x, int y,
+            int z) {
+            assertSame(cad, player.getHeldItem(), "tool callbacks retain the actual held CAD");
+            assertSame(player.worldObj, world);
+            assertEquals(-1, x, "negative fractional position is floored");
+            assertEquals(3, z);
+            assertTrue(y == 64 || y == 65);
+            calls++;
+            if (mode == 1) event.setCanceled(true);
+            if (mode == 2) event.setResult(cpw.mods.fml.common.eventhandler.Event.Result.ALLOW);
+        }
+
+        @SubscribeEvent
+        public void hoe(net.minecraftforge.event.entity.player.UseHoeEvent event) {
+            if (event.entityPlayer != player) return;
+            hoe = event.current;
+            assertSame(net.minecraft.init.Items.iron_hoe, hoe.getItem());
+            assertNotSame(cad, hoe);
+            assertEquals(0, hoe.getItemDamage());
+            handle(event, event.world, event.x, event.y, event.z);
+        }
+
+        @SubscribeEvent
+        public void bone(net.minecraftforge.event.entity.player.BonemealEvent event) {
+            if (event.entityPlayer == player) handle(event, event.world, event.x, event.y, event.z);
+        }
     }
 
     private static void smelting(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -894,7 +1107,8 @@ public final class LegacyCADCastingScenarios {
             api.setCADComponent(cad, component("cad_core_overclocked"));
             api.setCADComponent(cad, component("cad_socket_large"));
             try {
-                for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item" }) {
+                for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
+                    "trick_overgrow", "trick_till" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -906,6 +1120,11 @@ public final class LegacyCADCastingScenarios {
                         barrier.put(0, 1, piece("psi:operator_vector_construct"));
                     }
                     barrier.put(0, 3, number("1"));
+                    if (trick.equals("trick_overgrow") || trick.equals("trick_till")) {
+                        barrier.put(0, 2, piece("psi:" + trick, "position", 4));
+                        barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
+                        barrier.put(1, 1, number("64"));
+                    }
                     ItemStack bullet = selected(cad);
                     ItemSpellDrive.setSpell(bullet, barrier);
                     ISocketable.socketable(cad)

@@ -363,3 +363,7 @@ psi.spellpiece.selector_nearby_smeltables=选择符:附近可熔物
 psi.spellpiece.selector_nearby_smeltables.desc=获取指定位置附近的可熔炼物品
 psi.spellpiece.trick_smelt_item=启动式:熔炼物品
 psi.spellpiece.trick_smelt_item.desc=将一个物品实体熔炼为对应的产物
+psi.spellpiece.trick_overgrow=启动式:催生
+psi.spellpiece.trick_overgrow.desc=催生指定点的方块
+psi.spellpiece.trick_till=启动式:犁地
+psi.spellpiece.trick_till.desc=犁一个方块
