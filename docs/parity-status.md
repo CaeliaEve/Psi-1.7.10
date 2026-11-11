@@ -1,15 +1,43 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-104 source-derived common component behaviors, registered CAD component/stat/battery/
+106 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
-Ordinary bullets now execute through server-authoritative CAD right-click casting.
+Ordinary bullets now execute through server-authoritative CAD right-click casting
+with an explicitly opted-in client prediction prefix.
 The registered Programmer stores spell/owner data, programs bullets/CADs and
 imports/exports drives. A fourth message applies edits at SERVER END after
-current connection, target identity and permission checks.
+current connection, target identity and permission checks. A fifth message carries
+additive motion with client prediction reconciliation.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Add Motion and Mass Add Motion
+
+Both tricks preserve signed speed, Source metadata arithmetic and the single-motion
+first-use discount, entity immunity/range and fall-distance handling. Motion is
+batched globally until server world-END. Native non-player entities receive the
+summed velocity; player owners receive predicted/unpredicted buckets separately,
+while observers receive the total. Vanilla velocityChanged takes priority.
+The new NetHandlerPlayServer accessor reduces the legacy flight counter by 160
+twice per applied player update; both existing Mixin registration orders pass.
+
+Client CAD use follows admission/payment/events and executes only a safe prefix.
+Die and Save Vector opt in, catchers retain fallback results, and other tricks
+stop prediction. The connection-scoped motion inbox copies on the network thread
+and drains on client START; a tick-bucket FIFO subtracts earlier prediction before
+applying the authoritative delta. It follows Source's existing ledger behavior.
+
+The two original PNGs, parameter colors and six Source values per locale are
+included. Current counts are **106/173 behaviors, 36/38 CAD definitions, 5/16 messages**;
+Programmer has 106 entries/109 choices over 25/25/25/25/9 pages. Eleven distinct
+methods passed across initial 8/10, two local test setup corrections and the
+additional manifest-first check. Independent reviews found C0/I0/M0.
+The single reobfJar at 320c763 passed in 10s: 170 Java8 classes, 142 common/API/entry
+classes, 110 Java21 variants and 121 Source/live/JAR resource matches.
+See [validation](add-motion-validation.md). No actual game/multiplayer/Angelica
+acceptance is claimed; full render initialization remains open.
 
 ## All thirteen potion tricks
 
@@ -34,7 +62,7 @@ C0/I0/M0. One reobfJar at d18ec33 passed in 11s; actual inspection accepted
 160 Java8 base classes, 135 common/API/entry classes, 103 Java21 variants and
 119 Source/live/JAR resource matches. The catalog has 104 entries/107 choices
 over 25/25/25/25/7 pages; thirteen PNGs and 27 values per locale were added.
-Current behavior/CAD/message counts are **104/173, 36/38 and 4/16**.
+At that checkpoint, behavior/CAD/message counts were **104/173, 36/38 and 4/16**.
 See [validation](potion-tricks-validation.md). Actual launched-game/Angelica
 acceptance, the complete projectile hierarchy and Sable/Eidos remain open.
 
@@ -334,7 +362,8 @@ See [validation](execution-control-validation.md) and
 [review](reviews/execution-control-review.md).
 At the execution-control checkpoint, behavior/CAD/message counts were
 **63/173, 36/38 and 4/16**.
-Die client prediction and actual game/GL/Angelica acceptance remain open.
+Die client prediction was still open at that checkpoint and is implemented in
+the additive-motion increment above; actual game/GL/Angelica acceptance remains open.
 
 ## Wrapper and delayed continuation
 
@@ -553,7 +582,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **104/173**, CAD component definitions **36/38**, messages **4/16**.
+is **106/173**, CAD component definitions **36/38**, messages **5/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -573,7 +602,7 @@ vector operators above, seven context selectors and the
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, seven Nearby selectors
-and all thirteen potion tricks (104 of 173).
+all thirteen potion tricks and Add Motion/Mass Add Motion (106 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -701,7 +730,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 104 of 173.
+from these isolated calculations. Current common component coverage is 106 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -733,8 +762,8 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 88 common behaviors do not establish a complete port. Remaining
-components, world mutation adapters, client prediction, extended error handlers,
+The 106 common behaviors do not establish a complete port. Remaining
+components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.
 There has been no client or dedicated-server launch verification for this chain.

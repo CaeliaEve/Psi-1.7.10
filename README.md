@@ -12,7 +12,10 @@ programming splits one item into the real player inventory or drop path. Native
 player energy, damage deduction and three synchronization messages have
 automated Forge fixture coverage. CAD right-click now compiles the selected
 ordinary bullet, checks CAD limits, posts cancellable casting events, pays
-server-side energy and executes the spell. Programming updates the selected
+server-side energy and executes the spell; clients predict only the explicitly safe
+prefix. Add Motion and Mass Add Motion now share native entity motion aggregation,
+owner/tracker synchronization and prediction reconciliation through a fifth message.
+Programming updates the selected
 bullet and applies a transient ten-tick casting cooldown.
 The native Programmer block now stores independent spell/owner data, programs
 bullets and selected CAD sockets, imports/exports spell drives, and receives
@@ -22,7 +25,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 104 actual behaviors and four connector presets.
+source-backed catalog exposes the 106 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -40,7 +43,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 104 of 173 source
+The common compiler executes 106 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -116,7 +119,10 @@ the existing transport. Original icons/text are available over five Programmer
 pages. Eight focused methods passed across the initial run and a metadata-only
 fix rerun; independent reviews and the final JAR inspection passed.
 See [validation](docs/potion-tricks-validation.md).
-Die's client prediction and launched-game acceptance remain open.
+Add Motion and Mass Add Motion now include safe-prefix CAD prediction, authoritative
+motion messages and native flight-counter adaptation. Die and Save Vector participate
+in that prefix. Eleven targeted methods and actual JAR inspection passed; launched-game
+and Angelica acceptance remain open. See [validation](docs/add-motion-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and

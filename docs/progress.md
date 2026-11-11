@@ -3,7 +3,22 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The complete thirteen-effect potion group brings common behavior coverage to
+Add Motion and Mass Add Motion now include actual CAD client prediction and
+server-authoritative motion synchronization. Coverage is **106/173 common behaviors,
+36/38 CAD components and 5/16 messages**; Programmer exposes 106 entries/109 choices
+across 25/25/25/25/9 pages. The safe prediction prefix preserves Die, Save Vector and
+catcher behavior and stops before unsupported tricks. Server world-END batching,
+owner/observer packets, velocity priority and the native flight-counter accessor
+passed both existing Mixin startup orders.
+Eleven distinct targeted methods passed: initial 8/10, the two failed local fixture
+setups corrected and rerun, then manifest-first passed. No full regression suite,
+new native entry, shared fixture or build/dependency change. Independent reviews
+found C0/I0/M0. One reobfJar at 320c763 passed in 10s; actual inspection accepted
+170 Java8 classes, 142 common/API/entry classes, 110 Java21 variants and 121 matching
+Source resources. See [validation](add-motion-validation.md).
+Full game/client/render initialization and Angelica acceptance remain open.
+
+The complete thirteen-effect potion group brought common behavior coverage to
 **104/173** and Programmer coverage to 104 entries/107 choices over five pages
 (25/25/25/25/7). Shared execution preserves source arithmetic, immunity,
 range and native effect merging. Each effect passed real CAD payment,
@@ -13,9 +28,8 @@ metadata fix rerun; independent reviews found C0/I0/M0.
 One reobfJar at d18ec33 passed in 11s. Actual inspection accepted 160 Java8
 base classes, 135 common/API/entry classes, 103 Java21 variants and 119 matching
 Source resources. No new fixture, loader, bootstrap or native test entry.
-See [validation](potion-tricks-validation.md). Next is the complete additive
-motion path, including aggregation, prediction and synchronization;
-game/Angelica acceptance and full-mod parity remain open.
+See [validation](potion-tricks-validation.md). Additive motion was the next
+increment; game/Angelica acceptance and full-mod parity remained open.
 
 Entity Look and Entity Axial Look brought actual common behavior coverage to
 **91/173**, with 91 Programmer entries/94 choices over 25/25/25/19 pages.
@@ -210,8 +224,8 @@ Two small test-only review fixes were verified with the original affected
 classes; no historical suite was expanded or repeated on unchanged code.
 See [validation](execution-control-validation.md) and
 [review](reviews/execution-control-review.md). The later Error Catcher
-increment is described above. Die client prediction, actual game/GL/Angelica
-acceptance and inherited build/name observations remain open.
+increment is described above. Die prediction was later implemented with additive
+motion; actual game/GL/Angelica acceptance and inherited build/name observations remain open.
 
 The preceding Wrapper/Delay increment brought actual behavior coverage to **59/173**,
 with 59 Programmer entries/62 choices and original icons/text. Compile-local
@@ -328,9 +342,9 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **104/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+Current coverage is **106/173 common spell behaviors, 36/38 CAD components, 5/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
-Recipes, special bullets, prediction, particles and launched-game acceptance
+Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.
 
 The preceding CAD casting increment connects ordinary bullets to the real
