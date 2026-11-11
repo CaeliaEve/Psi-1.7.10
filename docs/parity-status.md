@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-118 source-derived common component behaviors, registered CAD component/stat/battery/
+120 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting
@@ -14,11 +14,33 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Smelt Block Sequence and Till Sequence
+
+Smelt Block Sequence and Till Sequence now share the verified native single-block
+operations while preserving their different stop/skip and radius rules. Coverage
+is **120/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer
+has 120 entries/123 choices over 25/25/25/25/23 pages with original icons and text.
+Six focused methods passed together in 1m 34s; independent production and test
+reviews found C0/I0/M0. A single reobfJar at 02f10d4 passed in 12s. Actual archive
+inspection confirmed 191 Java8 base classes, 161 common/API/entry classes, 128
+Java21 variants and 135 matched Source/live/JAR resources.
+See [validation](block-sequences-validation.md). Full game/multiplayer/Angelica
+acceptance and the complete port remain open.
+
+Smelt reads position/target/max before its null-position check and allows zero
+vectors. It checks integer block corners, throws on range failure and stops after
+permission or direct BreakEvent rejection. Missing recipes and nonblock results
+continue; earlier changes persist. Till checks nonzero position and raw radius
+before target/max, rejects zero targets, checks block centers and skips failures.
+Both use the existing DDA. Per-block smelting retains fresh focal-world reads;
+tilling retains focal-world prechecks and caster-world native item use. No new
+client prediction, permission or modern engine equivalence is implied.
+
 ## Break Block and Break In Sequence
 
 Break Block and Break In Sequence now execute through the native harvesting manager,
 with CAD harvest tiers, explicit tools and original Forge events/drops/XP/durability.
-Delay resumes observe tool replacement. Coverage is **118/173 common behaviors,
+Delay resumes observe tool replacement. At that checkpoint coverage was **118/173 common behaviors,
 36/38 CAD components, 6/16 messages**; Programmer has 118 entries/121 choices over
 25/25/25/25/21 pages, with original icons and bilingual text. Five distinct focused
 methods passed after one API compile correction and two CAD test-graph corrections;
@@ -749,7 +771,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **118/173**, CAD component definitions **36/38**, messages **6/16**.
+is **120/173**, CAD component definitions **36/38**, messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -770,8 +792,8 @@ described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
 and Closest To Point/Line, Entity Look/Axial Look, eight Nearby selectors,
 all thirteen potion tricks, Add Motion/Mass Add Motion, Blink/Mass Blink,
-Mass Exodus, Ignite, Smelt Item, Overgrow, Till, Explode, Smelt Block, Break Block
-and Break In Sequence (118 of 173).
+Mass Exodus, Ignite, Smelt Item, Overgrow, Till, Explode, Smelt Block, Break Block,
+Break In Sequence, Smelt Block Sequence and Till Sequence (120 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -899,7 +921,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 118 of 173.
+from these isolated calculations. Current common component coverage is 120 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -931,7 +953,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 118 common behaviors do not establish a complete port. Remaining
+The 120 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, other prediction-enabled tricks, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

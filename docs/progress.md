@@ -3,9 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Smelt Block Sequence and Till Sequence now share the verified native single-block
+operations while preserving their different stop/skip and radius rules. Coverage
+is **120/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer
+has 120 entries/123 choices over 25/25/25/25/23 pages with original icons and text.
+Six focused methods passed together in 1m 34s; independent production and test
+reviews found C0/I0/M0. A single reobfJar at 02f10d4 passed in 12s. Actual archive
+inspection confirmed 191 Java8 base classes, 161 common/API/entry classes, 128
+Java21 variants and 135 matched Source/live/JAR resources.
+See [validation](block-sequences-validation.md). Full game/multiplayer/Angelica
+acceptance and the complete port remain open.
+
 Break Block and Break In Sequence now execute through the native harvesting manager,
 with CAD harvest tiers, explicit tools and original Forge events/drops/XP/durability.
-Delay resumes observe tool replacement. Coverage is **118/173 common behaviors,
+Delay resumes observe tool replacement. At that checkpoint coverage was **118/173 common behaviors,
 36/38 CAD components, 6/16 messages**; Programmer has 118 entries/121 choices over
 25/25/25/25/21 pages, with original icons and bilingual text. Five distinct focused
 methods passed after one API compile correction and two CAD test-graph corrections;
@@ -415,7 +426,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **118/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **120/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.
