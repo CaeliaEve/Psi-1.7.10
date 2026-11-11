@@ -91,6 +91,106 @@ class VectorSpellPiecesTest {
         new Case("planar_normal_vector", "vector1", "v", 0, new Object[] { A }, new double[] { 6, 2, -3 }, 3) };
 
     @Test
+    void piecewiseMinMaxDeclareSourceContractsAndCompileRealGraphs() {
+        assertNotNull(
+            BasicSpellPieces.registry()
+                .resolve("psi:operator_vector_piecewise_minimum"));
+        PieceRegistry registry = BasicSpellPieces.registry();
+        for (String suffix : new String[] { "minimum", "maximum" }) {
+            String id = "psi:operator_vector_piecewise_" + suffix;
+            PieceBehavior behavior = registry.resolve(id);
+            assertNotNull(behavior, id);
+            assertEquals(PieceBehavior.Kind.OPERATOR, behavior.kind());
+            assertEquals(Vector3.class, behavior.evaluationType());
+            List<SpellParameter> parameters = behavior.parameters();
+            assertEquals(2, parameters.size());
+            for (int index = 0; index < 2; index++) {
+                SpellParameter parameter = parameters.get(index);
+                assertEquals(PREFIX + "vector" + (index + 1), parameter.name());
+                assertEquals(Vector3.class, parameter.requiredType());
+                assertFalse(parameter.canDisable());
+                assertFalse(parameter.requiresConstant());
+            }
+            SpellMetadata own = new SpellMetadata();
+            behavior.addToMetadata(piece(id), own);
+            assertEquals(1, own.complexity());
+            SpellDocument document = spell(suffix);
+            document.put(3, 4, piece("trick_debug", "_target", 4));
+            document.put(4, 4, piece(id, "_vector1", 1, "_vector2", 4));
+            document.put(4, 3, piece("operator_vector_construct"));
+            document.put(5, 4, piece("operator_vector_construct"));
+            SpellMetadata graph = compileBasic(document).metadata();
+            assertEquals(3, graph.complexity());
+            assertEquals(3, graph.bandwidth());
+            assertEquals(0, graph.cost());
+            assertEquals(0, graph.potency());
+            assertEquals(0, graph.projection());
+        }
+    }
+
+    @Test
+    void piecewiseMinMaxPreserveSourceSharedZeroAndEdgeSemantics() {
+        class Inputs implements PieceBehavior.Execution {
+
+            Vector3 first = new Vector3(Double.NaN, -0D, Double.POSITIVE_INFINITY);
+            final Vector3 second = new Vector3(7, 0D, Double.NEGATIVE_INFINITY);
+            int reads;
+
+            public Object parameter(String name) {
+                assertEquals(PREFIX + (reads == 0 ? "vector1" : "vector2"), name);
+                return reads++ == 0 ? first : second;
+            }
+
+            public void debug(String message) {}
+
+            public void stop() {}
+        }
+        Vector3 savedZero = Vector3.zero.copy();
+        try {
+            PieceRegistry registry = BasicSpellPieces.registry();
+            String[] suffixes = { "vector_piecewise_minimum", "vector_piecewise_maximum" };
+            Object[] values = { A, B };
+            Vector3 previous = null;
+            for (String suffix : suffixes) {
+                boolean minimum = suffix.endsWith("minimum");
+                Case test = new Case(suffix, "vector1,vector2", "vv", 0, values, null, 6);
+                SpellExecutionContext context = run(fixture(test, values));
+                Vector3 result = assertInstanceOf(Vector3.class, context.result(4, 4));
+                assertSame(Vector3.zero, result);
+                assertVector(result, minimum ? -1 : 2, minimum ? -3 : 4, minimum ? 2 : 6);
+                if (previous != null) assertVector(previous, 2, 4, 6);
+                previous = result;
+                assertVector(context.result(4, 3), 2, -3, 6);
+                assertVector(context.result(6, 4), -1, 4, 2);
+            }
+            Inputs inputs = new Inputs();
+            for (String suffix : suffixes) {
+                boolean minimum = suffix.endsWith("minimum");
+                inputs.reads = 0;
+                String id = "psi:operator_" + suffix;
+                assertSame(
+                    Vector3.zero,
+                    registry.resolve(id)
+                        .execute(piece(id), inputs));
+                assertTrue(Double.isNaN(Vector3.zero.x));
+                long expectedZero = minimum ? Long.MIN_VALUE : 0L;
+                assertEquals(expectedZero, Double.doubleToRawLongBits(Vector3.zero.y));
+                double expectedInfinity = minimum ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY;
+                assertEquals(expectedInfinity, Vector3.zero.z);
+                assertEquals(2, inputs.reads);
+            }
+            inputs.first = null;
+            inputs.reads = 0;
+            PieceBehavior minimum = registry.resolve("psi:operator_vector_piecewise_minimum");
+            PieceDocument piece = piece("operator_vector_piecewise_minimum");
+            assertThrows(NullPointerException.class, () -> minimum.execute(piece, inputs));
+            assertEquals(2, inputs.reads);
+        } finally {
+            Vector3.zero.set(savedZero);
+        }
+    }
+
+    @Test
     void codecConstructFeedsRealDebugWithLiteralVectorOutput() {
         SpellDocument document = spell("construct");
         document.put(4, 4, piece("trick_debug", "_target", 4));

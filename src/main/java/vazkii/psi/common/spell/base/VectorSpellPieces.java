@@ -136,6 +136,24 @@ public final class VectorSpellPieces {
             Vector3 value = vector(execution, TARGET);
             return new Vector3(Math.signum(value.x), Math.signum(value.y), Math.signum(value.z));
         }, vector(TARGET));
+        register(registry, "vector_piecewise_minimum", Vector3.class, execution -> {
+            Vector3 first = vector(execution, VECTOR1);
+            Vector3 second = vector(execution, VECTOR2);
+            Vector3 result = Vector3.zero;
+            result.x = Math.min(first.x, second.x);
+            result.y = Math.min(first.y, second.y);
+            result.z = Math.min(first.z, second.z);
+            return result;
+        }, vector(VECTOR1), vector(VECTOR2));
+        register(registry, "vector_piecewise_maximum", Vector3.class, execution -> {
+            Vector3 first = vector(execution, VECTOR1);
+            Vector3 second = vector(execution, VECTOR2);
+            Vector3 result = Vector3.zero;
+            result.x = Math.max(first.x, second.x);
+            result.y = Math.max(first.y, second.y);
+            result.z = Math.max(first.z, second.z);
+            return result;
+        }, vector(VECTOR1), vector(VECTOR2));
         register(registry, "planar_normal_vector", Vector3.class, execution -> {
             Vector3 value = vector(execution, VECTOR1);
             return new Vector3(value.z, value.x, value.y);
