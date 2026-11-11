@@ -59,5 +59,13 @@ public interface PieceBehavior {
         default void delay(int ticks) {
             throw new UnsupportedOperationException("This execution cannot delay");
         }
+
+        default boolean isMemorySlotLocked(int memorySlot) {
+            throw new UnsupportedOperationException("This execution cannot query memory slot locks");
+        }
+
+        default void lockMemorySlot(int memorySlot) {
+            throw new UnsupportedOperationException("This execution cannot lock memory slots");
+        }
     }
 }

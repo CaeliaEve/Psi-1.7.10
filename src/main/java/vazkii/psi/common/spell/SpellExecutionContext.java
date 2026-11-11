@@ -1,7 +1,9 @@
 package vazkii.psi.common.spell;
 
 import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -18,6 +20,7 @@ public final class SpellExecutionContext implements PieceBehavior.Execution {
     private final SpellCastContext cast;
     private final Consumer<String> debug;
     private boolean stopped;
+    private final Set<Integer> lockedMemorySlots = new HashSet<>();
 
     SpellExecutionContext(CompiledSpell owner, SpellCastContext cast, Consumer<String> debug) {
         this.owner = Objects.requireNonNull(owner, "owner");
@@ -54,6 +57,16 @@ public final class SpellExecutionContext implements PieceBehavior.Execution {
     @Override
     public void delay(int ticks) {
         delayTicks = ticks;
+    }
+
+    @Override
+    public boolean isMemorySlotLocked(int memorySlot) {
+        return lockedMemorySlots.contains(memorySlot);
+    }
+
+    @Override
+    public void lockMemorySlot(int memorySlot) {
+        lockedMemorySlots.add(memorySlot);
     }
 
     void finish() {
