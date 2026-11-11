@@ -27,7 +27,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 114 actual behaviors and four connector presets.
+source-backed catalog exposes the 116 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -45,7 +45,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 114 of 173 source
+The common compiler executes 116 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -143,6 +143,11 @@ inspection passed. See [validation](docs/smelting-validation.md).
 Overgrow and Till now use native bone meal/hoe behavior, including Forge events and
 temporary tools that retain the held CAD. Four targeted methods, independent
 reviews and artifact inspection passed. See [validation](docs/overgrow-till-validation.md).
+Explode and Smelt Block now use native explosion events and furnace/block replacement
+through paid CAD casting. Raw explosion power, liquid behavior, BreakEvent order,
+output effects and prediction barriers have focused coverage. Five distinct methods,
+independent reviews and the single final JAR inspection passed.
+See [validation](docs/explode-smelt-block-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and

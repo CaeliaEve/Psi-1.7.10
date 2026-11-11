@@ -3,10 +3,23 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Explode and Smelt Block now execute through paid CAD casting. Explode preserves
+raw runtime power, default-liquid block-damage suppression and native Forge
+Start/Detonate handling. Smelt Block posts a direct BreakEvent before furnace
+lookup and replaces the output block with native metadata zero and effect 2001.
+Coverage is **116/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Programmer has 116 entries/119 choices over 25/25/25/25/19 pages, original icons
+and bilingual text. Five distinct targeted methods passed: first 4/4 in 37s, then
+Panel 2/2 in 13s after restoring one unrelated test expectation. Final independent
+reviews found C0/I0/M0. One reobfJar at 37c1092 passed in 11s; actual inspection
+confirmed 185 Java8 base classes, 155 common/API/entry classes, 124 Java21 variants
+and 131 matching Source/live/JAR resources. See [validation](explode-smelt-block-validation.md).
+Full game/multiplayer/Angelica acceptance and the complete port remain open.
+
 Overgrow and Till now invoke native bone meal and iron-hoe item use through the
 paid CAD path, preserving Forge cancellation/ALLOW and the actual held CAD.
 Original position validation precedes flooring and the focal-world chunk/permission
-gate; the player-bound tool operation uses caster world. Coverage is **114/173
+gate; the player-bound tool operation uses caster world. At that checkpoint coverage was **114/173
 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer has 114 entries/
 117 choices over 25/25/25/25/17 pages, with original icons and bilingual text.
 Four targeted methods passed together in 28s; independent reviews found C0/I0/M0.
@@ -390,7 +403,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **114/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **116/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.
