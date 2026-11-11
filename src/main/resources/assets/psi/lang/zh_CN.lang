@@ -367,3 +367,7 @@ psi.spellpiece.trick_overgrow=启动式:催生
 psi.spellpiece.trick_overgrow.desc=催生指定点的方块
 psi.spellpiece.trick_till=启动式:犁地
 psi.spellpiece.trick_till.desc=犁一个方块
+psi.spellpiece.trick_explode=启动式:爆炸
+psi.spellpiece.trick_explode.desc=产生爆炸
+psi.spellpiece.trick_smelt_block=启动式:熔炼方块
+psi.spellpiece.trick_smelt_block.desc=将一个方块熔炼为对应的产物

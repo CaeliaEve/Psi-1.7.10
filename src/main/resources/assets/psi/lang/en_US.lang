@@ -367,3 +367,7 @@ psi.spellpiece.trick_overgrow=Trick: Overgrow
 psi.spellpiece.trick_overgrow.desc=Fertilizes a block at the given point
 psi.spellpiece.trick_till=Trick: Till
 psi.spellpiece.trick_till.desc=Tills a block
+psi.spellpiece.trick_explode=Trick: Explode
+psi.spellpiece.trick_explode.desc=Goes boom
+psi.spellpiece.trick_smelt_block=Trick: Smelt Block
+psi.spellpiece.trick_smelt_block.desc=Smelts a block into its smelted counterpart

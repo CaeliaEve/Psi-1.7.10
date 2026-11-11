@@ -6,14 +6,18 @@ import java.io.File;
 import java.io.InputStream;
 import java.util.UUID;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S02PacketChat;
 import net.minecraft.network.play.server.S1DPacketEntityEffect;
 import net.minecraft.network.play.server.S1EPacketRemoveEntityEffect;
+import net.minecraft.network.play.server.S27PacketExplosion;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
@@ -21,6 +25,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StringTranslate;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.mojang.authlib.GameProfile;
 
@@ -33,6 +39,7 @@ import vazkii.psi.Psi;
 import vazkii.psi.api.cad.CADStatEvent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ISocketable;
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.EnumSpellStat;
 import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.PreSpellCastEvent;
@@ -238,9 +245,259 @@ public final class LegacyCADCastingScenarios {
         }
         smelting(player, data, cad, channel, events);
         blockTools(player, data, cad, channel, events);
+        blockEffects(player, data, cad, channel, events);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void blockEffects(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        net.minecraft.world.WorldServer world = (net.minecraft.world.WorldServer) player.worldObj;
+        player.setPosition(0, 64, 0);
+        java.util.Map<ItemStack, ItemStack> recipes = FurnaceRecipes.smelting()
+            .getSmeltingList();
+        java.util.Map<ItemStack, ItemStack> saved = new java.util.HashMap<>(recipes);
+        BlockEffectsEvents effects = new BlockEffectsEvents(player, cad);
+        int[] aux = { 0, 0 };
+        net.minecraft.world.WorldManager access = new net.minecraft.world.WorldManager(player.mcServer, world) {
+
+            public void playAuxSFX(net.minecraft.entity.player.EntityPlayer source, int id, int x, int y, int z,
+                int value) {
+                assertEquals(2001, id);
+                assertEquals(-1, x);
+                assertEquals(64, y);
+                assertEquals(3, z);
+                aux[0]++;
+                aux[1] = value;
+            }
+
+            public void playSound(String name, double x, double y, double z, float volume, float pitch) {}
+        };
+        world.addWorldAccess(access);
+        boolean addPlayer = !world.playerEntities.contains(player);
+        if (addPlayer) world.playerEntities.add(player);
+        MinecraftForge.EVENT_BUS.register(effects);
+        try {
+            // Start cancellation exposes raw power/state flags without running invalid-power engine arithmetic.
+            Block[] blocks = { Blocks.air, Blocks.water, Blocks.flowing_water, Blocks.lava, Blocks.flowing_lava };
+            for (Block block : blocks) {
+                for (int meta : new int[] { 0, 1 }) {
+                    world.setBlock(-1, 64, 3, block, meta, 2);
+                    int starts = effects.starts;
+                    castBlockEffect(player, data, cad, channel, events, "trick_explode", 150);
+                    assertEquals(starts + 1, effects.starts);
+                    assertEquals(0, effects.detonations);
+                    assertEquals(0.25F, effects.explosion.explosionSize);
+                    assertEquals(-0.25D, effects.explosion.explosionX);
+                    assertEquals(64D, effects.explosion.explosionY);
+                    assertEquals(3D, effects.explosion.explosionZ);
+                    assertFalse(effects.explosion.isFlaming);
+                    assertEquals(block == Blocks.air || meta != 0, effects.explosion.isSmoking);
+                    assertNull(channel.readOutbound());
+                }
+            }
+            effects.cancel = false;
+            for (boolean liquid : new boolean[] { true, false }) {
+                world.setBlock(-1, 64, 3, liquid ? Blocks.water : Blocks.wool, 0, 2);
+                effects.victim = new net.minecraft.entity.passive.EntityPig(world);
+                effects.victim.setPosition(0.1, 64, 3);
+                float health = effects.victim.getHealth();
+                int detonations = effects.detonations;
+                castBlockEffect(player, data, cad, channel, events, "trick_explode", 150);
+                assertEquals(detonations + 1, effects.detonations);
+                assertTrue(effects.victim.getHealth() < health, "native NONE and TNT both affect entities");
+                assertSame(liquid ? Blocks.water : Blocks.air, world.getBlock(-1, 64, 3));
+                S27PacketExplosion packet = assertInstanceOf(S27PacketExplosion.class, channel.readOutbound());
+                io.netty.buffer.ByteBuf bytes = io.netty.buffer.Unpooled.buffer();
+                try {
+                    packet.writePacketData(new net.minecraft.network.PacketBuffer(bytes));
+                    assertEquals(-0.25F, bytes.readFloat());
+                    assertEquals(64F, bytes.readFloat());
+                    assertEquals(3F, bytes.readFloat());
+                    assertEquals(0.25F, bytes.readFloat());
+                    assertEquals(liquid ? 0 : 1, bytes.readInt(), "native packet clears NONE block list");
+                } catch (java.io.IOException error) {
+                    throw new AssertionError(error);
+                } finally {
+                    bytes.release();
+                }
+                assertNull(channel.readOutbound());
+            }
+            effects.victim = null;
+            // A listener installs the recipe: lookup must happen after the event, using input metadata zero.
+            for (int mode = 0; mode < 5; mode++) {
+                recipes.clear();
+                effects.cancel = mode == 0;
+                effects.recipe = mode == 1 ? null
+                    : mode == 2 ? new ItemStack(net.minecraft.init.Items.iron_ingot)
+                        : new ItemStack(mode == 4 ? Blocks.wool : Blocks.stained_hardened_clay, 3, 14);
+                if (effects.recipe != null) {
+                    effects.recipe.setTagCompound(new NBTTagCompound());
+                    effects.recipe.getTagCompound()
+                        .setString("ignored", "payload");
+                }
+                world.setBlock(-1, 64, 3, Blocks.wool, mode == 4 ? 0 : 7, 2);
+                int breaks = effects.breaks, played = aux[0];
+                castBlockEffect(player, data, cad, channel, events, "trick_smelt_block", 114);
+                assertEquals(breaks + 1, effects.breaks, "even no-recipe inputs post BreakEvent");
+                assertEquals(mode == 4 ? 0 : 7, effects.inputMeta);
+                assertSame(mode == 3 ? Blocks.stained_hardened_clay : Blocks.wool, world.getBlock(-1, 64, 3));
+                assertEquals(mode < 3 ? 7 : 0, world.getBlockMetadata(-1, 64, 3));
+                assertEquals(played + (mode >= 3 ? 1 : 0), aux[0], "same output state still plays effect");
+                if (mode >= 3) assertEquals(Block.getIdFromBlock(world.getBlock(-1, 64, 3)), aux[1]);
+                if (effects.recipe != null) {
+                    assertEquals(mode == 2 ? 1 : 3, effects.recipe.stackSize);
+                    assertEquals(mode == 2 ? 0 : 14, effects.recipe.getItemDamage());
+                    assertEquals(
+                        "payload",
+                        effects.recipe.getTagCompound()
+                            .getString("ignored"));
+                }
+                assertNull(channel.readOutbound());
+            }
+            class Inputs implements PieceBehavior.Execution {
+
+                Vector3 position;
+                boolean context, failPower;
+                String reads = "";
+
+                public Object parameter(String name) {
+                    reads += name.substring("psi.spellparam.".length()) + ",";
+                    if (name.endsWith("power")) {
+                        if (failPower) throw new IllegalStateException("power first");
+                        return 0.25D;
+                    }
+                    return position;
+                }
+
+                public SpellCastContext castContext() {
+                    assertTrue(context, "null position rejects before context access");
+                    return new SpellCastContext(player);
+                }
+
+                public void debug(String message) {
+                    fail(message);
+                }
+
+                public void stop() {
+                    fail("unexpected stop");
+                }
+            }
+            Inputs input = new Inputs();
+            effects.cancel = true;
+            for (String id : new String[] { "trick_explode", "trick_smelt_block" }) {
+                PieceBehavior behavior = BasicSpellPieces.registry()
+                    .resolve("psi:" + id);
+                input.position = null;
+                input.context = false;
+                input.reads = "";
+                assertEquals(
+                    SpellRuntimeException.NULL_VECTOR,
+                    assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                assertEquals(id.equals("trick_explode") ? "position,power," : "position,", input.reads);
+                if (id.equals("trick_explode")) {
+                    input.failPower = true;
+                    assertThrows(IllegalStateException.class, () -> behavior.execute(null, input));
+                    input.failPower = false;
+                }
+                input.context = true;
+                player.setPosition(0, 64, 0);
+                for (double x : new double[] { 32.01, Double.NaN, Double.POSITIVE_INFINITY }) {
+                    input.position = new Vector3(x, 64, 0);
+                    assertEquals(
+                        SpellRuntimeException.OUTSIDE_RADIUS,
+                        assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                }
+                player.setPosition(0, 0, 0);
+                input.position = new Vector3();
+                assertNull(behavior.execute(null, input), "original zero vector is allowed");
+            }
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(effects);
+            world.removeWorldAccess(access);
+            if (addPlayer) world.playerEntities.remove(player);
+            recipes.clear();
+            recipes.putAll(saved);
+            world.setBlockToAir(-1, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
+    }
+
+    private static void castBlockEffect(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events, String id, int paid) {
+        SpellDocument doc = toolSpell(id, "-0.25", "64", "3");
+        if (id.equals("trick_explode")) {
+            doc.put(4, 4, piece("psi:" + id, "position", 4, "power", 1));
+            doc.put(4, 3, number("0.25"));
+        }
+        ItemStack bullet = selected(cad);
+        ItemSpellDrive.setSpell(bullet, doc);
+        ISocketable.socketable(cad)
+            .setBulletInSocket(1, bullet);
+        NBTTagCompound before = (NBTTagCompound) cad.getTagCompound()
+            .copy();
+        data.state()
+            .availablePsi(1000);
+        events.cost = null;
+        assertTrue(
+            ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
+                .isPresent());
+        deduction(channel, 1000, 1000 - paid, 40);
+        assertSame(cad, player.getHeldItem());
+        assertEquals(before, cad.getTagCompound());
+    }
+
+    public static final class BlockEffectsEvents {
+
+        final EntityPlayerMP player;
+        final ItemStack cad;
+        boolean cancel = true;
+        int starts, detonations, breaks, inputMeta;
+        net.minecraft.world.Explosion explosion;
+        net.minecraft.entity.EntityLivingBase victim;
+        ItemStack recipe;
+
+        BlockEffectsEvents(EntityPlayerMP player, ItemStack cad) {
+            this.player = player;
+            this.cad = cad;
+        }
+
+        @SubscribeEvent
+        public void start(ExplosionEvent.Start event) {
+            starts++;
+            explosion = event.explosion;
+            assertSame(player, explosion.exploder);
+            assertSame(player.worldObj, event.world);
+            assertSame(cad, player.getHeldItem());
+            if (cancel) event.setCanceled(true);
+        }
+
+        @SubscribeEvent
+        public void detonate(ExplosionEvent.Detonate event) {
+            detonations++;
+            event.getAffectedEntities()
+                .clear();
+            event.getAffectedEntities()
+                .add(victim);
+            event.getAffectedBlocks()
+                .clear();
+            event.getAffectedBlocks()
+                .add(new net.minecraft.world.ChunkPosition(-1, 64, 3));
+        }
+
+        @SubscribeEvent
+        public void block(BlockEvent.BreakEvent event) {
+            breaks++;
+            inputMeta = event.blockMetadata;
+            assertSame(player, event.getPlayer());
+            assertSame(cad, player.getHeldItem());
+            assertSame(event.world.getBlock(event.x, event.y, event.z), event.block);
+            if (cancel) event.setCanceled(true);
+            if (recipe != null) FurnaceRecipes.smelting()
+                .getSmeltingList()
+                .put(new ItemStack(event.block), recipe);
+        }
     }
 
     private static void blockTools(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -1108,7 +1365,7 @@ public final class LegacyCADCastingScenarios {
             api.setCADComponent(cad, component("cad_socket_large"));
             try {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
-                    "trick_overgrow", "trick_till" }) {
+                    "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -1120,10 +1377,15 @@ public final class LegacyCADCastingScenarios {
                         barrier.put(0, 1, piece("psi:operator_vector_construct"));
                     }
                     barrier.put(0, 3, number("1"));
-                    if (trick.equals("trick_overgrow") || trick.equals("trick_till")) {
+                    if (trick.equals("trick_overgrow") || trick.equals("trick_till")
+                        || trick.equals("trick_explode")
+                        || trick.equals("trick_smelt_block")) {
                         barrier.put(0, 2, piece("psi:" + trick, "position", 4));
                         barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
                         barrier.put(1, 1, number("64"));
+                        if (trick.equals("trick_explode")) {
+                            barrier.put(0, 2, piece("psi:" + trick, "position", 4, "power", 2));
+                        }
                     }
                     ItemStack bullet = selected(cad);
                     ItemSpellDrive.setSpell(bullet, barrier);

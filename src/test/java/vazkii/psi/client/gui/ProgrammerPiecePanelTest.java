@@ -283,28 +283,28 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_fire_resistance",
-            panel.selectVisible(21)
+            panel.selectVisible(22)
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            17,
+            19,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_jump_boost",
+            "psi:trick_invisibility",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(16)
+            panel.selectVisible(18)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_jump_boost",
+            "psi:trick_invisibility",
             panel.selected()
                 .entry()
                 .id());
