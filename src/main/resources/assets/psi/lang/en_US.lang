@@ -355,3 +355,7 @@ psi.spellpiece.trick_blink.desc=Blinks forward
 psi.spellpiece.trick_mass_blink=Trick: Mass Blink
 psi.spellpiece.trick_mass_blink.desc=Blinks everybody forward
 psi.spellparam.distance=Distance
+psi.spellpiece.trick_mass_exodus=Trick: Mass Exodus
+psi.spellpiece.trick_mass_exodus.desc=Moves all entities in target Entity List to target position
+psi.spellpiece.trick_ignite=Trick: Ignite
+psi.spellpiece.trick_ignite.desc=Sets an entity on fire

@@ -155,6 +155,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_mass_add_motion", "void", YELLOW, GREEN, RED);
         add(entries, registry, "trick_blink", "void", YELLOW, RED);
         add(entries, registry, "trick_mass_blink", "void", YELLOW, RED);
+        add(entries, registry, "trick_mass_exodus", "void", YELLOW, GREEN, RED);
+        add(entries, registry, "trick_ignite", "void", YELLOW, RED);
         return new ProgrammerPieceCatalog(entries);
     }
 

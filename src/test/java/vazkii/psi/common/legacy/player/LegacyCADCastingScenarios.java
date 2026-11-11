@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.util.UUID;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
@@ -235,8 +236,196 @@ public final class LegacyCADCastingScenarios {
             assertInstanceOf(S1EPacketRemoveEntityEffect.class, channel.readOutbound());
             assertNull(channel.readOutbound());
         }
+        entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void entityTricks(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        class Target extends EntityItem implements vazkii.psi.api.spell.ISpellImmune {
+
+            boolean immune;
+
+            Target() {
+                super(player.worldObj);
+                setEntityItemStack(new ItemStack(net.minecraft.init.Items.stick));
+            }
+
+            public boolean isImmune() {
+                return immune;
+            }
+        }
+        Target near = new Target(), other = new Target();
+        near.setEntityId(110000);
+        other.setEntityId(110001);
+        near.setPosition(0, 64, 0);
+        player.setPosition(1, 64, 0);
+        events.cost = null;
+        for (String speed : new String[] { "1", "-1" }) {
+            near.motionX = near.motionY = near.motionZ = 0;
+            near.velocityChanged = false;
+            SpellDocument doc = new SpellDocument("exodus", new UUID(0, 109));
+            doc.put(4, 4, piece("psi:trick_mass_exodus", "target", 4, "position", 1, "speed", 2));
+            doc.put(5, 4, piece("psi:operator_list_add", "target", 4));
+            doc.put(6, 4, piece("psi:selector_focal_point"));
+            doc.put(4, 3, piece("psi:operator_vector_construct", "x", 1, "y", 3));
+            doc.put(4, 2, number("1"));
+            doc.put(3, 3, number("64"));
+            doc.put(4, 5, number(speed));
+            ItemStack bullet = selected(cad);
+            ItemSpellDrive.setSpell(bullet, doc);
+            ISocketable.socketable(cad)
+                .setBulletInSocket(1, bullet);
+            data.state()
+                .availablePsi(1000);
+            assertTrue(
+                ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, ctx -> ctx.focalPoint = near)
+                    .isPresent());
+            deduction(channel, 1000, 858, 40);
+            assertNull(channel.readOutbound());
+            assertEquals(0D, near.motionX);
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .onPreWorldTick(player.worldObj);
+            assertEquals(0D, near.motionX);
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .onPostWorldTick(player.worldObj);
+            assertEquals(speed.equals("1") ? 0.3 : -0.3, near.motionX, 1e-12);
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .onPostWorldTick(player.worldObj);
+            assertEquals(speed.equals("1") ? 0.3 : -0.3, near.motionX, 1e-12, "apply once on END");
+        }
+        player.setPosition(0, 64, 0);
+        class Inputs implements PieceBehavior.Execution {
+
+            Object target;
+            vazkii.psi.api.internal.Vector3 position;
+            Number value = 1D;
+            final java.util.List<String> reads = new java.util.ArrayList<>();
+
+            public Object parameter(String name) {
+                reads.add(name);
+                if (name.endsWith("target")) return target;
+                if (name.endsWith("position")) return position;
+                return value;
+            }
+
+            public SpellCastContext castContext() {
+                return new SpellCastContext(player);
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs inputs = new Inputs();
+        PieceBehavior exodus = BasicSpellPieces.registry()
+            .resolve("psi:trick_mass_exodus");
+        inputs.position = new vazkii.psi.api.internal.Vector3(0, 64, 0);
+        near.setPosition(-1, 64, 0);
+        other.setPosition(1, 64, 0);
+        near.motionX = other.motionX = 0;
+        inputs.target = EntityListWrapper.make(java.util.Arrays.asList(near, other));
+        exodus.execute(null, inputs);
+        assertEquals(
+            java.util.Arrays.asList("psi.spellparam.target", "psi.spellparam.position", "psi.spellparam.speed"),
+            inputs.reads);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .onPostWorldTick(player.worldObj);
+        assertEquals(0.3, near.motionX, 1e-12);
+        assertEquals(-0.3, other.motionX, 1e-12, "direction is recalculated for each entity");
+        assertEquals(0D, inputs.position.x, "copy the position input");
+        inputs.position.x = 1000;
+        near.motionX = other.motionX = 0;
+        other.setPosition(40, 64, 0);
+        inputs.target = EntityListWrapper.make(java.util.Arrays.asList(near, near, other));
+        assertEquals(
+            SpellRuntimeException.OUTSIDE_RADIUS,
+            assertThrows(SpellRuntimeException.class, () -> exodus.execute(null, inputs)).getMessage());
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .onPostWorldTick(player.worldObj);
+        assertEquals(0.6, near.motionX, 1e-12, "duplicates survive later failure; position itself has no radius limit");
+        assertEquals(0D, other.motionX);
+        inputs.target = EntityListWrapper.EMPTY;
+        inputs.position = null;
+        inputs.reads.clear();
+        exodus.execute(null, inputs);
+        assertEquals(3, inputs.reads.size(), "empty list still reads position/speed without dereferencing position");
+
+        SpellDocument igniteDoc = new SpellDocument("ignite", new UUID(0, 110));
+        igniteDoc.put(4, 4, piece("psi:trick_ignite", "target", 4, "time", 2));
+        igniteDoc.put(5, 4, piece("psi:selector_focal_point"));
+        igniteDoc.put(4, 5, number("1"));
+        ItemStack bullet = selected(cad);
+        ItemSpellDrive.setSpell(bullet, igniteDoc);
+        ISocketable.socketable(cad)
+            .setBulletInSocket(1, bullet);
+        data.state()
+            .availablePsi(1000);
+        assertTrue(
+            ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, ctx -> ctx.focalPoint = near)
+                .isPresent());
+        deduction(channel, 1000, 908, 40);
+        assertEquals(20, fireTicks(near));
+        assertNull(channel.readOutbound(), "native fire state uses vanilla tracking");
+        PieceBehavior ignite = BasicSpellPieces.registry()
+            .resolve("psi:trick_ignite");
+        inputs.target = near;
+        inputs.value = 2D;
+        near.extinguish();
+        ignite.execute(null, inputs);
+        assertEquals(40, fireTicks(near));
+        near.setFire(8);
+        ignite.execute(null, inputs);
+        assertEquals(160, fireTicks(near), "cannot shorten existing burning");
+        inputs.value = 10D;
+        ignite.execute(null, inputs);
+        assertEquals(200, fireTicks(near));
+        near.setPosition(80, 64, 0);
+        near.extinguish();
+        inputs.value = 2D;
+        ignite.execute(null, inputs);
+        assertEquals(40, fireTicks(near), "Ignite deliberately has no radius gate");
+        near.immune = true;
+        inputs.reads.clear();
+        assertEquals(
+            SpellRuntimeException.IMMUNE_TARGET,
+            assertThrows(SpellRuntimeException.class, () -> ignite.execute(null, inputs)).getMessage());
+        assertEquals(java.util.Arrays.asList("psi.spellparam.target", "psi.spellparam.time"), inputs.reads);
+        assertEquals(40, fireTicks(near));
+        near.immune = false;
+        near.onEntityUpdate();
+        assertTrue(
+            (near.getDataWatcher()
+                .getWatchableObjectByte(0) & 1) != 0,
+            "vanilla update exposes burning to tracking");
+        inputs.target = null;
+        assertEquals(
+            SpellRuntimeException.NULL_TARGET,
+            assertThrows(SpellRuntimeException.class, () -> ignite.execute(null, inputs)).getMessage());
+        ItemStack previousBoots = player.inventory.armorInventory[0];
+        try {
+            ItemStack boots = new ItemStack(net.minecraft.init.Items.iron_boots);
+            boots.addEnchantment(net.minecraft.enchantment.Enchantment.fireProtection, 4);
+            player.inventory.armorInventory[0] = boots;
+            player.extinguish();
+            inputs.target = player;
+            ignite.execute(null, inputs);
+            assertEquals(16, fireTicks(player), "native Fire Protection IV subtracts60% from40ticks");
+        } finally {
+            player.inventory.armorInventory[0] = previousBoots;
+            player.extinguish();
+        }
+    }
+
+    private static int fireTicks(Entity entity) {
+        NBTTagCompound tag = new NBTTagCompound();
+        entity.writeToNBT(tag);
+        return tag.getShort("Fire");
     }
 
     private static void blink(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad, EmbeddedChannel channel,
@@ -487,6 +676,50 @@ public final class LegacyCADCastingScenarios {
             context.safePredict();
             assertEquals(1.5, player.motionY, 1e-12, "catcher replacement and fresh prediction state");
             assertNull(channel.readOutbound());
+            NBTTagCompound beforeBarrier = (NBTTagCompound) cad.getTagCompound()
+                .copy();
+            vazkii.psi.api.cad.ICAD api = (vazkii.psi.api.cad.ICAD) cad.getItem();
+            api.setCADComponent(cad, component("cad_assembly_psimetal"));
+            api.setCADComponent(cad, component("cad_core_overclocked"));
+            api.setCADComponent(cad, component("cad_socket_large"));
+            try {
+                for (boolean exodus : new boolean[] { true, false }) {
+                    SpellDocument barrier = motionSpell();
+                    barrier.put(
+                        0,
+                        2,
+                        piece(
+                            exodus ? "psi:trick_mass_exodus" : "psi:trick_ignite",
+                            "target",
+                            4,
+                            exodus ? "speed" : "time",
+                            2,
+                            "position",
+                            1));
+                    barrier.put(1, 2, piece(exodus ? "psi:operator_list_add" : "psi:selector_caster", "target", 4));
+                    if (exodus) {
+                        barrier.put(2, 2, piece("psi:selector_caster"));
+                        barrier.put(0, 1, piece("psi:operator_vector_construct"));
+                    }
+                    barrier.put(0, 3, number("1"));
+                    ItemStack bullet = selected(cad);
+                    ItemSpellDrive.setSpell(bullet, barrier);
+                    ISocketable.socketable(cad)
+                        .setBulletInSocket(1, bullet);
+                    data.state()
+                        .availablePsi(1000);
+                    int beforePost = events.post;
+                    cad.getItem()
+                        .onItemRightClick(cad, player.worldObj, player);
+                    assertEquals(beforePost + 1, events.post, "barrier spell was admitted and cast");
+                    assertEquals(1.5, player.motionY, 1e-12, "nonpredictable trick also stops later motion");
+                    assertEquals(1.5, recorded[0], 1e-12);
+                    assertEquals(0, fireTicks(player));
+                    assertNull(channel.readOutbound());
+                }
+            } finally {
+                cad.setTagCompound(beforeBarrier);
+            }
         } finally {
             player.worldObj.isRemote = false;
             Psi.proxy = previous;

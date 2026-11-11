@@ -43,6 +43,7 @@ public final class BasicSpellPieces {
         PotionSpellPieces.register(registry);
         AddMotionSpellPieces.register(registry);
         BlinkSpellPieces.register(registry);
+        EntityTrickSpellPieces.register(registry);
         return registry;
     }
 
