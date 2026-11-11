@@ -165,6 +165,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_smelt_block", "void", BLUE);
         add(entries, registry, "trick_break_block", "void", BLUE);
         add(entries, registry, "trick_break_in_sequence", "void", BLUE, GREEN, RED);
+        add(entries, registry, "trick_smelt_block_sequence", "void", BLUE, GREEN, RED);
+        add(entries, registry, "trick_till_sequence", "void", BLUE, GREEN, RED);
         return new ProgrammerPieceCatalog(entries);
     }
 

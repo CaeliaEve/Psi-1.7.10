@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            118,
+            120,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1161,7 +1161,7 @@ class ProgrammerPieceCatalogTest {
                 .get(1)
                 .color());
         for (String id : new String[] { "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block",
-            "trick_break_block", "trick_break_in_sequence" }) {
+            "trick_break_block", "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence" }) {
             assertEquals(
                 0x2A55D2,
                 catalog.byId("psi:" + id)
@@ -1175,18 +1175,21 @@ class ProgrammerPieceCatalogTest {
                 .parameters()
                 .get(1)
                 .color());
-        assertEquals(
-            0x3ED22A,
-            catalog.byId("psi:trick_break_in_sequence")
-                .parameters()
-                .get(1)
-                .color());
-        assertEquals(
-            0xD22A2A,
-            catalog.byId("psi:trick_break_in_sequence")
-                .parameters()
-                .get(2)
-                .color());
+        for (String id : new String[] { "trick_break_in_sequence", "trick_smelt_block_sequence",
+            "trick_till_sequence" }) {
+            assertEquals(
+                0x3ED22A,
+                catalog.byId("psi:" + id)
+                    .parameters()
+                    .get(1)
+                    .color());
+            assertEquals(
+                0xD22A2A,
+                catalog.byId("psi:" + id)
+                    .parameters()
+                    .get(2)
+                    .color());
+        }
         // Source ID, parameter order and arrow colors for the 27 additions.
         Object[][] numericEntries = {
             { "operator_subtract", "number1,number2,number3", new int[] { 0xD22A2A, 0x3ED22A, 0x3ED22A } },

@@ -106,4 +106,69 @@ class BlockTrickSpellPiecesTest {
             }
         }
     }
+
+    @Test
+    void blockSequencesPreserveDistinctMaximumContracts() {
+        for (boolean smelt : new boolean[] { true, false }) {
+            String id = smelt ? "trick_smelt_block_sequence" : "trick_till_sequence";
+            PieceBehavior behavior = BasicSpellPieces.registry()
+                .resolve("psi:" + id);
+            assertNotNull(behavior, id);
+            assertEquals(PieceBehavior.Kind.TRICK, behavior.kind());
+            assertEquals(Void.class, behavior.evaluationType());
+            assertFalse(behavior instanceof IClientPredictable);
+            String[] names = { "position", "target", "max" };
+            assertEquals(
+                3,
+                behavior.parameters()
+                    .size());
+            for (int i = 0; i < 3; i++) {
+                SpellParameter param = behavior.parameters()
+                    .get(i);
+                assertEquals("psi.spellparam." + names[i], param.name());
+                assertEquals(i == 2 ? Number.class : Vector3.class, param.requiredType());
+                assertFalse(param.canDisable());
+                assertEquals(i == 2, param.requiresConstant());
+                assertEquals(SpellParameter.Side.OFF, param.side(piece(id)));
+            }
+            for (Object[] row : new Object[][] { { null, 0, 0, 0, 0 }, { -1D, 0, 0, 0, 0 }, { 0D, 0, 0, 0, 0 },
+                { .25D, 5, 48, 2, 6 }, { 1D, 20, 96, 10, 12 }, { 2.5D, 50, 192, 25, 22 }, { Double.NaN, 0, 0, 0, 0 },
+                { Double.POSITIVE_INFINITY, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE,
+                    Integer.MAX_VALUE } }) {
+                Double value = (Double) row[0];
+                PieceBehavior.Evaluation evaluation = new PieceBehavior.Evaluation() {
+
+                    public Object parameter(String name) {
+                        return value;
+                    }
+
+                    public Object withReentryFallback(Object fallback, java.util.function.Supplier<Object> body) {
+                        return body.get();
+                    }
+
+                    public SpellCompilationException error(String key) {
+                        return new SpellCompilationException(key, 4, 4);
+                    }
+                };
+                SpellMetadata meta = new SpellMetadata();
+                if (value == null || value <= 0) {
+                    SpellCompilationException error = assertThrows(
+                        SpellCompilationException.class,
+                        () -> behavior.addToMetadata(null, meta, evaluation));
+                    assertEquals(
+                        value == null && !smelt ? "psi.spellerror.nullparam" : "psi.spellerror.nonpositivevalue",
+                        error.getMessage());
+                    assertEquals(4, error.x());
+                    assertEquals(4, error.y());
+                } else {
+                    behavior.addToMetadata(null, meta, evaluation);
+                    assertEquals(row[smelt ? 1 : 3], meta.potency());
+                    assertEquals(row[smelt ? 2 : 4], meta.cost());
+                    assertEquals(1, meta.complexity());
+                    assertEquals(1, meta.projection());
+                }
+            }
+        }
+    }
+
 }

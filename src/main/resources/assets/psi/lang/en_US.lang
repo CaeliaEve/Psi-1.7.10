@@ -375,3 +375,7 @@ psi.spellpiece.trick_break_block=Trick: Break Block
 psi.spellpiece.trick_break_block.desc=Breaks a block
 psi.spellpiece.trick_break_in_sequence=Trick: Break Block Sequence
 psi.spellpiece.trick_break_in_sequence.desc=Breaks a sequence of blocks along the direction of the given Vector
+psi.spellpiece.trick_smelt_block_sequence=Trick: Smelt Block Sequence
+psi.spellpiece.trick_smelt_block_sequence.desc=Smelts blocks in a defined direction starting in a given position
+psi.spellpiece.trick_till_sequence=Trick: Till Sequence
+psi.spellpiece.trick_till_sequence.desc=Tills a sequence of blocks along the given vector

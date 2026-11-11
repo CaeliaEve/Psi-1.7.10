@@ -289,7 +289,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            21,
+            23,
             panel.visible()
                 .size());
         assertEquals(
@@ -299,7 +299,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(20)
+            panel.selectVisible(22)
                 .entry()
                 .id());
         panel.moveCursor(1);

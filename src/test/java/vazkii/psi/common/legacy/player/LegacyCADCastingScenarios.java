@@ -248,10 +248,270 @@ public final class LegacyCADCastingScenarios {
         smelting(player, data, cad, channel, events);
         blockTools(player, data, cad, channel, events);
         blockEffects(player, data, cad, channel, events);
+        blockSequences(player, data, cad, channel, events);
         harvesting(player, data, cad, channel, events, directory);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void blockSequences(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        net.minecraft.world.WorldServer world = (net.minecraft.world.WorldServer) player.worldObj;
+        java.util.Map<ItemStack, ItemStack> recipes = FurnaceRecipes.smelting()
+            .getSmeltingList();
+        java.util.Map<ItemStack, ItemStack> saved = new java.util.HashMap<>(recipes);
+        SequenceEvents sequence = new SequenceEvents(player, cad);
+        net.minecraft.world.WorldManager access = new net.minecraft.world.WorldManager(player.mcServer, world) {
+
+            public void playAuxSFX(net.minecraft.entity.player.EntityPlayer source, int id, int x, int y, int z,
+                int value) {
+                assertEquals(2001, id);
+                assertEquals(64, y);
+                assertEquals(3, z);
+                assertEquals(Block.getIdFromBlock(Blocks.stained_hardened_clay), value);
+                sequence.effects.add(x);
+            }
+
+            public void playSound(String name, double x, double y, double z, float volume, float pitch) {}
+        };
+        world.addWorldAccess(access);
+        MinecraftForge.EVENT_BUS.register(sequence);
+        class Inputs implements PieceBehavior.Execution {
+
+            Vector3 position = new Vector3(-.25, 64, 3), target = new Vector3(1, 0, 0);
+            Number max = 3D;
+            String reads = "";
+
+            public Object parameter(String name) {
+                reads += name.substring("psi.spellparam.".length()) + ",";
+                return name.endsWith("position") ? position : name.endsWith("target") ? target : max;
+            }
+
+            public SpellCastContext castContext() {
+                return new SpellCastContext(player);
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs input = new Inputs();
+        PieceBehavior smelt = BasicSpellPieces.registry()
+            .resolve("psi:trick_smelt_block_sequence");
+        PieceBehavior till = BasicSpellPieces.registry()
+            .resolve("psi:trick_till_sequence");
+        try {
+            player.setPosition(0, 64, 3);
+            recipes.clear();
+            recipes.put(new ItemStack(Blocks.wool), new ItemStack(Blocks.stained_hardened_clay, 3, 14));
+            recipes.put(new ItemStack(Blocks.iron_ore), new ItemStack(net.minecraft.init.Items.iron_ingot));
+            // Missing recipes and non-block results both continue; event cancellation stops after earlier changes.
+            for (int mode = 0; mode < 3; mode++) {
+                sequence.clear();
+                sequence.cancelAt = mode == 2 ? 0 : Integer.MIN_VALUE;
+                Block middle = mode == 0 ? Blocks.stone : mode == 1 ? Blocks.iron_ore : Blocks.wool;
+                for (int x = -1; x <= 1; x++) world.setBlock(x, 64, 3, x == 0 ? middle : Blocks.wool, 7, 2);
+                castBlockSpell(
+                    player,
+                    data,
+                    cad,
+                    channel,
+                    events,
+                    blockSequenceSpell("trick_smelt_block_sequence", "-0.25", "3"),
+                    null,
+                    320);
+                assertSame(Blocks.stained_hardened_clay, world.getBlock(-1, 64, 3));
+                assertEquals(0, world.getBlockMetadata(-1, 64, 3));
+                assertSame(middle, world.getBlock(0, 64, 3));
+                assertSame(mode == 2 ? Blocks.wool : Blocks.stained_hardened_clay, world.getBlock(1, 64, 3));
+                assertEquals(
+                    mode == 2 ? java.util.Arrays.asList(-1, 0) : java.util.Arrays.asList(-1, 0, 1),
+                    sequence.breaks);
+                assertEquals(
+                    mode == 2 ? java.util.Arrays.asList(-1) : java.util.Arrays.asList(-1, 1),
+                    sequence.effects);
+                assertNull(channel.readOutbound());
+            }
+            // Native hoe no-op and cancellation do not prevent a later successful till; each tool is fresh.
+            for (boolean cancel : new boolean[] { false, true }) {
+                sequence.clear();
+                sequence.cancelAt = cancel ? 0 : Integer.MIN_VALUE;
+                for (int x = -1; x <= 1; x++) {
+                    world.setBlockToAir(x, 65, 3);
+                    world.setBlock(x, 64, 3, x == 0 && !cancel ? Blocks.stone : Blocks.grass, 0, 2);
+                }
+                castBlockSpell(
+                    player,
+                    data,
+                    cad,
+                    channel,
+                    events,
+                    blockSequenceSpell("trick_till_sequence", "-0.25", "3"),
+                    null,
+                    37);
+                assertSame(Blocks.farmland, world.getBlock(-1, 64, 3));
+                assertSame(cancel ? Blocks.grass : Blocks.stone, world.getBlock(0, 64, 3));
+                assertSame(Blocks.farmland, world.getBlock(1, 64, 3));
+                assertEquals(java.util.Arrays.asList(-1, 0, 1), sequence.hoes);
+                assertEquals(3, sequence.tools.size());
+                for (int i = 0; i < 3; i++) assertEquals(
+                    i == 1 ? 0 : 1,
+                    sequence.tools.get(i)
+                        .getItemDamage());
+                assertNotSame(sequence.tools.get(0), sequence.tools.get(2));
+                assertNull(channel.readOutbound());
+            }
+            sequence.cancelAt = Integer.MIN_VALUE;
+            // Positive fractional max bills its full value but visits only intValue blocks.
+            for (boolean smelting : new boolean[] { true, false }) {
+                sequence.clear();
+                Block original = smelting ? Blocks.wool : Blocks.grass;
+                for (int x = -1; x <= 0; x++) world.setBlock(x, 64, 3, original, 0, 2);
+                castBlockSpell(
+                    player,
+                    data,
+                    cad,
+                    channel,
+                    events,
+                    blockSequenceSpell(
+                        smelting ? "trick_smelt_block_sequence" : "trick_till_sequence",
+                        "-0.25",
+                        "1.25"),
+                    null,
+                    smelting ? 160 : 18);
+                assertSame(smelting ? Blocks.stained_hardened_clay : Blocks.farmland, world.getBlock(-1, 64, 3));
+                assertSame(original, world.getBlock(0, 64, 3));
+                assertEquals(java.util.Arrays.asList(-1), smelting ? sequence.breaks : sequence.hoes);
+                assertNull(channel.readOutbound());
+            }
+            for (PieceBehavior behavior : new PieceBehavior[] { smelt, till }) {
+                input.position = null;
+                input.reads = "";
+                assertEquals(
+                    SpellRuntimeException.NULL_VECTOR,
+                    assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                assertEquals(behavior == smelt ? "position,target,max," : "position,", input.reads);
+            }
+            input.position = new Vector3(32.01, 64, 3);
+            input.target = null;
+            input.reads = "";
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertThrows(SpellRuntimeException.class, () -> till.execute(null, input)).getMessage());
+            assertEquals("position,", input.reads);
+            input.position = new Vector3(-.25, 64, 3);
+            for (Vector3 target : new Vector3[] { null, new Vector3() }) {
+                input.target = target;
+                input.reads = "";
+                assertEquals(
+                    SpellRuntimeException.NULL_VECTOR,
+                    assertThrows(SpellRuntimeException.class, () -> till.execute(null, input)).getMessage());
+                assertEquals("position,target,", input.reads);
+            }
+            input.position = new Vector3();
+            input.target = new Vector3();
+            input.max = .25;
+            assertNull(smelt.execute(null, input), "smelt permits original zero vectors and truncates max to zero");
+            assertEquals(
+                SpellRuntimeException.NULL_VECTOR,
+                assertThrows(SpellRuntimeException.class, () -> till.execute(null, input)).getMessage());
+            input.position = new Vector3(5000, 64, 3);
+            assertNull(smelt.execute(null, input), "smelt has no initial-position radius check");
+            input.target = new Vector3(1, 0, 0);
+            input.position = new Vector3(31.25, 64, 3);
+            input.max = 3;
+            sequence.clear();
+            for (int x = 31; x <= 33; x++) world.setBlock(x, 64, 3, Blocks.wool, 0, 2);
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertThrows(SpellRuntimeException.class, () -> smelt.execute(null, input)).getMessage());
+            assertEquals(java.util.Arrays.asList(31, 32), sequence.breaks);
+            assertSame(Blocks.stained_hardened_clay, world.getBlock(31, 64, 3));
+            assertSame(Blocks.stained_hardened_clay, world.getBlock(32, 64, 3));
+            assertSame(Blocks.wool, world.getBlock(33, 64, 3));
+            // Original position is in range, its block center is outside; skip it, then till inward.
+            sequence.clear();
+            input.position = new Vector3(32, 64, 3);
+            input.target = new Vector3(-1, 0, 0);
+            input.max = 2;
+            for (int x = 31; x <= 32; x++) {
+                world.setBlockToAir(x, 65, 3);
+                world.setBlock(x, 64, 3, Blocks.grass, 0, 2);
+            }
+            assertNull(till.execute(null, input));
+            assertEquals(java.util.Arrays.asList(31), sequence.hoes);
+            assertSame(Blocks.grass, world.getBlock(32, 64, 3));
+            assertSame(Blocks.farmland, world.getBlock(31, 64, 3));
+            sequence.clear();
+            player.setPosition(5000, 64, 3);
+            input.position = new Vector3(5000, 64, 3);
+            input.target = new Vector3(1, 0, 0);
+            assertFalse(
+                world.getChunkProvider()
+                    .chunkExists(5000 >> 4, 0));
+            assertNull(till.execute(null, input));
+            assertTrue(sequence.hoes.isEmpty());
+            assertFalse(
+                world.getChunkProvider()
+                    .chunkExists(5000 >> 4, 0));
+            assertSame(cad, player.getHeldItem());
+            assertNull(channel.readOutbound());
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(sequence);
+            world.removeWorldAccess(access);
+            recipes.clear();
+            recipes.putAll(saved);
+            for (int x : new int[] { -1, 0, 1, 31, 32, 33 }) world.setBlockToAir(x, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
+    }
+
+    public static final class SequenceEvents {
+
+        final EntityPlayerMP player;
+        final ItemStack cad;
+        final java.util.List<Integer> breaks = new java.util.ArrayList<>(), hoes = new java.util.ArrayList<>(),
+            effects = new java.util.ArrayList<>();
+        final java.util.List<ItemStack> tools = new java.util.ArrayList<>();
+        int cancelAt = Integer.MIN_VALUE;
+
+        SequenceEvents(EntityPlayerMP player, ItemStack cad) {
+            this.player = player;
+            this.cad = cad;
+        }
+
+        void clear() {
+            breaks.clear();
+            hoes.clear();
+            effects.clear();
+            tools.clear();
+        }
+
+        @SubscribeEvent
+        public void breaking(BlockEvent.BreakEvent event) {
+            assertSame(player, event.getPlayer());
+            assertSame(cad, player.getHeldItem());
+            assertEquals(event.world.getBlockMetadata(event.x, event.y, event.z), event.blockMetadata);
+            breaks.add(event.x);
+            if (event.x == cancelAt) event.setCanceled(true);
+        }
+
+        @SubscribeEvent
+        public void hoe(net.minecraftforge.event.entity.player.UseHoeEvent event) {
+            assertSame(player, event.entityPlayer);
+            assertSame(player.worldObj, event.world);
+            assertSame(cad, player.getHeldItem());
+            assertSame(net.minecraft.init.Items.iron_hoe, event.current.getItem());
+            assertEquals(0, event.current.getItemDamage());
+            tools.add(event.current);
+            hoes.add(event.x);
+            if (event.x == cancelAt) event.setCanceled(true);
+        }
     }
 
     private static void harvesting(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -343,11 +603,11 @@ public final class LegacyCADCastingScenarios {
             harvest.expected = cad;
             world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
             int calls = harvest.calls;
-            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), null, 71);
+            castBlockSpell(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), null, 71);
             assertSame(Blocks.iron_ore, world.getBlock(-1, 64, 3));
             assertEquals(calls, harvest.calls);
             assertEquals(0, harvestPackets(channel));
-            castHarvest(player, data, cad, channel, events, harvestSpell(true, "-0.25", "1.25"), null, 97);
+            castBlockSpell(player, data, cad, channel, events, harvestSpell(true, "-0.25", "1.25"), null, 97);
             assertSame(Blocks.air, world.getBlock(-1, 64, 3));
             assertTrue(harvest.spawned.isEmpty());
             assertEquals(1, harvestPackets(channel));
@@ -356,7 +616,7 @@ public final class LegacyCADCastingScenarios {
             ItemStack wood = new ItemStack(net.minecraft.init.Items.wooden_pickaxe);
             harvest.expected = wood;
             world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
-            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), wood, 71);
+            castBlockSpell(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), wood, 71);
             assertSame(Blocks.air, world.getBlock(-1, 64, 3));
             assertEquals(1, wood.getItemDamage());
             assertTrue(harvest.spawned.isEmpty());
@@ -376,7 +636,7 @@ public final class LegacyCADCastingScenarios {
                 harvest.expected = canceled ? cad : refusal;
                 HarvestBlockSpellPieces.doingHarvestCheck.set(!canceled);
                 world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
-                castHarvest(
+                castBlockSpell(
                     player,
                     data,
                     cad,
@@ -402,7 +662,7 @@ public final class LegacyCADCastingScenarios {
             harvest.expected = diamond;
             harvest.awardXp = true;
             world.setBlock(-1, 64, 3, Blocks.iron_ore, 5, 3);
-            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), diamond, 71);
+            castBlockSpell(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), diamond, 71);
             assertEquals(1, diamond.getItemDamage());
             assertTrue(
                 harvest.spawned.stream()
@@ -424,7 +684,7 @@ public final class LegacyCADCastingScenarios {
             delayed.put(4, 2, piece("psi:trick_delay", "time", 4));
             delayed.put(5, 2, number("1"));
             harvest.expected = wood;
-            castHarvest(player, data, cad, channel, events, delayed, diamond, 71);
+            castBlockSpell(player, data, cad, channel, events, delayed, diamond, 71);
             assertSame(Blocks.iron_ore, world.getBlock(-1, 64, 3));
             assertEquals(0, harvestPackets(channel));
             events.postContext.tool = wood;
@@ -498,17 +758,20 @@ public final class LegacyCADCastingScenarios {
     }
 
     private static SpellDocument harvestSpell(boolean sequence, String x, String max) {
-        SpellDocument doc = toolSpell(sequence ? "trick_break_in_sequence" : "trick_break_block", x, "64", "3");
-        if (sequence) {
-            doc.put(4, 4, piece("psi:trick_break_in_sequence", "position", 4, "target", 3, "max", 2));
-            doc.put(3, 4, piece("psi:operator_vector_construct", "x", 1));
-            doc.put(3, 3, number("1"));
-            doc.put(4, 5, number(max));
-        }
+        return sequence ? blockSequenceSpell("trick_break_in_sequence", x, max)
+            : toolSpell("trick_break_block", x, "64", "3");
+    }
+
+    private static SpellDocument blockSequenceSpell(String id, String x, String max) {
+        SpellDocument doc = toolSpell(id, x, "64", "3");
+        doc.put(4, 4, piece("psi:" + id, "position", 4, "target", 3, "max", 2));
+        doc.put(3, 4, piece("psi:operator_vector_construct", "x", 1));
+        doc.put(3, 3, number("1"));
+        doc.put(4, 5, number(max));
         return doc;
     }
 
-    private static void castHarvest(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+    private static void castBlockSpell(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
         EmbeddedChannel channel, Events events, SpellDocument spell, ItemStack tool, int paid) {
         ItemStack bullet = selected(cad);
         ItemSpellDrive.setSpell(bullet, spell);
@@ -1704,7 +1967,7 @@ public final class LegacyCADCastingScenarios {
             try {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
                     "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block", "trick_break_block",
-                    "trick_break_in_sequence" }) {
+                    "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -1720,14 +1983,17 @@ public final class LegacyCADCastingScenarios {
                         || trick.equals("trick_explode")
                         || trick.equals("trick_smelt_block")
                         || trick.equals("trick_break_block")
-                        || trick.equals("trick_break_in_sequence")) {
+                        || trick.equals("trick_break_in_sequence")
+                        || trick.equals("trick_smelt_block_sequence")
+                        || trick.equals("trick_till_sequence")) {
                         barrier.put(0, 2, piece("psi:" + trick, "position", 4));
                         barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
                         barrier.put(1, 1, number("64"));
                         if (trick.equals("trick_explode")) {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "power", 2));
                         }
-                        if (trick.equals("trick_break_in_sequence")) {
+                        if (trick.equals("trick_break_in_sequence") || trick.equals("trick_smelt_block_sequence")
+                            || trick.equals("trick_till_sequence")) {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "target", 1, "max", 2));
                             barrier.put(0, 1, piece("psi:operator_vector_construct"));
                         }
