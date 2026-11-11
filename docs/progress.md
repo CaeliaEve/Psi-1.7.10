@@ -3,7 +3,18 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
-The six Nearby selectors bring actual common behavior coverage to **87/173**,
+Nearby Rideables brings actual common behavior coverage to **88/173**, with
+88 Programmer entries/91 choices over 25/25/25/16 pages. Ordinary minecarts,
+boats and currently saddled horses/pigs use the existing Nearby query.
+Other minecart types are excluded; saddle changes take effect immediately.
+Six affected existing methods passed in 23s; independent review found C0/I0/M0.
+The sole reobfJar at `99aa014` passed in 10s. Actual inspection accepted
+157 Java8 base classes,132 common/API/entry classes,101 Java21 variants and
+103 Source/live/JAR matches. No new test method or fixture was added.
+See [validation](nearby-vehicles-validation.md). Closest To Line follows;
+Projectiles awaits the real Psi projectile hierarchy. Game/GL/Angelica remain open.
+
+The six Nearby selectors brought actual common behavior coverage to **87/173**,
 with 87 Programmer entries/90 choices over 25/25/25/15 pages. Items, living
 entities, players, falling blocks, animals and enemies share source optional
 parameters, live raw-coordinate checks and the real legacy World/Chunk query.
@@ -15,7 +26,7 @@ accepted 157 Java8 base classes, 132 common/API/entry classes, 101 Java21
 variants and 102 matching Source resources. All 7473 protected tracked files
 and 21 Source references stayed unchanged through inspection.
 See [validation](nearby-six-validation.md) and [review](reviews/nearby-six-review.md).
-Nearby Rideables follows; Projectiles needs the real Psi projectile hierarchy.
+The subsequent Rideables increment is described above; Projectiles needs the real Psi projectile hierarchy.
 Actual game/GL/Angelica acceptance and inherited observations remain open.
 
 The Closest To Point increment brought actual common behavior coverage to **81/173**,
@@ -278,8 +289,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **87/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is Nearby Rideables; Projectiles awaits the real Psi projectile hierarchy.
+Current coverage is **88/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is Closest To Line; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 

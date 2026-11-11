@@ -45,3 +45,11 @@ common隔离、旧类保留、全部原资源+新增PNG、lang、pack及JAR SHA�
 文档按实际证据更新并独立审查；不重跑无变化成功项。
 游戏/持续server/多人/GL/fonts/Angelica、M1/M2、完整Psi仍开放。
 不启动游戏、不下载JAR/ZIP/mappings、不push/merge/release。
+
+## 实际实现与验证
+
+生产HEAD 99aa014838bc26249f33d775b19ce8c350612e6c；九paths/六Java，+72/-10和一PNG。
+RED2/2/0/0/16s，格式化0/7s，GREEN六原方法全0/23s；独立设计/代码审查C0/I0/M0。
+唯一reobfJar0/10s，实际157 Java8/132 commonAPI/101 MR/103资源；产物SHA见validation。
+产物检查修正内部类调试行号比较和一次脚本转义错误；失败记录保留，未重跑测试/打包。
+六docs独立审查通过C0/I0/M0；实际关闭提交记录于本批closure-ledger.md。完整Psi目标active。
