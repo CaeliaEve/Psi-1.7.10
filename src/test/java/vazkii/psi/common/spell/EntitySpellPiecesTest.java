@@ -76,6 +76,40 @@ class EntitySpellPiecesTest {
         assertEquals(1, invalid.y());
     }
 
+    @Test
+    void entityMotionCompilesWithSourceContract() {
+        PieceRegistry registry = BasicSpellPieces.registry();
+        assertNotNull(registry.resolve("psi:operator_entity_motion"), "missing source operator_entity_motion");
+        PieceBehavior behavior = registry.resolve("psi:operator_entity_motion");
+        assertEquals(PieceBehavior.Kind.OPERATOR, behavior.kind());
+        assertEquals(Vector3.class, behavior.evaluationType());
+        java.util.List<SpellParameter> parameters = behavior.parameters();
+        assertEquals(1, parameters.size());
+        SpellParameter target = parameters.get(0);
+        assertEquals("psi.spellparam.target", target.name());
+        assertEquals(Entity.class, target.requiredType());
+        assertFalse(target.canDisable());
+        assertFalse(target.requiresConstant());
+        assertEquals(SpellParameter.Side.OFF, target.side(piece("operator_entity_motion")));
+        SpellMetadata own = new SpellMetadata();
+        behavior.addToMetadata(piece("operator_entity_motion"), own);
+        assertEquals(1, own.complexity());
+        SpellMetadata metadata = compile(graph("operator_entity_motion")).metadata();
+        assertEquals(2, metadata.complexity());
+        assertEquals(3, metadata.bandwidth());
+        assertEquals(0, metadata.cost());
+        assertEquals(0, metadata.potency());
+        assertEquals(0, metadata.projection());
+        for (boolean unset : new boolean[] { true, false }) {
+            SpellDocument invalid = graph("operator_entity_motion");
+            invalid.put(unset ? 1 : 2, 1, piece(unset ? "operator_entity_motion" : "constant_number"));
+            SpellCompilationException error = assertThrows(SpellCompilationException.class, () -> compile(invalid));
+            assertEquals(unset ? "psi.spellerror.unsetparam" : "psi.spellerror.invalidparam", error.getMessage());
+            assertEquals(1, error.x());
+            assertEquals(1, error.y());
+        }
+    }
+
     private static PieceDocument piece(String suffix, Object... parameters) {
         NBTTagCompound data = new NBTTagCompound();
         data.setString("key", "psi:" + suffix);

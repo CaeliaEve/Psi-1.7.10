@@ -9,6 +9,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
@@ -36,6 +37,19 @@ public final class EntitySpellPieces {
                 throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
             EntityLivingBase living = (EntityLivingBase) target;
             return living.getHealth() / living.getMaxHealth();
+        }));
+        registry.register("psi:operator_entity_motion", new Operator(Vector3.class, target -> {
+            if (target instanceof EntityPlayer) {
+                Vector3 previous = PsiPlayerProperties.get((EntityPlayer) target)
+                    .penultimateMotionPosition();
+                if (previous != null) {
+                    Vector3 motion = Vector3.fromEntity(target)
+                        .sub(previous)
+                        .multiply(1.0 / 0.3);
+                    if (motion.mag() < 10) return motion;
+                }
+            }
+            return new Vector3(target.motionX, target.motionY, target.motionZ).multiply(1.0 / 0.3);
         }));
     }
 

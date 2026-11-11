@@ -29,8 +29,13 @@ public final class PsiPlayerGameplay {
 
     @SubscribeEvent
     public void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || event.player == null) return;
+        if (event.player == null) return;
         PsiPlayerProperties data = PsiPlayerProperties.get(event.player);
+        if (event.phase == TickEvent.Phase.START) {
+            data.sampleMotionPosition();
+            return;
+        }
+        if (event.phase != TickEvent.Phase.END) return;
         if (!event.player.worldObj.isRemote) data.tickCADProgrammingCooldown();
         ItemStack cad = PsiAPI.getPlayerCAD(event.player);
         if (cad != null && PsiAPI.canCADBeUpdated(event.player)) {
@@ -51,6 +56,8 @@ public final class PsiPlayerGameplay {
 
     @SubscribeEvent
     public void dimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        PsiPlayerProperties.get(event.player)
+            .clearMotionHistory();
         full(event.player);
     }
 

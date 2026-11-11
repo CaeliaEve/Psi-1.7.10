@@ -8,6 +8,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
 
+import vazkii.psi.api.internal.Vector3;
+
 /** Player-owned persisted state; rebinding never resets progress. */
 public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
@@ -16,6 +18,9 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
     private final PsiPlayerEnergyView energyView = new PsiPlayerEnergyView();
     private WeakReference<EntityPlayer> owner = new WeakReference<>(null);
     private int cadProgrammingCooldown;
+    private Vector3 latestMotionPosition;
+    private Vector3 penultimateMotionPosition;
+    private Integer motionDimension;
 
     public PlayerPsiState state() {
         return state;
@@ -42,11 +47,33 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         if (cadProgrammingCooldown > 0) cadProgrammingCooldown--;
     }
 
+    public Vector3 penultimateMotionPosition() {
+        return penultimateMotionPosition == null ? null : penultimateMotionPosition.copy();
+    }
+
+    /** The two latest samples needed by Motion; not the full Eidos changelog. */
+    public void sampleMotionPosition() {
+        EntityPlayer player = boundPlayer();
+        if (player == null) return;
+        int dimension = player.worldObj.provider.dimensionId;
+        if (!player.isEntityAlive() || motionDimension == null || motionDimension != dimension) clearMotionHistory();
+        penultimateMotionPosition = latestMotionPosition;
+        latestMotionPosition = Vector3.fromEntity(player);
+        motionDimension = dimension;
+    }
+
+    public void clearMotionHistory() {
+        latestMotionPosition = null;
+        penultimateMotionPosition = null;
+        motionDimension = null;
+    }
+
     @Override
     public void init(Entity entity, World world) {
         if (!(entity instanceof EntityPlayer)) {
             throw new IllegalArgumentException("Psi properties require a player");
         }
+        if (owner.get() != entity) clearMotionHistory();
         owner = new WeakReference<>((EntityPlayer) entity);
     }
 
@@ -97,6 +124,7 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
     public void copyFrom(PsiPlayerProperties source) {
         state = source.state.copy();
+        clearMotionHistory();
     }
 
     public static PsiPlayerProperties attach(EntityPlayer player) {

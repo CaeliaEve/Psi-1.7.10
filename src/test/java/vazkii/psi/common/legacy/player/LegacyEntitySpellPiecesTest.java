@@ -11,9 +11,11 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -24,8 +26,12 @@ import net.minecraft.nbt.NBTTagCompound;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.discovery.ASMDataTable;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.eventhandler.EventBus;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.legacy.spell.PieceDocument;
@@ -172,6 +178,114 @@ class LegacyEntitySpellPiecesTest {
                 assertEquals(
                     "psi.spellerror.nulltarget",
                     assertThrows(SpellRuntimeException.class, () -> result(health, dropped)).getMessage());
+
+                Vector3 itemVelocity = new Vector3(item.motionX, item.motionY, item.motionZ);
+                int originalDimension = player.worldObj.provider.dimensionId;
+                try {
+                    CompiledSpell motion = compile(graph("operator_entity_motion"));
+                    item.motionX = 0.3;
+                    item.motionY = -0.6;
+                    item.motionZ = 0.9;
+                    Vector3 itemMotion = (Vector3) result(motion, dropped);
+                    assertVector(itemMotion, 1, -2, 3);
+                    itemMotion.x = 99;
+                    Vector3 itemAgain = (Vector3) result(motion, dropped);
+                    assertNotSame(itemMotion, itemAgain);
+                    assertVector(itemAgain, 1, -2, 3);
+                    assertVector(new Vector3(item.motionX, item.motionY, item.motionZ), 0.3, -0.6, 0.9);
+                    EntityPlayer target = LegacyPlayerFixture.player(player.worldObj, "motion-target");
+                    target.motionX = 0.3;
+                    target.motionY = -0.6;
+                    target.motionZ = 0.9;
+                    SpellCastContext aimed = new SpellCastContext(player, target, 0);
+                    EventBus bus = FMLCommonHandler.instance()
+                        .bus();
+                    Consumer<EntityPlayer> start = subject -> bus
+                        .post(new TickEvent.PlayerTickEvent(TickEvent.Phase.START, subject));
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    target.setPosition(0, 64, 0);
+                    start.accept(target);
+                    target.setPosition(1, 64, 0);
+                    bus.post(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, target));
+                    PsiPlayerProperties targetData = PsiPlayerProperties.get(target);
+                    assertEquals(
+                        25,
+                        targetData.state()
+                            .availablePsi());
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    NBTTagCompound beforeHistory = new NBTTagCompound();
+                    targetData.saveNBTData(beforeHistory);
+                    start.accept(target);
+                    target.setPosition(1.5, 64, 0);
+                    PsiPlayerProperties.attach(target);
+                    Vector3 estimated = (Vector3) result(motion, aimed);
+                    assertVector(estimated, 5, 0, 0);
+                    estimated.x = 99;
+                    Vector3 estimatedAgain = (Vector3) result(motion, aimed);
+                    assertNotSame(estimated, estimatedAgain);
+                    assertVector(estimatedAgain, 5, 0, 0);
+                    assertEquals(1.5, target.posX);
+                    assertEquals(0.3, target.motionX);
+                    start.accept(target);
+                    target.setPosition(2.5, 64, 0);
+                    assertVector((Vector3) result(motion, aimed), 5, 0, 0);
+                    for (double x : new double[] { 4, 7, Double.NaN }) {
+                        target.setPosition(x, 64, 0);
+                        assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    }
+                    target.setPosition(0, 64, 0);
+                    target.setHealth(0);
+                    start.accept(target);
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    target.setHealth(20);
+                    target.setPosition(1, 64, 0);
+                    start.accept(target);
+                    target.setPosition(1.5, 64, 0);
+                    assertVector((Vector3) result(motion, aimed), 5, 0, 0);
+                    bus.post(
+                        new PlayerEvent.PlayerChangedDimensionEvent(target, originalDimension, originalDimension + 1));
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    start.accept(target);
+                    target.setPosition(3, 64, 0);
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    start.accept(target);
+                    assertVector((Vector3) result(motion, aimed), 5, 0, 0);
+                    player.worldObj.provider.dimensionId = originalDimension + 1;
+                    start.accept(target);
+                    target.setPosition(4.5, 64, 0);
+                    assertVector((Vector3) result(motion, aimed), 1, -2, 3);
+                    start.accept(target);
+                    assertVector((Vector3) result(motion, aimed), 5, 0, 0);
+                    NBTTagCompound saved = new NBTTagCompound();
+                    targetData.saveNBTData(saved);
+                    assertEquals(beforeHistory, saved);
+                    EntityPlayer clone = LegacyPlayerFixture.player(player.worldObj, "motion-clone");
+                    PsiPlayerProperties.get(clone)
+                        .loadNBTData(saved);
+                    clone.setPosition(4.5, 64, 0);
+                    SpellCastContext cloned = new SpellCastContext(player, clone, 0);
+                    assertVector((Vector3) result(motion, cloned), 0, 0, 0);
+                    clone.setPosition(0, 64, 0);
+                    start.accept(clone);
+                    clone.setPosition(1, 64, 0);
+                    start.accept(clone);
+                    clone.setPosition(1.5, 64, 0);
+                    assertVector((Vector3) result(motion, cloned), 5, 0, 0);
+                    assertVector((Vector3) result(motion, aimed), 5, 0, 0);
+                    clone.clonePlayer(target, false);
+                    assertVector((Vector3) result(motion, cloned), 0, 0, 0);
+                    clone.setPosition(4.5, 64, 0);
+                    clone.clonePlayer(target, true);
+                    assertVector((Vector3) result(motion, cloned), 0, 0, 0);
+                    assertEquals(
+                        "psi.spellerror.nulltarget",
+                        assertThrows(SpellRuntimeException.class, () -> result(motion, absent)).getMessage());
+                } finally {
+                    item.motionX = itemVelocity.x;
+                    item.motionY = itemVelocity.y;
+                    item.motionZ = itemVelocity.z;
+                    player.worldObj.provider.dimensionId = originalDimension;
+                }
 
                 SpellDocument finite = new SpellDocument("finite consumer", new UUID(0, 96));
                 finite.put(0, 1, piece("trick_debug", "target", 4));
