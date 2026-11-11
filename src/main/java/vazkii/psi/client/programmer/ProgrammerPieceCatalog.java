@@ -116,6 +116,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_entity_position", "vector3", YELLOW);
         add(entries, registry, "operator_entity_height", "double", YELLOW);
         add(entries, registry, "operator_entity_health", "double", YELLOW);
+        add(entries, registry, "operator_entity_motion", "vector3", YELLOW);
         add(entries, registry, "operator_list_add", "entity_list_wrapper", BLUE, YELLOW);
         add(entries, registry, "operator_list_union", "entity_list_wrapper", BLUE, RED);
         add(entries, registry, "operator_list_intersection", "entity_list_wrapper", BLUE, RED);

@@ -38,6 +38,46 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void entityMotionExposesSourceResourcesAndTypes() throws Exception {
+        ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create()
+            .byId("psi:operator_entity_motion");
+        assertNotNull(entry);
+        assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+        assertEquals(Vector3.class, entry.evaluationType());
+        assertEquals("psi.datatype.vector3", entry.evaluationTypeKey());
+        String name = "psi.spellpiece.operator_entity_motion";
+        assertEquals(name, entry.nameKey());
+        assertEquals(name + ".desc", entry.descriptionKey());
+        PieceDocument fresh = entry.newPiece();
+        NBTTagCompound data = fresh.data();
+        assertEquals("psi:operator_entity_motion", data.getString("key"));
+        assertFalse(entry.numberInput());
+        assertFalse(data.hasKey("constantValue"));
+        List<ProgrammerPieceCatalog.Parameter> parameters = entry.parameters();
+        assertEquals(1, parameters.size());
+        ProgrammerPieceCatalog.Parameter parameter = parameters.get(0);
+        SpellParameter semantics = parameter.semantics();
+        assertEquals("psi.spellparam.target", semantics.name());
+        assertEquals(Entity.class, semantics.requiredType());
+        assertFalse(semantics.canDisable());
+        assertFalse(semantics.requiresConstant());
+        assertEquals(0xD2CC2A, parameter.color());
+        assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+        assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+        assertEquals("psi:textures/spell/operator_entity_motion.png", entry.iconPath());
+        assertIconHash(
+            "0f170c00fc0621d3a503d537fef7676879e9741db44c5088c135212dfc671b63",
+            "/assets/psi/textures/spell/operator_entity_motion.png",
+            entry.iconPath());
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        assertEquals("Operator: Entity Motion", english.getProperty(name));
+        assertEquals("Gets an Entity's motion vector", english.getProperty(name + ".desc"));
+        assertEquals("运算符:实体运动", chinese.getProperty(name));
+        assertEquals("获取一个实体的运动矢量", chinese.getProperty(name + ".desc"));
+    }
+
+    @Test
     void vectorPiecewiseMinMaxExposeSourceResourcesAndTypes() throws Exception {
         assertNotNull(
             ProgrammerPieceCatalog.create()
@@ -685,7 +725,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            79,
+            80,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
