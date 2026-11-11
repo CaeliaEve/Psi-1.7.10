@@ -23,6 +23,7 @@ public final class ProgrammerPieceCatalog {
     private static final int BLUE = 0x2A55D2;
     private static final int YELLOW = 0xD2CC2A;
     private static final int CYAN = 0x2AD0D2;
+    private static final int PURPLE = 0x752AD2;
     private static final int GRAY = 0x767676;
     private static final int BROWN = 0x664000;
     private static final int LINE_ONE = 0xA0A0A0;
@@ -115,6 +116,12 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_entity_position", "vector3", YELLOW);
         add(entries, registry, "operator_entity_height", "double", YELLOW);
         add(entries, registry, "operator_entity_health", "double", YELLOW);
+        add(entries, registry, "operator_list_add", "entity_list_wrapper", BLUE, YELLOW);
+        add(entries, registry, "operator_list_union", "entity_list_wrapper", BLUE, RED);
+        add(entries, registry, "operator_list_intersection", "entity_list_wrapper", BLUE, RED);
+        add(entries, registry, "operator_list_exclusion", "entity_list_wrapper", BLUE, RED);
+        add(entries, registry, "operator_list_size", "double", RED);
+        add(entries, registry, "operator_list_index", "entity", CYAN, PURPLE);
         return new ProgrammerPieceCatalog(entries);
     }
 

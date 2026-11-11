@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellParameter;
@@ -164,6 +165,7 @@ public final class ProgrammerPiecePanel {
         if (Number.class.isAssignableFrom(parameter.requiredType())) return "psi.datatype.number";
         if (parameter.requiredType() == SpellParameter.Any.class) return "psi.datatype.any";
         if (Entity.class.isAssignableFrom(parameter.requiredType())) return "psi.datatype.entity";
+        if (parameter.requiredType() == EntityListWrapper.class) return "psi.datatype.entity_list_wrapper";
         return "psi.datatype.vector3";
     }
 

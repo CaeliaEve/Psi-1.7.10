@@ -10,9 +10,11 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellParameter;
 
 class ProgrammerPiecePanelTest {
 
@@ -45,6 +47,7 @@ class ProgrammerPiecePanelTest {
             if (key.equals("psi.datatype.any")) return "any";
             if (key.equals("psi.datatype.vector3")) return "vector";
             if (key.equals("psi.datatype.entity")) return "entity";
+            if (key.equals("psi.datatype.entity_list_wrapper")) return "entity list";
             return key;
         });
         panel.search("in:number");
@@ -86,13 +89,58 @@ class ProgrammerPiecePanelTest {
                     .semantics()));
         panel.search("in:entity");
         assertEquals(
-            Arrays.asList("psi:operator_entity_health", "psi:operator_entity_height", "psi:operator_entity_position"),
+            Arrays.asList(
+                "psi:operator_entity_health",
+                "psi:operator_entity_height",
+                "psi:operator_entity_position",
+                "psi:operator_list_add",
+                "psi:operator_list_exclusion",
+                "psi:operator_list_index",
+                "psi:operator_list_intersection",
+                "psi:operator_list_size",
+                "psi:operator_list_union"),
             panel.visible()
                 .stream()
                 .map(
                     choice -> choice.entry()
                         .id())
                 .collect(Collectors.toList()));
+        Class<?> wrapper = EntityListWrapper.class;
+        ProgrammerPieceCatalog.Entry size = catalog.byId("psi:operator_list_size");
+        ProgrammerPieceCatalog.Parameter list = size.parameters()
+            .get(0);
+        assertEquals("psi.datatype.entity_list_wrapper", ProgrammerPiecePanel.inputTypeKey(list.semantics()));
+        panel.search("in:list");
+        String[] listInputs = { "add", "exclusion", "index", "intersection", "size", "union" };
+        assertEquals(
+            listInputs.length,
+            panel.visible()
+                .size());
+        for (int index = 0; index < listInputs.length; index++) {
+            ProgrammerPiecePanel.Choice choice = panel.visible()
+                .get(index);
+            ProgrammerPieceCatalog.Entry entry = choice.entry();
+            assertEquals("psi:operator_list_" + listInputs[index], entry.id());
+            boolean wrapperInput = false;
+            for (ProgrammerPieceCatalog.Parameter parameter : entry.parameters()) {
+                SpellParameter semantics = parameter.semantics();
+                wrapperInput |= wrapper.equals(semantics.requiredType());
+            }
+            assertTrue(wrapperInput);
+        }
+        panel.search("out:list");
+        String[] listOutputs = { "add", "exclusion", "intersection", "union" };
+        assertEquals(
+            listOutputs.length,
+            panel.visible()
+                .size());
+        for (int index = 0; index < listOutputs.length; index++) {
+            ProgrammerPiecePanel.Choice choice = panel.visible()
+                .get(index);
+            ProgrammerPieceCatalog.Entry entry = choice.entry();
+            assertEquals("psi:operator_list_" + listOutputs[index], entry.id());
+        }
+
     }
 
     @Test
@@ -104,7 +152,7 @@ class ProgrammerPiecePanelTest {
             25,
             panel.visible()
                 .size()); // stub RED: expected 25, actual 0
-        assertEquals(3, panel.pageCount());
+        assertEquals(4, panel.pageCount());
         assertEquals(
             Arrays.asList(
                 "psi:connector",
@@ -144,17 +192,17 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(2, panel.page());
         assertEquals(
-            22,
+            25,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:operator_vector_extract_z",
+            "psi:operator_vector_cross_product",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(17)
+            panel.selectVisible(23)
                 .entry()
                 .id());
         assertEquals(
@@ -164,27 +212,33 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(18)
+            panel.selectVisible(24)
                 .entry()
                 .id());
+        panel.turnPage(1);
+        assertEquals(3, panel.page());
+        assertEquals(
+            3,
+            panel.visible()
+                .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(19)
+            panel.selectVisible(0)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(20)
+            panel.selectVisible(1)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_save_vector",
-            panel.selectVisible(21)
+            panel.selectVisible(2)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:operator_vector_extract_z",
+            "psi:trick_die",
             panel.selected()
                 .entry()
                 .id());

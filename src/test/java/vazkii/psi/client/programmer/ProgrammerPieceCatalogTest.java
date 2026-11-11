@@ -24,6 +24,7 @@ import net.minecraft.nbt.NBTTagList;
 import org.junit.jupiter.api.Test;
 
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
@@ -35,6 +36,83 @@ import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 class ProgrammerPieceCatalogTest {
+
+    @Test
+    void listPiecesExposeSourceResourcesAndWrapperTypes() throws Exception {
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        Class<?> wrapper = EntityListWrapper.class;
+        Object[][] rows = {
+            { "add", wrapper, "entity_list_wrapper", "target,list", new int[] { 0x2A55D2, 0xD2CC2A },
+                "fe6c17480b42f4b48b28f9879207c99efc4c3ded4b945df4b5fd06dffc815162" },
+            { "union", wrapper, "entity_list_wrapper", "list1,list2", new int[] { 0x2A55D2, 0xD22A2A },
+                "bac3c861e70a2b76183591cecc656b9b181c71343f983ad1b498c3e1406669ac" },
+            { "intersection", wrapper, "entity_list_wrapper", "list1,list2", new int[] { 0x2A55D2, 0xD22A2A },
+                "5569ea8ae90d447a97408d771a0ef0f4efd52f44d6f073248d129604cc49b8c1" },
+            { "exclusion", wrapper, "entity_list_wrapper", "list1,list2", new int[] { 0x2A55D2, 0xD22A2A },
+                "1db54ad746d551c930070f0ab441b8e7f37dbfdb8317f7b09be634f1eccbf12e" },
+            { "size", Double.class, "double", "list", new int[] { 0xD22A2A },
+                "91041a21c6a6ca37882908da09afddfb3950acd83e2216c0cacf3d83b156658e" },
+            { "index", Entity.class, "entity", "list,number", new int[] { 0x2AD0D2, 0x752AD2 },
+                "00c9759ad2feeeb5f7b4d79cee8f7fb809cac2808b26a3975c5e31909e840cde" } };
+        for (Object[] row : rows) {
+            String suffix = "operator_list_" + row[0];
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + suffix);
+            assertNotNull(entry);
+            assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+            assertEquals(row[1], entry.evaluationType());
+            assertEquals("psi.datatype." + row[2], entry.evaluationTypeKey());
+            assertEquals("psi.spellpiece." + suffix, entry.nameKey());
+            assertEquals("psi.spellpiece." + suffix + ".desc", entry.descriptionKey());
+            PieceDocument fresh = entry.newPiece();
+            NBTTagCompound data = fresh.data();
+            assertFalse(entry.numberInput());
+            assertFalse(data.hasKey("constantValue"));
+            String[] names = ((String) row[3]).split(",");
+            int[] colors = (int[]) row[4];
+            List<ProgrammerPieceCatalog.Parameter> parameters = entry.parameters();
+            assertEquals(names.length, parameters.size());
+            for (int index = 0; index < names.length; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = parameters.get(index);
+                SpellParameter semantics = parameter.semantics();
+                Class<?> required = names[index].equals("target") ? Entity.class
+                    : names[index].equals("number") ? Number.class : wrapper;
+                assertEquals("psi.spellparam." + names[index], semantics.name());
+                assertEquals(required, semantics.requiredType());
+                assertEquals(row[0].equals("add") && index == 1, semantics.canDisable());
+                assertFalse(semantics.requiresConstant());
+                assertEquals(colors[index], parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+                assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+            }
+            assertIconHash((String) row[5], "/assets/psi/textures/spell/" + suffix + ".png", entry.iconPath());
+        }
+        String[][] text = { { "spellpiece.operator_list_add", "Operator: Add To List", "运算符:加入列表" },
+            { "spellpiece.operator_list_add.desc", "Adds target entity to a list", "将指定实体加入列表" },
+            { "spellpiece.operator_list_union", "Operator: List Concatenation", "运算符:合并列表" },
+            { "spellpiece.operator_list_union.desc", "Makes a list with all items from either list", "将两个列表合并为一个" },
+            { "spellpiece.operator_list_intersection", "Operator: List Intersection", "运算符:列表求交" },
+            { "spellpiece.operator_list_intersection.desc", "Makes a list with all items that are in both lists",
+                "求两个列表的交集" },
+            { "spellpiece.operator_list_exclusion", "Operator: List Exclusion", "运算符:列表求差" },
+            { "spellpiece.operator_list_exclusion.desc",
+                "Makes a list with all items that are in the first list but not the second",
+                "返回从第一个列表中除去第二个列表中的元素的结果" },
+            { "spellpiece.operator_list_size", "Operator: List Size", "运算符:列表大小" },
+            { "spellpiece.operator_list_size.desc", "Gets the number of entities in a list", "获取列表中元素的数量" },
+            { "spellpiece.operator_list_index", "Selector: Indexed Element", "选择符:元素索引" },
+            { "spellpiece.operator_list_index.desc", "Selects an entity from an entity list with a given index",
+                "从实体列表中获取指定索引的实体" },
+            { "spellparam.list", "List", "列表" }, { "spellparam.list1", "List A", "列表A" },
+            { "spellparam.list2", "List B", "列表B" }, { "datatype.entity_list_wrapper", "Entity List", "实体列表" },
+            { "spellerror.out_of_bounds", "ERROR: The provided index is not within the range of the list",
+                "错误：提供的索引不在列表范围内" } };
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        for (String[] row : text) {
+            assertEquals(row[1], english.getProperty("psi." + row[0]));
+            assertEquals(row[2], chinese.getProperty("psi." + row[0]));
+        }
+    }
 
     @Test
     void entityReadersExposeActualBehaviorAndSourceResources() throws Exception {
@@ -495,7 +573,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            69,
+            75,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
