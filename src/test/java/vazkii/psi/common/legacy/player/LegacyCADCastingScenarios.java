@@ -249,10 +249,262 @@ public final class LegacyCADCastingScenarios {
         blockTools(player, data, cad, channel, events);
         blockEffects(player, data, cad, channel, events);
         blockSequences(player, data, cad, channel, events);
+        placement(player, data, cad, channel, events);
         harvesting(player, data, cad, channel, events, directory);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void placement(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events) {
+        net.minecraft.world.World world = player.worldObj;
+        ItemStack[] inventory = player.inventory.mainInventory.clone();
+        float yaw = player.rotationYaw;
+        boolean creative = player.capabilities.isCreativeMode;
+        java.util.List<Integer> positions = new java.util.ArrayList<>();
+        events.place = event -> {
+            assertSame(player, event.player);
+            assertSame(cad, event.itemInHand);
+            assertSame(world.getBlock(event.x, event.y + 1, event.z), event.placedAgainst);
+            positions.add(event.x);
+        };
+        try {
+            player.setPosition(0, 64, 3);
+            player.rotationYaw = 37;
+            for (int x = -1; x <= 1; x++) world.setBlockToAir(x, 64, 3);
+            net.minecraft.item.ItemBlock probe = new net.minecraft.item.ItemBlock(Blocks.dispenser) {
+
+                public boolean onItemUse(ItemStack stack, net.minecraft.entity.player.EntityPlayer user,
+                    net.minecraft.world.World usedWorld, int x, int y, int z, int side, float hx, float hy, float hz) {
+                    assertSame(player, user);
+                    assertSame(world, usedWorld);
+                    assertSame(cad, user.getHeldItem());
+                    assertEquals(3, stack.stackSize);
+                    assertNotSame(player.inventory.getStackInSlot(20), stack);
+                    assertEquals(2, side);
+                    assertEquals(1F, hx);
+                    assertEquals(-64F, hy);
+                    assertEquals(-3F, hz);
+                    assertEquals(180F, user.rotationYaw);
+                    return super.onItemUse(stack, user, usedWorld, x, y, z, side, hx, hy, hz);
+                }
+            };
+            player.inventory.setInventorySlotContents(1, new ItemStack(probe, 3));
+            player.inventory.setInventorySlotContents(20, new ItemStack(probe, 3));
+            player.inventory.setInventorySlotContents(21, new ItemStack(probe, 4));
+            ItemStack tagged = new ItemStack(probe, 3);
+            tagged.setTagCompound(new NBTTagCompound());
+            tagged.getTagCompound()
+                .setInteger("different", 1);
+            player.inventory.setInventorySlotContents(22, tagged);
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                toolSpell("trick_place_block", "-0.25", "64", "3"),
+                null,
+                11);
+            assertSame(Blocks.dispenser, world.getBlock(-1, 64, 3));
+            assertEquals(3, world.getBlockMetadata(-1, 64, 3));
+            assertEquals(3, player.inventory.getStackInSlot(1).stackSize);
+            assertEquals(2, player.inventory.getStackInSlot(20).stackSize);
+            assertEquals(4, player.inventory.getStackInSlot(21).stackSize);
+            assertEquals(3, tagged.stackSize);
+            assertEquals(0D, player.posX);
+            assertEquals(64D, player.posY);
+            assertEquals(3D, player.posZ);
+            assertEquals(37F, player.rotationYaw);
+            assertNull(channel.readOutbound());
+            for (int i = 20; i <= 22; i++) player.inventory.setInventorySlotContents(i, null);
+            // A cast keeps its slot state through Delay, and fresh casts start at the default next slot.
+            world.setBlockToAir(-1, 64, 3);
+            player.inventory.setInventorySlotContents(2, new ItemStack(Blocks.stone, 3));
+            player.inventory.setInventorySlotContents(3, new ItemStack(Blocks.dirt, 3));
+            SpellDocument delayed = toolSpell("trick_place_block", "-0.25", "64", "3");
+            delayed.put(4, 1, piece("psi:trick_switch_target_slot", "position", 4));
+            delayed.put(5, 1, number("2"));
+            delayed.put(4, 2, piece("psi:trick_delay", "time", 4));
+            delayed.put(5, 2, number("1"));
+            castBlockSpell(player, data, cad, channel, events, delayed, null, 11);
+            assertEquals(2, events.postContext.targetSlot);
+            assertFalse(events.postContext.shiftTargetSlot);
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            events.postContext.targetSlot = 3;
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .bus()
+                .post(
+                    new cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent(
+                        cpw.mods.fml.common.gameevent.TickEvent.Phase.END));
+            assertSame(Blocks.dirt, world.getBlock(-1, 64, 3));
+            assertEquals(3, player.inventory.getStackInSlot(2).stackSize);
+            assertEquals(2, player.inventory.getStackInSlot(3).stackSize);
+            assertNull(channel.readOutbound());
+            player.inventory.setInventorySlotContents(1, new ItemStack(Blocks.stone, 3));
+            player.inventory.setInventorySlotContents(2, new ItemStack(Blocks.dirt, 3));
+            SpellContext sequenceOwner = new SpellContext().setPlayer(player)
+                .setSpell(blockSequenceSpell("trick_place_in_sequence", "-0.25", "3"));
+            sequenceOwner.shiftTargetSlot = false;
+            events.context = sequenceOwner;
+            positions.clear();
+            events.place = event -> {
+                assertSame(cad, event.itemInHand);
+                positions.add(event.x);
+                event.setCanceled(true);
+                if (event.x == -1) sequenceOwner.targetSlot = 2;
+            };
+            for (int x = -1; x <= 1; x++) world.setBlockToAir(x, 64, 3);
+            world.setBlock(0, 63, 3, Blocks.grass, 0, 2);
+            world.setBlock(0, 64, 3, Blocks.tallgrass, 1, 2);
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                blockSequenceSpell("trick_place_in_sequence", "-0.25", "3"),
+                null,
+                28);
+            assertEquals(java.util.Arrays.asList(-1, 0, 1), positions);
+            assertSame(Blocks.stone, world.getBlock(-1, 64, 3));
+            assertSame(Blocks.tallgrass, world.getBlock(0, 64, 3));
+            assertSame(Blocks.dirt, world.getBlock(1, 64, 3));
+            assertEquals(2, player.inventory.getStackInSlot(1).stackSize);
+            assertEquals(2, player.inventory.getStackInSlot(2).stackSize);
+            events.context = null;
+            events.place = null;
+            SpellContext slot = new SpellContext().setPlayer(player);
+            assertEquals(1, slot.getTargetSlot());
+            slot.shiftTargetSlot = false;
+            for (int[] row : new int[][] { { -1, 40 }, { -2, 8 }, { -11, -1 }, { 36, 0 } }) {
+                slot.targetSlot = row[0];
+                assertEquals(row[1], slot.getTargetSlot());
+            }
+            slot.customTargetSlot = true;
+            slot.targetSlot = 36;
+            assertEquals(40, slot.getTargetSlot());
+            slot.targetSlot = 37;
+            assertEquals(1, slot.getTargetSlot());
+            slot.customTargetSlot = false;
+            slot.shiftTargetSlot = true;
+            slot.targetSlot = 1;
+            player.inventory.setInventorySlotContents(0, null);
+            player.inventory.setInventorySlotContents(12, cad);
+            player.inventory.currentItem = 4;
+            assertEquals(5, slot.getTargetSlot());
+            player.inventory.setInventorySlotContents(12, null);
+            assertEquals(
+                SpellRuntimeException.NO_CAD,
+                assertThrows(SpellRuntimeException.class, slot::getTargetSlot).getMessage());
+            player.inventory.setInventorySlotContents(0, cad);
+            player.inventory.currentItem = 0;
+            // Native callbacks retain axis/half/orientation handling; player pose is restored after every use.
+            class Inputs implements PieceBehavior.Execution {
+
+                Vector3 position = new Vector3(-.25, 64, 3), direction = new Vector3(0, 1, 0);
+                SpellCastContext cast = new SpellCastContext(player);
+
+                public SpellCastContext castContext() {
+                    return cast;
+                }
+
+                public Object parameter(String name) {
+                    return name.endsWith("position") ? position
+                        : name.endsWith("direction") ? direction : name.endsWith("target") ? new Vector3(1, 0, 0) : 3D;
+                }
+
+                public void debug(String value) {
+                    fail(value);
+                }
+
+                public void stop() {
+                    fail("unexpected stop");
+                }
+            }
+            Inputs input = new Inputs();
+            PieceBehavior single = BasicSpellPieces.registry()
+                .resolve("psi:trick_place_block");
+            for (Object[] row : new Object[][] { { Blocks.piston, 0 }, { Blocks.dispenser, 0 }, { Blocks.log, 0 },
+                { Blocks.stone_slab, 0 }, { Blocks.oak_stairs, 3 }, { Blocks.furnace, 3 } }) {
+                Block block = (Block) row[0];
+                world.setBlockToAir(-1, 64, 3);
+                player.inventory.setInventorySlotContents(1, new ItemStack(block, 3));
+                single.execute(null, input);
+                assertSame(block, world.getBlock(-1, 64, 3));
+                assertEquals(row[1], world.getBlockMetadata(-1, 64, 3));
+                assertEquals(2, player.inventory.getStackInSlot(1).stackSize);
+                assertEquals(37F, player.rotationYaw);
+                assertEquals(0D, player.posX);
+                assertEquals(64D, player.posY);
+                assertEquals(3D, player.posZ);
+            }
+            world.setBlockToAir(-1, 64, 3);
+            player.capabilities.isCreativeMode = true;
+            single.execute(null, input);
+            assertEquals(2, player.inventory.getStackInSlot(1).stackSize);
+            player.capabilities.isCreativeMode = false;
+            world.setBlockToAir(-1, 64, 3);
+            input.cast.slotContext().shiftTargetSlot = false;
+            input.cast.slotContext().targetSlot = -1;
+            single.execute(null, input);
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            input.cast.slotContext().targetSlot = 1;
+            net.minecraft.item.ItemBlock throwing = new net.minecraft.item.ItemBlock(Blocks.piston) {
+
+                public boolean onItemUse(ItemStack stack, net.minecraft.entity.player.EntityPlayer p,
+                    net.minecraft.world.World w, int x, int y, int z, int side, float hx, float hy, float hz) {
+                    throw new IllegalStateException("callback");
+                }
+            };
+            player.inventory.setInventorySlotContents(1, new ItemStack(throwing, 3));
+            assertThrows(IllegalStateException.class, () -> single.execute(null, input));
+            assertEquals(37F, player.rotationYaw);
+            assertEquals(0D, player.posX);
+            assertEquals(64D, player.posY);
+            assertEquals(3D, player.posZ);
+            assertEquals(3, player.inventory.getStackInSlot(1).stackSize);
+            player.inventory.setInventorySlotContents(1, new ItemStack(new net.minecraft.item.ItemBlock(Blocks.stone) {
+
+                public boolean onItemUse(ItemStack stack, net.minecraft.entity.player.EntityPlayer p,
+                    net.minecraft.world.World w, int x, int y, int z, int side, float hx, float hy, float hz) {
+                    return false;
+                }
+            }, 3));
+            single.execute(null, input);
+            assertEquals(3, player.inventory.getStackInSlot(1).stackSize);
+            for (int x = 31; x <= 33; x++) world.setBlockToAir(x, 64, 3);
+            player.inventory.setInventorySlotContents(1, new ItemStack(Blocks.stone, 3));
+            castBlockSpell(
+                player,
+                data,
+                cad,
+                channel,
+                events,
+                blockSequenceSpell("trick_place_in_sequence", "31.25", "3"),
+                null,
+                28);
+            S02PacketChat error = assertInstanceOf(S02PacketChat.class, channel.readOutbound());
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertInstanceOf(ChatComponentTranslation.class, error.func_148915_c()).getKey());
+            assertSame(Blocks.stone, world.getBlock(31, 64, 3));
+            assertSame(Blocks.stone, world.getBlock(32, 64, 3));
+            assertSame(Blocks.air, world.getBlock(33, 64, 3));
+            assertEquals(1, player.inventory.getStackInSlot(1).stackSize);
+            assertNull(channel.readOutbound());
+        } finally {
+            events.context = null;
+            events.place = null;
+            System.arraycopy(inventory, 0, player.inventory.mainInventory, 0, inventory.length);
+            player.inventory.currentItem = 0;
+            player.capabilities.isCreativeMode = creative;
+            player.rotationYaw = yaw;
+            for (int x : new int[] { -1, 0, 1, 31, 32, 33 }) world.setBlockToAir(x, 64, 3);
+            world.setBlockToAir(0, 63, 3);
+            player.setPosition(0, 64, 0);
+        }
     }
 
     private static void blockSequences(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -1967,7 +2219,8 @@ public final class LegacyCADCastingScenarios {
             try {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
                     "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block", "trick_break_block",
-                    "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence" }) {
+                    "trick_break_in_sequence", "trick_smelt_block_sequence", "trick_till_sequence", "trick_place_block",
+                    "trick_place_in_sequence", "trick_switch_target_slot" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -1985,7 +2238,9 @@ public final class LegacyCADCastingScenarios {
                         || trick.equals("trick_break_block")
                         || trick.equals("trick_break_in_sequence")
                         || trick.equals("trick_smelt_block_sequence")
-                        || trick.equals("trick_till_sequence")) {
+                        || trick.equals("trick_till_sequence")
+                        || trick.equals("trick_place_block")
+                        || trick.equals("trick_place_in_sequence")) {
                         barrier.put(0, 2, piece("psi:" + trick, "position", 4));
                         barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
                         barrier.put(1, 1, number("64"));
@@ -1993,11 +2248,13 @@ public final class LegacyCADCastingScenarios {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "power", 2));
                         }
                         if (trick.equals("trick_break_in_sequence") || trick.equals("trick_smelt_block_sequence")
-                            || trick.equals("trick_till_sequence")) {
+                            || trick.equals("trick_till_sequence")
+                            || trick.equals("trick_place_in_sequence")) {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "target", 1, "max", 2));
                             barrier.put(0, 1, piece("psi:operator_vector_construct"));
                         }
                     }
+                    if (trick.equals("trick_switch_target_slot")) barrier.put(0, 2, piece("psi:" + trick));
                     ItemStack bullet = selected(cad);
                     ItemSpellDrive.setSpell(bullet, barrier);
                     ISocketable.socketable(cad)
@@ -2308,6 +2565,7 @@ public final class LegacyCADCastingScenarios {
         boolean cancel, weak;
         SpellDocument replacement, postSpell;
         SpellContext context, postContext;
+        java.util.function.Consumer<BlockEvent.PlaceEvent> place;
 
         Events(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad) {
             this.player = player;
@@ -2338,6 +2596,11 @@ public final class LegacyCADCastingScenarios {
                 .regenCooldown();
             postSpell = event.spell;
             postContext = event.context;
+        }
+
+        @SubscribeEvent
+        public void placing(BlockEvent.PlaceEvent event) {
+            if (place != null) place.accept(event);
         }
 
         @SubscribeEvent

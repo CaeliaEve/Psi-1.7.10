@@ -47,7 +47,7 @@ public interface PieceBehavior {
     interface Execution {
 
         default SpellCastContext castContext() {
-            return SpellCastContext.EMPTY;
+            return new SpellCastContext(null);
         }
 
         Object parameter(String name);

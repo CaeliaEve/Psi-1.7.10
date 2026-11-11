@@ -196,7 +196,7 @@ class ProgrammerPiecePanelTest {
             25,
             panel.visible()
                 .size()); // stub RED: expected 25, actual 0
-        assertEquals(5, panel.pageCount());
+        assertEquals(6, panel.pageCount());
         assertEquals(
             Arrays.asList(
                 "psi:connector",
@@ -289,7 +289,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            23,
+            25,
             panel.visible()
                 .size());
         assertEquals(
@@ -298,8 +298,8 @@ class ProgrammerPiecePanelTest {
                 .entry()
                 .id());
         assertEquals(
-            "psi:trick_wither",
-            panel.selectVisible(22)
+            "psi:trick_weakness",
+            panel.selectVisible(24)
                 .entry()
                 .id());
         panel.moveCursor(1);
@@ -309,6 +309,17 @@ class ProgrammerPiecePanelTest {
                 .entry()
                 .id());
         panel.moveCursor(-1);
+        assertEquals(
+            "psi:trick_weakness",
+            panel.selected()
+                .entry()
+                .id());
+        panel.turnPage(1);
+        assertEquals(5, panel.page());
+        assertEquals(
+            1,
+            panel.visible()
+                .size());
         assertEquals(
             "psi:trick_wither",
             panel.selected()

@@ -19,6 +19,7 @@ public final class SpellCastContext {
     private final Entity focalPoint;
     private final int loopcastIndex;
     private final Supplier<ItemStack> harvestTool;
+    private final SpellContext slotContext;
 
     public SpellCastContext(EntityPlayer caster) {
         this(caster, caster, 0);
@@ -30,10 +31,24 @@ public final class SpellCastContext {
 
     public SpellCastContext(EntityPlayer caster, Entity focalPoint, int loopcastIndex,
         Supplier<ItemStack> harvestTool) {
+        this(caster, focalPoint, loopcastIndex, harvestTool, new SpellContext().setPlayer(caster));
+    }
+
+    public SpellCastContext(EntityPlayer caster, Entity focalPoint, int loopcastIndex, Supplier<ItemStack> harvestTool,
+        SpellContext slotContext) {
+        this.slotContext = slotContext;
         this.caster = caster;
         this.focalPoint = focalPoint;
         this.loopcastIndex = loopcastIndex;
         this.harvestTool = harvestTool;
+    }
+
+    public SpellContext slotContext() {
+        return slotContext;
+    }
+
+    public int getTargetSlot() {
+        return slotContext.getTargetSlot();
     }
 
     public ItemStack getHarvestTool() {

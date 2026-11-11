@@ -41,7 +41,10 @@ public final class CompiledSpell {
     }
 
     SpellExecutionContext begin(SpellCastContext cast, Consumer<String> debug) {
-        return new SpellExecutionContext(this, cast, debug);
+        return new SpellExecutionContext(
+            this,
+            cast == SpellCastContext.EMPTY ? new SpellCastContext(null) : cast,
+            debug);
     }
 
     public void safePredict(SpellCastContext cast) {

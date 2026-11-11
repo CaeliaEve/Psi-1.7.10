@@ -7,6 +7,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 
+import vazkii.psi.api.PsiAPI;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
@@ -17,6 +18,9 @@ public final class SpellContext {
     public Entity focalPoint;
     public int loopcastIndex;
     public ItemStack tool;
+    public int targetSlot = 1;
+    public boolean shiftTargetSlot = true;
+    public boolean customTargetSlot = false;
     public CompiledSpell cspell;
     private SpellExecutionContext execution;
 
@@ -44,6 +48,18 @@ public final class SpellContext {
         return this;
     }
 
+    public int getTargetSlot() {
+        int slot = targetSlot;
+        int cadSlot = PsiAPI.getPlayerCADSlot(caster);
+        if (cadSlot == -1) throw new SpellRuntimeException(SpellRuntimeException.NO_CAD);
+        // Logical offhand is retained, but bare 1.7.10 has no native inventory slot 40.
+        if (customTargetSlot) return targetSlot == 36 ? 40 : targetSlot % 36;
+        if (shiftTargetSlot) slot = (cadSlot >= 0 && cadSlot < 9 ? cadSlot : caster.inventory.currentItem) + targetSlot;
+        if (slot == -1) return 40;
+        if (slot < 0) slot += 10;
+        return slot % 9;
+    }
+
     public boolean isValid() {
         return cspell != null;
     }
@@ -54,7 +70,7 @@ public final class SpellContext {
     }
 
     public void safePredict() {
-        cspell.safePredict(new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool));
+        cspell.safePredict(new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool, this));
     }
 
     public void safeExecute() {
@@ -62,7 +78,7 @@ public final class SpellContext {
         try {
             if (execution == null) {
                 execution = cspell.begin(
-                    new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool),
+                    new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool, this),
                     message -> caster.addChatMessage(new ChatComponentText(message)));
             }
             execution.owner.resume(execution);
