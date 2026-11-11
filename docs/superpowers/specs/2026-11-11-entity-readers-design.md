@@ -106,3 +106,7 @@ Catalog 只追加三项，type 分别 vector3/double/double，各唯一 YELLOW�
 前三页页首为 connector/integer_divide/vector_extract_z；末页 save→extract_z→save 回绕。0..11 保留 connector×4/cross/suppressor/e/number/pi/tau/wrapper/catch；数字查询2.5额外 choice 仍 index0。memory 前置投影为66/69、25/25/19，页2首max、页3首negate、末页debug14/delay15/die16/evaluate17/save18；本批按上表更新受影响常数，不能照搬memory分页。
 
 未来 BASE 必须重新提取实数与排序；旧 Catalog 总数基于真实前置加3，实际 XML 只读届时结果，不预写方法总数。成功同源码不重跑，root 最后仅一次 reobfJar 与静态 class/resource 审计。游戏、持续server、GL/字体/Angelica联调和全客户端/pose几何继续开放。
+
+## 实际阶段收口
+
+2026-11-11：正式BASE3733ea5f8b6b587717938d19f2ebd9956293f13d；Task1 0a1795c6bbe9124d69388edaccbefe73b641aa3e，Task2/实际artifact HEAD 0edb675870e1af408d24d899f7969ebd8e3627dd。三份独立审查均新增C0/I0/M0，原始报告保留。真实两GREEN为普通1/native1/Catalog6/Panel2全0，共10不同方法；成功同源码和历史套件未重跑。唯一末包exit0/10s，实际152base52/127commonAPIentry/97MR65/84资源，14GREEN/7426保护/15Source门限通过。SHA256 AD15A698DA2D87ACF8B2957AE1394E0688A8B386A14CFE1F3684EFA9E52D5D91。当前实际common69/173、Catalog69/choices72、25/25/22；CAD36/38、消息4/16。证据见docs/entity-readers-validation.md和docs/reviews/entity-readers-review.md。继承M1/M2、全客户端/pose几何及游戏/持续server/GL/字体/Angelica/registrytie/Dieprediction保持open。以下未来表述保留原设计语境；本收口以实际结果为准。

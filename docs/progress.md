@@ -3,6 +3,19 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+The three entity readers bring actual common behavior coverage to **69/173**,
+with 69 Programmer entries/72 choices over 25/25/22 pages. Position copies raw
+coordinates and adds native eye height only for players; height and health
+preserve the source's raw Float results. Ten distinct focused methods passed,
+including a real server player and item entity. Independent task and increment
+reviews found no new findings. The sole final reobfJar at `0edb675` passed in
+10s; inspection accepted 152 Java8 base classes, 127 common/API/entry classes,
+97 Java21 variants and 84 matching source resources. All 7426 protected tracked
+files and inherited evidence stayed unchanged through artifact inspection.
+See [validation](entity-readers-validation.md) and
+[review](reviews/entity-readers-review.md). Six list components follow;
+actual game/GL/Angelica acceptance and inherited observations remain open.
+
 The CAD vector-memory increment brings actual common behavior coverage to
 **66/173**, with 66 Programmer entries/69 choices over 25/25/19 pages.
 Saved Vector reads the real inventory CAD; Save Vector locks a slot only after
@@ -18,7 +31,7 @@ Java8 base classes, 125 common/API/entry classes, 95 Java21 variants and
 81 matching source/live/JAR resources. All 7416 protected tracked files and
 inherited untracked evidence stayed unchanged through the artifact check.
 See [validation](memory-validation.md) and [review](reviews/memory-review.md).
-Entity position/height/health readers are next; game/GL/Angelica acceptance
+Entity readers are delivered by the later increment above; game/GL/Angelica acceptance
 and inherited observations remain open.
 
 The Error Catcher increment brings actual common behavior coverage to
@@ -174,8 +187,8 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **66/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
-The next work is entity position/height/health readers.
+Current coverage is **69/173 common spell behaviors, 36/38 CAD components, 4/16 messages**.
+The next work is the six list components.
 Recipes, special bullets, prediction, particles and launched-game acceptance
 remain open.
 
