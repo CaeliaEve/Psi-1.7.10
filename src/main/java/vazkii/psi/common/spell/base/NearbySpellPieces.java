@@ -1,0 +1,139 @@
+package vazkii.psi.common.spell.base;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Predicate;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityFallingBlock;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityAnimal;
+import net.minecraft.entity.passive.EntityWaterMob;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.World;
+
+import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
+import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceBehavior;
+import vazkii.psi.common.spell.PieceRegistry;
+import vazkii.psi.common.spell.SpellCastContext;
+import vazkii.psi.common.spell.SpellMetadata;
+import vazkii.psi.common.spell.SpellParameter;
+import vazkii.psi.common.spell.SpellRuntimeException;
+
+public final class NearbySpellPieces {
+
+    private static final String POSITION = "psi.spellparam.position";
+    private static final String RADIUS = "psi.spellparam.radius";
+    private static final List<SpellParameter> PARAMETERS = Collections.unmodifiableList(
+        Arrays.asList(
+            new SpellParameter(POSITION, Vector3.class, true, false),
+            new SpellParameter(RADIUS, Number.class, true, true)));
+
+    private NearbySpellPieces() {}
+
+    static void register(PieceRegistry registry) {
+        registry.register("psi:selector_nearby_items", new Nearby(entity -> entity instanceof EntityItem));
+        registry.register("psi:selector_nearby_living", new Nearby(entity -> entity instanceof EntityLivingBase));
+        registry.register("psi:selector_nearby_players", new Nearby(entity -> entity instanceof EntityPlayer));
+        registry
+            .register("psi:selector_nearby_falling_blocks", new Nearby(entity -> entity instanceof EntityFallingBlock));
+        registry.register(
+            "psi:selector_nearby_animals",
+            new Nearby(
+                entity -> (entity instanceof EntityAnimal || entity instanceof EntityWaterMob)
+                    && !(entity instanceof IMob)));
+        registry.register("psi:selector_nearby_enemies", new Nearby(entity -> entity instanceof IMob));
+    }
+
+    private static Object optional(PieceBehavior.Execution execution, String name, Object fallback) {
+        try {
+            Object value = execution.parameter(name);
+            return value == null ? fallback : value;
+        } catch (SpellRuntimeException error) {
+            return fallback;
+        }
+    }
+
+    private static double manhattan(Vector3 position, Entity entity) {
+        // Route A keeps Source's world evaluation before the query and entity coordinates.
+        World level = entity.worldObj;
+        double x = position.x, y = position.y, z = position.z;
+        double dx = x - entity.posX, dy = y - entity.posY, dz = z - entity.posZ;
+        return Math.abs(dx) + Math.abs(dy) + Math.abs(dz);
+    }
+
+    private static double squaredDistance(Vector3 position, Entity focal) {
+        double x = position.x, y = position.y, z = position.z;
+        // Each check reads the current focal world and raw position, rather than the default snapshot.
+        World level = focal.worldObj;
+        double dx = x - focal.posX, dy = y - focal.posY, dz = z - focal.posZ;
+        return dx * dx + dy * dy + dz * dz;
+    }
+
+    private static final class Nearby implements PieceBehavior {
+
+        private final Predicate<Entity> type;
+
+        private Nearby(Predicate<Entity> type) {
+            this.type = type;
+        }
+
+        public Kind kind() {
+            return Kind.SELECTOR;
+        }
+
+        public Class<?> evaluationType() {
+            return EntityListWrapper.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return PARAMETERS;
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            metadata.addComplexity(1);
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata, Evaluation evaluation) {
+            addToMetadata(piece, metadata);
+            Number value = (Number) evaluation.parameter(RADIUS);
+            double radius = value == null ? 64 : value.doubleValue();
+            if (radius <= 0) throw evaluation.error("psi.spellerror.nonpositivevalue");
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            SpellCastContext cast = execution.castContext();
+            Entity focal = cast.focalPoint();
+            Vector3 fallback = Vector3.fromEntity(focal);
+            Vector3 position = (Vector3) optional(execution, POSITION, fallback);
+            double radius = ((Number) optional(execution, RADIUS, 64D)).doubleValue();
+            if (!(squaredDistance(position, focal) <= 1024))
+                throw new SpellRuntimeException("psi.spellerror.outsideradius");
+            double boxRadius = Math.min(radius, 64);
+            AxisAlignedBB area = AxisAlignedBB.getBoundingBox(
+                position.x - boxRadius,
+                position.y - boxRadius,
+                position.z - boxRadius,
+                position.x + boxRadius,
+                position.y + boxRadius,
+                position.z + boxRadius);
+            return EntityListWrapper.make(
+                cast.caster()
+                    .getEntityWorld()
+                    .selectEntitiesWithinAABB(
+                        Entity.class,
+                        area,
+                        entity -> entity != null && type.test(entity)
+                            && entity != cast.caster()
+                            && entity != focal
+                            && manhattan(position, entity) <= radius
+                            && squaredDistance(Vector3.fromEntity(entity), focal) <= 1024));
+        }
+    }
+}

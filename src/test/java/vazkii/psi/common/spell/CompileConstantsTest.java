@@ -12,6 +12,8 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.junit.jupiter.api.Test;
 
+import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
@@ -218,6 +220,96 @@ class CompileConstantsTest {
         retry.put(5, 4, piece("connector", "_target", 4));
         retry.put(6, 4, piece("connector", "_target", 3));
         assertCompileError(registry, retry, "nonpositiveinteger", 4, 5);
+    }
+
+    @Test
+    void nearbySelectorsKeepSourceMetadataContract() {
+        assertNotNull(
+            BasicSpellPieces.registry()
+                .resolve("psi:selector_nearby_items"));
+        PieceRegistry registry = BasicSpellPieces.registry();
+        String[] suffixes = { "items", "living", "players", "falling_blocks", "animals", "enemies" };
+        for (String suffix : suffixes) {
+            String id = "psi:selector_nearby_" + suffix;
+            PieceBehavior nearby = registry.resolve(id);
+            assertNotNull(nearby, id);
+            assertEquals(PieceBehavior.Kind.SELECTOR, nearby.kind());
+            assertEquals(EntityListWrapper.class, nearby.evaluationType());
+            assertEquals(
+                2,
+                nearby.parameters()
+                    .size());
+            SpellParameter position = nearby.parameters()
+                .get(0);
+            SpellParameter radius = nearby.parameters()
+                .get(1);
+            assertEquals("psi.spellparam.position", position.name());
+            assertEquals("psi.spellparam.radius", radius.name());
+            assertEquals(Vector3.class, position.requiredType());
+            assertEquals(Number.class, radius.requiredType());
+            assertTrue(position.canDisable());
+            assertTrue(radius.canDisable());
+            assertFalse(position.requiresConstant());
+            assertTrue(radius.requiresConstant());
+            PieceDocument selector = piece(id);
+            assertEquals(SpellParameter.Side.OFF, position.side(selector));
+            assertEquals(SpellParameter.Side.OFF, radius.side(selector));
+            assertNull(nearby.evaluate(selector, null));
+            SpellMetadata direct = new SpellMetadata();
+            nearby.addToMetadata(selector, direct);
+            assertEquals(1, direct.complexity());
+            assertEquals(0, direct.potency());
+            assertEquals(0, direct.cost());
+            assertEquals(0, direct.projection());
+            assertEquals(0, direct.bandwidth());
+            SpellDocument document = spell("nearby defaults");
+            document.put(4, 5, piece("trick_debug", "_target", 1));
+            document.put(4, 4, selector);
+            assertEquals(
+                1,
+                roundTrip(registry, document).metadata()
+                    .complexity());
+        }
+        SpellDocument document = spell("nearby radius metadata");
+        document.put(4, 5, piece("trick_debug", "_target", 1));
+        document.put(4, 4, piece("selector_nearby_items", "_radius", 4));
+        for (String value : new String[] { "2.5", "80", "NaN" }) {
+            document.put(5, 4, number(value));
+            assertEquals(
+                1,
+                roundTrip(registry, document).metadata()
+                    .complexity());
+        }
+        for (String value : new String[] { "0", "-0", "-1" }) {
+            document.put(5, 4, number(value));
+            assertCompileError(registry, document, "nonpositivevalue", 4, 4);
+        }
+        document.put(5, 4, piece("operator_sum"));
+        assertCompileError(registry, document, "invalidparam", 4, 4);
+        PieceBehavior nearby = registry.resolve("psi:selector_nearby_items");
+        SpellMetadata partial = new SpellMetadata();
+        IllegalStateException failure = new IllegalStateException("radius evaluation");
+        PieceBehavior.Evaluation evaluation = new PieceBehavior.Evaluation() {
+
+            public Object parameter(String name) {
+                assertEquals("psi.spellparam.radius", name);
+                assertEquals(1, partial.complexity());
+                throw failure;
+            }
+
+            public Object withReentryFallback(Object fallback, java.util.function.Supplier<Object> body) {
+                throw new AssertionError();
+            }
+
+            public SpellCompilationException error(String key) {
+                throw new AssertionError(key);
+            }
+        };
+        assertSame(
+            failure,
+            assertThrows(
+                IllegalStateException.class,
+                () -> nearby.addToMetadata(piece("selector_nearby_items"), partial, evaluation)));
     }
 
     private static SpellDocument consuming(PieceDocument target) {

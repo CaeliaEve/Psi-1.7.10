@@ -39,6 +39,7 @@ public final class BasicSpellPieces {
         MemorySpellPieces.register(registry);
         EntitySpellPieces.register(registry);
         ListSpellPieces.register(registry);
+        NearbySpellPieces.register(registry);
         return registry;
     }
 

@@ -14,8 +14,14 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntitySlime;
+import net.minecraft.entity.passive.EntityBat;
+import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
@@ -23,6 +29,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.chunk.Chunk;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -405,6 +412,153 @@ class LegacyEntitySpellPiecesTest {
                 } finally {
                     player.setPosition(closestPlayerPosition.x, closestPlayerPosition.y, closestPlayerPosition.z);
                     item.setPosition(closestItemPosition.x, closestItemPosition.y, closestItemPosition.z);
+                }
+
+                Vector3 nearbyOriginal = Vector3.fromEntity(player);
+                boolean nearbyAdded = player.addedToChunk;
+                int[] nearbyIndex = { player.chunkCoordX, player.chunkCoordY, player.chunkCoordZ };
+                assertFalse(nearbyAdded);
+                Entity[] nearbyPool = { player, new EntityItem(player.worldObj, 8, 64, 8, new ItemStack(Items.stick)),
+                    new EntityItem(player.worldObj, 8, 62, 8, new ItemStack(Items.stick)),
+                    LegacyPlayerFixture.player(player.worldObj, "nearby-target"),
+                    new EntityFallingBlock(player.worldObj), new EntityPig(player.worldObj),
+                    new EntitySquid(player.worldObj), new EntitySlime(player.worldObj), new EntityBat(player.worldObj),
+                    new EntityItem(player.worldObj, 12, 68, 8, new ItemStack(Items.stick)),
+                    new EntityItem(player.worldObj, -8, 80, 24, new ItemStack(Items.stick)),
+                    new EntityItem(player.worldObj, 40, 64, 8, new ItemStack(Items.stick)),
+                    new EntityItem(player.worldObj, 40.01, 64, 8, new ItemStack(Items.stick)) };
+                Chunk[] nearbyChunks = new Chunk[nearbyPool.length];
+                try {
+                    player.setPosition(8, 64, 8);
+                    for (int i = 1; i < nearbyPool.length; i++) nearbyPool[i].setEntityId(2000 - i);
+                    for (int i = 3; i <= 8; i++) nearbyPool[i].setPosition(9, 64, 8);
+                    nearbyPool[2].isDead = true;
+                    Vector3[] nearbyBefore = new Vector3[nearbyPool.length];
+                    for (int i = nearbyPool.length - 1; i >= 0; i--) {
+                        Entity entity = nearbyPool[i];
+                        nearbyBefore[i] = Vector3.fromEntity(entity);
+                        nearbyChunks[i] = player.worldObj.getChunkFromChunkCoords(
+                            (int) Math.floor(entity.posX / 16),
+                            (int) Math.floor(entity.posZ / 16));
+                        nearbyChunks[i].addEntity(entity);
+                    }
+                    SpellCastContext[] nearbyCast = { new SpellCastContext(player, nearbyPool[1], 0) };
+                    Object[] nearbyInputs = { null, 3D };
+                    RuntimeException[] nearbyFailures = new RuntimeException[2];
+                    boolean[] nearbyMove = { false };
+                    java.util.List<String> nearbyReads = new java.util.ArrayList<>();
+                    PieceBehavior.Execution nearbyExecution = new PieceBehavior.Execution() {
+
+                        public SpellCastContext castContext() {
+                            return nearbyCast[0];
+                        }
+
+                        public Object parameter(String name) {
+                            nearbyReads.add(name);
+                            int index = name.equals("psi.spellparam.position") ? 0 : 1;
+                            if (index == 0 && nearbyMove[0]) nearbyPool[1].setPosition(7, 64, 8);
+                            if (nearbyFailures[index] != null) throw nearbyFailures[index];
+                            return nearbyInputs[index];
+                        }
+
+                        public void debug(String message) {}
+
+                        public void stop() {}
+                    };
+                    String[] nearbySuffixes = { "items", "living", "players", "falling_blocks", "animals", "enemies" };
+                    Entity[][] nearbyExpected = { { nearbyPool[2] },
+                        { nearbyPool[8], nearbyPool[7], nearbyPool[6], nearbyPool[5], nearbyPool[3] },
+                        { nearbyPool[3] }, { nearbyPool[4] }, { nearbyPool[6], nearbyPool[5] }, { nearbyPool[7] } };
+                    for (int i = 0; i < nearbySuffixes.length; i++) {
+                        EntityListWrapper selected = (EntityListWrapper) BasicSpellPieces.registry()
+                            .resolve("psi:selector_nearby_" + nearbySuffixes[i])
+                            .execute(null, nearbyExecution);
+                        assertEquals(nearbyExpected[i].length, selected.size(), nearbySuffixes[i]);
+                        for (int j = 0; j < selected.size(); j++) assertSame(nearbyExpected[i][j], selected.get(j));
+                    }
+                    SpellDocument nearbyGraph = new SpellDocument("nearby raw focal", new UUID(0, 98));
+                    nearbyGraph.put(0, 1, piece("trick_debug", "target", 4));
+                    nearbyGraph.put(1, 1, piece("operator_list_size", "list", 4));
+                    nearbyGraph.put(2, 1, piece("selector_nearby_items", "radius", 2));
+                    for (String value : new String[] { "2", "NaN", "1e309" }) {
+                        NBTTagCompound data = piece("constant_number").data();
+                        data.setString("constantValue", value);
+                        nearbyGraph.put(2, 2, new PieceDocument(data));
+                        assertEquals(value.equals("2") ? 2 : 5, ((Number) result(compile(nearbyGraph), mp)).intValue());
+                    }
+                    PieceBehavior nearbyItems = BasicSpellPieces.registry()
+                        .resolve("psi:selector_nearby_items");
+                    Object[][] nearbyCases = {
+                        { null, null, new Entity[] { nearbyPool[11], nearbyPool[10], nearbyPool[9], nearbyPool[2] } },
+                        { new Vector3(8, 64, 8), 6D, new Entity[] { nearbyPool[2] } },
+                        { new Vector3(12, 68, 8), 1D, new Entity[] { nearbyPool[9] } },
+                        { new Vector3(8, 70, 8), .5D, new Entity[0] },
+                        { new Vector3(40, 64, 8), 64D, new Entity[] { nearbyPool[11], nearbyPool[9], nearbyPool[2] } },
+                        { new Vector3(40, 64, 8), 80D,
+                            new Entity[] { nearbyPool[11], nearbyPool[10], nearbyPool[9], nearbyPool[2] } } };
+                    for (Object[] test : nearbyCases) {
+                        nearbyInputs[0] = test[0];
+                        nearbyInputs[1] = test[1];
+                        Vector3 input = (Vector3) test[0];
+                        Vector3 before = input == null ? null : input.copy();
+                        Entity[] expected = (Entity[]) test[2];
+                        EntityListWrapper selected = (EntityListWrapper) nearbyItems.execute(null, nearbyExecution);
+                        assertEquals(expected.length, selected.size());
+                        for (int j = 0; j < expected.length; j++) assertSame(expected[j], selected.get(j));
+                        if (input != null) assertVector(input, before.x, before.y, before.z);
+                    }
+                    for (int i = 0; i < nearbyPool.length; i++) assertVector(
+                        Vector3.fromEntity(nearbyPool[i]),
+                        nearbyBefore[i].x,
+                        nearbyBefore[i].y,
+                        nearbyBefore[i].z);
+                    assertTrue(nearbyPool[2].isDead);
+                    nearbyInputs[0] = null;
+                    nearbyInputs[1] = 2D;
+                    nearbyMove[0] = true;
+                    EntityListWrapper nearbyEager = (EntityListWrapper) nearbyItems.execute(null, nearbyExecution);
+                    assertEquals(1, nearbyEager.size());
+                    assertSame(nearbyPool[2], nearbyEager.get(0));
+                    nearbyPool[1].setPosition(8, 64, 8);
+                    nearbyInputs[1] = 64D;
+                    assertEquals(3, ((EntityListWrapper) nearbyItems.execute(null, nearbyExecution)).size());
+                    nearbyPool[1].setPosition(8, 64, 8);
+                    nearbyMove[0] = false;
+                    nearbyInputs[1] = null;
+                    for (int i = 0; i < nearbyFailures.length; i++) {
+                        nearbyFailures[i] = new SpellRuntimeException("optional");
+                        nearbyReads.clear();
+                        assertEquals(4, ((EntityListWrapper) nearbyItems.execute(null, nearbyExecution)).size());
+                        assertEquals(Arrays.asList("psi.spellparam.position", "psi.spellparam.radius"), nearbyReads);
+                        nearbyFailures[i] = new IllegalStateException("unchecked optional");
+                        assertSame(
+                            nearbyFailures[i],
+                            assertThrows(
+                                IllegalStateException.class,
+                                () -> nearbyItems.execute(null, nearbyExecution)));
+                        nearbyFailures[i] = null;
+                    }
+                    nearbyInputs[0] = new Vector3(8, 64, 8);
+                    nearbyCast[0] = new SpellCastContext(player, null, 0);
+                    nearbyReads.clear();
+                    assertThrows(NullPointerException.class, () -> nearbyItems.execute(null, nearbyExecution));
+                    assertTrue(nearbyReads.isEmpty());
+                    nearbyCast[0] = new SpellCastContext(null, nearbyPool[1], 0);
+                    for (double x : new double[] { 40.01, Double.NaN }) {
+                        nearbyInputs[0] = new Vector3(x, 64, 8);
+                        assertEquals(
+                            "psi.spellerror.outsideradius",
+                            assertThrows(SpellRuntimeException.class, () -> nearbyItems.execute(null, nearbyExecution))
+                                .getMessage());
+                    }
+                } finally {
+                    for (int i = 0; i < nearbyPool.length; i++)
+                        if (nearbyChunks[i] != null) nearbyChunks[i].removeEntity(nearbyPool[i]);
+                    player.setPosition(nearbyOriginal.x, nearbyOriginal.y, nearbyOriginal.z);
+                    player.addedToChunk = nearbyAdded;
+                    player.chunkCoordX = nearbyIndex[0];
+                    player.chunkCoordY = nearbyIndex[1];
+                    player.chunkCoordZ = nearbyIndex[2];
                 }
 
                 SpellDocument finite = new SpellDocument("finite consumer", new UUID(0, 96));
