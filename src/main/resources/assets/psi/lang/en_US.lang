@@ -282,3 +282,7 @@ psi.spellpiece.operator_random_entity=Operator: Random Entity
 psi.spellpiece.operator_random_entity.desc=Gets a random entity from a list
 psi.spellpiece.operator_list_remove=Operator: Remove From List
 psi.spellpiece.operator_list_remove.desc=Removes target entity from a list
+psi.spellpiece.operator_vector_piecewise_minimum=Operator: Vector Piecewise Minimum
+psi.spellpiece.operator_vector_piecewise_minimum.desc=Constructs a vector from the smallest of each component of the inputs
+psi.spellpiece.operator_vector_piecewise_maximum=Operator: Vector Piecewise Maximum
+psi.spellpiece.operator_vector_piecewise_maximum.desc=Constructs a vector from the biggest of each component of the inputs

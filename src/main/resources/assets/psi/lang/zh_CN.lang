@@ -282,3 +282,7 @@ psi.spellpiece.operator_random_entity=运算符:随机实体
 psi.spellpiece.operator_random_entity.desc=从列表中随机获取一个实体
 psi.spellpiece.operator_list_remove=运算符:移出列表
 psi.spellpiece.operator_list_remove.desc=将指定实体移出列表
+psi.spellpiece.operator_vector_piecewise_minimum=运算符:矢量分段最小值
+psi.spellpiece.operator_vector_piecewise_minimum.desc=通过输入矢量各个对应参数的最小值构建矢量
+psi.spellpiece.operator_vector_piecewise_maximum=运算符:矢量分段最大值
+psi.spellpiece.operator_vector_piecewise_maximum.desc=通过输入矢量各个对应参数的最大值构建矢量

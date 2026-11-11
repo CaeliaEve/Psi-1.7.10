@@ -38,6 +38,63 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void vectorPiecewiseMinMaxExposeSourceResourcesAndTypes() throws Exception {
+        assertNotNull(
+            ProgrammerPieceCatalog.create()
+                .byId("psi:operator_vector_piecewise_minimum"));
+        ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
+        Properties english = language("en_US");
+        Properties chinese = language("zh_CN");
+        String[][] rows = {
+            { "operator_vector_piecewise_minimum", "6781964bad81079c3717342eff8896be935125cc98b9987776a066d7ca700c94",
+                "Operator: Vector Piecewise Minimum", "运算符:矢量分段最小值",
+                "Constructs a vector from the smallest of each component of the inputs", "通过输入矢量各个对应参数的最小值构建矢量" },
+            { "operator_vector_piecewise_maximum", "0b1c1c7ed69fc6bf2abc63baf608d6e703222780da5d60674df39bf0330e409c",
+                "Operator: Vector Piecewise Maximum", "运算符:矢量分段最大值",
+                "Constructs a vector from the biggest of each component of the inputs", "通过输入矢量各个对应参数的最大值构建矢量" } };
+        for (String[] row : rows) {
+            String suffix = row[0];
+            ProgrammerPieceCatalog.Entry entry = catalog.byId("psi:" + suffix);
+            assertNotNull(entry);
+            assertEquals(PieceBehavior.Kind.OPERATOR, entry.kind());
+            assertEquals(Vector3.class, entry.evaluationType());
+            assertEquals("psi.datatype.vector3", entry.evaluationTypeKey());
+            assertEquals("psi.spellpiece." + suffix, entry.nameKey());
+            assertEquals("psi.spellpiece." + suffix + ".desc", entry.descriptionKey());
+            PieceDocument fresh = entry.newPiece();
+            assertEquals(
+                entry.id(),
+                fresh.data()
+                    .getString("key"));
+            assertFalse(entry.numberInput());
+            assertFalse(
+                fresh.data()
+                    .hasKey("constantValue"));
+            assertEquals(
+                2,
+                entry.parameters()
+                    .size());
+            for (int index = 0; index < 2; index++) {
+                ProgrammerPieceCatalog.Parameter parameter = entry.parameters()
+                    .get(index);
+                SpellParameter semantics = parameter.semantics();
+                assertEquals("psi.spellparam.vector" + (index + 1), semantics.name());
+                assertEquals(Vector3.class, semantics.requiredType());
+                assertFalse(semantics.canDisable());
+                assertFalse(semantics.requiresConstant());
+                assertEquals(0x3ED22A, parameter.color());
+                assertEquals(ProgrammerPieceCatalog.Arrow.IN, parameter.arrow());
+                assertEquals(SpellParameter.Side.OFF, semantics.side(fresh));
+            }
+            assertIconHash(row[1], "/assets/psi/textures/spell/" + suffix + ".png", entry.iconPath());
+            assertEquals(row[2], english.getProperty(entry.nameKey()));
+            assertEquals(row[3], chinese.getProperty(entry.nameKey()));
+            assertEquals(row[4], english.getProperty(entry.descriptionKey()));
+            assertEquals(row[5], chinese.getProperty(entry.descriptionKey()));
+        }
+    }
+
+    @Test
     void listSelectionPiecesExposeSourceResourcesAndTypes() throws Exception {
         assertNotNull(
             ProgrammerPieceCatalog.create()
@@ -628,7 +685,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            77,
+            79,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();

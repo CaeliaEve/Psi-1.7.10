@@ -124,6 +124,8 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "operator_list_index", "entity", CYAN, PURPLE);
         add(entries, registry, "operator_random_entity", "entity", YELLOW);
         add(entries, registry, "operator_list_remove", "entity_list_wrapper", BLUE, YELLOW);
+        add(entries, registry, "operator_vector_piecewise_minimum", "vector3", GREEN, GREEN);
+        add(entries, registry, "operator_vector_piecewise_maximum", "vector3", GREEN, GREEN);
         return new ProgrammerPieceCatalog(entries);
     }
 
