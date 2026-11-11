@@ -3,10 +3,22 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Rainbow/Psi dynamic colorizers and contributor palettes are now registered, bringing
+physical CAD component coverage to **38/38**, with the original **36 static definitions**
+unchanged. All nineteen colorizer items use Source craft attribution and native item
+layers; CAD DYE reconstruction injects root contributor data without changing ID-only
+slot storage. The existing native CAD registration method passed in 32s after its
+expected missing-item RED. Two independent reviews passed. The final package at
+97e67c0 passed in 10s after restoring original locale newline bytes; archive inspection
+found 215 Java8 base classes, 180 common/API/entry classes, 141 Java21 variants and
+155 Source/live/JAR resource matches. Spell/message coverage stays **129/173 and 6/16**.
+See [colorizer validation](colorizers-validation.md). Recipes/material acquisition,
+actual client rendering and full game/multiplayer acceptance remain open.
+
 Conjure Block, Conjure Light and Conjure Block Sequence now create a native shared
 block with collision/light modes, scheduled expiry and synchronized colorizer data.
 Original Sparkle/Wisp particles use an Angelica GLSM path with restored draw state.
-Coverage is **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Coverage at that checkpoint was **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 129 entries/132 choices over 25/25/25/25/25/7 pages. Four distinct
 focused methods passed after one test-interface correction and a reproduced tile
 NBT snapshot-alias fix; only the failed CAD method was rerun after test execution.
@@ -459,7 +471,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **129/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **129/173 common spell behaviors, 38/38 physical CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.
@@ -682,7 +694,8 @@ test-class process isolation without increasing heap or weakening assertions.
 Task 2's historical TDD reconstruction limit and Task 3's failed setup/style runs
 are retained in the validation record rather than counted as passing evidence.
 
-Dynamic Rainbow/Psi colorizers still leave component coverage at 36 of 38.
+At that earlier checkpoint, the two dynamic colorizers left coverage at 36 of 38;
+the colorizer stage above now registers all38 physical components.
 Special bullets, cost/casting, actual
 game/client/server/multiplayer/Angelica rendering acceptance and remaining
 messages/content remain open. Spell behavior coverage at that checkpoint was 23

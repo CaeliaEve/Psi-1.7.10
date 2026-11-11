@@ -4,6 +4,19 @@ This is an independent backport of Psi by Vazkii and its contributors. The targe
 is the full Psi 110 content baseline recorded in `docs/source-inventory.json`.
 The approved design is in `docs/approved-design.md`.
 
+Rainbow/Psi dynamic colorizers and contributor palettes are now registered, bringing
+physical CAD component coverage to **38/38**, with the original **36 static definitions**
+unchanged. All nineteen colorizer items use Source craft attribution and native item
+layers; CAD DYE reconstruction injects root contributor data without changing ID-only
+slot storage. The existing native CAD registration method passed in 32s after its
+expected missing-item RED. Two independent reviews passed. The final package at
+97e67c0 passed in 10s after restoring original locale newline bytes; archive inspection
+found 215 Java8 base classes, 180 common/API/entry classes, 141 Java21 variants and
+155 Source/live/JAR resource matches. Spell/message coverage stays **129/173 and 6/16**.
+See [colorizer validation](docs/colorizers-validation.md). Recipes/material acquisition,
+actual client rendering and full game/multiplayer acceptance remain open.
+
+
 The current foundation preserves spells through real legacy NBT and implements
 grid editing transforms. Registered CADs support component stats, batteries,
 time/vector memory and bullet sockets with persistent selection. Ordinary spell

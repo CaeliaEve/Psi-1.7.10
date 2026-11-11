@@ -14,12 +14,26 @@ relative Blink offsets with an independent prediction ledger.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
 
+## Dynamic colorizers and contributor palettes
+
+Rainbow/Psi dynamic colorizers and contributor palettes are now registered, bringing
+physical CAD component coverage to **38/38**, with the original **36 static definitions**
+unchanged. All nineteen colorizer items use Source craft attribution and native item
+layers; CAD DYE reconstruction injects root contributor data without changing ID-only
+slot storage. The existing native CAD registration method passed in 32s after its
+expected missing-item RED. Two independent reviews passed. The final package at
+97e67c0 passed in 10s after restoring original locale newline bytes; archive inspection
+found 215 Java8 base classes, 180 common/API/entry classes, 141 Java21 variants and
+155 Source/live/JAR resource matches. Spell/message coverage stays **129/173 and 6/16**.
+See [colorizer validation](colorizers-validation.md). Recipes/material acquisition,
+actual client rendering and full game/multiplayer acceptance remain open.
+
 ## Conjured blocks, lights and particles
 
 Conjure Block, Conjure Light and Conjure Block Sequence now create a native shared
 block with collision/light modes, scheduled expiry and synchronized colorizer data.
 Original Sparkle/Wisp particles use an Angelica GLSM path with restored draw state.
-Coverage is **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Coverage at that checkpoint was **129/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 129 entries/132 choices over 25/25/25/25/25/7 pages. Four distinct
 focused methods passed after one test-interface correction and a reproduced tile
 NBT snapshot-alias fix; only the failed CAD method was rerun after test execution.
@@ -33,7 +47,7 @@ mode, color or the first scheduled removal. Native tile NBT/S35 snapshots retain
 full colorizer data with independent mutable tags. Source spell parameter order,
 fractional sequence billing, per-block radius checks and skip/continue rules are
 preserved. No extra direct placement event is introduced. Static color definitions
-precede ICADColorizer fallback; the two dynamic physical colorizers remain pending.
+precede ICADColorizer fallback; the later colorizer stage supplies both dynamic items.
 
 Particles use native display ticks, shared-edge suppression, Source sizes/lifetimes,
 world/fullbright light and additive blending. Their lit-particle batches use current
@@ -843,7 +857,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **129/173**, CAD component definitions **36/38**, messages **6/16**.
+is **129/173**, physical CAD components **38/38** (36 static definitions), messages **6/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -988,7 +1002,8 @@ definitions/component items are registered and original resource bytes are retai
 Both tasks and the overall CAD review passed; the final build from absent production
 outputs ran 154 tests with zero failures/errors/skips and 50 Java8 runtime base classes.
 See [CAD validation](cad-validation.md) for actual evidence and TDD process boundaries.
-Dynamic Rainbow/Psi colorizers remain unregistered (36 of 38 components).
+At that earlier CAD checkpoint Rainbow/Psi were unregistered; both are now implemented
+as described above, bringing physical components to38 while retaining36 static definitions.
 Special bullet behaviors remain integration gates; CAD costs and casting are
 described above. Ordinary
 bullet storage and CAD sockets are described above. Time and vector memory now
