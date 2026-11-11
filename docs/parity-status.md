@@ -1,7 +1,7 @@
 # Psi 1.7.10 behavior parity status
 
 The legacy backport supports real NBT documents, isolated compilation/execution,
-81 source-derived common component behaviors, registered CAD component/stat/battery/
+87 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting.
@@ -10,6 +10,34 @@ imports/exports drives. A fourth message applies edits at SERVER END after
 current connection, target identity and permission checks.
 These capabilities have automated fixture/artifact verification; launched-game
 editing/casting and Angelica rendering remain unaccepted.
+
+## Nearby items, living entities, players, falling blocks, animals and enemies
+
+All six SELECTOR behaviors return EntityListWrapper and contribute complexity 1.
+Optional position:Vector3 precedes optional constant radius:Number, both OFF.
+Metadata defaults radius to 64 and rejects only values <= 0. Execution eagerly
+copies the focal raw position, then reads position and radius once each; null or
+SpellRuntimeException uses the default. Query positions outside 32, including
+NaN distance, fail before the caster-world lookup. The real World/Chunk AABB
+query caps only its box at 64, applies classification and caster/focal identity
+exclusion, compares L1 against the original radius, then checks the candidate
+against fresh focal coordinates within 32. No alive filter is added.
+
+Animals are Animal/WaterMob excluding IMob; enemies include IMob Slime and
+living includes players. EntityListWrapper preserves original references and
+ID ordering. Route A uses legacy coordinates; complete Sable geometry remains
+open. Nearby Projectiles and Rideables remain separate work at this checkpoint.
+
+Task1 `2499485` and Task2/production HEAD `ba245e3` passed six distinct focused
+methods. Independent task/whole reviews found new C0/I0/M0. One offline
+reobfJar passed in 10s; actual inspection accepted 157 Java8 base classes,
+132 common/API/entry classes, 101 Java21 variants and 102 Source/live/JAR
+resource matches, preserving 7473 protected tracked files and 21 Source references.
+The Programmer has 87 entries/90 choices over 25/25/25/15 pages; six original
+PNGs and fourteen Source values per locale were added with old byte prefixes intact.
+Current behavior/CAD/message counts are **87/173, 36/38 and 4/16**.
+See [validation](nearby-six-validation.md) and [review](reviews/nearby-six-review.md).
+Game, continuous server/multiplayer, GL/fonts and Angelica remain unaccepted.
 
 ## Closest To Point
 
@@ -30,9 +58,9 @@ and whole-increment reviews found no new findings. The sole reobfJar passed in
 96 Source/live/JAR matches. All 7468 protected tracked files and 11 Source
 references stayed unchanged. The Programmer has 81 entries/84 choices over
 25/25/25/9 pages, one new original PNG and three appended Source values per locale.
-Current behavior/CAD/message counts are **81/173, 36/38 and 4/16**.
+At that checkpoint, behavior/CAD/message counts were **81/173, 36/38 and 4/16**.
 See [validation](closest-point-validation.md) and [review](reviews/closest-point-review.md).
-The six Nearby selectors follow; game, continuous server/multiplayer, GL/fonts
+The subsequent Nearby increment is described above; game, continuous server/multiplayer, GL/fonts
 and Angelica remain unaccepted.
 
 ## Entity Motion
@@ -444,7 +472,7 @@ executes it through the existing compiler with literal output `4.0`.
 Programmer upload/download is described above; special bullets and active
 bullet textures remain integration work. CAD casting, costs and cooldown are described
 above. Current common component coverage
-is **81/173**, CAD component definitions **36/38**, messages **4/16**.
+is **87/173**, CAD component definitions **36/38**, messages **4/16**.
 See [spell item/magazine validation](spell-items-magazine-validation.md).
 
 ## Isolated spell components
@@ -463,7 +491,7 @@ vector operators above, seven context selectors and the
 27 numeric behaviors, Wrapper/Delay and the four execution-control behaviors
 described above, plus Error Catcher, two CAD-memory components and three
 entity readers, Entity Motion, six list components, random entity/list removal
-and Closest To Point (81 of 173).
+and Closest To Point, plus the six Nearby selectors (87 of 173).
 Historic underscore aliases follow existing registry normalization.
 Other component IDs remain unknown to compilation; the document codec continues to
 preserve their data without supplying placeholder behavior.
@@ -591,7 +619,7 @@ bullet storage and CAD sockets are described above. Time and vector memory now
 have real ItemStack/NBT and ordered native tick fixture coverage; see
 [vector/CAD validation](vector-cad-validation.md).
 No game, client, dedicated-server, multiplayer or rendering verification follows
-from these isolated calculations. Current common component coverage is 81 of 173.
+from these isolated calculations. Current common component coverage is 87 of 173.
 
 ## Player energy runtime and synchronization
 
@@ -623,7 +651,7 @@ Angelica rendering still require launched-game acceptance.
 ## Remaining acceptance
 
 The final acceptance scope remains all **173 components and all current content**.
-The 81 common behaviors do not establish a complete port. Remaining
+The 87 common behaviors do not establish a complete port. Remaining
 components, world mutation adapters, client prediction, extended error handlers,
 outer loop casting, entity/list behaviors, permissions and live config/unlock adapters
 remain open. Real Delay continuation is implemented as described above.

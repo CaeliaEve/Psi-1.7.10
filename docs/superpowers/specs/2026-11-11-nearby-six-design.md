@@ -86,3 +86,16 @@ Task2新增ProgrammerPieceCatalogTest.nearbySelectorsExposeSourceResourcesAndTyp
 只有相关新普通/原native和四客户端方法GREEN，不跑旧全套、不重复无变化成功项。每次Gradle均显式JAVA_HOME=E:/codex/.tools/java/jdk-25.0.2、JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC、GRADLE_USER_HOME=C:/Users/Caelia/.gradle、GRADLE_RO_DEP_CACHE=E:/codex/Thalia/Thalia/.gradle-run/caches；offline/no-daemon/max-workers1。root为唯一写者/Gradle/HEAD/index/打包者，子代理只读候选与独立审查。
 
 保存前批9份真实GREEN、4XML与原artifact JSON绑定cccd142；设计审查和两docs提交后捕获真实BASE、保护文件/21Source引用/lang旧字节/继承untracked。独立任务与整批报告必须原样保存回读；root-only工具另独立核边界。只有审查后唯一reobfJar，实际检Java8/MR、common/API隔离、Source资源、无测试分发及SHA。七docs另审查提交/ledger关闭后不重跑该批。失败、缓存、产物和.mixin.out保留；游戏/持续server/多人/GL/fonts/Angelica、完整Sable/Eidos、M1/M2和完整Psi仍开放。不开游戏、不下载JAR/ZIP/mappings、不push/merge/release。
+
+## 实际交付记录
+
+生产提交为 Task1 24994857f4361f68b81fb3a301b34ea3fe3adc80、
+Task2 ba245e376e0995b3a510437b4cb6a0afc211bd42；formal BASE 为
+6206559b3902fb5cee8f81ac038b00bff8206883。十五paths/七Java，文本+496/-9和六原PNG，
+全部在预算内；六个不同成功方法通过，设计/工具/任务/整批独立审查均新C0/I0/M0。
+唯一reobfJar实际exit0/10s，157 Java8 base、132 common/API/entry、
+101 Java21 variants、102 Source/live/JAR资源一致；7473保护文件/21Source零漂移。
+当前覆盖87/173、Catalog87/choices90、pages25/25/25/15。
+产物SHA为4B82D3C2C33B4175CFFEF26688B07E8FF101F4EB1B48B46A3E080FB97429DBC1。
+完整实际证据见docs/nearby-six-validation.md及本批root-final，后续文档提交不改变产物HEAD。
+七docs独立审查通过C0/I0/M0；实际关闭HEAD记录于本批closure-ledger.md。完整Psi目标继续active。
