@@ -3,9 +3,20 @@
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 
+Change Slot, Item Presence and Item Count now share the live cast target-slot
+state, including Change Slot followed by Delay and native placement. Coverage is
+**126/173 common behaviors, 36/38 CAD components, 6/16 messages**; Programmer has
+126 entries/129 choices over 25/25/25/25/25/4 pages. Four focused methods passed
+in 40s. After review found a missing Change Slot ID in the existing prediction
+barrier loop, only the affected CAD method was rerun: 1/1 passed in 21s.
+Production 19a41ea was packaged once in 11s: 199 Java8 base classes, 169
+common/API/entry classes, 136 Java21 variants and 141 original resource matches.
+See [validation](inventory-slots-validation.md). Full game/multiplayer/Angelica
+acceptance and the complete port remain open.
+
 Place Block, Place In Sequence and Switch Target Slot now use native placement
 callbacks and per-cast target-slot state, including real Delay continuation.
-Coverage is **123/173 common behaviors, 36/38 CAD components, 6/16 messages**;
+Coverage at that checkpoint was **123/173 common behaviors, 36/38 CAD components, 6/16 messages**;
 Programmer has 123 entries/126 choices over 25/25/25/25/25/1 pages. Five distinct
 focused methods ultimately passed; only failing methods were rerun. Production
 5a9e887 was packaged once in 10s: 194 Java8 base classes, 164 common/API/entry
@@ -436,7 +447,7 @@ nonblocking environment Minor findings. See the
 [review record](reviews/programmer-server-review.md) and
 [Programmer server validation](programmer-server-validation.md).
 
-Current coverage is **123/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
+Current coverage is **126/173 common spell behaviors, 36/38 CAD components, 6/16 messages**.
 Entity Look/Axial Look and all thirteen potion tricks are implemented; Projectiles awaits the real Psi projectile hierarchy.
 Recipes, special bullets, prediction for remaining tricks, particles and launched-game acceptance
 remain open.

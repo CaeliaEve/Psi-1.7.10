@@ -27,7 +27,7 @@ An independent Programmer draft core preserves extension NBT through edits,
 provides 25 undo steps and redo, and follows the source numeric input rules.
 The client session now binds that draft to validated native snapshot provenance,
 preserves it when ownership changes, and stops edits after identity loss. A
-source-backed catalog exposes the 123 actual behaviors and four connector presets.
+source-backed catalog exposes the 126 actual behaviors and four connector presets.
 Ordinary client activation now opens a guarded Programmer screen with editing,
 history, search/paging, compilation feedback and NBT import/export. Its grid and
 previews share an Angelica renderer using original PNGs and migrated English/
@@ -45,7 +45,7 @@ independent Angelica/native brightness restoration. Live font bounds include
 long labels and names. One focused bounds test and final packaging passed;
 that checkpoint's distribution contains 127 Java8 base classes. Actual projection visuals,
 GL state and Angelica backend acceptance remain open.
-The common compiler executes 123 of 173 source
+The common compiler executes 126 of 173 source
 component behaviors in isolation, including 27 new scalar operators/constants,
 20 vector operators and seven explicit player/CAD selectors. The original
 18 vector operators allocate or copy results; the two piecewise operators preserve
@@ -161,6 +161,10 @@ state through Delay and use native placement callbacks with inventory debit and
 directional context. Five distinct focused methods and the final JAR inspection
 passed; native engine boundaries and remaining acceptance are recorded in
 [placement validation](docs/placement-validation.md).
+Change Slot, Item Presence and Item Count now preserve live target slots through
+Delay, Source slot arithmetic, item identity counting and legacy empty-stack
+semantics. Four focused methods and final artifact inspection passed; see
+[inventory validation](docs/inventory-slots-validation.md).
 See
 `docs/parity-status.md`, `docs/vector-cad-validation.md`,
 `docs/cast-selectors-validation.md` and
