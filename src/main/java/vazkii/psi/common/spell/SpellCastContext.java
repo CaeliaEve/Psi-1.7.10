@@ -1,9 +1,14 @@
 package vazkii.psi.common.spell;
 
+import java.util.function.Supplier;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import vazkii.psi.api.PsiAPI;
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellImmune;
 
 public final class SpellCastContext {
@@ -13,15 +18,37 @@ public final class SpellCastContext {
     private final EntityPlayer caster;
     private final Entity focalPoint;
     private final int loopcastIndex;
+    private final Supplier<ItemStack> harvestTool;
 
     public SpellCastContext(EntityPlayer caster) {
         this(caster, caster, 0);
     }
 
     public SpellCastContext(EntityPlayer caster, Entity focalPoint, int loopcastIndex) {
+        this(caster, focalPoint, loopcastIndex, () -> null);
+    }
+
+    public SpellCastContext(EntityPlayer caster, Entity focalPoint, int loopcastIndex,
+        Supplier<ItemStack> harvestTool) {
         this.caster = caster;
         this.focalPoint = focalPoint;
         this.loopcastIndex = loopcastIndex;
+        this.harvestTool = harvestTool;
+    }
+
+    public ItemStack getHarvestTool() {
+        ItemStack tool = harvestTool.get();
+        if (tool != null && tool.getItem() != null && tool.stackSize > 0) return tool;
+        ItemStack cad = PsiAPI.getPlayerCAD(caster);
+        if (cad == null) throw new SpellRuntimeException(SpellRuntimeException.NO_CAD);
+        return cad;
+    }
+
+    public boolean isPositionInRadius(Vector3 position) {
+        double x = position.x, y = position.y, z = position.z;
+        World world = focalPoint.worldObj;
+        double dx = x - focalPoint.posX, dy = y - focalPoint.posY, dz = z - focalPoint.posZ;
+        return dx * dx + dy * dy + dz * dz <= 1024D;
     }
 
     public void verifyEntity(Entity target) {

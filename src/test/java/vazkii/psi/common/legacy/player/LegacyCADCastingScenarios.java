@@ -45,6 +45,7 @@ import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
+import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.item.base.ModCADComponents;
@@ -57,6 +58,7 @@ import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 import vazkii.psi.common.spell.base.BlinkSpellPieces;
+import vazkii.psi.common.spell.base.HarvestBlockSpellPieces;
 
 /** Real MP, transport, default compiler, stack magazine and transformed Forge events. */
 public final class LegacyCADCastingScenarios {
@@ -84,7 +86,7 @@ public final class LegacyCADCastingScenarios {
         Events events = new Events(player, data, cad);
         MinecraftForge.EVENT_BUS.register(events);
         try {
-            if (scenario.endsWith("success")) success(player, data, cad, channel, events);
+            if (scenario.endsWith("success")) success(player, data, cad, channel, events, directory);
             else if (scenario.endsWith("denied")) denied(player, data, cad, channel, events);
             else if (scenario.endsWith("errors")) errors(player, data, cad, channel, events);
             else throw new IllegalArgumentException(scenario);
@@ -102,7 +104,7 @@ public final class LegacyCADCastingScenarios {
 
     // Missing payment, wrong selected spell, skipped dispatch, duplicate events or owner synchronization fail here.
     private static void success(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad, EmbeddedChannel channel,
-        Events events) {
+        Events events, File directory) {
         NBTTagCompound before = (NBTTagCompound) cad.getTagCompound()
             .copy();
         assertSame(
@@ -246,9 +248,345 @@ public final class LegacyCADCastingScenarios {
         smelting(player, data, cad, channel, events);
         blockTools(player, data, cad, channel, events);
         blockEffects(player, data, cad, channel, events);
+        harvesting(player, data, cad, channel, events, directory);
         entityTricks(player, data, cad, channel, events);
         blink(player, data, cad, channel, events);
         clientMotion(player, data, cad, channel, events);
+    }
+
+    private static void harvesting(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events, File directory) {
+        net.minecraft.world.World world = player.worldObj;
+        File config = new File(directory, "harvest-check.cfg");
+        HarvestEvents harvest = new HarvestEvents(player);
+        ItemStack[] explicit = { null };
+        class Inputs implements PieceBehavior.Execution {
+
+            Vector3 position = new Vector3(-.25, 64, 3), target = new Vector3(1, 0, 0);
+            Number max = 1.25;
+            String reads = "";
+
+            public Object parameter(String name) {
+                reads += name.substring("psi.spellparam.".length()) + ",";
+                return name.endsWith("position") ? position : name.endsWith("target") ? target : max;
+            }
+
+            public SpellCastContext castContext() {
+                return new SpellCastContext(player, player, 0, () -> explicit[0]);
+            }
+
+            public void debug(String message) {
+                fail(message);
+            }
+
+            public void stop() {
+                fail("unexpected stop");
+            }
+        }
+        Inputs input = new Inputs();
+        PieceBehavior single = BasicSpellPieces.registry()
+            .resolve("psi:trick_break_block");
+        PieceBehavior sequence = BasicSpellPieces.registry()
+            .resolve("psi:trick_break_in_sequence");
+        MinecraftForge.EVENT_BUS.register(harvest);
+        try {
+            assertEquals(3, PsiConfig.cadHarvestLevel());
+            assertEquals(
+                -1,
+                cad.getItem()
+                    .getHarvestLevel(cad, "pickaxe"));
+            assertFalse(
+                cad.getItem()
+                    .canHarvestBlock(Blocks.stone, cad));
+            player.inventory.setInventorySlotContents(0, null);
+            for (PieceBehavior behavior : new PieceBehavior[] { single, sequence }) {
+                assertEquals(
+                    SpellRuntimeException.NO_CAD,
+                    assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                assertEquals("", input.reads, "missing tool precedes parameter reads");
+            }
+            explicit[0] = new ItemStack(net.minecraft.init.Items.stick);
+            assertSame(
+                explicit[0],
+                input.castContext()
+                    .getHarvestTool(),
+                "any nonempty explicit stack wins");
+            player.inventory.setInventorySlotContents(0, cad);
+            explicit[0].stackSize = 0;
+            assertSame(
+                cad,
+                input.castContext()
+                    .getHarvestTool());
+            explicit[0] = null;
+            input.position = null;
+            for (PieceBehavior behavior : new PieceBehavior[] { single, sequence }) {
+                input.reads = "";
+                assertEquals(
+                    SpellRuntimeException.NULL_VECTOR,
+                    assertThrows(SpellRuntimeException.class, () -> behavior.execute(null, input)).getMessage());
+                assertEquals(behavior == single ? "position," : "position,target,max,", input.reads);
+            }
+            input.position = new Vector3(-.25, 64, 3);
+            harvestLevel(config, 255);
+            HarvestBlockSpellPieces.doingHarvestCheck.set(true);
+            assertEquals(
+                3,
+                cad.getItem()
+                    .getHarvestLevel(cad, "pickaxe"));
+            assertEquals(
+                -1,
+                cad.getItem()
+                    .getHarvestLevel(cad, "unknown_tool"));
+            HarvestBlockSpellPieces.doingHarvestCheck.set(false);
+            // A low-tier CAD is filtered for one block, but sequence still removes without drops.
+            harvestLevel(config, 0);
+            harvest.expected = cad;
+            world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
+            int calls = harvest.calls;
+            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), null, 71);
+            assertSame(Blocks.iron_ore, world.getBlock(-1, 64, 3));
+            assertEquals(calls, harvest.calls);
+            assertEquals(0, harvestPackets(channel));
+            castHarvest(player, data, cad, channel, events, harvestSpell(true, "-0.25", "1.25"), null, 97);
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            assertTrue(harvest.spawned.isEmpty());
+            assertEquals(1, harvestPackets(channel));
+            harvestLevel(config, 3);
+            // The config OR branch admits a wooden explicit tool; native manager still correctly withholds ore loot.
+            ItemStack wood = new ItemStack(net.minecraft.init.Items.wooden_pickaxe);
+            harvest.expected = wood;
+            world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
+            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), wood, 71);
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            assertEquals(1, wood.getItemDamage());
+            assertTrue(harvest.spawned.isEmpty());
+            assertEquals(1, harvestPackets(channel));
+            // Forge cancellation and item refusal restore held stack and the previous nested harvest flag.
+            boolean[] throwInTool = { false };
+            ItemStack refusal = new ItemStack(new net.minecraft.item.Item() {
+
+                public boolean onBlockStartBreak(ItemStack stack, int x, int y, int z,
+                    net.minecraft.entity.player.EntityPlayer owner) {
+                    if (throwInTool[0]) throw new IllegalStateException("tool callback");
+                    return true;
+                }
+            });
+            for (boolean canceled : new boolean[] { true, false }) {
+                harvest.cancel = canceled;
+                harvest.expected = canceled ? cad : refusal;
+                HarvestBlockSpellPieces.doingHarvestCheck.set(!canceled);
+                world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
+                castHarvest(
+                    player,
+                    data,
+                    cad,
+                    channel,
+                    events,
+                    harvestSpell(false, "-0.25", "1"),
+                    canceled ? null : refusal,
+                    71);
+                assertSame(Blocks.iron_ore, world.getBlock(-1, 64, 3));
+                assertEquals(!canceled, HarvestBlockSpellPieces.doingHarvestCheck.get());
+                assertEquals(0, harvestPackets(channel));
+                HarvestBlockSpellPieces.doingHarvestCheck.set(false);
+            }
+            harvest.cancel = false;
+            throwInTool[0] = true;
+            explicit[0] = refusal;
+            assertThrows(IllegalStateException.class, () -> single.execute(null, input));
+            assertSame(cad, player.getHeldItem());
+            assertFalse(HarvestBlockSpellPieces.doingHarvestCheck.get());
+            assertEquals(0, harvestPackets(channel));
+            explicit[0] = null;
+            ItemStack diamond = new ItemStack(net.minecraft.init.Items.diamond_pickaxe);
+            harvest.expected = diamond;
+            harvest.awardXp = true;
+            world.setBlock(-1, 64, 3, Blocks.iron_ore, 5, 3);
+            castHarvest(player, data, cad, channel, events, harvestSpell(false, "-0.25", "1"), diamond, 71);
+            assertEquals(1, diamond.getItemDamage());
+            assertTrue(
+                harvest.spawned.stream()
+                    .anyMatch(
+                        entity -> entity instanceof EntityItem && ((EntityItem) entity).getEntityItem()
+                            .getItem() == net.minecraft.item.Item.getItemFromBlock(Blocks.iron_ore)));
+            assertEquals(
+                3,
+                harvest.spawned.stream()
+                    .filter(entity -> entity instanceof net.minecraft.entity.item.EntityXPOrb)
+                    .mapToInt(entity -> ((net.minecraft.entity.item.EntityXPOrb) entity).xpValue)
+                    .sum());
+            assertTrue(world.loadedEntityList.containsAll(harvest.spawned));
+            assertEquals(1, harvestPackets(channel, 5));
+            harvest.awardXp = false;
+            // A real delayed cast must observe replacement of the tool field, not only mutations of its initial stack.
+            world.setBlock(-1, 64, 3, Blocks.iron_ore, 0, 3);
+            SpellDocument delayed = harvestSpell(false, "-0.25", "1");
+            delayed.put(4, 2, piece("psi:trick_delay", "time", 4));
+            delayed.put(5, 2, number("1"));
+            harvest.expected = wood;
+            castHarvest(player, data, cad, channel, events, delayed, diamond, 71);
+            assertSame(Blocks.iron_ore, world.getBlock(-1, 64, 3));
+            assertEquals(0, harvestPackets(channel));
+            events.postContext.tool = wood;
+            cpw.mods.fml.common.FMLCommonHandler.instance()
+                .bus()
+                .post(
+                    new cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent(
+                        cpw.mods.fml.common.gameevent.TickEvent.Phase.END));
+            assertSame(Blocks.air, world.getBlock(-1, 64, 3));
+            assertEquals(2, wood.getItemDamage());
+            assertEquals(1, diamond.getItemDamage());
+            assertEquals(1, harvestPackets(channel));
+            assertSame(cad, player.getHeldItem());
+            player.setPosition(0, 64, 3);
+            input.position = new Vector3(32.01, 64, 3);
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertThrows(SpellRuntimeException.class, () -> single.execute(null, input)).getMessage());
+            input.position = new Vector3();
+            input.target = new Vector3();
+            input.max = 0.25;
+            assertNull(sequence.execute(null, input), "zero vectors and a max truncating to zero make no visits");
+            assertEquals(0, harvestPackets(channel));
+            input.target = new Vector3(1, 0, 0);
+            // Integer block-corner radius retains successful earlier removals when a later position is outside.
+            player.setPosition(0, 64, 3);
+            for (int x = 31; x <= 33; x++) world.setBlock(x, 64, 3, Blocks.iron_ore, 0, 3);
+            input.position = new Vector3(31.25, 64, 3);
+            input.max = 3;
+            harvest.expected = cad;
+            assertEquals(
+                SpellRuntimeException.OUTSIDE_RADIUS,
+                assertThrows(SpellRuntimeException.class, () -> sequence.execute(null, input)).getMessage());
+            assertSame(Blocks.air, world.getBlock(31, 64, 3));
+            assertSame(Blocks.air, world.getBlock(32, 64, 3));
+            assertSame(Blocks.iron_ore, world.getBlock(33, 64, 3));
+            assertEquals(2, harvestPackets(channel));
+            player.setPosition(5000, 64, 3);
+            input.position = new Vector3(5000, 64, 3);
+            calls = harvest.calls;
+            assertFalse(
+                world.getChunkProvider()
+                    .chunkExists(5000 >> 4, 0));
+            assertNull(single.execute(null, input));
+            assertFalse(
+                world.getChunkProvider()
+                    .chunkExists(5000 >> 4, 0));
+            assertEquals(calls, harvest.calls);
+            assertEquals(0, harvestPackets(channel));
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(harvest);
+            HarvestBlockSpellPieces.doingHarvestCheck.set(false);
+            player.inventory.setInventorySlotContents(player.inventory.currentItem, cad);
+            vazkii.psi.common.spell.DelayedSpellHandler.clear();
+            harvestLevel(config, 3);
+            world.setBlockToAir(-1, 64, 3);
+            for (int x = 31; x <= 33; x++) world.setBlockToAir(x, 64, 3);
+            player.setPosition(0, 64, 0);
+        }
+    }
+
+    private static void harvestLevel(File file, int level) {
+        net.minecraftforge.common.config.Configuration config = new net.minecraftforge.common.config.Configuration(
+            file);
+        config.load();
+        config.get("common", "cadHarvestLevel", 3)
+            .set(level);
+        config.save();
+        PsiConfig.load(file);
+        assertEquals(level, PsiConfig.cadHarvestLevel());
+    }
+
+    private static SpellDocument harvestSpell(boolean sequence, String x, String max) {
+        SpellDocument doc = toolSpell(sequence ? "trick_break_in_sequence" : "trick_break_block", x, "64", "3");
+        if (sequence) {
+            doc.put(4, 4, piece("psi:trick_break_in_sequence", "position", 4, "target", 3, "max", 2));
+            doc.put(3, 4, piece("psi:operator_vector_construct", "x", 1));
+            doc.put(3, 3, number("1"));
+            doc.put(4, 5, number(max));
+        }
+        return doc;
+    }
+
+    private static void castHarvest(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
+        EmbeddedChannel channel, Events events, SpellDocument spell, ItemStack tool, int paid) {
+        ItemStack bullet = selected(cad);
+        ItemSpellDrive.setSpell(bullet, spell);
+        ISocketable.socketable(cad)
+            .setBulletInSocket(1, bullet);
+        NBTTagCompound before = (NBTTagCompound) cad.getTagCompound()
+            .copy();
+        data.state()
+            .availablePsi(1000);
+        events.cost = null;
+        assertTrue(
+            ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, ctx -> ctx.tool = tool)
+                .isPresent());
+        deduction(channel, 1000, 1000 - paid, 40);
+        assertSame(cad, player.getHeldItem());
+        assertEquals(before, cad.getTagCompound());
+    }
+
+    private static int harvestPackets(EmbeddedChannel channel) {
+        return harvestPackets(channel, 0);
+    }
+
+    private static int harvestPackets(EmbeddedChannel channel, int meta) {
+        int count = 0;
+        Object wire;
+        while ((wire = channel.readOutbound()) != null) {
+            if (wire instanceof net.minecraft.network.play.server.S23PacketBlockChange) continue;
+            net.minecraft.network.play.server.S28PacketEffect effect = assertInstanceOf(
+                net.minecraft.network.play.server.S28PacketEffect.class,
+                wire);
+            io.netty.buffer.ByteBuf bytes = io.netty.buffer.Unpooled.buffer();
+            try {
+                effect.writePacketData(new net.minecraft.network.PacketBuffer(bytes));
+                assertEquals(2001, bytes.readInt());
+                int x = bytes.readInt();
+                assertTrue(x == -1 || x == 31 || x == 32);
+                assertEquals(64, bytes.readUnsignedByte());
+                assertEquals(3, bytes.readInt());
+                assertEquals(Block.getIdFromBlock(Blocks.iron_ore) | meta << 12, bytes.readInt());
+                assertFalse(bytes.readBoolean());
+                assertFalse(bytes.isReadable());
+                count++;
+            } catch (java.io.IOException error) {
+                throw new AssertionError(error);
+            } finally {
+                bytes.release();
+            }
+        }
+        return count;
+    }
+
+    public static final class HarvestEvents {
+
+        final EntityPlayerMP player;
+        ItemStack expected;
+        boolean cancel, awardXp;
+        int calls;
+        final java.util.List<Entity> spawned = new java.util.ArrayList<>();
+
+        HarvestEvents(EntityPlayerMP player) {
+            this.player = player;
+        }
+
+        @SubscribeEvent
+        public void breaking(BlockEvent.BreakEvent event) {
+            if (event.getPlayer() != player) return;
+            calls++;
+            assertSame(expected, player.getHeldItem());
+            assertTrue(HarvestBlockSpellPieces.doingHarvestCheck.get());
+            event.setCanceled(cancel);
+            if (awardXp) event.setExpToDrop(3);
+        }
+
+        @SubscribeEvent
+        public void spawn(net.minecraftforge.event.entity.EntityJoinWorldEvent event) {
+            if (event.world == player.worldObj && HarvestBlockSpellPieces.doingHarvestCheck.get())
+                spawned.add(event.entity);
+        }
     }
 
     private static void blockEffects(EntityPlayerMP player, PsiPlayerProperties data, ItemStack cad,
@@ -1365,7 +1703,8 @@ public final class LegacyCADCastingScenarios {
             api.setCADComponent(cad, component("cad_socket_large"));
             try {
                 for (String trick : new String[] { "trick_mass_exodus", "trick_ignite", "trick_smelt_item",
-                    "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block" }) {
+                    "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block", "trick_break_block",
+                    "trick_break_in_sequence" }) {
                     boolean exodus = trick.equals("trick_mass_exodus");
                     boolean smeltItem = trick.equals("trick_smelt_item");
                     SpellDocument barrier = motionSpell();
@@ -1379,12 +1718,18 @@ public final class LegacyCADCastingScenarios {
                     barrier.put(0, 3, number("1"));
                     if (trick.equals("trick_overgrow") || trick.equals("trick_till")
                         || trick.equals("trick_explode")
-                        || trick.equals("trick_smelt_block")) {
+                        || trick.equals("trick_smelt_block")
+                        || trick.equals("trick_break_block")
+                        || trick.equals("trick_break_in_sequence")) {
                         barrier.put(0, 2, piece("psi:" + trick, "position", 4));
                         barrier.put(1, 2, piece("psi:operator_vector_construct", "y", 1));
                         barrier.put(1, 1, number("64"));
                         if (trick.equals("trick_explode")) {
                             barrier.put(0, 2, piece("psi:" + trick, "position", 4, "power", 2));
+                        }
+                        if (trick.equals("trick_break_in_sequence")) {
+                            barrier.put(0, 2, piece("psi:" + trick, "position", 4, "target", 1, "max", 2));
+                            barrier.put(0, 1, piece("psi:operator_vector_construct"));
                         }
                     }
                     ItemStack bullet = selected(cad);

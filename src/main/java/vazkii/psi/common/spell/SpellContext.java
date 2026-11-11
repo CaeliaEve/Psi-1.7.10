@@ -2,6 +2,7 @@ package vazkii.psi.common.spell;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
@@ -15,6 +16,7 @@ public final class SpellContext {
     public EntityPlayer caster;
     public Entity focalPoint;
     public int loopcastIndex;
+    public ItemStack tool;
     public CompiledSpell cspell;
     private SpellExecutionContext execution;
 
@@ -52,7 +54,7 @@ public final class SpellContext {
     }
 
     public void safePredict() {
-        cspell.safePredict(new SpellCastContext(caster, focalPoint, loopcastIndex));
+        cspell.safePredict(new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool));
     }
 
     public void safeExecute() {
@@ -60,7 +62,7 @@ public final class SpellContext {
         try {
             if (execution == null) {
                 execution = cspell.begin(
-                    new SpellCastContext(caster, focalPoint, loopcastIndex),
+                    new SpellCastContext(caster, focalPoint, loopcastIndex, () -> tool),
                     message -> caster.addChatMessage(new ChatComponentText(message)));
             }
             execution.owner.resume(execution);

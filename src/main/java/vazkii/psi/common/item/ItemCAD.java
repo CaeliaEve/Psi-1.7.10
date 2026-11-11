@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -27,6 +28,7 @@ import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.BlockProgrammer;
+import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
 import vazkii.psi.common.legacy.cad.LegacyCADSpellAcceptor;
@@ -34,11 +36,26 @@ import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.LegacySpellCasting;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
+import vazkii.psi.common.spell.base.HarvestBlockSpellPieces;
 
 /** Legacy CAD components and data, with stack-bound magazines and selected-bullet spell programming. */
 public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider {
 
     private static final Pattern FAKE_PLAYER_PATTERN = Pattern.compile("^\\[.*]|ComputerCraft$");
+
+    @Override
+    public int getHarvestLevel(ItemStack stack, String toolClass) {
+        return HarvestBlockSpellPieces.doingHarvestCheck.get()
+            ? HarvestBlockSpellPieces.nativeHarvestLevel(PsiConfig.cadHarvestLevel(), toolClass)
+            : super.getHarvestLevel(stack, toolClass);
+    }
+
+    @Override
+    public boolean canHarvestBlock(Block block, ItemStack stack) {
+        if (!HarvestBlockSpellPieces.doingHarvestCheck.get()) return super.canHarvestBlock(block, stack);
+        int level = PsiConfig.cadHarvestLevel();
+        return level >= 0 && HarvestBlockSpellPieces.canHarvest(level, block, 0);
+    }
 
     @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,

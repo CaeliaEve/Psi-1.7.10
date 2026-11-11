@@ -45,6 +45,7 @@ public final class BasicSpellPieces {
         BlinkSpellPieces.register(registry);
         EntityTrickSpellPieces.register(registry);
         BlockTrickSpellPieces.register(registry);
+        HarvestBlockSpellPieces.register(registry);
         return registry;
     }
 

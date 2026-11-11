@@ -371,3 +371,7 @@ psi.spellpiece.trick_explode=Trick: Explode
 psi.spellpiece.trick_explode.desc=Goes boom
 psi.spellpiece.trick_smelt_block=Trick: Smelt Block
 psi.spellpiece.trick_smelt_block.desc=Smelts a block into its smelted counterpart
+psi.spellpiece.trick_break_block=Trick: Break Block
+psi.spellpiece.trick_break_block.desc=Breaks a block
+psi.spellpiece.trick_break_in_sequence=Trick: Break Block Sequence
+psi.spellpiece.trick_break_in_sequence.desc=Breaks a sequence of blocks along the direction of the given Vector

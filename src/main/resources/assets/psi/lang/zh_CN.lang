@@ -371,3 +371,7 @@ psi.spellpiece.trick_explode=启动式:爆炸
 psi.spellpiece.trick_explode.desc=产生爆炸
 psi.spellpiece.trick_smelt_block=启动式:熔炼方块
 psi.spellpiece.trick_smelt_block.desc=将一个方块熔炼为对应的产物
+psi.spellpiece.trick_break_block=启动式:破坏方块
+psi.spellpiece.trick_break_block.desc=破坏一个方块
+psi.spellpiece.trick_break_in_sequence=启动式:破坏方块序列
+psi.spellpiece.trick_break_in_sequence.desc=破坏指定方向上的一系列方块

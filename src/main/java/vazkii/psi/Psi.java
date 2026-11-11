@@ -7,6 +7,8 @@
  */
 package vazkii.psi;
 
+import java.io.File;
+
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -14,6 +16,7 @@ import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.core.handler.AdditiveMotionHandler;
+import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModSpellItems;
@@ -38,6 +41,8 @@ public final class Psi {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        File configFile = event.getSuggestedConfigurationFile();
+        PsiConfig.load(configFile == null ? new File(event.getModConfigurationDirectory(), "psi.cfg") : configFile);
         ModCADComponents.register();
         ModCADItem.register();
         ModSpellItems.register();

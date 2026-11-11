@@ -253,7 +253,7 @@ class ProgrammerPiecePanelTest {
         panel.turnPage(1);
         assertEquals(
             "psi:trick_debug",
-            panel.selectVisible(17)
+            panel.selectVisible(19)
                 .entry()
                 .id());
         assertEquals(
@@ -263,7 +263,7 @@ class ProgrammerPiecePanelTest {
                 .id());
         assertEquals(
             "psi:trick_delay",
-            panel.selectVisible(18)
+            panel.selectVisible(20)
                 .entry()
                 .id());
         assertEquals(3, panel.page());
@@ -273,38 +273,38 @@ class ProgrammerPiecePanelTest {
                 .size());
         assertEquals(
             "psi:trick_die",
-            panel.selectVisible(19)
+            panel.selectVisible(21)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_evaluate",
-            panel.selectVisible(20)
+            panel.selectVisible(22)
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_fire_resistance",
-            panel.selectVisible(22)
+            panel.selectVisible(24)
                 .entry()
                 .id());
         panel.turnPage(1);
         assertEquals(4, panel.page());
         assertEquals(
-            19,
+            21,
             panel.visible()
                 .size());
         assertEquals(
-            "psi:trick_invisibility",
+            "psi:trick_haste",
             panel.selected()
                 .entry()
                 .id());
         assertEquals(
             "psi:trick_wither",
-            panel.selectVisible(18)
+            panel.selectVisible(20)
                 .entry()
                 .id());
         panel.moveCursor(1);
         assertEquals(
-            "psi:trick_invisibility",
+            "psi:trick_haste",
             panel.selected()
                 .entry()
                 .id());

@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            116,
+            118,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1160,7 +1160,8 @@ class ProgrammerPieceCatalogTest {
                 .parameters()
                 .get(1)
                 .color());
-        for (String id : new String[] { "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block" }) {
+        for (String id : new String[] { "trick_overgrow", "trick_till", "trick_explode", "trick_smelt_block",
+            "trick_break_block", "trick_break_in_sequence" }) {
             assertEquals(
                 0x2A55D2,
                 catalog.byId("psi:" + id)
@@ -1173,6 +1174,18 @@ class ProgrammerPieceCatalogTest {
             catalog.byId("psi:trick_explode")
                 .parameters()
                 .get(1)
+                .color());
+        assertEquals(
+            0x3ED22A,
+            catalog.byId("psi:trick_break_in_sequence")
+                .parameters()
+                .get(1)
+                .color());
+        assertEquals(
+            0xD22A2A,
+            catalog.byId("psi:trick_break_in_sequence")
+                .parameters()
+                .get(2)
                 .color());
         // Source ID, parameter order and arrow colors for the 27 additions.
         Object[][] numericEntries = {
@@ -1246,7 +1259,7 @@ class ProgrammerPieceCatalogTest {
             }
         }
         assertNull(catalog.byId("foreign:future_piece"));
-        assertNull(catalog.byId("psi:trick_break_block"));
+        assertNull(catalog.byId("psi:trick_place_block"));
         assertEquals(
             "psi.datatype.player",
             catalog.byId("psi:selector_caster")
