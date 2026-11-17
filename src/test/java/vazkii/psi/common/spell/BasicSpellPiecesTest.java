@@ -134,9 +134,12 @@ class BasicSpellPiecesTest {
 
     @Test
     void registryLeavesOtherComponentsUnknownAndSupportsLegacyAliases() {
-        assertNull(
+        assertNotNull(
             BasicSpellPieces.registry()
                 .resolve("psi:trick_explode"));
+        assertNull(
+            BasicSpellPieces.registry()
+                .resolve("psi:unknown_component"));
         SpellDocument spell = debugTarget("7");
         spell.put(5, 4, numberWithId("_constant_number", "7"));
         spell.put(4, 4, piece("_trick_debug", "_target", 4));

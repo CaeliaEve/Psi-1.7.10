@@ -1,0 +1,15 @@
+{
+  "parent": "builtin/generated",
+  "textures": {
+    "layer0": "psi:items/spell_bullet_mine"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "psi:active": 1.0
+      },
+      "model": "psi:items/spell_bullet_mine_active"
+    }
+  ]
+}
+

@@ -6,6 +6,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
@@ -17,22 +18,42 @@ import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 import vazkii.psi.client.gui.GuiProgrammer;
+import vazkii.psi.client.gui.GuiCADAssembler;
+import vazkii.psi.client.gui.GuiEncyclopaedia;
 import vazkii.psi.client.programmer.ProgrammerClientSession;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.client.render.tile.ProgrammerRenderBounds;
 import vazkii.psi.client.render.tile.RenderTileProgrammer;
+import vazkii.psi.client.render.entity.RenderSpellProjectile;
+import vazkii.psi.client.render.entity.RenderSpellCircle;
 import vazkii.psi.common.CommonProxy;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
+import vazkii.psi.common.block.base.ModCADAssemblerBlock;
 import vazkii.psi.common.block.tile.TileProgrammer;
+import vazkii.psi.common.block.tile.ContainerCADAssembler;
+import vazkii.psi.common.block.tile.TileCADAssembler;
+import vazkii.psi.common.entity.EntitySpellProjectile;
+import vazkii.psi.common.entity.EntitySpellCircle;
+import vazkii.psi.common.entity.EntitySpellGrenade;
+import vazkii.psi.common.entity.EntitySpellCharge;
+import vazkii.psi.common.entity.EntitySpellMine;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.network.message.EnergyMessage;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
 import vazkii.psi.common.network.message.MessageBlink;
+import vazkii.psi.common.network.message.MessageParticleTrail;
+import vazkii.psi.common.network.message.MessageEidosSync;
+import vazkii.psi.common.network.message.MessageLoopcastSync;
+import vazkii.psi.common.network.message.MessageSpamlessChat;
+import vazkii.psi.common.network.message.MessageSpellError;
+import vazkii.psi.common.network.message.MessageVisualEffect;
+import vazkii.psi.api.cad.CADComponentLookup;
 
 /** The only boundary that links Minecraft's client singleton. */
 public final class ClientProxy extends CommonProxy {
@@ -40,6 +61,8 @@ public final class ClientProxy extends CommonProxy {
     private final ClientEnergyInbox inbox = new ClientEnergyInbox();
     private final ClientMotionInbox motionInbox = new ClientMotionInbox();
     private final ClientBlinkInbox blinkInbox = new ClientBlinkInbox();
+    private final ClientParticleTrailInbox particleTrailInbox = new ClientParticleTrailInbox();
+    private final ClientAuxiliaryInbox auxiliaryInbox = new ClientAuxiliaryInbox();
     private boolean registered;
     private int ticksInGame;
     private float partialTicks;
@@ -92,8 +115,44 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void openEncyclopaedia() {
+        Minecraft.getMinecraft().displayGuiScreen(new GuiEncyclopaedia());
+    }
+
+    @Override
+    public Object createCADAssemblerGui(ContainerCADAssembler container, TileCADAssembler tile, EntityPlayer player) {
+        return new GuiCADAssembler(container, player.inventory);
+    }
+
+    @Override
     public void conjuredParticles(vazkii.psi.common.block.tile.TileConjured tile) {
         vazkii.psi.client.fx.ConjuredParticles.emit(tile);
+    }
+
+    @Override
+    public void spellProjectileParticle(World world, double x, double y, double z, float size, float r, float g,
+        float b, int lifetime, double mx, double my, double mz) {
+        Minecraft.getMinecraft().effectRenderer.addEffect(
+            new vazkii.psi.client.fx.FXSparkle(world, x, y, z, size, r, g, b, lifetime, mx, my, mz));
+    }
+
+    @Override
+    public void spawnParticleTrail(World world, double x, double y, double z, double dx, double dy, double dz,
+        double length, int time, ItemStack cad) {
+        int color = CADComponentLookup.color(cad);
+        float r = (color >> 16 & 255) / 255F, g = (color >> 8 & 255) / 255F, b = (color & 255) / 255F;
+        double magnitude = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (magnitude == 0) return;
+        double stepX = dx / magnitude / 4D, stepY = dy / magnitude / 4D, stepZ = dz / magnitude / 4D;
+        int steps = (int) (length * 4D);
+        for (int i = 0; i < steps; i++) {
+            effectRenderer(world, x + stepX * i, y + stepY * i, z + stepZ * i, r, g, b, time);
+        }
+    }
+
+    private void effectRenderer(World world, double x, double y, double z, float r, float g, float b, int time) {
+        Minecraft.getMinecraft().effectRenderer
+            .addEffect(new vazkii.psi.client.fx.FXSparkle(world, x, y, z, 1F, r, g, b, time, 0, 0, 0));
     }
 
     @Override
@@ -109,9 +168,21 @@ public final class ClientProxy extends CommonProxy {
                 ForgeDirection::ordinal,
                 meta -> meta >= 2 && meta <= 5 ? ForgeDirection.getOrientation(meta) : ForgeDirection.SOUTH),
             ForgeDirection.SOUTH);
+        BlockPropertyRegistry.registerBlockItemProperty(
+            ModCADAssemblerBlock.BLOCK,
+            DirectionBlockProperty.facing(
+                7,
+                ForgeDirection::ordinal,
+                meta -> meta >= 2 && meta <= 5 ? ForgeDirection.getOrientation(meta) : ForgeDirection.SOUTH),
+            ForgeDirection.SOUTH);
         BlockPropertyRegistry
             .registerBlockItemProperty(ModProgrammerBlock.BLOCK, BooleanBlockProperty.flag("enabled", 8), false);
         ClientRegistry.bindTileEntitySpecialRenderer(TileProgrammer.class, new RenderTileProgrammer(this));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySpellProjectile.class, new RenderSpellProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySpellCircle.class, new RenderSpellCircle());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySpellGrenade.class, new RenderSpellProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySpellCharge.class, new RenderSpellProjectile());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySpellMine.class, new RenderSpellProjectile());
         FMLCommonHandler.instance()
             .bus()
             .register(this);
@@ -145,11 +216,43 @@ public final class ClientProxy extends CommonProxy {
         blinkInbox.enqueue(connection, message);
     }
 
+    @Override
+    public void enqueue(INetHandler connection, MessageParticleTrail message) {
+        particleTrailInbox.enqueue(connection, message);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageEidosSync message) {
+        auxiliaryInbox.enqueue(connection, message);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageLoopcastSync message) {
+        auxiliaryInbox.enqueue(connection, message);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageSpamlessChat message) {
+        auxiliaryInbox.enqueue(connection, message);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageSpellError message) {
+        auxiliaryInbox.enqueue(connection, message);
+    }
+
+    @Override
+    public void enqueue(INetHandler connection, MessageVisualEffect message) {
+        auxiliaryInbox.enqueue(connection, message);
+    }
+
     @SubscribeEvent
     public void connected(FMLNetworkEvent.ClientConnectedToServerEvent event) {
         inbox.connected(event.handler);
         motionInbox.connected(event.handler);
         blinkInbox.connected(event.handler);
+        particleTrailInbox.connected(event.handler);
+        auxiliaryInbox.connected(event.handler);
     }
 
     @SubscribeEvent
@@ -157,6 +260,8 @@ public final class ClientProxy extends CommonProxy {
         inbox.disconnected(event.handler);
         motionInbox.disconnected(event.handler);
         blinkInbox.disconnected(event.handler);
+        particleTrailInbox.disconnected(event.handler);
+        auxiliaryInbox.disconnected(event.handler);
     }
 
     @SubscribeEvent
@@ -166,6 +271,8 @@ public final class ClientProxy extends CommonProxy {
             inbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
             motionInbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
             blinkInbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
+            particleTrailInbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
+            auxiliaryInbox.drain(minecraft.getNetHandler(), minecraft.thePlayer);
         } else {
             if (!minecraft.isGamePaused()) {
                 ++ticksInGame;

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "psi:blocks/cad_assembler_bottom",
+    "up": "psi:blocks/cad_assembler_bottom_top",
+    "north": "psi:blocks/cad_assembler_side",
+    "south": "psi:blocks/cad_assembler_side",
+    "east": "psi:blocks/cad_assembler_side",
+    "west": "psi:blocks/cad_assembler_side",
+    "particle": "psi:blocks/cad_assembler_bottom_top"
+  }
+}

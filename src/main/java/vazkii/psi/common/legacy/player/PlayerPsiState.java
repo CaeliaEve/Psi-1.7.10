@@ -2,6 +2,8 @@ package vazkii.psi.common.legacy.player;
 
 import net.minecraft.nbt.NBTTagCompound;
 
+import vazkii.psi.api.internal.Vector3;
+
 /** Isolated persisted player energy, without player or world side effects. */
 public final class PlayerPsiState {
 
@@ -11,12 +13,24 @@ public final class PlayerPsiState {
 
     private NBTTagCompound root = new NBTTagCompound();
     private NBTTagCompound customData;
+    private double eidosAnchorX;
+    private double eidosAnchorY;
+    private double eidosAnchorZ;
+    private double eidosAnchorPitch;
+    private double eidosAnchorYaw;
+    private int eidosAnchorTime;
 
     public void read(NBTTagCompound tag) {
         root = (NBTTagCompound) tag.copy();
         availablePsi = root.getInteger("availablePsi");
         regenCooldown = root.getInteger("regenCd");
         overflowed = root.getBoolean("overflowed");
+        eidosAnchorX = root.getDouble("eidosAnchorX");
+        eidosAnchorY = root.getDouble("eidosAnchorY");
+        eidosAnchorZ = root.getDouble("eidosAnchorZ");
+        eidosAnchorPitch = root.getDouble("eidosAnchorPitch");
+        eidosAnchorYaw = root.getDouble("eidosAnchorYaw");
+        eidosAnchorTime = root.getInteger("eidosAnchorTime");
         customData = (NBTTagCompound) root.getCompoundTag("customData")
             .copy();
     }
@@ -26,12 +40,12 @@ public final class PlayerPsiState {
         result.setInteger("availablePsi", availablePsi);
         result.setInteger("regenCd", regenCooldown);
         result.setBoolean("overflowed", overflowed);
-        result.setDouble("eidosAnchorX", root.getDouble("eidosAnchorX"));
-        result.setDouble("eidosAnchorY", root.getDouble("eidosAnchorY"));
-        result.setDouble("eidosAnchorZ", root.getDouble("eidosAnchorZ"));
-        result.setDouble("eidosAnchorPitch", root.getDouble("eidosAnchorPitch"));
-        result.setDouble("eidosAnchorYaw", root.getDouble("eidosAnchorYaw"));
-        result.setInteger("eidosAnchorTime", root.getInteger("eidosAnchorTime"));
+        result.setDouble("eidosAnchorX", eidosAnchorX);
+        result.setDouble("eidosAnchorY", eidosAnchorY);
+        result.setDouble("eidosAnchorZ", eidosAnchorZ);
+        result.setDouble("eidosAnchorPitch", eidosAnchorPitch);
+        result.setDouble("eidosAnchorYaw", eidosAnchorYaw);
+        result.setInteger("eidosAnchorTime", eidosAnchorTime);
         if (customData != null) {
             result.setTag("customData", customData.copy());
         }
@@ -45,7 +59,42 @@ public final class PlayerPsiState {
         result.overflowed = overflowed;
         result.root = (NBTTagCompound) root.copy();
         result.customData = customData == null ? null : (NBTTagCompound) customData.copy();
+        result.eidosAnchorX = eidosAnchorX;
+        result.eidosAnchorY = eidosAnchorY;
+        result.eidosAnchorZ = eidosAnchorZ;
+        result.eidosAnchorPitch = eidosAnchorPitch;
+        result.eidosAnchorYaw = eidosAnchorYaw;
+        result.eidosAnchorTime = eidosAnchorTime;
         return result;
+    }
+
+    public Vector3 eidosAnchor() {
+        return new Vector3(eidosAnchorX, eidosAnchorY, eidosAnchorZ);
+    }
+
+    public double eidosAnchorPitch() {
+        return eidosAnchorPitch;
+    }
+
+    public double eidosAnchorYaw() {
+        return eidosAnchorYaw;
+    }
+
+    public int eidosAnchorTime() {
+        return eidosAnchorTime;
+    }
+
+    public void setEidosAnchor(Vector3 position, double pitch, double yaw, int ticks) {
+        eidosAnchorX = position.x;
+        eidosAnchorY = position.y;
+        eidosAnchorZ = position.z;
+        eidosAnchorPitch = pitch;
+        eidosAnchorYaw = yaw;
+        eidosAnchorTime = Math.max(0, ticks);
+    }
+
+    public void eidosAnchorTime(int ticks) {
+        eidosAnchorTime = Math.max(0, ticks);
     }
 
     public NBTTagCompound customData() {

@@ -1,0 +1,7 @@
+{
+  "parent": "psi:items/_standard_colorizer",
+  "textures": {
+    "layer1": "psi:items/dye_cannister_special_rainbow"
+  }
+}
+

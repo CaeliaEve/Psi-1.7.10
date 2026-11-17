@@ -1,11 +1,13 @@
 package vazkii.psi.common.spell;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovingObjectPosition;
 
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -16,6 +18,11 @@ public final class SpellContext {
 
     public EntityPlayer caster;
     public Entity focalPoint;
+    public EntityLivingBase attackedEntity;
+    public EntityLivingBase attackingEntity;
+    public MovingObjectPosition positionBroken;
+    /** Damage amount supplied by event-driven CAD casters such as Psi armor. */
+    public double damageTaken;
     public int loopcastIndex;
     public ItemStack tool;
     public int targetSlot = 1;

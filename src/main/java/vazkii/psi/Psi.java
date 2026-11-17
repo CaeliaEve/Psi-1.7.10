@@ -14,12 +14,20 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import vazkii.psi.common.CommonProxy;
+import vazkii.psi.common.block.base.ModBasicBlocks;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.core.handler.AdditiveMotionHandler;
 import vazkii.psi.common.core.handler.PsiConfig;
+import vazkii.psi.common.core.handler.PsiArmorLifecycle;
+import vazkii.psi.common.entity.ModEntities;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
+import vazkii.psi.common.item.base.ModBookItems;
+import vazkii.psi.common.item.base.ModPsimetalItems;
+import vazkii.psi.common.item.base.ModPsiItems;
+import vazkii.psi.common.item.base.ModRecipes;
 import vazkii.psi.common.item.base.ModSpellItems;
+import vazkii.psi.common.item.base.ModLegacyRecipes;
 import vazkii.psi.common.item.component.DefaultStats;
 import vazkii.psi.common.legacy.player.PsiPlayerGameplay;
 import vazkii.psi.common.legacy.player.PsiPlayerLifecycle;
@@ -36,6 +44,9 @@ import vazkii.psi.common.spell.DelayedSpellHandler;
     dependencies = "required-after:angelica@[2.2.29,);required-after:gtnhlib@[0.11.52,)")
 public final class Psi {
 
+    @Mod.Instance("psi")
+    public static Psi INSTANCE;
+
     @SidedProxy(clientSide = "vazkii.psi.client.ClientProxy", serverSide = "vazkii.psi.common.CommonProxy")
     public static CommonProxy proxy;
 
@@ -45,14 +56,23 @@ public final class Psi {
         PsiConfig.load(configFile == null ? new File(event.getModConfigurationDirectory(), "psi.cfg") : configFile);
         ModCADComponents.register();
         ModCADItem.register();
+        ModPsiItems.register();
+        ModPsimetalItems.register();
         ModSpellItems.register();
+        ModBookItems.register();
+        ModBasicBlocks.register();
+        ModEntities.register();
+        vazkii.psi.common.block.base.ModCADAssemblerBlock.register();
         ModProgrammerBlock.register();
         vazkii.psi.common.block.base.ModConjuredBlock.register();
+        ModLegacyRecipes.register();
+        ModRecipes.register();
         DefaultStats.register();
         PsiPlayerLifecycle.register();
         PsiNetwork.initialize();
         ProgrammerEditQueue.register();
         PsiPlayerGameplay.register();
+        PsiArmorLifecycle.register();
         DelayedSpellHandler.register();
         AdditiveMotionHandler.register();
         proxy.registerHandlers();

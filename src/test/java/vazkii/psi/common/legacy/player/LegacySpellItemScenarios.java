@@ -47,6 +47,34 @@ public final class LegacySpellItemScenarios {
             assertSame(
                 ModSpellItems.SPELL_DRIVE,
                 cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_drive"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_PROJECTILE,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_projectile"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_LOOP,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_loop"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_CIRCLE,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_circle"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_GRENADE,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_grenade"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_CHARGE,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_charge"));
+            assertSame(
+                ModSpellItems.SPELL_BULLET_MINE,
+                cpw.mods.fml.common.registry.GameRegistry.findItem("psi", "spell_bullet_mine"));
+            assertEquals(
+                1.02D,
+                ISpellAcceptor.acceptor(new ItemStack(ModSpellItems.SPELL_BULLET_PROJECTILE))
+                    .getCostModifier(),
+                0.0D);
+            assertEquals(1.05D, ISpellAcceptor.acceptor(new ItemStack(ModSpellItems.SPELL_BULLET_GRENADE))
+                .getCostModifier(), 0.0D);
+            assertEquals(1.151D, ISpellAcceptor.acceptor(new ItemStack(ModSpellItems.SPELL_BULLET_CHARGE))
+                .getCostModifier(), 0.0D);
+            assertTrue(ISpellAcceptor.isContainer(new ItemStack(ModSpellItems.SPELL_BULLET_CIRCLE)));
             if (scenario.equals("spell-items-storage")) storage();
             else if (scenario.equals("spell-items-programming")) programming(directory);
             else if (scenario.equals("spell-items-clear")) clear(directory);

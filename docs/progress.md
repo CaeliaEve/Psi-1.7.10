@@ -1,5 +1,18 @@
 # Backport progress
 
+## Current working tree update (2026-11-12)
+
+The active working tree now contains **173/173** registered source spell behaviors
+(100%): raycast operators, movable/collapsing block tricks, cast-context selectors,
+nearby selectors, elemental tricks, block-property operators, performance/time
+selectors, legacy sound/control tricks, CAD socket tricks, and spell-circle
+conjuration. CAD physical coverage is **38/38**; the network layer has **16/16**
+messages, and the legacy block/entity inventory is registered. The latest JDK 25
+`compileJava compileTestJava` build passed after the final increment, and focused
+catalog, auxiliary-network, and base-registry tests passed as well. Full game
+launch, Angelica rendering, multiplayer, remaining resources/recipes, and
+block/entity acceptance remain open.
+
 The full approved target remains the Psi 110 content baseline in
 `approved-design.md` and `source-inventory.json`.
 

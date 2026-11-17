@@ -6,3 +6,4 @@ run/
 *.iml
 .superpowers/sdd/**/evidence/*.jar
 hs_err_pid*.log
+.mixin.out/

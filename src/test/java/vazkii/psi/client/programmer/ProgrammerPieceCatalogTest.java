@@ -1006,7 +1006,7 @@ class ProgrammerPieceCatalogTest {
         List<Properties> languages = Arrays.asList(language("en_US"), language("zh_CN"));
         assertNotNull(catalog);
         assertEquals(
-            129,
+            173,
             catalog.all()
                 .size());
         Set<String> ids = new HashSet<>();
@@ -1288,7 +1288,7 @@ class ProgrammerPieceCatalogTest {
         assertEquals(
             numericIds,
             catalog.all()
-                .subList(30, 57)
+                .subList(42, 69)
                 .stream()
                 .map(ProgrammerPieceCatalog.Entry::id)
                 .collect(Collectors.toSet()));

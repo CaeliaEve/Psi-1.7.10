@@ -7,6 +7,7 @@ import java.util.function.Function;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
 
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.EnumCADStat;
@@ -50,7 +51,17 @@ public final class ContextSpellPieces {
                 execution -> execution.castContext()
                     .caster()
                     .isSneaking() ? 0D : 1D));
+        registry.register("psi:selector_is_elytra_flying", selector(Double.class, execution -> 0D));
         registry.register("psi:selector_time", selector(Double.class, ContextSpellPieces::time));
+        registry.register("psi:selector_tick_time", selector(Double.class, ContextSpellPieces::tickTime));
+        registry.register("psi:selector_tps", selector(Double.class, ContextSpellPieces::tps));
+        registry.register(
+            "psi:selector_damage_taken",
+            selector(
+                Double.class,
+                execution -> execution.castContext()
+                    .slotContext()
+                    .damageTaken));
         registry.register(
             "psi:selector_caster_energy",
             selector(
@@ -76,6 +87,29 @@ public final class ContextSpellPieces {
             execution.castContext()
                 .caster());
         return stack == null ? 0D : (double) ((ICAD) stack.getItem()).getStatValue(stack, EnumCADStat.OVERFLOW);
+    }
+
+    private static Object tickTime(PieceBehavior.Execution execution) {
+        long[] tickTimes = tickTimes(execution.castContext().focalPoint());
+        if (tickTimes == null || tickTimes.length == 0) return 0D;
+        long sum = 0L;
+        for (long tickTime : tickTimes) sum += tickTime;
+        return (sum / tickTimes.length) * 1.0E-6D;
+    }
+
+    private static Object tps(PieceBehavior.Execution execution) {
+        double mspt = ((Number) tickTime(execution)).doubleValue();
+        return Math.min(1000.0D / mspt, 20.0D);
+    }
+
+    private static long[] tickTimes(Entity focalPoint) {
+        MinecraftServer server = MinecraftServer.getServer();
+        if (server == null) return null;
+        if (focalPoint != null && focalPoint.worldObj != null) {
+            long[] dimensionTimes = server.worldTickTimes.get(focalPoint.worldObj.provider.dimensionId);
+            if (dimensionTimes != null) return dimensionTimes;
+        }
+        return server.tickTimeArray;
     }
 
     private static PieceBehavior selector(Class<?> type, Function<PieceBehavior.Execution, Object> execute) {

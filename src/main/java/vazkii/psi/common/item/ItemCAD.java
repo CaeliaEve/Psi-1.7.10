@@ -125,7 +125,7 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
             double processed = cost / ((double) efficiency / 100);
             if (ISpellAcceptor.isContainer(bullet)) {
                 processed *= ISpellAcceptor.acceptor(bullet)
-                    .getCostModifier();
+                    .getCostModifier(bullet);
             }
             return (int) processed;
         }

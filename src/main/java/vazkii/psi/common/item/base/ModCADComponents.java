@@ -32,6 +32,9 @@ public final class ModCADComponents {
                     !empty)
                 : new ItemCADComponent(definition.type());
             item.setUnlocalizedName("psi." + path);
+            if (definition.type() != vazkii.psi.api.cad.EnumCADComponent.DYE) {
+                item.setTextureName("psi:" + path);
+            }
             GameRegistry.registerItem(item, path, "psi");
             ITEMS.put(path, item);
         }

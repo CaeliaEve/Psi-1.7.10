@@ -90,6 +90,7 @@ public final class EntitySpellPieces {
             }
             return new Vector3(facing.offsetX, facing.offsetY, facing.offsetZ);
         }));
+        registry.register("psi:selector_attack_target", new AttackTarget());
     }
 
     private static Vector3 viewVector(Entity target) {
@@ -101,6 +102,32 @@ public final class EntitySpellPieces {
         float cosPitch = MathHelper.cos(pitch);
         float sinPitch = MathHelper.sin(pitch);
         return new Vector3(sinYaw * cosPitch, -sinPitch, cosYaw * cosPitch);
+    }
+
+    private static final class AttackTarget implements PieceBehavior {
+
+        public Kind kind() {
+            return Kind.SELECTOR;
+        }
+
+        public Class<?> evaluationType() {
+            return EntityLivingBase.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return Collections.emptyList();
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {
+            metadata.addComplexity(1);
+        }
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            EntityLivingBase target = execution.castContext()
+                .slotContext().attackedEntity;
+            if (target == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
+            return target;
+        }
     }
 
     private static final class Operator implements PieceBehavior {

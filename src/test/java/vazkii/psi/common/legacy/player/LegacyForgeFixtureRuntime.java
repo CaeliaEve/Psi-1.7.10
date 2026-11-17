@@ -80,6 +80,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacyEnergyNetworkScenarios.run(scenario, directory);
             return;
         }
+        if (scenario.startsWith("socketable-network-")) {
+            LegacySocketableNetworkScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("energy-runtime-")) {
             LegacyEnergyRuntimeScenarios.run(scenario, directory);
             return;

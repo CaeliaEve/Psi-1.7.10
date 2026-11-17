@@ -38,6 +38,7 @@ import vazkii.psi.client.programmer.ProgrammerNumberInput;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.client.render.spell.SpellPieceRenderer;
 import vazkii.psi.common.item.ItemCAD;
+import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
@@ -226,7 +227,7 @@ public final class GuiProgrammer extends GuiScreen {
 
     @Override
     public boolean doesGuiPauseGame() {
-        return false;
+        return PsiConfig.pauseGameInProgrammer();
     }
 
     private PieceDocument selectedPiece() {
@@ -745,9 +746,16 @@ public final class GuiProgrammer extends GuiScreen {
             drawString(fontRendererObj, "!!", gridLeft + error.x() * 18 + 12, gridTop + error.y() * 18 + 8, 0xFF0000);
         }
         drawString(fontRendererObj, I18n.format("psimisc.name"), left + 7, top + 171, 0xFFFFFF);
-        String coords = inGrid(hx, hy)
-            ? I18n.format("psimisc.programmer_coords", letter(selectedX), selectedY + 1, letter(hx), hy + 1)
-            : I18n.format("psimisc.programmer_coords_no_cursor", letter(selectedX), selectedY + 1);
+        String coords;
+        if (PsiConfig.letterNumberGridCoordinates()) {
+            coords = inGrid(hx, hy)
+                ? I18n.format("psimisc.programmer_coords_letters", letter(selectedX), selectedY + 1, letter(hx), hy + 1)
+                : I18n.format("psimisc.programmer_coords_no_cursor_letters", letter(selectedX), selectedY + 1);
+        } else {
+            coords = inGrid(hx, hy)
+                ? I18n.format("psimisc.programmer_coords", selectedX + 1, selectedY + 1, hx + 1, hy + 1)
+                : I18n.format("psimisc.programmer_coords_no_cursor", selectedX + 1, selectedY + 1);
+        }
         drawString(fontRendererObj, coords, left + 4, top + 186, 0xBBBBBB);
         drawCenteredString(fontRendererObj, x + ", " + y + ", " + z, left + 87, top + 199, 0x888888);
         ProgrammerPieceCatalog.Entry selected = entry(selectedPiece());

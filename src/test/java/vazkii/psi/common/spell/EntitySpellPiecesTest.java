@@ -113,6 +113,19 @@ class EntitySpellPiecesTest {
         }
     }
 
+    @Test
+    void attackTargetSelectorUsesTheProjectileHitLivingEntity() {
+        PieceBehavior behavior = BasicSpellPieces.registry()
+            .resolve("psi:selector_attack_target");
+        assertNotNull(behavior);
+        assertEquals(PieceBehavior.Kind.SELECTOR, behavior.kind());
+        assertEquals(net.minecraft.entity.EntityLivingBase.class, behavior.evaluationType());
+        assertTrue(behavior.parameters().isEmpty());
+        SpellMetadata metadata = new SpellMetadata();
+        behavior.addToMetadata(piece("selector_attack_target"), metadata);
+        assertEquals(1, metadata.complexity());
+    }
+
     private static PieceDocument piece(String suffix, Object... parameters) {
         NBTTagCompound data = new NBTTagCompound();
         data.setString("key", "psi:" + suffix);

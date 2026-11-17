@@ -59,6 +59,27 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         return new ArrayList<>();
     }
 
+    public boolean loopcastSpell(ItemStack stack, SpellContext context) {
+        castSpell(stack, context);
+        return false;
+    }
+
+    public boolean predictLoopcastSpell(ItemStack stack, SpellContext context) {
+        return false;
+    }
+
+    public double getCostModifier(ItemStack stack) {
+        return 1.0;
+    }
+
+    public String getBulletType() {
+        return "default";
+    }
+
+    public boolean isCADOnlyContainer(ItemStack stack) {
+        return false;
+    }
+
     private static final class SpellAcceptor implements ISpellAcceptor {
 
         private final ItemStack stack;
@@ -95,6 +116,31 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         @Override
         public void predictSpell(SpellContext context) {
             ((ItemSpellBullet) stack.getItem()).predictSpell(stack, context);
+        }
+
+        @Override
+        public boolean loopcastSpell(SpellContext context) {
+            return ((ItemSpellBullet) stack.getItem()).loopcastSpell(stack, context);
+        }
+
+        @Override
+        public boolean predictLoopcastSpell(SpellContext context) {
+            return ((ItemSpellBullet) stack.getItem()).predictLoopcastSpell(stack, context);
+        }
+
+        @Override
+        public double getCostModifier() {
+            return ((ItemSpellBullet) stack.getItem()).getCostModifier(stack);
+        }
+
+        @Override
+        public double getCostModifier(ItemStack ignored) {
+            return getCostModifier();
+        }
+
+        @Override
+        public boolean isCADOnlyContainer() {
+            return ((ItemSpellBullet) stack.getItem()).isCADOnlyContainer(stack);
         }
 
         @Override

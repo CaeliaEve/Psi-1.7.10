@@ -38,17 +38,26 @@ public final class BasicSpellPieces {
         ErrorHandlingSpellPieces.register(registry);
         MemorySpellPieces.register(registry);
         EntitySpellPieces.register(registry);
+        SelectorSpellPieces.register(registry);
         ListSpellPieces.register(registry);
         NearbySpellPieces.register(registry);
         PotionSpellPieces.register(registry);
         AddMotionSpellPieces.register(registry);
         BlinkSpellPieces.register(registry);
         EntityTrickSpellPieces.register(registry);
+        ElementalSpellPieces.register(registry);
+        SoundSpellPieces.register(registry);
         BlockTrickSpellPieces.register(registry);
+        BlockMotionSpellPieces.register(registry);
+        BlockPropertySpellPieces.register(registry);
+        RaycastSpellPieces.register(registry);
+        EidosAndInfusionSpellPieces.register(registry);
         HarvestBlockSpellPieces.register(registry);
         PlacementSpellPieces.register(registry);
         InventorySpellPieces.register(registry);
         ConjureSpellPieces.register(registry);
+        MiscTrickSpellPieces.register(registry);
+        AdvancedSpellPieces.register(registry);
         return registry;
     }
 

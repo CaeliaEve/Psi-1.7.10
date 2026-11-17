@@ -1,7 +1,15 @@
 # Psi 1.7.10 behavior parity status
 
+The live working tree currently registers **173/173** source spell behaviors and
+has **38/38** physical CAD components. All **16/16** source-inventory network
+messages are now registered, with legacy codec and client/server state bridges.
+The final three behavior registrations now have legacy implementations. The latest
+JDK 25 compile and focused catalog, auxiliary-network, and base-registry tests
+pass. Launched-game, Angelica rendering, multiplayer, and dedicated server
+acceptance remain open.
+
 The legacy backport supports real NBT documents, isolated compilation/execution,
-129 source-derived common component behaviors, registered CAD component/stat/battery/
+173 source-derived common component behaviors, registered CAD component/stat/battery/
 time/vector-memory storage, persistent CAD bullet sockets and two spell-storage
 items, native energy application and three Forge client synchronization messages.
 Ordinary bullets now execute through server-authoritative CAD right-click casting

@@ -1,9 +1,13 @@
 package vazkii.psi.common.legacy.player;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
@@ -21,6 +25,16 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
     private Vector3 latestMotionPosition;
     private Vector3 penultimateMotionPosition;
     private Integer motionDimension;
+    private final Deque<Vector3> eidosChangelog = new ArrayDeque<>();
+    private boolean eidosReverting;
+    private int eidosReversionTime;
+    private Integer eidosDimension;
+    private boolean loopcasting;
+    private int loopcastHand;
+    private ItemStack lastTickLoopcastStack;
+    private int loopcastTime = 1;
+    private int loopcastAmount;
+    private int loopcastFadeTime;
 
     public PlayerPsiState state() {
         return state;
@@ -68,12 +82,105 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         motionDimension = null;
     }
 
+    /** Returns the requested Eidos snapshot, where one is the latest position. */
+    public Vector3 eidosChangelog(int index) {
+        if (index <= 0 || index > eidosChangelog.size()) return null;
+        int skip = eidosChangelog.size() - index;
+        int current = 0;
+        for (Vector3 position : eidosChangelog) {
+            if (current++ == skip) return position.copy();
+        }
+        return null;
+    }
+
+    public void setEidosAnchor(Vector3 position, double pitch, double yaw, int ticks) {
+        state.setEidosAnchor(position, pitch, yaw, ticks);
+        eidosReversionTime = 0;
+        eidosReverting = false;
+    }
+
+    public void beginEidosReversal(int ticks) {
+        if (ticks > 0 && !eidosReverting) {
+            eidosReversionTime = ticks;
+            eidosReverting = true;
+        }
+    }
+
+    public void clearEidosHistory() {
+        eidosChangelog.clear();
+        eidosReversionTime = 0;
+        eidosReverting = false;
+        eidosDimension = null;
+    }
+
+    /** Advances the server-side Eidos anchor/reversal state once per player tick. */
+    public void tickEidos() {
+        EntityPlayer player = boundPlayer();
+        if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
+        int dimension = player.worldObj.provider.dimensionId;
+        if (!player.isEntityAlive() || (eidosDimension != null && eidosDimension != dimension)) {
+            clearEidosHistory();
+            state.eidosAnchorTime(0);
+        }
+        eidosDimension = dimension;
+
+        int anchorTime = state.eidosAnchorTime();
+        if (anchorTime > 0) {
+            if (anchorTime == 1) {
+                teleport(state.eidosAnchor(), state.eidosAnchorYaw(), state.eidosAnchorPitch());
+            }
+            state.eidosAnchorTime(anchorTime - 1);
+        }
+
+        if (eidosReversionTime > 0) {
+            if (eidosChangelog.size() <= 1) {
+                eidosChangelog.clear();
+                eidosReversionTime = 0;
+                eidosReverting = false;
+            } else {
+                eidosChangelog.removeLast();
+                Vector3 position = eidosChangelog.removeLast();
+                teleport(position, player.rotationYaw, player.rotationPitch);
+                player.setVelocity(0, 0, 0);
+                player.fallDistance = 0;
+                eidosReversionTime--;
+                if (eidosReversionTime == 0 || player.isSneaking()) {
+                    eidosChangelog.clear();
+                    eidosReverting = false;
+                }
+            }
+        } else {
+            if (eidosChangelog.size() >= 600) eidosChangelog.removeFirst();
+            eidosChangelog.addLast(Vector3.fromEntity(player));
+        }
+    }
+
+    private void teleport(Vector3 position, double yaw, double pitch) {
+        EntityPlayer player = boundPlayer();
+        if (player == null) return;
+        if (player instanceof EntityPlayerMP) {
+            ((EntityPlayerMP) player).setPositionAndUpdate(position.x, position.y, position.z);
+        } else {
+            player.setPosition(position.x, position.y, position.z);
+        }
+        player.rotationYaw = (float) yaw;
+        player.rotationPitch = (float) pitch;
+        Entity riding = player.ridingEntity;
+        while (riding != null) {
+            riding.setPosition(position.x, position.y, position.z);
+            riding = riding.ridingEntity;
+        }
+    }
+
     @Override
     public void init(Entity entity, World world) {
         if (!(entity instanceof EntityPlayer)) {
             throw new IllegalArgumentException("Psi properties require a player");
         }
-        if (owner.get() != entity) clearMotionHistory();
+        if (owner.get() != entity) {
+            clearMotionHistory();
+            clearEidosHistory();
+        }
         owner = new WeakReference<>((EntityPlayer) entity);
     }
 
@@ -122,9 +229,72 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         return PsiPlayerAttributes.regenPerTick(boundPlayer());
     }
 
+    public boolean loopcasting() {
+        return loopcasting;
+    }
+
+    public int loopcastHand() {
+        return loopcastHand;
+    }
+
+    public void setLoopcastState(boolean loopcasting, int hand) {
+        boolean changed = this.loopcasting != loopcasting
+            || (loopcasting && this.loopcastHand != Math.max(0, hand));
+        if (changed) {
+            lastTickLoopcastStack = null;
+            loopcastTime = 1;
+            loopcastAmount = 0;
+            loopcastFadeTime = loopcasting ? 0 : 5;
+        }
+        this.loopcasting = loopcasting;
+        this.loopcastHand = loopcasting ? Math.max(0, hand) : 0;
+    }
+
+    public ItemStack loopcastSnapshot() {
+        return lastTickLoopcastStack == null ? null : lastTickLoopcastStack.copy();
+    }
+
+    public void setLoopcastSnapshot(ItemStack stack) {
+        lastTickLoopcastStack = stack == null ? null : stack.copy();
+    }
+
+    public int loopcastTime() {
+        return loopcastTime;
+    }
+
+    public void advanceLoopcastTime() {
+        loopcastTime++;
+    }
+
+    public int loopcastAmount() {
+        return loopcastAmount;
+    }
+
+    public void incrementLoopcastAmount() {
+        loopcastAmount++;
+    }
+
+    public int loopcastFadeTime() {
+        return loopcastFadeTime;
+    }
+
+    public void tickLoopcastFade() {
+        if (loopcastFadeTime > 0) loopcastFadeTime--;
+    }
+
+    public void resetLoopcastRuntime() {
+        lastTickLoopcastStack = null;
+        loopcastTime = 1;
+        loopcastAmount = 0;
+        loopcastFadeTime = 0;
+    }
+
     public void copyFrom(PsiPlayerProperties source) {
         state = source.state.copy();
         clearMotionHistory();
+        clearEidosHistory();
+        setLoopcastState(source.loopcasting, source.loopcastHand);
+        resetLoopcastRuntime();
     }
 
     public static PsiPlayerProperties attach(EntityPlayer player) {

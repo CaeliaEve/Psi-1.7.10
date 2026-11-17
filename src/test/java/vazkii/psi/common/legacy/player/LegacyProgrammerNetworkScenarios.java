@@ -57,7 +57,7 @@ public final class LegacyProgrammerNetworkScenarios {
         FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
         // Missing protocol registration must be AssertionFailedError, before touching declaration-only messages.
         assertNotNull(server);
-        assertEquals(1, LegacyEnergyNetworkScenarios.handlerCount(server), "register exactly one SERVER edit handler");
+        assertEquals(2, LegacyEnergyNetworkScenarios.handlerCount(server), "register the SERVER edit and socketable-slot handlers");
         assertEquals(
             5,
             LegacyEnergyNetworkScenarios.handlerCount(NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT)));

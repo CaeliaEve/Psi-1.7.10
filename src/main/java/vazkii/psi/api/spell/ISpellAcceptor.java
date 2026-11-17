@@ -66,8 +66,33 @@ public interface ISpellAcceptor {
 
     default void predictSpell(SpellContext context) {}
 
+    /**
+     * Executes one iteration of a held loopcast. Returning {@code false}
+     * terminates the loopcast state for the current player.
+     */
+    default boolean loopcastSpell(SpellContext context) {
+        castSpell(context);
+        return false;
+    }
+
+    /** Client-side prediction counterpart for one loopcast iteration. */
+    default boolean predictLoopcastSpell(SpellContext context) {
+        return false;
+    }
+
     default double getCostModifier() {
         return 1.0;
+    }
+
+    /**
+     * Returns the cost multiplier for the concrete stack being accepted.
+     *
+     * <p>The no-argument method remains the compatibility entry point used by
+     * older integrations.  Stack-aware acceptors may override this overload
+     * when the item subtype changes its multiplier.</p>
+     */
+    default double getCostModifier(ItemStack stack) {
+        return getCostModifier();
     }
 
     default boolean isCADOnlyContainer() {

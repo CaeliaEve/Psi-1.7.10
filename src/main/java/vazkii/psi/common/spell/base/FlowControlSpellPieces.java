@@ -15,6 +15,7 @@ public final class FlowControlSpellPieces {
 
     private static final String TIME = "psi.spellparam.time";
     private static final String TARGET = "psi.spellparam.target";
+    private static final String NUMBER = "psi.spellparam.number";
 
     private FlowControlSpellPieces() {}
 
@@ -22,6 +23,8 @@ public final class FlowControlSpellPieces {
         registry.register("psi:trick_delay", new Delay());
         registry.register("psi:trick_die", new Die());
         registry.register("psi:trick_evaluate", new Evaluate());
+        registry.register("psi:trick_break_loop", new BreakLoop());
+        registry.register("psi:trick_debug_spamless", new DebugSpamless());
     }
 
     private static final class Die implements PieceBehavior, IClientPredictable {
@@ -106,6 +109,64 @@ public final class FlowControlSpellPieces {
 
         public Object execute(PieceDocument piece, Execution execution) {
             execution.delay(((Number) execution.parameter(TIME)).intValue());
+            return null;
+        }
+    }
+
+    private static final class BreakLoop implements PieceBehavior {
+
+        public Kind kind() {
+            return Kind.TRICK;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return Collections.singletonList(new SpellParameter(NUMBER, Number.class, false, false));
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            Number value = (Number) execution.parameter(NUMBER);
+            if (value != null && Math.abs(value.doubleValue()) < 1D) execution.stop();
+            return null;
+        }
+    }
+
+    private static final class DebugSpamless implements PieceBehavior {
+
+        private final List<SpellParameter> parameters = Collections.unmodifiableList(
+            java.util.Arrays.asList(
+                new SpellParameter(TARGET, SpellParameter.Any.class, false, false),
+                new SpellParameter(NUMBER, Number.class, true, false)));
+
+        public Kind kind() {
+            return Kind.TRICK;
+        }
+
+        public Class<?> evaluationType() {
+            return Void.class;
+        }
+
+        public List<SpellParameter> parameters() {
+            return parameters;
+        }
+
+        public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
+
+        public Object execute(PieceDocument piece, Execution execution) {
+            Number number = (Number) execution.parameter(NUMBER);
+            Object target = execution.parameter(TARGET);
+            String message = String.valueOf(target);
+            if (number != null) {
+                String label = number.doubleValue() - number.intValue() == 0
+                    ? String.valueOf(number.intValue()) : String.valueOf(number);
+                message = "[" + label + "] " + message;
+            }
+            execution.debug(message);
             return null;
         }
     }
