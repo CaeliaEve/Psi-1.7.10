@@ -3,14 +3,18 @@ package vazkii.psi.common.spell;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MovingObjectPosition;
 
+import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.network.PsiNetwork;
+import vazkii.psi.common.network.message.MessageSpellError;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 /** Mutable cast session. Compiled graphs and execution state are isolated from other casts. */
@@ -91,15 +95,25 @@ public final class SpellContext {
             execution.owner.resume(execution);
             if (waiting()) DelayedSpellHandler.schedule(this);
         } catch (SpellRuntimeException error) {
-            if (!shouldSuppressErrors()) {
-                ChatComponentTranslation message = new ChatComponentTranslation(error.getMessage());
-                message.getChatStyle()
-                    .setColor(EnumChatFormatting.RED);
-                caster.addChatMessage(message);
-            }
+            if (!shouldSuppressErrors()) reportError(error);
         } finally {
             if (!waiting()) DelayedSpellHandler.remove(this);
         }
+    }
+
+    private void reportError(SpellRuntimeException error) {
+        SimpleNetworkWrapper channel = PsiNetwork.channel();
+        if (caster instanceof EntityPlayerMP) {
+            EntityPlayerMP player = (EntityPlayerMP) caster;
+            if (player.playerNetServerHandler == null) return;
+            if (channel != null) {
+                channel.sendTo(new MessageSpellError(error.getMessage(), error.x(), error.y()), player);
+                return;
+            }
+        }
+        ChatComponentTranslation message = new ChatComponentTranslation(error.getMessage());
+        message.getChatStyle().setColor(EnumChatFormatting.RED);
+        caster.addChatMessage(message);
     }
 
     boolean waiting() {

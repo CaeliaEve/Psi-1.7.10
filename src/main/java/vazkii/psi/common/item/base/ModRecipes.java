@@ -34,6 +34,7 @@ public final class ModRecipes {
         registerBlocks();
         registerUtilityItems();
         registerBullets();
+        LegacyCraftingRecipes.register();
         registered = true;
     }
 
@@ -66,14 +67,19 @@ public final class ModRecipes {
         }
         shaped(component("cad_colorizer_empty"), " D ", "G G", " I ",
             'D', "dustPsidust", 'G', Blocks.glass, 'I', "ingotIron");
+        // 1.7.10 has no prismarine crystals; use glowstone dust as the luminous ingredient.
+        shaped(component("cad_colorizer_rainbow"), " D ", "GCG", " I ",
+            'D', "dustPsidust", 'G', Blocks.glass, 'C', "dustGlowstone", 'I', "ingotIron");
+        shaped(component("cad_colorizer_psi"), " D ", "GCG", " I ",
+            'D', "dustPsidust", 'G', Blocks.glass, 'C', "dustPsidust", 'I', "ingotIron");
     }
 
     private static void registerMaterials() {
-        shaped(new ItemStack(ModBasicBlocks.PSIDUST_BLOCK), "III", "III", "III", 'I', ModPsiItems.PSIDUST);
-        shaped(new ItemStack(ModBasicBlocks.PSIMETAL_BLOCK), "III", "III", "III", 'I', ModPsiItems.PSIMETAL);
-        shaped(new ItemStack(ModBasicBlocks.PSIGEM_BLOCK), "III", "III", "III", 'I', ModPsiItems.PSIGEM);
-        shaped(new ItemStack(ModBasicBlocks.EBONY_PSIMETAL_BLOCK), "III", "III", "III", 'I', ModPsiItems.EBONY_PSIMETAL);
-        shaped(new ItemStack(ModBasicBlocks.IVORY_PSIMETAL_BLOCK), "III", "III", "III", 'I', ModPsiItems.IVORY_PSIMETAL);
+        shaped(new ItemStack(ModBasicBlocks.PSIDUST_BLOCK), "III", "III", "III", 'I', "dustPsidust");
+        shaped(new ItemStack(ModBasicBlocks.PSIMETAL_BLOCK), "III", "III", "III", 'I', "ingotPsimetal");
+        shaped(new ItemStack(ModBasicBlocks.PSIGEM_BLOCK), "III", "III", "III", 'I', "gemPsigem");
+        shaped(new ItemStack(ModBasicBlocks.EBONY_PSIMETAL_BLOCK), "III", "III", "III", 'I', "ingotEbonyPsimetal");
+        shaped(new ItemStack(ModBasicBlocks.IVORY_PSIMETAL_BLOCK), "III", "III", "III", 'I', "ingotIvoryPsimetal");
 
         shapeless(new ItemStack(ModPsiItems.PSIDUST, 9), new ItemStack(ModBasicBlocks.PSIDUST_BLOCK));
         shapeless(new ItemStack(ModPsiItems.PSIMETAL, 9), new ItemStack(ModBasicBlocks.PSIMETAL_BLOCK));
@@ -92,6 +98,8 @@ public final class ModRecipes {
 
     private static void registerUtilityItems() {
         shaped(new ItemStack(ModProgrammerBlock.BLOCK), "IDI", "I I", " I ", 'I', "ingotIron", 'D', "dustPsidust");
+        shaped(new ItemStack(ModSpellItems.DETONATOR),
+            " B ", "IPI", 'B', Blocks.stone_button, 'I', "ingotIron", 'P', "dustPsidust");
     }
 
     private static void registerBullets() {

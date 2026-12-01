@@ -6,6 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import vazkii.psi.common.block.tile.TileProgrammer;
@@ -33,8 +34,20 @@ public class CommonProxy {
         return 0F;
     }
 
-    public net.minecraft.util.IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
+    public IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
         return null;
+    }
+
+    public IIcon cadIcon(ItemStack assembly, int pass) {
+        return null;
+    }
+
+    public IIcon flashRingIcon(boolean active) {
+        return null;
+    }
+
+    public boolean isShiftKeyDown() {
+        return false;
     }
 
     public void registerHandlers() {}
@@ -84,6 +97,8 @@ public class CommonProxy {
     }
 
     public void openProgrammer(World world, EntityPlayer player, TileProgrammer tile) {}
+
+    public void openFlashRing(EntityPlayer player, ItemStack stack) {}
 
     /** Opens the client-side native replacement for Patchouli's guide book. */
     public void openEncyclopaedia() {}

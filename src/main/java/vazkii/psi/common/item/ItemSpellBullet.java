@@ -1,14 +1,18 @@
 package vazkii.psi.common.item;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -38,6 +42,20 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
         SpellDocument spell = ItemSpellDrive.getSpell(stack);
         return spell == null || spell.name()
             .isEmpty() ? super.getItemStackDisplayName(stack) : spell.name();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, EntityPlayer player, List tooltip, boolean advanced) {
+        String type = getBulletType();
+        String typeName = StatCollector.translateToLocal("psi.bullet_type_" + ("default".equals(type) ? "basic" : type));
+        tooltip.add(StatCollector.translateToLocalFormatted("psimisc.bullet_type", typeName));
+        tooltip.add(StatCollector.translateToLocalFormatted(
+            "psimisc.bullet_cost", Math.round(getCostModifier(stack) * 100D)));
+        SpellDocument spell = ItemSpellDrive.getSpell(stack);
+        String name = spell == null || spell.name().isEmpty() ? StatCollector.translateToLocal("psimisc.none")
+            : spell.name();
+        tooltip.add(StatCollector.translateToLocalFormatted("psimisc.spell_selected", name));
     }
 
     @Override

@@ -1,16 +1,16 @@
 package vazkii.psi.common.entity;
 
-import java.util.Random;
-
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
-
-import vazkii.psi.common.spell.SpellContext;
+import net.minecraft.world.WorldServer;
 
 /** Gravity-affected projectile that settles and casts after its fuse expires. */
 public class EntitySpellGrenade extends EntitySpellProjectile {
+
+    private static final int LANDED_WATCHER = 20;
+    private static final String TAG_LANDED = "landed";
 
     private EntityLivingBase attackTarget;
     private boolean fuseSound;
@@ -27,18 +27,49 @@ public class EntitySpellGrenade extends EntitySpellProjectile {
     }
 
     @Override
+    protected void entityInit() {
+        super.entityInit();
+        dataWatcher.addObject(LANDED_WATCHER, (byte) 0);
+    }
+
+    private boolean hasLanded() {
+        return dataWatcher.getWatchableObjectByte(LANDED_WATCHER) != 0;
+    }
+
+    private void setLanded(boolean landed) {
+        dataWatcher.updateObject(LANDED_WATCHER, (byte) (landed ? 1 : 0));
+        if (landed) motionX = motionY = motionZ = 0D;
+    }
+
+    @Override
     public void onUpdate() {
         super.onUpdate();
         if (!worldObj.isRemote && !isDead && timeAlive > 60 && explodes()) doExplosion();
     }
 
     @Override
+    protected void updateFlight() {
+        if (!hasLanded()) {
+            super.updateFlight();
+        } else {
+            // Keep ticking the entity and fuse without projectile collision or water movement.
+            lastTickPosX = posX;
+            lastTickPosY = posY;
+            lastTickPosZ = posZ;
+            onEntityUpdate();
+            motionX = motionY = motionZ = 0D;
+        }
+    }
+
+    @Override
     protected float getGravityVelocity() {
-        return 0.05F;
+        return hasLanded() ? 0F : 0.05F;
     }
 
     @Override
     protected void onImpact(MovingObjectPosition position) {
+        if (hasLanded()) return;
+        setLanded(true);
         if (position.entityHit instanceof EntityLivingBase) {
             attackTarget = (EntityLivingBase) position.entityHit;
         }
@@ -46,31 +77,33 @@ public class EntitySpellGrenade extends EntitySpellProjectile {
             worldObj.playSoundEffect(posX, posY, posZ, "random.fuse", 2F, 1F);
             fuseSound = true;
         }
-        motionX = motionY = motionZ = 0D;
         if (position.hitVec != null)
             setPosition(position.hitVec.xCoord, position.hitVec.yCoord, position.hitVec.zCoord);
     }
 
+    @Override
+    public void writeEntityToNBT(NBTTagCompound tag) {
+        super.writeEntityToNBT(tag);
+        tag.setBoolean(TAG_LANDED, hasLanded());
+    }
+
+    @Override
+    public void readEntityFromNBT(NBTTagCompound tag) {
+        super.readEntityFromNBT(tag);
+        setLanded(tag.getBoolean(TAG_LANDED));
+    }
+
     public void doExplosion() {
+        if (worldObj.isRemote || isDead) return;
         EntityLivingBase target = getAttackTarget();
         if (target != null) {
             cast(spell -> spell.attackedEntity = target);
         } else {
             cast(null);
         }
-        if (!worldObj.isRemote) {
-            worldObj.playSoundEffect(posX, posY, posZ, "random.explode", 0.5F, 1F);
-            Random random = worldObj.rand;
-            for (int i = 0; i < 20; i++) {
-                worldObj.spawnParticle(
-                    "largeexplode",
-                    posX + (random.nextDouble() - 0.5D) * 0.75D,
-                    posY + random.nextDouble() * 0.5D,
-                    posZ + (random.nextDouble() - 0.5D) * 0.75D,
-                    random.nextGaussian() * 0.1D,
-                    random.nextGaussian() * 0.1D,
-                    random.nextGaussian() * 0.1D);
-            }
+        worldObj.playSoundEffect(posX, posY, posZ, "random.explode", 0.5F, 1F);
+        if (worldObj instanceof WorldServer) {
+            ((WorldServer) worldObj).func_147487_a("largeexplode", posX, posY, posZ, 20, 0.2D, 0.15D, 0.2D, 0.1D);
         }
     }
 

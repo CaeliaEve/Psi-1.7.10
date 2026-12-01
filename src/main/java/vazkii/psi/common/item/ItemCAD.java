@@ -1,6 +1,7 @@
 package vazkii.psi.common.item;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
@@ -13,10 +14,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import vazkii.psi.Psi;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.CADComponentLookup;
 import vazkii.psi.api.cad.CADStatEvent;
@@ -33,6 +39,7 @@ import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.legacy.cad.LegacyCADData;
 import vazkii.psi.common.legacy.cad.LegacyCADSpellAcceptor;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
 import vazkii.psi.common.legacy.spell.LegacySpellCasting;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
@@ -84,6 +91,8 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         PsiPlayerProperties data = PsiPlayerProperties.get(player);
+        ItemStack bullet = ISocketable.socketable(stack).getSelectedBullet();
+        if (ItemLoopcastSpellBullet.stopIfLoopcasting(bullet, player, data)) return stack;
         if (data.getCADProgrammingCooldown() > 0) return stack;
         if (PsiAPI.getPlayerCAD(player) != stack) {
             ChatComponentTranslation message = new ChatComponentTranslation("psimisc.multiple_cads");
@@ -92,9 +101,11 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
             if (!world.isRemote) player.addChatMessage(message);
             return stack;
         }
-        ItemStack bullet = ISocketable.socketable(stack)
-            .getSelectedBullet();
-        cast(world, player, data, bullet, stack, 40, 25, 0.5F, null);
+        if (ISpellAcceptor.hasSpell(bullet)) {
+            cast(world, player, data, bullet, stack, 40, 25, 0.5F, null);
+        } else if (!world.isRemote && isTruePlayer(player)) {
+            LegacyInfusionCrafting.craft(player, LegacyInfusionCrafting.Kind.PSIDUST);
+        }
         return stack;
     }
 
@@ -123,7 +134,9 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
             if (efficiency == -1) return -1;
             if (efficiency == 0) return cost;
             double processed = cost / ((double) efficiency / 100);
-            if (ISpellAcceptor.isContainer(bullet)) {
+            // Flash Rings cast directly, so their multiplier applies even though they cannot go in a socket.
+            boolean flashRing = bullet != null && bullet.stackSize > 0 && bullet.getItem() instanceof ItemFlashRing;
+            if (flashRing || ISpellAcceptor.isContainer(bullet)) {
                 processed *= ISpellAcceptor.acceptor(bullet)
                     .getCostModifier(bullet);
             }
@@ -138,6 +151,71 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
     public ItemCAD() {
         setMaxStackSize(1);
         setUnlocalizedName("psi.cad");
+        setTextureName("psi:cad_assembly_iron");
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean requiresMultipleRenderPasses() {
+        return true;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getRenderPasses(int metadata) {
+        return 2;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamage(int metadata) {
+        return getIconFromDamageForRenderPass(metadata, 0);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconFromDamageForRenderPass(int metadata, int pass) {
+        return Psi.proxy.cadIcon(null, pass);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(ItemStack stack, int pass) {
+        return Psi.proxy.cadIcon(pass == 0 ? getComponentInSlot(stack, EnumCADComponent.ASSEMBLY) : null, pass);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public int getColorFromItemStack(ItemStack stack, int pass) {
+        return pass == 1 ? CADComponentLookup.color(getComponentInSlot(stack, EnumCADComponent.DYE)) : 0xFFFFFF;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, EntityPlayer player, List tooltip, boolean advanced) {
+        ItemStack bullet = ISocketable.socketable(stack).getSelectedBullet();
+        tooltip.add(StatCollector.translateToLocalFormatted(
+            "psimisc.spell_selected", bullet == null ? StatCollector.translateToLocal("psimisc.none")
+                : bullet.getDisplayName()));
+        if (!Psi.proxy.isShiftKeyDown()) {
+            tooltip.add(StatCollector.translateToLocal("psimisc.shift_for_info"));
+            return;
+        }
+
+        for (EnumCADComponent component : EnumCADComponent.values()) {
+            ItemStack installed = getComponentInSlot(stack, component);
+            tooltip.add(StatCollector.translateToLocal(component.getName()) + ": " + (installed == null
+                ? StatCollector.translateToLocal("psimisc.none") : installed.getDisplayName()));
+        }
+        tooltip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("psimisc.stats"));
+        for (EnumCADStat stat : EnumCADStat.values()) {
+            int value = getStatValue(stack, stat);
+            tooltip.add(StatCollector.translateToLocal(stat.getName()) + ": " + (value == -1
+                ? StatCollector.translateToLocal("psimisc.hud.unlimited") : Integer.toString(value)));
+        }
+        int stored = getStoredPsi(stack);
+        tooltip.add(StatCollector.translateToLocal("psimisc.stored_psi") + ": " + (stored == -1
+            ? StatCollector.translateToLocal("psimisc.hud.unlimited") : Integer.toString(stored)));
     }
 
     public static ItemStack makeCAD(ItemStack... components) {

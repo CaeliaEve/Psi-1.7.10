@@ -3,14 +3,20 @@ package vazkii.psi.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.lwjgl.input.Keyboard;
 
 import com.gtnewhorizon.gtnhlib.blockstate.properties.BooleanBlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.properties.DirectionBlockProperty;
@@ -23,11 +29,15 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
+import vazkii.psi.client.core.handler.ColorizerTextures;
+import vazkii.psi.client.core.handler.HUDHandler;
+import vazkii.psi.client.core.handler.KeybindHandler;
 import vazkii.psi.client.gui.GuiProgrammer;
 import vazkii.psi.client.gui.GuiCADAssembler;
 import vazkii.psi.client.gui.GuiEncyclopaedia;
 import vazkii.psi.client.programmer.ProgrammerClientSession;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
+import vazkii.psi.client.render.WorldRenderHandler;
 import vazkii.psi.client.render.tile.ProgrammerRenderBounds;
 import vazkii.psi.client.render.tile.RenderTileProgrammer;
 import vazkii.psi.client.render.entity.RenderSpellProjectile;
@@ -43,6 +53,7 @@ import vazkii.psi.common.entity.EntitySpellCircle;
 import vazkii.psi.common.entity.EntitySpellGrenade;
 import vazkii.psi.common.entity.EntitySpellCharge;
 import vazkii.psi.common.entity.EntitySpellMine;
+import vazkii.psi.common.item.ItemFlashRing;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.network.message.EnergyMessage;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
@@ -115,6 +126,22 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public void openFlashRing(EntityPlayer player, ItemStack stack) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc == null || mc.getNetHandler() == null || player == null
+            || mc.thePlayer != player
+            || mc.theWorld != player.worldObj
+            || !player.worldObj.isRemote
+            || stack == null
+            || !(stack.getItem() instanceof ItemFlashRing)
+            || player.getHeldItem() != stack) return;
+        mc.displayGuiScreen(
+            new GuiProgrammer(
+                ProgrammerClientSession.forFlashRing(mc.getNetHandler().getNetworkManager(), player, stack),
+                ProgrammerPieceCatalog.create()));
+    }
+
+    @Override
     public void openEncyclopaedia() {
         Minecraft.getMinecraft().displayGuiScreen(new GuiEncyclopaedia());
     }
@@ -158,8 +185,12 @@ public final class ClientProxy extends CommonProxy {
     @Override
     public synchronized void registerHandlers() {
         if (registered) return;
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS
-            .register(new vazkii.psi.client.core.handler.ColorizerTextures());
+        MinecraftForge.EVENT_BUS.register(new ColorizerTextures());
+        MinecraftForge.EVENT_BUS.register(new HUDHandler());
+        MinecraftForge.EVENT_BUS.register(new WorldRenderHandler());
+        KeyBinding masterKey = new KeyBinding("psimisc.keybind", Keyboard.KEY_C, "key.categories.psi");
+        ClientRegistry.registerKeyBinding(masterKey);
+        FMLCommonHandler.instance().bus().register(new KeybindHandler(masterKey));
         ModelRegistry.registerModid("psi");
         BlockPropertyRegistry.registerBlockItemProperty(
             ModProgrammerBlock.BLOCK,
@@ -295,8 +326,23 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public net.minecraft.util.IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
-        return vazkii.psi.client.core.handler.ColorizerTextures.get(item.texture(pass));
+    public IIcon colorizerIcon(vazkii.psi.common.item.component.ItemCADColorizer item, int pass) {
+        return ColorizerTextures.get(item.texture(pass));
+    }
+
+    @Override
+    public IIcon cadIcon(ItemStack assembly, int pass) {
+        return ColorizerTextures.cadIcon(assembly, pass);
+    }
+
+    @Override
+    public IIcon flashRingIcon(boolean active) {
+        return ColorizerTextures.get(active ? "psi:flash_ring_active" : "psi:flash_ring");
+    }
+
+    @Override
+    public boolean isShiftKeyDown() {
+        return GuiScreen.isShiftKeyDown();
     }
 
     public float programmerRenderTime() {

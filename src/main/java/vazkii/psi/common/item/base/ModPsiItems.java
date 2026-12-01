@@ -38,7 +38,7 @@ public final class ModPsiItems {
     public static synchronized void register() {
         if (registered) return;
         for (Map.Entry<String, Item> entry : ITEMS.entrySet()) {
-            GameRegistry.registerItem(entry.getValue(), entry.getKey(), "psi");
+            GameRegistry.registerItem(entry.getValue().setCreativeTab(PsiCreativeTab.INSTANCE), entry.getKey(), "psi");
         }
         OreDictionary.registerOre("dustPsidust", new ItemStack(PSIDUST));
         OreDictionary.registerOre("ingotPsimetal", new ItemStack(PSIMETAL));

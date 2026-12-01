@@ -17,8 +17,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.play.server.S02PacketChat;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.junit.jupiter.api.Test;
@@ -241,7 +239,7 @@ class LegacyMemorySpellPiecesTest {
                 FMLCommonHandler.instance()
                     .bus()
                     .post(new TickEvent.ServerTickEvent(TickEvent.Phase.END));
-                translated(channel, "psi.spellerror.lockedmemory");
+                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.lockedmemory", 4, 4);
                 assertNull(channel.readOutbound());
                 assertEquals(
                     a,
@@ -334,7 +332,7 @@ class LegacyMemorySpellPiecesTest {
                 SpellContext bounds = new SpellContext().setPlayer(player)
                     .setCompiledSpell(compile(writer));
                 bounds.safeExecute();
-                translated(channel, "psi.spellerror.memoryoutofbounds");
+                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.memoryoutofbounds", 2, 2);
                 assertNull(channel.readOutbound());
                 assertFalse(execution(bounds).isMemorySlotLocked(7));
                 assertFalse(
@@ -429,13 +427,6 @@ class LegacyMemorySpellPiecesTest {
                 packet.payload()
                     .release();
             }
-        }
-
-        private static void translated(EmbeddedChannel channel, String key) {
-            Object wire = channel.readOutbound();
-            assertInstanceOf(S02PacketChat.class, wire);
-            assertInstanceOf(ChatComponentTranslation.class, ((S02PacketChat) wire).func_148915_c());
-            assertEquals(key, ((ChatComponentTranslation) ((S02PacketChat) wire).func_148915_c()).getKey());
         }
 
         private static SpellDocument document() {

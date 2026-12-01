@@ -18,11 +18,19 @@ public final class ItemLoopcastSpellBullet extends ItemSpellBullet {
         setTextureName("psi:spell_bullet_loop");
     }
 
+    public static boolean stopIfLoopcasting(ItemStack bullet, EntityPlayer player, PsiPlayerProperties data) {
+        if (bullet == null || !(bullet.getItem() instanceof ItemLoopcastSpellBullet)
+            || !data.loopcasting() || data.loopcastHand() != player.inventory.currentItem) return false;
+        data.setLoopcastState(false, 0);
+        if (!player.worldObj.isRemote) NetworkPlayerPsiSync.INSTANCE.sendLoopcast(player, false, 0);
+        return true;
+    }
+
     @Override
     public ArrayList<Entity> castSpell(ItemStack stack, SpellContext context) {
         PsiPlayerProperties data = PsiPlayerProperties.get(context.caster);
         int hand = context.caster.inventory.currentItem;
-        if (!data.loopcasting() || data.loopcastHand() != hand) {
+        if (!stopIfLoopcasting(stack, context.caster, data)) {
             data.setLoopcastState(true, hand);
             context.safeExecute();
             NetworkPlayerPsiSync.INSTANCE.sendLoopcast(context.caster, true, hand);
@@ -35,7 +43,7 @@ public final class ItemLoopcastSpellBullet extends ItemSpellBullet {
         if (context.caster.worldObj.isRemote) {
             PsiPlayerProperties data = PsiPlayerProperties.get(context.caster);
             int hand = context.caster.inventory.currentItem;
-            if (!data.loopcasting() || data.loopcastHand() != hand) {
+            if (!stopIfLoopcasting(stack, context.caster, data)) {
                 data.setLoopcastState(true, hand);
                 context.safePredict();
             }

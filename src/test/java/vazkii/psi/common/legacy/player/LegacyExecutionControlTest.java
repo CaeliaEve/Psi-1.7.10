@@ -19,7 +19,6 @@ import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S02PacketChat;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.junit.jupiter.api.Test;
@@ -224,7 +223,7 @@ class LegacyExecutionControlTest {
                     noOutput(channel, "failure must remain delayed after payment");
                     assertTrue(waiting(events.context));
                     tick(TickEvent.Phase.END);
-                    if (i == 0) translated(channel, "psi.spellerror.dividebyzero");
+                    if (i == 0) LegacyFeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 2, 2);
                     noOutput(channel, "neither failure may continue to debug9");
                     assertFalse(waiting(events.context));
                     tick(TickEvent.Phase.END);
@@ -380,17 +379,6 @@ class LegacyExecutionControlTest {
                     text,
                     ((S02PacketChat) wire).func_148915_c()
                         .getUnformattedText());
-            } finally {
-                release(wire);
-            }
-        }
-
-        private static void translated(EmbeddedChannel channel, String key) {
-            Object wire = channel.readOutbound();
-            try {
-                assertInstanceOf(S02PacketChat.class, wire);
-                assertInstanceOf(ChatComponentTranslation.class, ((S02PacketChat) wire).func_148915_c());
-                assertEquals(key, ((ChatComponentTranslation) ((S02PacketChat) wire).func_148915_c()).getKey());
             } finally {
                 release(wire);
             }

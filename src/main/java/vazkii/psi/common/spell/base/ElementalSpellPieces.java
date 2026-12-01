@@ -89,7 +89,7 @@ public final class ElementalSpellPieces {
             ChunkCoordinates pos = position.toBlockPos();
             if (!canPlace(cast, pos)) return null;
             World world = cast.focalPoint().worldObj;
-            if (!world.isRemote) world.spawnEntityInWorld(new EntityLightningBolt(world, position.x, position.y, position.z));
+            if (!world.isRemote) world.addWeatherEffect(new EntityLightningBolt(world, position.x, position.y, position.z));
             return null;
         }
     }

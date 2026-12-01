@@ -15,15 +15,21 @@ import net.minecraftforge.common.IExtendedEntityProperties;
 import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
 
+import com.google.common.collect.ImmutableBiMap;
+
 import cpw.mods.fml.common.DummyModContainer;
 import cpw.mods.fml.common.LoadController;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModMetadata;
 import cpw.mods.fml.relauncher.FMLInjectionData;
+import cpw.mods.fml.relauncher.FMLRelaunchLog;
+import cpw.mods.fml.relauncher.Side;
 
 public final class LegacyForgeFixtureRuntime {
 
     public static void run(String scenario, File directory) throws Exception {
+        set(FMLRelaunchLog.class, null, "side", Side.SERVER);
+        set(FMLRelaunchLog.class, null, "minecraftHome", directory);
         assertSame(
             LegacyForgeFixtureRuntime.class.getClassLoader(),
             cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer.class.getClassLoader());
@@ -52,10 +58,33 @@ public final class LegacyForgeFixtureRuntime {
         metadata.modId = "psi";
         metadata.name = "Psi fixture";
         metadata.version = "1";
-        set(controller, "activeContainer", new DummyModContainer(metadata));
-        // FML normally injects this side boundary before preInit; the fresh fixture is a dedicated server.
+        DummyModContainer owner = new DummyModContainer(metadata);
+        set(controller, "activeContainer", owner);
+        // Mirror FML's instance lookup and proxy injection before invoking preInit.
+        vazkii.psi.Psi.INSTANCE = new vazkii.psi.Psi();
+        set(controller, "modObjectList", ImmutableBiMap.of(owner, vazkii.psi.Psi.INSTANCE));
         vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
         if (scenario.equals("environment")) return;
+        if (scenario.equals("stage1a-registration")) {
+            LegacyStageOneRegistrationScenario.run(directory, owner);
+            return;
+        }
+        if (scenario.startsWith("stage1b-")) {
+            LegacySurvivalProgressionScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("stage3b-")) {
+            LegacyStage3BScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("mechanics-")) {
+            LegacyAssemblerAndSpellScenarios.run(scenario, directory);
+            return;
+        }
+        if (scenario.startsWith("psimetal-")) {
+            LegacyPsimetalEquipmentScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("programmer-network-")) {
             LegacyProgrammerNetworkScenarios.run(scenario, directory);
             return;
@@ -220,8 +249,11 @@ public final class LegacyForgeFixtureRuntime {
     }
 
     private static void set(Object target, String name, Object value) throws Exception {
-        Field field = target.getClass()
-            .getDeclaredField(name);
+        set(target.getClass(), target, name, value);
+    }
+
+    private static void set(Class<?> type, Object target, String name, Object value) throws Exception {
+        Field field = type.getDeclaredField(name);
         field.setAccessible(true);
         field.set(target, value);
     }

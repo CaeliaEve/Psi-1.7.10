@@ -7,6 +7,7 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
+import vazkii.psi.common.network.message.MessageEidosSync;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
 import vazkii.psi.common.network.message.MessageLoopcastSync;
 
@@ -35,6 +36,11 @@ public final class NetworkPlayerPsiSync implements PlayerPsiSync {
     public void sendOverflow(EntityPlayerMP player, boolean overflowed) {
         if (!player.worldObj.isRemote) PsiNetwork.channel()
             .sendTo(new MessagePsiOverflow(overflowed), player);
+    }
+
+    public void sendEidos(EntityPlayer player, int ticks) {
+        if (player instanceof EntityPlayerMP && !player.worldObj.isRemote)
+            PsiNetwork.channel().sendTo(new MessageEidosSync(ticks), (EntityPlayerMP) player);
     }
 
     public void sendLoopcast(EntityPlayer player, boolean loopcasting, int hand) {

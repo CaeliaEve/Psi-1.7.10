@@ -1,5 +1,7 @@
 package vazkii.psi.common.item.base;
 
+import net.minecraft.item.Item;
+
 import cpw.mods.fml.common.registry.GameRegistry;
 import vazkii.psi.common.item.ItemDetonator;
 import vazkii.psi.common.item.ItemChargeSpellBullet;
@@ -44,23 +46,27 @@ public final class ModSpellItems {
 
     public static synchronized void register() {
         if (registered) return;
-        GameRegistry.registerItem(SPELL_BULLET, "spell_bullet", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_PROJECTILE, "spell_bullet_projectile", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_LOOP, "spell_bullet_loop", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_CIRCLE, "spell_bullet_circle", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_GRENADE, "spell_bullet_grenade", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_CHARGE, "spell_bullet_charge", "psi");
-        GameRegistry.registerItem(SPELL_BULLET_MINE, "spell_bullet_mine", "psi");
-        GameRegistry.registerItem(SPELL_DRIVE, "spell_drive", "psi");
-        GameRegistry.registerItem(FLASH_RING, "flash_ring", "psi");
-        GameRegistry.registerItem(DETONATOR, "detonator", "psi");
-        GameRegistry.registerItem(VECTOR_RULER, "vector_ruler", "psi");
-        GameRegistry.registerItem(EXOSUIT_CONTROLLER, "exosuit_controller", "psi");
-        GameRegistry.registerItem(SENSOR_LIGHT, "sensor_light", "psi");
-        GameRegistry.registerItem(SENSOR_HEAT, "sensor_heat", "psi");
-        GameRegistry.registerItem(SENSOR_STRESS, "sensor_stress", "psi");
-        GameRegistry.registerItem(SENSOR_TRIGGER, "sensor_trigger", "psi");
-        GameRegistry.registerItem(SENSOR_WATER, "sensor_water", "psi");
+        register(SPELL_BULLET, "spell_bullet");
+        register(SPELL_BULLET_PROJECTILE, "spell_bullet_projectile");
+        register(SPELL_BULLET_LOOP, "spell_bullet_loop");
+        register(SPELL_BULLET_CIRCLE, "spell_bullet_circle");
+        register(SPELL_BULLET_GRENADE, "spell_bullet_grenade");
+        register(SPELL_BULLET_CHARGE, "spell_bullet_charge");
+        register(SPELL_BULLET_MINE, "spell_bullet_mine");
+        register(SPELL_DRIVE, "spell_drive");
+        register(FLASH_RING, "flash_ring");
+        register(DETONATOR, "detonator");
+        register(VECTOR_RULER, "vector_ruler");
+        register(EXOSUIT_CONTROLLER, "exosuit_controller");
+        register(SENSOR_LIGHT, "sensor_light");
+        register(SENSOR_HEAT, "sensor_heat");
+        register(SENSOR_STRESS, "sensor_stress");
+        register(SENSOR_TRIGGER, "sensor_trigger");
+        register(SENSOR_WATER, "sensor_water");
         registered = true;
+    }
+
+    private static void register(Item item, String path) {
+        GameRegistry.registerItem(item.setCreativeTab(PsiCreativeTab.INSTANCE), path, "psi");
     }
 }

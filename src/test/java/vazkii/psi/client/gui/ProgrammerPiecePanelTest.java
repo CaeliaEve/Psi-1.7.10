@@ -111,6 +111,7 @@ class ProgrammerPiecePanelTest {
                 "psi:operator_entity_look",
                 "psi:operator_entity_motion",
                 "psi:operator_entity_position",
+                "psi:operator_focused_entity",
                 "psi:operator_list_add",
                 "psi:operator_list_exclusion",
                 "psi:operator_list_index",
@@ -171,8 +172,9 @@ class ProgrammerPiecePanelTest {
         String[] listOutputs = { "psi:operator_list_add", "psi:operator_list_exclusion",
             "psi:operator_list_intersection", "psi:operator_list_remove", "psi:operator_list_union",
             "psi:selector_nearby_animals", "psi:selector_nearby_enemies", "psi:selector_nearby_falling_blocks",
-            "psi:selector_nearby_items", "psi:selector_nearby_living", "psi:selector_nearby_players",
-            "psi:selector_nearby_smeltables", "psi:selector_nearby_vehicles" };
+            "psi:selector_nearby_glowing", "psi:selector_nearby_items", "psi:selector_nearby_living",
+            "psi:selector_nearby_players", "psi:selector_nearby_projectiles", "psi:selector_nearby_smeltables",
+            "psi:selector_nearby_vehicles" };
         assertEquals(
             listOutputs.length,
             panel.visible()
@@ -191,12 +193,7 @@ class ProgrammerPiecePanelTest {
     void visiblePageSelectionAndSearchKeepFreshNumericChoices() {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         ProgrammerPiecePanel panel = new ProgrammerPiecePanel(catalog, key -> key);
-        assertNotNull(panel.visible());
-        assertEquals(
-            25,
-            panel.visible()
-                .size()); // stub RED: expected 25, actual 0
-        assertEquals(6, panel.pageCount());
+        assertEquals(8, panel.pageCount());
         assertEquals(
             Arrays.asList(
                 "psi:connector",
@@ -213,12 +210,6 @@ class ProgrammerPiecePanelTest {
                         .id())
                 .collect(Collectors.toList()));
         assertEquals(
-            "psi:operator_closest_to_line",
-            panel.visible()
-                .get(16)
-                .entry()
-                .id());
-        assertEquals(
             TOP,
             catalog.byId("psi:connector")
                 .parameters()
@@ -228,116 +219,37 @@ class ProgrammerPiecePanelTest {
                     panel.visible()
                         .get(0)
                         .newPiece()));
-        panel.turnPage(1);
-        assertEquals(1, panel.page());
+        String[] pageStarts = { "psi:connector", "psi:operator_divide", "psi:operator_multiply",
+            "psi:operator_vector_piecewise_maximum", "psi:selector_nearby_enemies", "psi:trick_conjure_block",
+            "psi:trick_move_block_sequence", "psi:trick_wither" };
+        for (int page = 0; page < pageStarts.length; page++) {
+            assertEquals(page, panel.page());
+            assertEquals(0, panel.cursor());
+            assertEquals(
+                page == pageStarts.length - 1 ? 1 : 25,
+                panel.visible()
+                    .size());
+            assertEquals(
+                pageStarts[page],
+                panel.selected()
+                    .entry()
+                    .id());
+            panel.turnPage(1);
+        }
+        assertEquals(7, panel.page());
+        panel.turnPage(-1);
         assertEquals(
-            25,
-            panel.visible()
-                .size());
-        assertEquals(
-            "psi:operator_entity_motion",
-            panel.selected()
-                .entry()
-                .id());
-        panel.turnPage(1);
-        assertEquals(2, panel.page());
-        assertEquals(
-            25,
-            panel.visible()
-                .size());
-        assertEquals(
-            "psi:operator_sin",
-            panel.selected()
-                .entry()
-                .id());
-        panel.turnPage(1);
-        assertEquals(3, panel.page());
-        assertEquals(
-            25,
-            panel.visible()
-                .size());
-        assertEquals(
-            "psi:selector_item_count",
-            panel.selectVisible(3)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:selector_item_presence",
-            panel.selectVisible(4)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_change_slot",
-            panel.selectVisible(21)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_conjure_block",
-            panel.selectVisible(22)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_conjure_block",
-            panel.selected()
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_conjure_block_sequence",
-            panel.selectVisible(23)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_conjure_light",
+            "psi:trick_weakness",
             panel.selectVisible(24)
                 .entry()
                 .id());
-        panel.turnPage(1);
-        assertEquals(4, panel.page());
-        assertEquals(
-            25,
-            panel.visible()
-                .size());
-        assertEquals(
-            "psi:trick_debug",
-            panel.selected()
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_fire_resistance",
-            panel.selectVisible(5)
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_speed",
-            panel.selectVisible(24)
-                .entry()
-                .id());
+        assertEquals(24, panel.cursor());
         panel.moveCursor(1);
-        assertEquals(
-            "psi:trick_debug",
-            panel.selected()
-                .entry()
-                .id());
+        assertEquals(0, panel.cursor());
         panel.moveCursor(-1);
         assertEquals(
-            "psi:trick_speed",
+            "psi:trick_weakness",
             panel.selected()
-                .entry()
-                .id());
-        panel.turnPage(1);
-        assertEquals(5, panel.page());
-        assertEquals(
-            7,
-            panel.visible()
-                .size());
-        assertEquals(
-            "psi:trick_strength",
-            panel.selected()
-                .entry()
-                .id());
-        assertEquals(
-            "psi:trick_wither",
-            panel.selectVisible(6)
                 .entry()
                 .id());
         String name = "psi.spellpiece.constant_number";

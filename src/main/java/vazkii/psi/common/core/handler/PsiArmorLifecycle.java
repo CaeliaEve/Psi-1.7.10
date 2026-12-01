@@ -9,7 +9,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
-import net.minecraft.world.EnumSkyBlock;
+import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
@@ -41,11 +41,10 @@ public final class PsiArmorLifecycle {
             state = new SensorState();
             states.put(player, state);
         }
-        boolean lowLight = player.worldObj.getSavedLightValue(
-            EnumSkyBlock.Block,
-            (int) Math.floor(player.posX),
-            (int) Math.floor(player.posY),
-            (int) Math.floor(player.posZ)) <= 0;
+        boolean lowLight = player.worldObj.getBlockLightValue(
+            MathHelper.floor_double(player.posX),
+            MathHelper.clamp_int(MathHelper.floor_double(player.posY), 0, 255),
+            MathHelper.floor_double(player.posZ)) <= 7;
         boolean underwater = player.isInsideOfMaterial(net.minecraft.block.material.Material.water);
         boolean lowHp = player.getHealth() <= 6F;
         if (state.initialized) {

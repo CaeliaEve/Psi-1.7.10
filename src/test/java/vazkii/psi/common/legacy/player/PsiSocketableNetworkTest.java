@@ -11,7 +11,7 @@ class PsiSocketableNetworkTest {
     Path directory;
 
     @Test
-    void registeredMessageCarriesSlotAndUpdatesHeldCad() throws Throwable {
+    void registeredServerboundMessagesOnlyApplyOnEndTick() throws Throwable {
         LegacyForgeFixtureLauncher.run("socketable-network-selected-slot", directory.toFile());
     }
 }

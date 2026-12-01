@@ -13,7 +13,25 @@ public class SpellRuntimeException extends RuntimeException {
     public static final String OUTSIDE_RADIUS = "psi.spellerror.outsideradius";
     public static final String NULL_VECTOR = "psi.spellerror.nullvector";
 
+    private int x;
+    private int y;
+
     public SpellRuntimeException(String key) {
         super(key);
+    }
+
+    /** Adds the one-based position of the action that raised this error. */
+    public SpellRuntimeException withPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+        return this;
+    }
+
+    public int x() {
+        return x;
+    }
+
+    public int y() {
+        return y;
     }
 }

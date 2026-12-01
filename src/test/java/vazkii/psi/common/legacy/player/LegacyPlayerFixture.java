@@ -2,6 +2,7 @@ package vazkii.psi.common.legacy.player;
 
 import java.io.File;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -24,7 +25,11 @@ final class LegacyPlayerFixture {
     }
 
     static EntityPlayer player(World world, String name) {
-        return new FixturePlayer(world, name);
+        return player(world, name, ignored -> {});
+    }
+
+    static EntityPlayer player(World world, String name, Consumer<IChatComponent> chat) {
+        return new FixturePlayer(world, name, chat);
     }
 
     private static final class FixtureWorld extends World {
@@ -53,11 +58,16 @@ final class LegacyPlayerFixture {
 
     private static final class FixturePlayer extends EntityPlayer {
 
-        FixturePlayer(World world, String name) {
+        private final Consumer<IChatComponent> chat;
+
+        FixturePlayer(World world, String name, Consumer<IChatComponent> chat) {
             super(world, new GameProfile(UUID.randomUUID(), name));
+            this.chat = chat;
         }
 
-        public void addChatMessage(IChatComponent message) {}
+        public void addChatMessage(IChatComponent message) {
+            chat.accept(message);
+        }
 
         public boolean canCommandSenderUseCommand(int permissionLevel, String command) {
             return false;

@@ -36,13 +36,23 @@ public class ItemSpellDrive extends Item {
     }
 
     public static SpellDocument getSpell(ItemStack stack) {
+        NBTTagCompound spell = storedSpell(stack);
+        return spell == null ? null : SpellDocumentCodec.read(spell);
+    }
+
+    public static void copySpell(ItemStack source, ItemStack target) {
+        NBTTagCompound spell = storedSpell(source);
+        if (spell != null) tagForWrite(target).setTag(SPELL, spell.copy());
+    }
+
+    private static NBTTagCompound storedSpell(ItemStack stack) {
         if (stack == null || !stack.hasTagCompound()) return null;
         NBTTagCompound root = stack.getTagCompound();
         if (!root.hasKey(SPELL)) return null;
         if (root.func_150299_b(SPELL) != 10) {
             throw new IllegalArgumentException("spell: expected NBT type 10");
         }
-        return SpellDocumentCodec.read(root.getCompoundTag(SPELL));
+        return root.getCompoundTag(SPELL);
     }
 
     @Override

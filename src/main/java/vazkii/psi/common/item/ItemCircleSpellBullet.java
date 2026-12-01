@@ -6,9 +6,12 @@ import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.common.util.ForgeDirection;
+
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.EnumCADComponent;
 import vazkii.psi.api.cad.ICAD;
+import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.entity.EntitySpellCircle;
 import vazkii.psi.common.spell.SpellContext;
 
@@ -36,6 +39,8 @@ public final class ItemCircleSpellBullet extends ItemSpellBullet {
         if (hit == null || hit.hitVec == null) return new ArrayList<>();
         EntitySpellCircle circle = new EntitySpellCircle(context.caster.worldObj)
             .setInfo(context.caster, colorizer, stack);
+        ForgeDirection dir = ForgeDirection.getOrientation(hit.sideHit);
+        circle.setDirection(new Vector3(dir.offsetX, dir.offsetY, dir.offsetZ));
         circle.setPosition(hit.hitVec.xCoord, hit.hitVec.yCoord, hit.hitVec.zCoord);
         context.caster.worldObj.spawnEntityInWorld(circle);
         ArrayList<Entity> entities = new ArrayList<>();

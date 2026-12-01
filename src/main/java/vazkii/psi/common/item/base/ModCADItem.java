@@ -12,7 +12,7 @@ public final class ModCADItem {
 
     public static synchronized void register() {
         if (registered) return;
-        GameRegistry.registerItem(CAD, "cad", "psi");
+        GameRegistry.registerItem(CAD.setCreativeTab(PsiCreativeTab.INSTANCE), "cad", "psi");
         registered = true;
     }
 }

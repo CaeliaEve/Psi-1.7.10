@@ -1,6 +1,5 @@
 package vazkii.psi.common.block.base;
 
-import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
@@ -15,6 +14,7 @@ import vazkii.psi.common.block.BlockCADAssembler;
 import vazkii.psi.common.block.tile.TileCADAssembler;
 import vazkii.psi.common.block.CADAssemblerGuiHandler;
 import vazkii.psi.common.item.base.ModCADComponents;
+import vazkii.psi.common.item.base.PsiCreativeTab;
 
 /** Registration and legacy crafting recipes for the CAD assembler. */
 public final class ModCADAssemblerBlock {
@@ -31,6 +31,7 @@ public final class ModCADAssemblerBlock {
         if (owner == null || !"psi".equals(owner.getModId())) {
             throw new IllegalStateException("CAD assembler registration requires the active psi mod container");
         }
+        BLOCK.setCreativeTab(PsiCreativeTab.INSTANCE);
         GameRegistry.registerBlock(BLOCK, ItemBlock.class, "cad_assembler");
         GameRegistry.registerTileEntity(TileCADAssembler.class, "psi:cad_assembler");
         GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(BLOCK), "IPI", "I I", " I ", 'I', "ingotIron",

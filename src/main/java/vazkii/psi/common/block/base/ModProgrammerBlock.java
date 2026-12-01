@@ -8,6 +8,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.item.ItemBlockProgrammer;
+import vazkii.psi.common.item.base.PsiCreativeTab;
 
 public final class ModProgrammerBlock {
 
@@ -23,6 +24,7 @@ public final class ModProgrammerBlock {
         if (owner == null || !"psi".equals(owner.getModId())) {
             throw new IllegalStateException("Programmer registration requires the active psi mod container");
         }
+        BLOCK.setCreativeTab(PsiCreativeTab.INSTANCE);
         GameRegistry.registerBlock(BLOCK, ItemBlockProgrammer.class, "programmer");
         GameRegistry.registerTileEntity(TileProgrammer.class, "psi:programmer");
         if (GameRegistry.findBlock("psi", "programmer") != BLOCK

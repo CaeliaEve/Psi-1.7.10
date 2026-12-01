@@ -4,15 +4,20 @@ import java.util.Objects;
 import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.block.tile.TileProgrammer.ClientSnapshot;
+import vazkii.psi.common.item.ItemFlashRing;
+import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.network.message.MessageFlashRingSync;
 import vazkii.psi.common.network.message.MessageSpellModified;
 
-/** An independent draft bound to one live connection, player, world and Programmer instance. */
+/** An independent draft bound to one connection, player, world and editing target. */
 public final class ProgrammerClientSession {
 
     public enum State {
@@ -26,6 +31,7 @@ public final class ProgrammerClientSession {
     private final World world;
     private final EntityPlayer player;
     private final TileProgrammer tile;
+    private final int flashRingSlot;
     private final int dimension;
     private final int x;
     private final int y;
@@ -35,14 +41,34 @@ public final class ProgrammerClientSession {
     private ProgrammerEditor editor;
 
     public ProgrammerClientSession(NetworkManager connection, World world, EntityPlayer player, TileProgrammer tile) {
+        this(connection, world, player, Objects.requireNonNull(tile, "tile"), -1);
+    }
+
+    private ProgrammerClientSession(NetworkManager connection, World world, EntityPlayer player, TileProgrammer tile,
+        int flashRingSlot) {
         this.connection = Objects.requireNonNull(connection, "connection");
         this.world = Objects.requireNonNull(world, "world");
         this.player = Objects.requireNonNull(player, "player");
-        this.tile = Objects.requireNonNull(tile, "tile");
+        this.tile = tile;
+        this.flashRingSlot = flashRingSlot;
         dimension = world.provider.dimensionId;
-        x = tile.xCoord;
-        y = tile.yCoord;
-        z = tile.zCoord;
+        x = tile == null ? 0 : tile.xCoord;
+        y = tile == null ? 0 : tile.yCoord;
+        z = tile == null ? 0 : tile.zCoord;
+    }
+
+    public static ProgrammerClientSession forFlashRing(NetworkManager connection, EntityPlayer player, ItemStack stack) {
+        if (stack == null || !(stack.getItem() instanceof ItemFlashRing) || player.getHeldItem() != stack) {
+            throw new IllegalArgumentException("Expected the held Flash Ring");
+        }
+        ProgrammerClientSession session = new ProgrammerClientSession(
+            connection, player.worldObj, player, null, player.inventory.currentItem);
+        session.editor = new ProgrammerEditor(ItemSpellDrive.getSpell(stack));
+        return session;
+    }
+
+    public boolean isFlashRing() {
+        return tile == null;
     }
 
     public State refresh(NetworkManager currentConnection, World currentWorld, EntityPlayer currentPlayer) {
@@ -52,8 +78,18 @@ public final class ProgrammerClientSession {
             || !connection.isChannelOpen()
             || !world.isRemote
             || world.provider.dimensionId != dimension
-            || player.dimension != dimension
-            || tile.getWorldObj() != world
+            || player.dimension != dimension) {
+            state = State.INVALID;
+            return state;
+        }
+        if (isFlashRing()) {
+            // Inventory sync can replace the stack with a freshly decoded copy.
+            ItemStack held = player.getHeldItem();
+            state = player.inventory.currentItem == flashRingSlot && held != null
+                && held.getItem() instanceof ItemFlashRing ? State.EDITABLE : State.INVALID;
+            return state;
+        }
+        if (tile.getWorldObj() != world
             || tile.isInvalid()
             || tile.xCoord != x
             || tile.yCoord != y
@@ -100,7 +136,13 @@ public final class ProgrammerClientSession {
     /** Builds an independent payload; it neither sends it nor acknowledges a save. */
     public MessageSpellModified editMessage(NetworkManager currentConnection, World currentWorld,
         EntityPlayer currentPlayer) {
-        if (refresh(currentConnection, currentWorld, currentPlayer) != State.EDITABLE) return null;
+        if (isFlashRing() || refresh(currentConnection, currentWorld, currentPlayer) != State.EDITABLE) return null;
         return new MessageSpellModified(dimension, x, y, z, editId, editor.document());
+    }
+
+    public IMessage updateMessage(NetworkManager currentConnection, World currentWorld, EntityPlayer currentPlayer) {
+        if (!isFlashRing()) return editMessage(currentConnection, currentWorld, currentPlayer);
+        return refresh(currentConnection, currentWorld, currentPlayer) == State.EDITABLE
+            ? new MessageFlashRingSync(editor.document()) : null;
     }
 }

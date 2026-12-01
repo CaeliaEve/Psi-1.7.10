@@ -3,9 +3,7 @@ package vazkii.psi.common.legacy.player;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -32,7 +30,6 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -57,9 +54,9 @@ public final class LegacyProgrammerNetworkScenarios {
         FMLEmbeddedChannel server = NetworkRegistry.INSTANCE.getChannel("psi", Side.SERVER);
         // Missing protocol registration must be AssertionFailedError, before touching declaration-only messages.
         assertNotNull(server);
-        assertEquals(2, LegacyEnergyNetworkScenarios.handlerCount(server), "register the SERVER edit and socketable-slot handlers");
+        assertEquals(5, LegacyEnergyNetworkScenarios.handlerCount(server));
         assertEquals(
-            5,
+            11,
             LegacyEnergyNetworkScenarios.handlerCount(NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT)));
         handlerName(server);
         EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
@@ -314,20 +311,10 @@ public final class LegacyProgrammerNetworkScenarios {
         }
     }
 
-    private static String handlerName(FMLEmbeddedChannel server) throws Exception {
-        for (Map.Entry<String, ChannelHandler> entry : server.pipeline()) {
-            if (!(entry.getValue() instanceof SimpleChannelHandlerWrapper)) continue;
-            Field field = SimpleChannelHandlerWrapper.class.getDeclaredField("messageHandler");
-            field.setAccessible(true);
-            assertEquals(
-                "vazkii.psi.common.network.PsiNetwork$SpellModifiedHandler",
-                field.get(entry.getValue())
-                    .getClass()
-                    .getName());
-            return entry.getKey();
-        }
-        fail("missing registered native SERVER edit handler");
-        return null;
+    private static String handlerName(FMLEmbeddedChannel server) {
+        String name = PsiNetwork.SpellModifiedHandler.class.getName();
+        assertInstanceOf(SimpleChannelHandlerWrapper.class, server.pipeline().get(name));
+        return name;
     }
 
     private static MessageSpellModified deliver(FMLEmbeddedChannel server, NetHandlerPlayServer connection,

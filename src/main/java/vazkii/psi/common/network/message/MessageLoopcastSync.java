@@ -13,7 +13,7 @@ public final class MessageLoopcastSync implements IMessage {
     public MessageLoopcastSync() {}
 
     public MessageLoopcastSync(int entityId, boolean loopcasting, int hand) {
-        this(entityId, (byte) ((loopcasting ? 1 : 0) | (loopcasting && hand > 0 ? 2 : 0)));
+        this(entityId, (byte) (loopcasting ? 1 | (Math.max(0, Math.min(8, hand)) << 1) : 0));
     }
 
     public MessageLoopcastSync(int entityId, byte loopcastState) {
@@ -53,7 +53,7 @@ public final class MessageLoopcastSync implements IMessage {
 
     public int hand() {
         requirePayload();
-        return (loopcastState & 2) != 0 ? 1 : 0;
+        return (loopcastState & 0x1E) >> 1;
     }
 
     public MessageLoopcastSync snapshot() {

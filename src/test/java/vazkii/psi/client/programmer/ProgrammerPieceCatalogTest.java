@@ -38,6 +38,13 @@ import vazkii.psi.common.spell.base.BasicSpellPieces;
 class ProgrammerPieceCatalogTest {
 
     @Test
+    void eidosChangelogDisplaysItsVectorEvaluationType() {
+        ProgrammerPieceCatalog.Entry entry = ProgrammerPieceCatalog.create().byId("psi:selector_eidos_changelog");
+        assertEquals(Vector3.class, entry.evaluationType());
+        assertEquals("psi.datatype.vector3", entry.evaluationTypeKey());
+    }
+
+    @Test
     void nearbySelectorsExposeSourceResourcesAndTypes() throws Exception {
         ProgrammerPieceCatalog catalog = ProgrammerPieceCatalog.create();
         assertNotNull(catalog.byId("psi:selector_nearby_items"));

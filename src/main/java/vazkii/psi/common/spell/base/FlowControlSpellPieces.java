@@ -3,8 +3,14 @@ package vazkii.psi.common.spell.base;
 import java.util.Collections;
 import java.util.List;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+
+import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.network.PsiNetwork;
+import vazkii.psi.common.network.message.MessageSpamlessChat;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellMetadata;
@@ -166,7 +172,17 @@ public final class FlowControlSpellPieces {
                     ? String.valueOf(number.intValue()) : String.valueOf(number);
                 message = "[" + label + "] " + message;
             }
-            execution.debug(message);
+            int magic = 1337 + (number != null ? number.intValue() : 0);
+            EntityPlayer caster = execution.castContext().caster();
+            SimpleNetworkWrapper channel = PsiNetwork.channel();
+            if (caster instanceof EntityPlayerMP && channel != null) {
+                EntityPlayerMP player = (EntityPlayerMP) caster;
+                if (player.playerNetServerHandler != null) {
+                    channel.sendTo(new MessageSpamlessChat(message, magic), player);
+                }
+            } else {
+                execution.debug(message);
+            }
             return null;
         }
     }

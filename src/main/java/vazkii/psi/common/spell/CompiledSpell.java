@@ -84,7 +84,7 @@ public final class CompiledSpell {
                     if (type != null && type != Void.class) context.results[action.x][action.y] = result;
                 } catch (SpellRuntimeException error) {
                     CatchHandler handler = errorHandlers.get(action);
-                    if (handler == null) throw error;
+                    if (handler == null) throw error.withPosition(action.x + 1, action.y + 1);
                     Class<?> type = action.behavior.evaluationType();
                     if (type != null && type != Void.class) {
                         Action fallback = handler.fallback;

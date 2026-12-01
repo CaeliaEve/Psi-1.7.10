@@ -4,11 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -22,6 +25,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StringTranslate;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
@@ -45,6 +49,7 @@ import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
+import vazkii.psi.client.ClientAuxiliaryInbox;
 import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.ItemSpellDrive;
@@ -52,6 +57,7 @@ import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.legacy.spell.PieceDocument;
 import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.network.message.MessageSpellError;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellContext;
@@ -876,10 +882,7 @@ public final class LegacyCADCastingScenarios {
                 blockSequenceSpell("trick_place_in_sequence", "31.25", "3"),
                 null,
                 28);
-            S02PacketChat error = assertInstanceOf(S02PacketChat.class, channel.readOutbound());
-            assertEquals(
-                SpellRuntimeException.OUTSIDE_RADIUS,
-                assertInstanceOf(ChatComponentTranslation.class, error.func_148915_c()).getKey());
+            LegacyFeedbackPackets.spellError(channel, SpellRuntimeException.OUTSIDE_RADIUS, 5, 5);
             assertSame(Blocks.stone, world.getBlock(31, 64, 3));
             assertSame(Blocks.stone, world.getBlock(32, 64, 3));
             assertSame(Blocks.air, world.getBlock(33, 64, 3));
@@ -2842,7 +2845,7 @@ public final class LegacyCADCastingScenarios {
                 .isPresent(),
             "a handled runtime error retains the cast result");
         deduction(channel, 1000, 875, 40);
-        translated(channel, "psi.spellerror.dividebyzero");
+        renderedSpellError(player, LegacyFeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 6, 5));
         assertEquals(
             875,
             data.state()
@@ -2895,7 +2898,7 @@ public final class LegacyCADCastingScenarios {
             ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
                 .isPresent());
         deduction(channel, 750, 625, 40);
-        readableNonFinite(channel);
+        readableNonFinite(player, channel);
         assertEquals(
             625,
             data.state()
@@ -2916,7 +2919,7 @@ public final class LegacyCADCastingScenarios {
             ItemCAD.cast(player.worldObj, player, data, selected(cad), cad, 1, 0, 0, null)
                 .isPresent());
         deduction(channel, 625, 500, 40);
-        readableNonFinite(channel);
+        readableNonFinite(player, channel);
         assertEquals(
             500,
             data.state()
@@ -3058,7 +3061,7 @@ public final class LegacyCADCastingScenarios {
                 .getUnformattedText());
     }
 
-    private static ChatComponentTranslation translated(EmbeddedChannel channel, String key) {
+    private static void translated(EmbeddedChannel channel, String key) {
         Object wire = channel.readOutbound();
         assertInstanceOf(S02PacketChat.class, wire);
         net.minecraft.util.IChatComponent message = ((S02PacketChat) wire).func_148915_c();
@@ -3068,11 +3071,26 @@ public final class LegacyCADCastingScenarios {
             EnumChatFormatting.RED,
             message.getChatStyle()
                 .getColor());
-        return (ChatComponentTranslation) message;
     }
 
-    private static void readableNonFinite(EmbeddedChannel channel) throws Exception {
-        ChatComponentTranslation message = translated(channel, "psi.spellerror.nan");
+    private static ChatComponentTranslation renderedSpellError(EntityPlayerMP player, MessageSpellError error) {
+        List<IChatComponent> chat = new ArrayList<>();
+        EntityPlayer recipient = LegacyPlayerFixture.player(player.worldObj, "feedback", chat::add);
+        ClientAuxiliaryInbox inbox = new ClientAuxiliaryInbox();
+        inbox.connected(player.playerNetServerHandler);
+        inbox.enqueue(player.playerNetServerHandler, error);
+        inbox.drain(player.playerNetServerHandler, recipient);
+        assertEquals(1, chat.size());
+        ChatComponentTranslation message = assertInstanceOf(ChatComponentTranslation.class, chat.get(0));
+        assertEquals(error.message(), message.getKey());
+        assertEquals(EnumChatFormatting.RED, message.getChatStyle().getColor());
+        return message;
+    }
+
+    private static void readableNonFinite(EntityPlayerMP player, EmbeddedChannel channel) throws Exception {
+        ChatComponentTranslation message = renderedSpellError(
+            player,
+            LegacyFeedbackPackets.spellError(channel, "psi.spellerror.nan", 5, 5));
         assertEquals(0, message.getFormatArgs().length);
         String[] languages = { "en_US", "zh_CN" };
         String[] feedback = { "ERROR: A number is not finite.", "错误:数值不是有限数." };
@@ -3084,7 +3102,7 @@ public final class LegacyCADCastingScenarios {
                 StringTranslate.replaceWith(StringTranslate.parseLangFile(resource));
             }
             assertEquals(
-                feedback[i],
+                feedback[i] + " [5, 5]",
                 message.createCopy()
                     .getUnformattedText(),
                 languages[i]);

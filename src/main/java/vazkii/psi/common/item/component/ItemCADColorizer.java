@@ -8,6 +8,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import vazkii.psi.Psi;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICADColorizer;
@@ -60,11 +62,13 @@ public class ItemCADColorizer extends Item implements ICADColorizer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean requiresMultipleRenderPasses() {
         return true;
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderPasses(int metadata) {
         return inside == null ? 2 : 3;
     }
@@ -74,16 +78,19 @@ public class ItemCADColorizer extends Item implements ICADColorizer {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int metadata) {
         return getIconFromDamageForRenderPass(metadata, 0);
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamageForRenderPass(int metadata, int pass) {
         return Psi.proxy.colorizerIcon(this, pass);
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack stack, int pass) {
         return tinted && pass == 1 ? getColor(stack) : -1;
     }

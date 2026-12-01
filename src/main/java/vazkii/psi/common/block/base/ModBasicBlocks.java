@@ -11,6 +11,7 @@ import net.minecraft.item.ItemBlock;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModContainer;
 import cpw.mods.fml.common.registry.GameRegistry;
+import vazkii.psi.common.item.base.PsiCreativeTab;
 
 /** Native 1.7.10 registrations for Psi's nine material and plate blocks. */
 public final class ModBasicBlocks {
@@ -50,7 +51,9 @@ public final class ModBasicBlocks {
             throw new IllegalStateException("Basic block registration requires the active psi mod container");
         }
         for (Map.Entry<String, Block> entry : BLOCKS.entrySet()) {
-            GameRegistry.registerBlock(entry.getValue(), ItemBlock.class, entry.getKey());
+            Block block = entry.getValue();
+            block.setCreativeTab(PsiCreativeTab.INSTANCE);
+            GameRegistry.registerBlock(block, ItemBlock.class, entry.getKey());
         }
         registered = true;
     }

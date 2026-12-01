@@ -13,7 +13,7 @@ public final class ModBookItems {
 
     public static synchronized void register() {
         if (registered) return;
-        GameRegistry.registerItem(ENCYCLOPAEDIA, "encyclopaedia_psionica", "psi");
+        GameRegistry.registerItem(ENCYCLOPAEDIA.setCreativeTab(PsiCreativeTab.INSTANCE), "encyclopaedia_psionica", "psi");
         registered = true;
     }
 }

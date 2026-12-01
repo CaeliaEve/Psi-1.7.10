@@ -213,7 +213,7 @@ public final class ProgrammerPieceCatalog {
         add(entries, registry, "trick_detonate", "void", GREEN);
         add(entries, registry, "selector_ruler_vector", "vector3");
         add(entries, registry, "trick_particle_trail", "void", BLUE, GREEN, CYAN, PURPLE);
-        add(entries, registry, "selector_eidos_changelog", "double", BLUE);
+        add(entries, registry, "selector_eidos_changelog", "vector3", BLUE);
         add(entries, registry, "trick_eidos_anchor", "void", RED);
         add(entries, registry, "trick_eidos_reversal", "void", RED);
         add(entries, registry, "selector_sucession_counter", "double");

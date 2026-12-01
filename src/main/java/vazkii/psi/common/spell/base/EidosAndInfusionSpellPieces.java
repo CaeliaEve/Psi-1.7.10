@@ -1,14 +1,15 @@
 package vazkii.psi.common.spell.base;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
 import vazkii.psi.common.legacy.spell.PieceDocument;
@@ -16,7 +17,6 @@ import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceBehavior.Evaluation;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellCastContext;
-import vazkii.psi.common.spell.SpellCompilationException;
 import vazkii.psi.common.spell.SpellMetadata;
 import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.SpellRuntimeException;
@@ -111,12 +111,13 @@ public final class EidosAndInfusionSpellPieces {
             SpellCastContext cast = execution.castContext();
             EntityPlayer caster = cast.caster();
             if (caster == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
-            PsiPlayerProperties.get(caster)
-                .setEidosAnchor(
-                    Vector3.fromEntity(caster),
-                    caster.rotationPitch,
-                    caster.rotationYaw,
-                    time * 20);
+            PsiPlayerProperties data = PsiPlayerProperties.get(caster);
+            boolean wasReverting = data.eidosReverting();
+            data.setEidosAnchor(Vector3.fromEntity(caster), caster.rotationPitch, caster.rotationYaw, time * 20);
+            if (caster instanceof EntityPlayerMP) {
+                NetworkPlayerPsiSync.INSTANCE.sendFull((EntityPlayerMP) caster);
+                if (wasReverting) NetworkPlayerPsiSync.INSTANCE.sendEidos(caster, 0);
+            }
             return null;
         }
     }
@@ -141,7 +142,11 @@ public final class EidosAndInfusionSpellPieces {
             int time = positiveInteger((Number) execution.parameter(TIME), null);
             EntityPlayer caster = execution.castContext().caster();
             if (caster == null) throw new SpellRuntimeException(SpellRuntimeException.NULL_TARGET);
-            PsiPlayerProperties.get(caster).beginEidosReversal(time * 10);
+            PsiPlayerProperties data = PsiPlayerProperties.get(caster);
+            if (!data.eidosReverting()) {
+                data.beginEidosReversal(time * 10);
+                if (data.eidosReverting()) NetworkPlayerPsiSync.INSTANCE.sendEidos(caster, data.eidosReversionTime());
+            }
             return null;
         }
     }

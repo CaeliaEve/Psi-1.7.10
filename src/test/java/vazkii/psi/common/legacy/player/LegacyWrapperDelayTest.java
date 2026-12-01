@@ -416,7 +416,7 @@ class LegacyWrapperDelayTest {
                 error.safeExecute();
                 error.cspell = replacement;
                 tick(TickEvent.Phase.END);
-                translated(channel, "psi.spellerror.nan");
+                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.nan", 1, 4);
                 error.safeExecute();
                 tick(TickEvent.Phase.END);
                 assertNull(channel.readOutbound(), "failed sessions terminate and retain their original error policy");

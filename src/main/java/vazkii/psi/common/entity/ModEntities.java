@@ -12,46 +12,11 @@ public final class ModEntities {
 
     public static synchronized void register() {
         if (registered) return;
-        EntityRegistry.registerModEntity(
-            EntitySpellProjectile.class,
-            "spell_projectile",
-            0,
-            Psi.class,
-            256,
-            10,
-            true);
-        EntityRegistry.registerModEntity(
-            EntitySpellCircle.class,
-            "spell_circle",
-            1,
-            Psi.class,
-            256,
-            10,
-            true);
-        EntityRegistry.registerModEntity(
-            EntitySpellGrenade.class,
-            "spell_grenade",
-            2,
-            Psi.class,
-            256,
-            10,
-            true);
-        EntityRegistry.registerModEntity(
-            EntitySpellCharge.class,
-            "spell_charge",
-            3,
-            Psi.class,
-            256,
-            10,
-            true);
-        EntityRegistry.registerModEntity(
-            EntitySpellMine.class,
-            "spell_mine",
-            4,
-            Psi.class,
-            256,
-            10,
-            true);
+        EntityRegistry.registerModEntity(EntitySpellProjectile.class, "spell_projectile", 0, Psi.INSTANCE, 256, 10, true);
+        EntityRegistry.registerModEntity(EntitySpellCircle.class, "spell_circle", 1, Psi.INSTANCE, 256, 10, true);
+        EntityRegistry.registerModEntity(EntitySpellGrenade.class, "spell_grenade", 2, Psi.INSTANCE, 256, 10, true);
+        EntityRegistry.registerModEntity(EntitySpellCharge.class, "spell_charge", 3, Psi.INSTANCE, 256, 10, true);
+        EntityRegistry.registerModEntity(EntitySpellMine.class, "spell_mine", 4, Psi.INSTANCE, 256, 10, true);
         registered = true;
     }
 }

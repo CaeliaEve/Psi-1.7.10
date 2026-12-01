@@ -52,6 +52,8 @@ tasks.withType<Test>().configureEach {
     systemProperty("psi.fixture.srgToMcp",
         tasks.named<com.gtnewhorizons.retrofuturagradle.mcp.GenSrgMappingsTask>("generateForgeSrgMappings")
             .get().srgToMcp.get().asFile.absolutePath)
+    // Plain test forks don't run the LWJGL3ify EnumHelper patch.
+    systemProperty("psi.test.allowVanillaMaterials", "true")
     useJUnitPlatform()
     // JVMDG 1.3.5 snapshots only existing input directories when registering
     // outputs; on the first clean build this makes the convention skip tests.

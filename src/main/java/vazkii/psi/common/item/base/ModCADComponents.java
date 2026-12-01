@@ -31,21 +31,19 @@ public final class ModCADComponents {
                     empty ? null : "dye_cannister_inside",
                     !empty)
                 : new ItemCADComponent(definition.type());
-            item.setUnlocalizedName("psi." + path);
             if (definition.type() != vazkii.psi.api.cad.EnumCADComponent.DYE) {
                 item.setTextureName("psi:" + path);
             }
-            GameRegistry.registerItem(item, path, "psi");
-            ITEMS.put(path, item);
+            registerComponent(path, item);
         }
-        registerDynamic("cad_colorizer_rainbow", new vazkii.psi.common.item.component.ItemCADColorizerRainbow());
-        registerDynamic("cad_colorizer_psi", new vazkii.psi.common.item.component.ItemCADColorizerPsi());
+        registerComponent("cad_colorizer_rainbow", new vazkii.psi.common.item.component.ItemCADColorizerRainbow());
+        registerComponent("cad_colorizer_psi", new vazkii.psi.common.item.component.ItemCADColorizerPsi());
         registered = true;
     }
 
-    private static void registerDynamic(String path, Item item) {
+    private static void registerComponent(String path, Item item) {
         item.setUnlocalizedName("psi." + path);
-        GameRegistry.registerItem(item, path, "psi");
+        GameRegistry.registerItem(item.setCreativeTab(PsiCreativeTab.INSTANCE), path, "psi");
         ITEMS.put(path, item);
     }
 

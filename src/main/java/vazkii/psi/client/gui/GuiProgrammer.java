@@ -29,6 +29,7 @@ import org.lwjgl.opengl.GL11;
 import com.gtnewhorizons.angelica.glsm.GLStateManager;
 
 import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.spell.EnumSpellStat;
@@ -44,7 +45,6 @@ import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
 import vazkii.psi.common.legacy.spell.SpellGridTransforms;
 import vazkii.psi.common.network.PsiNetwork;
-import vazkii.psi.common.network.message.MessageSpellModified;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellCompilationException;
@@ -66,9 +66,7 @@ public final class GuiProgrammer extends GuiScreen {
     private final ProgrammerPieceCatalog catalog;
     private final ProgrammerPiecePanel panel;
     private final SpellCompiler compiler = new SpellCompiler(BasicSpellPieces.registry());
-    private final int x;
-    private final int y;
-    private final int z;
+    private final String blockPosition;
     private State state = State.WAITING;
     private GuiTextField nameField;
     private GuiTextField commentField;
@@ -91,11 +89,17 @@ public final class GuiProgrammer extends GuiScreen {
     private String feedback = "";
 
     public GuiProgrammer(ProgrammerClientSession session, ProgrammerPieceCatalog catalog, int x, int y, int z) {
+        this(session, catalog, x + ", " + y + ", " + z);
+    }
+
+    public GuiProgrammer(ProgrammerClientSession session, ProgrammerPieceCatalog catalog) {
+        this(session, catalog, null);
+    }
+
+    private GuiProgrammer(ProgrammerClientSession session, ProgrammerPieceCatalog catalog, String blockPosition) {
         this.session = session;
         this.catalog = catalog;
-        this.x = x;
-        this.y = y;
-        this.z = z;
+        this.blockPosition = blockPosition;
         panel = new ProgrammerPiecePanel(catalog, key -> I18n.format(key));
     }
 
@@ -175,19 +179,20 @@ public final class GuiProgrammer extends GuiScreen {
 
     private void afterChange() {
         refreshDraftFieldsAndCompile();
+        sendUpdate();
+        refreshSession();
+    }
+
+    private void sendUpdate() {
         Minecraft now = Minecraft.getMinecraft();
-        if (now.getNetHandler() == null) {
-            refreshSession();
-            return;
-        }
-        MessageSpellModified message = session.editMessage(
+        if (now.getNetHandler() == null || PsiNetwork.channel() == null) return;
+        IMessage message = session.updateMessage(
             now.getNetHandler()
                 .getNetworkManager(),
             now.theWorld,
             now.thePlayer);
         if (message != null) PsiNetwork.channel()
             .sendToServer(message);
-        refreshSession();
     }
 
     private void refreshDraftFieldsAndCompile() {
@@ -223,6 +228,7 @@ public final class GuiProgrammer extends GuiScreen {
             Keyboard.enableRepeatEvents(false);
             repeatEnabled = false;
         }
+        if (session.isFlashRing()) sendUpdate();
     }
 
     @Override
@@ -714,6 +720,7 @@ public final class GuiProgrammer extends GuiScreen {
         drawTexturedModalRect(left, top, 0, 0, 174, 184);
         SpellDocument draft = session.document();
         if (draft == null) {
+            drawCenteredString(fontRendererObj, I18n.format("tile.psi.programmer.name"), left + 87, top - 12, 0xFFFFFF);
             drawCenteredString(
                 fontRendererObj,
                 I18n.format("psimisc.programmer_waiting"),
@@ -757,10 +764,17 @@ public final class GuiProgrammer extends GuiScreen {
                 : I18n.format("psimisc.programmer_coords_no_cursor", selectedX + 1, selectedY + 1);
         }
         drawString(fontRendererObj, coords, left + 4, top + 186, 0xBBBBBB);
-        drawCenteredString(fontRendererObj, x + ", " + y + ", " + z, left + 87, top + 199, 0x888888);
+        if (blockPosition != null) {
+            drawCenteredString(fontRendererObj, blockPosition, left + 87, top + 199, 0x888888);
+        }
         ProgrammerPieceCatalog.Entry selected = entry(selectedPiece());
-        if (selected != null)
-            drawCenteredString(fontRendererObj, I18n.format(selected.nameKey()), left + 87, top - 12, 0xFFFFFF);
+        drawCenteredString(
+            fontRendererObj,
+            I18n.format(selected != null ? selected.nameKey()
+                : session.isFlashRing() ? "item.psi.flash_ring.name" : "tile.psi.programmer.name"),
+            left + 87,
+            top - 12,
+            0xFFFFFF);
         if (state == State.BROWSING) {
             drawCenteredString(fontRendererObj, I18n.format("psimisc.spectator"), left + 87, top - 24, 0xFF6666);
         }

@@ -17,12 +17,8 @@ import vazkii.psi.common.item.tool.ItemPsimetalSword;
 /** Psimetal tools and exosuit armor with legacy Forge registrations. */
 public final class ModPsimetalItems {
 
-    private static final Item.ToolMaterial TOOL_MATERIAL = EnumHelper.addToolMaterial("PSIMETAL", 3, 2048, 12F, 4F, 30);
-    private static final ItemArmor.ArmorMaterial ARMOR_MATERIAL = EnumHelper.addArmorMaterial(
-        "PSIMETAL",
-        25,
-        new int[] { 3, 8, 6, 3 },
-        30);
+    private static final Item.ToolMaterial TOOL_MATERIAL = toolMaterial();
+    private static final ItemArmor.ArmorMaterial ARMOR_MATERIAL = armorMaterial();
 
     public static final ItemPsimetalShovel PSIMETAL_SHOVEL = new ItemPsimetalShovel(TOOL_MATERIAL);
     public static final ItemPsimetalPickaxe PSIMETAL_PICKAXE = new ItemPsimetalPickaxe(TOOL_MATERIAL);
@@ -38,6 +34,30 @@ public final class ModPsimetalItems {
 
     private ModPsimetalItems() {}
 
+    private static Item.ToolMaterial toolMaterial() {
+        try {
+            return EnumHelper.addToolMaterial("PSIMETAL", 3, 2048, 12F, 4F, 30);
+        } catch (Throwable failure) {
+            if (!allowTestFallback()) throw failure;
+            return Item.ToolMaterial.EMERALD;
+        }
+    }
+
+    private static ItemArmor.ArmorMaterial armorMaterial() {
+        try {
+            return EnumHelper.addArmorMaterial("PSIMETAL", 25, new int[] { 3, 8, 6, 3 }, 30);
+        } catch (Throwable failure) {
+            if (!allowTestFallback()) throw failure;
+            return ItemArmor.ArmorMaterial.DIAMOND;
+        }
+    }
+
+    private static boolean allowTestFallback() {
+        // The plain test JVM lacks the runtime reflection fixes supplied by LWJGL3ify.
+        return Boolean.getBoolean("psi.test.allowVanillaMaterials")
+            && !"1.8".equals(System.getProperty("java.specification.version"));
+    }
+
     public static synchronized void register() {
         if (registered) return;
         register(PSIMETAL_SHOVEL, "psimetal_shovel");
@@ -52,6 +72,6 @@ public final class ModPsimetalItems {
     }
 
     private static void register(Item item, String path) {
-        GameRegistry.registerItem(item, path, "psi");
+        GameRegistry.registerItem(item.setCreativeTab(PsiCreativeTab.INSTANCE), path, "psi");
     }
 }

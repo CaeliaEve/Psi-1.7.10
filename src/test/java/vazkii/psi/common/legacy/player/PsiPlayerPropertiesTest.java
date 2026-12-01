@@ -30,6 +30,24 @@ class PsiPlayerPropertiesTest {
     }
 
     @Test
+    void clientEidosCountdownsExpireIndependently() {
+        PsiPlayerProperties properties = new PsiPlayerProperties();
+        properties.state().eidosAnchorTime(3);
+        properties.beginEidosReversal(2);
+        properties.tickEidosDisplay();
+        assertTrue(properties.eidosReverting());
+        assertEquals(1, properties.eidosReversionTime());
+        assertEquals(2, properties.state().eidosAnchorTime());
+
+        properties.tickEidosDisplay();
+        assertFalse(properties.eidosReverting());
+        assertEquals(0, properties.eidosReversionTime());
+        assertEquals(1, properties.state().eidosAnchorTime());
+        properties.tickEidosDisplay();
+        assertEquals(0, properties.state().eidosAnchorTime());
+    }
+
+    @Test
     void canonicalRoundTripPreservesExtensionsAndDoesNotAliasInputsOrOutputs() {
         PsiPlayerProperties properties = new PsiPlayerProperties();
         assertNull(properties.boundPlayer());

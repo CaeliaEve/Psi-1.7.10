@@ -3,7 +3,6 @@ package vazkii.psi.common.entity;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
@@ -67,7 +66,7 @@ public class EntitySpellProjectile extends EntityThrowable implements IEntityAdd
 
     @Override
     public void onUpdate() {
-        super.onUpdate();
+        updateFlight();
         timeAlive++;
         if (timeAlive > getLiveTime()) setDead();
 
@@ -104,6 +103,10 @@ public class EntitySpellProjectile extends EntityThrowable implements IEntityAdd
                     look.z);
             }
         }
+    }
+
+    protected void updateFlight() {
+        super.onUpdate();
     }
 
     public int getLiveTime() {

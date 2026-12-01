@@ -28,10 +28,10 @@ class PsiAuxiliaryNetworkMessageTest {
         MessageEidosSync eidos = roundTrip(new MessageEidosSync(17), new MessageEidosSync());
         assertEquals(17, eidos.reversionTime());
 
-        MessageLoopcastSync loop = roundTrip(new MessageLoopcastSync(42, true, 1), new MessageLoopcastSync());
+        MessageLoopcastSync loop = roundTrip(new MessageLoopcastSync(42, true, 8), new MessageLoopcastSync());
         assertEquals(42, loop.entityId());
         assertTrue(loop.loopcasting());
-        assertEquals(1, loop.hand());
+        assertEquals(8, loop.hand());
 
         MessageSpamlessChat chat = roundTrip(new MessageSpamlessChat("hello", 3), new MessageSpamlessChat());
         assertEquals("hello", chat.message());

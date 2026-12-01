@@ -50,6 +50,7 @@ public final class PsiNetwork {
         network.registerMessage(ControllerSlotHandler.class, MessageChangeControllerSlot.class, 13, Side.SERVER);
         network.registerMessage(FlashRingHandler.class, MessageFlashRingSync.class, 14, Side.SERVER);
         network.registerMessage(TriggerJumpHandler.class, MessageTriggerJumpSpell.class, 15, Side.SERVER);
+        ServerPacketQueue.register();
     }
 
     public static SimpleNetworkWrapper channel() {
@@ -68,9 +69,9 @@ public final class PsiNetwork {
         implements IMessageHandler<MessageChangeSocketableSlot, IMessage> {
 
         public IMessage onMessage(MessageChangeSocketableSlot message, MessageContext context) {
-            if (context.getServerHandler() != null) {
-                message.apply(context.getServerHandler().playerEntity);
-            }
+            ServerPacketQueue.enqueue(
+                context.getServerHandler(),
+                new MessageChangeSocketableSlot(message.slot())::apply);
             return null;
         }
     }
@@ -129,14 +130,16 @@ public final class PsiNetwork {
     public static final class ControllerSlotHandler
         implements IMessageHandler<MessageChangeControllerSlot, IMessage> {
         public IMessage onMessage(MessageChangeControllerSlot message, MessageContext context) {
-            if (context.getServerHandler() != null) message.apply(context.getServerHandler().playerEntity);
+            ServerPacketQueue.enqueue(
+                context.getServerHandler(),
+                new MessageChangeControllerSlot(message.controlSlot(), message.slot())::apply);
             return null;
         }
     }
 
     public static final class FlashRingHandler implements IMessageHandler<MessageFlashRingSync, IMessage> {
         public IMessage onMessage(MessageFlashRingSync message, MessageContext context) {
-            if (context.getServerHandler() != null) message.apply(context.getServerHandler().playerEntity);
+            ServerPacketQueue.enqueue(context.getServerHandler(), message.snapshot()::apply);
             return null;
         }
     }
@@ -144,7 +147,7 @@ public final class PsiNetwork {
     public static final class TriggerJumpHandler
         implements IMessageHandler<MessageTriggerJumpSpell, IMessage> {
         public IMessage onMessage(MessageTriggerJumpSpell message, MessageContext context) {
-            if (context.getServerHandler() != null) message.apply(context.getServerHandler().playerEntity);
+            ServerPacketQueue.enqueue(context.getServerHandler(), message::apply);
             return null;
         }
     }

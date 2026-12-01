@@ -16,5 +16,41 @@
     "sounds": [
       "psi:cad_shoot"
     ]
+  },
+  "cad_create": {
+    "category": "block",
+    "sounds": [
+      { "name": "psi:bullet_create", "pitch": 0.85, "volume": 0.85 }
+    ]
+  },
+  "loopcast": {
+    "category": "player",
+    "sounds": [
+      { "name": "psi:cad_shoot", "pitch": 0.8, "volume": 0.65 }
+    ]
+  },
+  "ebony_craft": {
+    "category": "block",
+    "sounds": [
+      { "name": "psi:bullet_create", "pitch": 0.65, "volume": 0.8 }
+    ]
+  },
+  "book": {
+    "category": "player",
+    "sounds": [
+      { "name": "psi:bullet_create", "pitch": 1.15, "volume": 0.45 }
+    ]
+  },
+  "book_open": {
+    "category": "player",
+    "sounds": [
+      { "name": "psi:bullet_create", "pitch": 1.0, "volume": 0.5 }
+    ]
+  },
+  "book_flip": {
+    "category": "player",
+    "sounds": [
+      { "name": "psi:cad_shoot", "pitch": 1.35, "volume": 0.25 }
+    ]
   }
 }

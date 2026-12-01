@@ -16,6 +16,7 @@ import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
 import vazkii.psi.common.item.ItemCAD;
+import vazkii.psi.common.item.ItemLoopcastSpellBullet;
 import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
@@ -29,6 +30,7 @@ public final class LegacySpellCasting {
     public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
         ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure,
         int reservoir) {
+        if (ItemLoopcastSpellBullet.stopIfLoopcasting(bullet, player, data)) return Optional.empty();
         if (data.state()
             .overflowed()
             || data.state()

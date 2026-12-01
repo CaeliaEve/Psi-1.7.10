@@ -14,12 +14,14 @@ import vazkii.psi.api.spell.ISpellAcceptor;
 /** Legacy assembler container with component, CAD and bullet slots. */
 public final class ContainerCADAssembler extends Container {
 
+    private static final int SOCKETABLE_INDEX = 1 + TileCADAssembler.COMPONENT_END;
+    private static final int BULLET_INDEX = SOCKETABLE_INDEX + 1;
+
     public final TileCADAssembler assembler;
     private final int playerStart;
 
     public ContainerCADAssembler(InventoryPlayer player, TileCADAssembler assembler) {
         this.assembler = assembler;
-        assembler.getOutput();
         addSlotToContainer(new OutputSlot(assembler, TileCADAssembler.OUTPUT_SLOT, 120, 35));
         addSlotToContainer(new ComponentSlot(assembler, TileCADAssembler.COMPONENT_START, 120, 91));
         addSlotToContainer(new ComponentSlot(assembler, TileCADAssembler.COMPONENT_START + 1, 100, 91));
@@ -51,25 +53,54 @@ public final class ContainerCADAssembler extends Container {
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         if (index < 0 || index >= inventorySlots.size()) return null;
         Slot slot = (Slot) inventorySlots.get(index);
-        if (slot == null || !slot.getHasStack()) return null;
+        if (slot == null || !slot.canTakeStack(player)) return null;
         ItemStack source = slot.getStack();
+        if (source == null || source.stackSize <= 0) return null;
         ItemStack copy = source.copy();
+        ItemStack remaining = source.copy();
         if (index >= playerStart) {
             if (ISocketable.isSocketable(source)) {
-                if (!mergeItemStack(source, 6, 7, false)) return null;
+                mergeIntoAssembler(remaining, SOCKETABLE_INDEX, BULLET_INDEX);
             } else if (ISpellAcceptor.isContainer(source)) {
-                if (!mergeItemStack(source, 7, 19, false)) return null;
+                mergeIntoAssembler(remaining, BULLET_INDEX, playerStart);
             } else {
                 EnumCADComponent type = CADComponentLookup.componentType(source);
-                if (type != null && !mergeItemStack(source, 1 + type.ordinal(), 2 + type.ordinal(), false))
-                    return null;
-                if (type == null && !mergeItemStack(source, playerStart, inventorySlots.size(), false)) return null;
+                if (type != null) {
+                    int componentIndex = 1 + type.ordinal();
+                    mergeIntoAssembler(remaining, componentIndex, componentIndex + 1);
+                }
             }
-        } else if (!mergeItemStack(source, playerStart, inventorySlots.size(), true)) return null;
-        if (source.stackSize == 0) slot.putStack(null);
-        else slot.onSlotChanged();
-        slot.onPickupFromSlot(player, copy);
+        } else {
+            mergeItemStack(remaining, playerStart, inventorySlots.size(), true);
+        }
+        int moved = copy.stackSize - remaining.stackSize;
+        if (moved == 0) return null;
+        slot.onPickupFromSlot(player, slot.decrStackSize(moved));
         return copy;
+    }
+
+    private void mergeIntoAssembler(ItemStack stack, int start, int end) {
+        // Vanilla's merge ignores slot validation. Fill matching stacks before using empty slots.
+        for (int pass = 0; pass < 2 && stack.stackSize > 0; pass++) {
+            for (int i = start; i < end && stack.stackSize > 0; i++) {
+                Slot slot = (Slot) inventorySlots.get(i);
+                if (!slot.isItemValid(stack)) continue;
+                ItemStack existing = slot.getStack();
+                if (pass == 0) {
+                    if (existing == null || !stack.isStackable() || !stack.isItemEqual(existing)
+                        || !ItemStack.areItemStackTagsEqual(stack, existing)) continue;
+                } else if (existing != null) continue;
+
+                int count = existing == null ? 0 : existing.stackSize;
+                int limit = Math.min(slot.getSlotStackLimit(), stack.getMaxStackSize());
+                int moved = Math.min(stack.stackSize, limit - count);
+                if (moved <= 0) continue;
+                ItemStack updated = stack.copy();
+                updated.stackSize = count + moved;
+                slot.putStack(updated);
+                stack.stackSize -= moved;
+            }
+        }
     }
 
     private static class ComponentSlot extends Slot {
@@ -102,6 +133,12 @@ public final class ContainerCADAssembler extends Container {
         @Override
         public boolean isItemValid(ItemStack stack) {
             return inventory.isItemValidForSlot(getSlotIndex(), stack);
+        }
+
+        @Override
+        public void onSlotChanged() {
+            // A normal click can change an existing stack's count without calling putStack.
+            ((TileCADAssembler) inventory).onSlotChanged(getSlotIndex());
         }
     }
 

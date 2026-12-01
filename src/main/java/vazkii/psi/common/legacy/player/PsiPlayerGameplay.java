@@ -44,6 +44,8 @@ public final class PsiPlayerGameplay {
         if (!event.player.worldObj.isRemote) {
             data.tickCADProgrammingCooldown();
             data.tickEidos();
+        } else {
+            data.tickEidosDisplay();
         }
         ItemStack cad = PsiAPI.getPlayerCAD(event.player);
         if (cad != null && PsiAPI.canCADBeUpdated(event.player)) {
@@ -62,8 +64,7 @@ public final class PsiPlayerGameplay {
             }
 
             int hand = data.loopcastHand();
-            ItemStack held = hand >= 0 && hand < player.inventory.mainInventory.length
-                ? player.inventory.getStackInSlot(hand) : null;
+            ItemStack held = player.inventory.currentItem == hand ? player.inventory.getCurrentItem() : null;
             if (held == null || held.stackSize <= 0 || !ISocketable.isSocketable(held)) {
                 stopLoopcast(player, data);
                 return;

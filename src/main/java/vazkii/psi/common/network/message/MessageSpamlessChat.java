@@ -4,7 +4,7 @@ import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import io.netty.buffer.ByteBuf;
 
-/** Clientbound debug text with a stable magic value for duplicate suppression. */
+/** Clientbound debug text with a stable magic value for replacing a chat line. */
 public final class MessageSpamlessChat implements IMessage {
 
     private static final int BASE_MAGIC = 696969;

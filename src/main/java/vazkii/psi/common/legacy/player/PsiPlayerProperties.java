@@ -95,8 +95,15 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
     public void setEidosAnchor(Vector3 position, double pitch, double yaw, int ticks) {
         state.setEidosAnchor(position, pitch, yaw, ticks);
-        eidosReversionTime = 0;
-        eidosReverting = false;
+        endEidosReversal();
+    }
+
+    public boolean eidosReverting() {
+        return eidosReverting;
+    }
+
+    public int eidosReversionTime() {
+        return eidosReversionTime;
     }
 
     public void beginEidosReversal(int ticks) {
@@ -108,9 +115,19 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
 
     public void clearEidosHistory() {
         eidosChangelog.clear();
+        endEidosReversal();
+        eidosDimension = null;
+    }
+
+    public void endEidosReversal() {
         eidosReversionTime = 0;
         eidosReverting = false;
-        eidosDimension = null;
+    }
+
+    /** Advances the client countdowns without replaying server positions. */
+    void tickEidosDisplay() {
+        if (state.eidosAnchorTime() > 0) state.eidosAnchorTime(state.eidosAnchorTime() - 1);
+        if (eidosReverting && --eidosReversionTime <= 0) endEidosReversal();
     }
 
     /** Advances the server-side Eidos anchor/reversal state once per player tick. */
@@ -119,6 +136,7 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
         int dimension = player.worldObj.provider.dimensionId;
         if (!player.isEntityAlive() || (eidosDimension != null && eidosDimension != dimension)) {
+            if (eidosReverting) NetworkPlayerPsiSync.INSTANCE.sendEidos(player, 0);
             clearEidosHistory();
             state.eidosAnchorTime(0);
         }
@@ -135,8 +153,8 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
         if (eidosReversionTime > 0) {
             if (eidosChangelog.size() <= 1) {
                 eidosChangelog.clear();
-                eidosReversionTime = 0;
-                eidosReverting = false;
+                endEidosReversal();
+                NetworkPlayerPsiSync.INSTANCE.sendEidos(player, 0);
             } else {
                 eidosChangelog.removeLast();
                 Vector3 position = eidosChangelog.removeLast();
@@ -146,7 +164,8 @@ public final class PsiPlayerProperties implements IExtendedEntityProperties {
                 eidosReversionTime--;
                 if (eidosReversionTime == 0 || player.isSneaking()) {
                     eidosChangelog.clear();
-                    eidosReverting = false;
+                    endEidosReversal();
+                    NetworkPlayerPsiSync.INSTANCE.sendEidos(player, 0);
                 }
             }
         } else {
