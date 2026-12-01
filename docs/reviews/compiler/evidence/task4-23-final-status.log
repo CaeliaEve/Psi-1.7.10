@@ -1,8 +1,0 @@
-6dae4ab Implement connector and cross connector spell redirection
- docs/parity-status.md                              |  22 +-
- .../vazkii/psi/common/spell/PieceRedirector.java   |   9 +
- .../vazkii/psi/common/spell/SpellCompiler.java     |  63 ++++-
- .../psi/common/spell/base/BasicSpellPieces.java    |  79 +++++-
- .../psi/common/spell/BasicSpellPiecesTest.java     |   3 -
- .../psi/common/spell/SpellConnectorTest.java       | 299 +++++++++++++++++++++
- 6 files changed, 455 insertions(+), 20 deletions(-)

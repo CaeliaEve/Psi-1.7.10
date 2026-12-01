@@ -1,2 +1,0 @@
-# Preserve original diagnostic bytes, including whitespace.
-* -text -whitespace

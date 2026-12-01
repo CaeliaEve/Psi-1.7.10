@@ -1,2 +1,0 @@
-JAVA_HOME=E:/codex/.tools/java/jdk-25.0.2 JAVA_TOOL_OPTIONS=-Xms8m -Xmx64m -XX:+UseSerialGC command=./gradlew.bat test --tests '*PsiDamageHookTest' --rerun --offline --no-daemon --max-workers=1
-exit=1

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="vazkii.psi.common.legacy.player.PsiCADComponentsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-30T15:55:59.192Z" hostname="DESKTOP-FPCJMPF" time="1.285">
-  <properties/>
-  <testcase name="actualPreInitRegistersStaticComponents()" classname="vazkii.psi.common.legacy.player.PsiCADComponentsTest" time="1.275"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[10月 30, 2026 11:56:00 下午 io.netty.util.internal.PlatformDependent <clinit>
-信息: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system unstability.
-]]></system-err>
-</testsuite>

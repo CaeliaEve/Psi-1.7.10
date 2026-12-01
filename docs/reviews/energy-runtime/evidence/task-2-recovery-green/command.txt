@@ -1,1 +1,0 @@
-./gradlew.bat test --tests '*PsiEnergyRuntimeTest' --rerun --offline --no-daemon --max-workers=1

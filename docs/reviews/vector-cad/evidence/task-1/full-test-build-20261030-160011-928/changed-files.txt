@@ -1,7 +1,0 @@
-src/main/java/vazkii/psi/api/internal/Quat.java
-src/main/java/vazkii/psi/api/internal/Vector3.java
-src/test/java/vazkii/psi/api/internal/QuatTest.java
-src/test/java/vazkii/psi/api/internal/Vector3Test.java
-src/test/java/vazkii/psi/common/legacy/player/LegacyForgeFixtureRuntime.java
-src/test/java/vazkii/psi/common/legacy/player/LegacyVectorAdapterScenarios.java
-src/test/java/vazkii/psi/common/legacy/player/VectorMinecraftAdapterTest.java

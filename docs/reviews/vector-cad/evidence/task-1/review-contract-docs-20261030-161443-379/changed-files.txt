@@ -1,1 +1,0 @@
-src/main/java/vazkii/psi/api/internal/Vector3.java

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="vazkii.psi.common.legacy.player.PsiCADComponentsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-08T07:27:59.390Z" hostname="DESKTOP-FPCJMPF" time="0.508">
-  <properties/>
-  <testcase name="actualPreInitRegistersStaticComponents()" classname="vazkii.psi.common.legacy.player.PsiCADComponentsTest" time="0.508"/>
-  <system-out><![CDATA[FIXTURE_DIAG scenario=cad-components-registration priorAlive=0 used=16021600 max=129761280
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

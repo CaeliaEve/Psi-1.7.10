@@ -1,4 +1,0 @@
-[port/legacy-foundation 6dae4ab] Implement connector and cross connector spell redirection
- 6 files changed, 455 insertions(+), 20 deletions(-)
- create mode 100644 src/main/java/vazkii/psi/common/spell/PieceRedirector.java
- create mode 100644 src/test/java/vazkii/psi/common/spell/SpellConnectorTest.java

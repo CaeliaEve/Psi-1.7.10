@@ -1,1 +1,0 @@
-pwsh -NoProfile -File .superpowers/sdd/2026-10-08-psi-legacy-energy-runtime/evidence/task-2-recovery-full/verify-counts.ps1

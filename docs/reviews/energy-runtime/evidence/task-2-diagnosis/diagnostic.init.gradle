@@ -1,5 +1,0 @@
-allprojects {
-    tasks.withType(Test).configureEach {
-        jvmArgs '-XX:+HeapDumpOnOutOfMemoryError', '-XX:HeapDumpPath=E:/codex/Psi-1.7.10/.superpowers/sdd/2026-10-08-psi-legacy-energy-runtime/evidence/task-2-diagnosis/worker.hprof'
-    }
-}

@@ -1,5 +1,0 @@
-
-Algorithm : SHA256
-Hash      : 683FEB367FA0D3417C7DA9BB347D3A98E85493D0C4EC054C7D50DF1A8987A0CB
-Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\mutation-early-head-21\EntityPlayer.transformed.class
-

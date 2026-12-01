@@ -1,1 +1,0 @@
-./gradlew.bat test --rerun build --offline --no-daemon --max-workers=1

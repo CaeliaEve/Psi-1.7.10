@@ -1,2 +1,0 @@
-src/main/java/vazkii/psi/common/legacy/player/PsiPlayerGameplay.java
-src/test/java/vazkii/psi/common/legacy/player/LegacyCADMemoryScenarios.java

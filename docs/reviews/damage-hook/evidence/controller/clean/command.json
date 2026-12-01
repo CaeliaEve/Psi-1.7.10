@@ -1,8 +1,0 @@
-{
-  "java_tool_options": "-Xms8m -Xmx64m -XX:+UseSerialGC",
-  "java_home": "E:/codex/.tools/java/jdk-25.0.2",
-  "command": "./gradlew.bat spotlessApply clean --offline --no-daemon --max-workers=1",
-  "head": "f3d9807a27686c35233488f46a423373c58db1fe",
-  "phase": "clean",
-  "utc": "2026-10-28T04:01:28.6216778Z"
-}

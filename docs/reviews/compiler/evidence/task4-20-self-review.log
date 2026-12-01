@@ -1,7 +1,0 @@
-warning: in the working copy of 'docs/parity-status.md', LF will be replaced by CRLF the next time Git touches it
- M docs/parity-status.md
- M src/main/java/vazkii/psi/common/spell/SpellCompiler.java
- M src/main/java/vazkii/psi/common/spell/base/BasicSpellPieces.java
- M src/test/java/vazkii/psi/common/spell/BasicSpellPiecesTest.java
-?? src/main/java/vazkii/psi/common/spell/PieceRedirector.java
-?? src/test/java/vazkii/psi/common/spell/SpellConnectorTest.java

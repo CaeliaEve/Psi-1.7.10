@@ -1,4 +1,0 @@
-src/main/java/vazkii/psi/common/spell/CompiledSpell.java
-src/main/java/vazkii/psi/common/spell/PieceBehavior.java
-src/main/java/vazkii/psi/common/spell/SpellCastContext.java
-src/test/java/vazkii/psi/common/spell/SpellCastContextTest.java

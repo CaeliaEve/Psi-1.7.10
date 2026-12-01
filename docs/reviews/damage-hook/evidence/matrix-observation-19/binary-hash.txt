@@ -1,5 +1,0 @@
-
-Algorithm : SHA256
-Hash      : CD9A502CFA55B6A4052697212D593E08892CE67B492C5885B6FDE3FD38CC57FD
-Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\matrix-observation-19\EntityPlayer.transformed.class
-

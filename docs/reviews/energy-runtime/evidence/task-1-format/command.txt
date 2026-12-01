@@ -1,1 +1,0 @@
-./gradlew.bat spotlessApply --offline --no-daemon --max-workers=1

@@ -1,6 +1,0 @@
-{
-  "expected": "a1d6875b35de51186569e089e027853db1c7da649e2382e9f570f4a6a3accdcb",
-  "actual": "a1d6875b35de51186569e089e027853db1c7da649e2382e9f570f4a6a3accdcb",
-  "path": "E:\\codex\\Psi-master\\Xplat\\src\\main\\java\\vazkii\\psi\\api\\cad\\RegenPsiEvent.java",
-  "matches": true
-}

@@ -1,1 +1,0 @@
-Initial source identity check failed on CADComponentDefinition.java because it compared raw Windows checkout line endings to normalized HEAD blob bytes. This is a verification-script error, not production divergence. Final script compares the actual Git clean-filter object ID with HEAD and records both raw hashes; resource and archived-record byte hashes remain exact.

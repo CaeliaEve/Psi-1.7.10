@@ -1,1 +1,0 @@
-Removed trailing empty line only; parsed source config equals full35 runtime JAR config. No executable/test source change.

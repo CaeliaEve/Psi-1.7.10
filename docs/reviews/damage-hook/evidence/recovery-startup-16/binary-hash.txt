@@ -1,5 +1,0 @@
-
-Algorithm : SHA256
-Hash      : D5A35D2E3892BF4953C87F94F7B4389CE6D981454ACB0C1AEEE10A7D3D40832B
-Path      : E:\codex\Psi-1.7.10\.superpowers\sdd\2026-10-08-psi-legacy-damage-hook\evidence\recovery-startup-16\EntityPlayer.transformed.class
-
