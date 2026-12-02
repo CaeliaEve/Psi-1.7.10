@@ -12,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
@@ -78,6 +79,7 @@ public final class LegacySpellCasting {
         }
         cooldown = event.getCooldown();
         sound = event.getSound();
+        particles = event.getParticles();
         cost = event.getCost();
         spell = event.getSpell();
         context = event.getContext();
@@ -85,8 +87,10 @@ public final class LegacySpellCasting {
         if (!world.isRemote && cost != 0 && sound > 0)
             world.playSoundAtEntity(player, "psi:cad_shoot", sound, (float) (0.5 + Math.random() * 0.5));
         ArrayList<Entity> entities = new ArrayList<>();
-        if (world.isRemote) acceptor.predictSpell(context);
-        else entities = acceptor.castSpell(context);
+        if (world.isRemote) {
+            if (particles > 0) Psi.proxy.spawnCastParticles(world, player, cad, particles);
+            acceptor.predictSpell(context);
+        } else entities = acceptor.castSpell(context);
         MinecraftForge.EVENT_BUS.post(new SpellCastEvent(spell, context, player, data, cad, bullet));
         return Optional.of(entities);
     }

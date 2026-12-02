@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.particle.EffectRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
@@ -12,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.network.INetHandler;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -32,6 +34,7 @@ import cpw.mods.fml.common.network.FMLNetworkEvent;
 import vazkii.psi.client.core.handler.ColorizerTextures;
 import vazkii.psi.client.core.handler.HUDHandler;
 import vazkii.psi.client.core.handler.KeybindHandler;
+import vazkii.psi.client.fx.FXSparkle;
 import vazkii.psi.client.gui.GuiProgrammer;
 import vazkii.psi.client.gui.GuiCADAssembler;
 import vazkii.psi.client.gui.GuiEncyclopaedia;
@@ -180,6 +183,26 @@ public final class ClientProxy extends CommonProxy {
     private void effectRenderer(World world, double x, double y, double z, float r, float g, float b, int time) {
         Minecraft.getMinecraft().effectRenderer
             .addEffect(new vazkii.psi.client.fx.FXSparkle(world, x, y, z, 1F, r, g, b, time, 0, 0, 0));
+    }
+
+    @Override
+    public void spawnCastParticles(World world, EntityPlayer player, ItemStack cad, int particles) {
+        EffectRenderer renderer = Minecraft.getMinecraft().effectRenderer;
+        int color = CADComponentLookup.color(cad);
+        float r = (color >> 16 & 255) / 255F, g = (color >> 8 & 255) / 255F, b = (color & 255) / 255F;
+        Vec3 look = player.getLookVec();
+        double x = player.posX + look.xCoord * 0.35D;
+        double y = player.posY + player.getEyeHeight() - 0.1D + look.yCoord * 0.35D;
+        double z = player.posZ + look.zCoord * 0.35D;
+        for (int i = 0; i < particles; i++) {
+            double mx = look.xCoord * 0.06D + (world.rand.nextDouble() - 0.5D) * 0.16D;
+            double my = look.yCoord * 0.06D + world.rand.nextDouble() * 0.12D;
+            double mz = look.zCoord * 0.06D + (world.rand.nextDouble() - 0.5D) * 0.16D;
+            float size = 1.2F + world.rand.nextFloat() * 0.6F;
+            // FXSparkle multiplies this value by three, giving the burst a 15–24 tick lifetime.
+            int lifetime = 5 + world.rand.nextInt(4);
+            renderer.addEffect(new FXSparkle(world, x, y, z, size, r, g, b, lifetime, mx, my, mz));
+        }
     }
 
     @Override

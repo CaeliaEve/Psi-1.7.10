@@ -74,7 +74,7 @@ public class EntitySpellGrenade extends EntitySpellProjectile {
             attackTarget = (EntityLivingBase) position.entityHit;
         }
         if (!worldObj.isRemote && !fuseSound && explodes()) {
-            worldObj.playSoundEffect(posX, posY, posZ, "random.fuse", 2F, 1F);
+            worldObj.playSoundEffect(posX, posY, posZ, "game.tnt.primed", 2F, 1F);
             fuseSound = true;
         }
         if (position.hitVec != null)

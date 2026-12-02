@@ -72,6 +72,8 @@ public class CommonProxy {
     public void spawnParticleTrail(World world, double x, double y, double z, double dx, double dy, double dz,
         double length, int time, ItemStack cad) {}
 
+    public void spawnCastParticles(World world, EntityPlayer player, ItemStack cad, int particles) {}
+
     public void recordPredictedBlink(double x, double y, double z) {}
 
     public void enqueue(INetHandler connection, MessageBlink message) {

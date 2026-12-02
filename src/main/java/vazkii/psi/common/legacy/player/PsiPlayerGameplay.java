@@ -133,6 +133,7 @@ public final class PsiPlayerGameplay {
                     stopLoopcast(player, data);
                     return;
                 }
+                if (!player.worldObj.isRemote) player.worldObj.playSoundAtEntity(player, "psi:loopcast", 0.5F, 1F);
                 data.incrementLoopcastAmount();
             }
             data.advanceLoopcastTime();

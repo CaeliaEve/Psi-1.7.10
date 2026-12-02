@@ -81,6 +81,10 @@ public final class LegacyForgeFixtureRuntime {
             LegacyAssemblerAndSpellScenarios.run(scenario, directory);
             return;
         }
+        if (scenario.startsWith("runtime-fx-")) {
+            LegacyRuntimeFxScenarios.run(scenario, directory);
+            return;
+        }
         if (scenario.startsWith("psimetal-")) {
             LegacyPsimetalEquipmentScenarios.run(scenario, directory);
             return;

@@ -31,6 +31,11 @@ public final class CADComponentLookup {
 
     public static int color(ItemStack stack) {
         if (empty(stack)) return ICADColorizer.DEFAULT_SPELL_COLOR;
+        if (stack.getItem() instanceof ICAD) {
+            ItemStack dye = ((ICAD) stack.getItem()).getComponentInSlot(stack, EnumCADComponent.DYE);
+            // Resolve the slot once so a CAD returned as its own dye cannot recurse.
+            if (!empty(dye)) stack = dye;
+        }
         CADComponentDefinition definition = definition(stack);
         if (definition != null && definition.color() != null) return definition.color();
         return stack.getItem() instanceof ICADColorizer ? ((ICADColorizer) stack.getItem()).getColor(stack)

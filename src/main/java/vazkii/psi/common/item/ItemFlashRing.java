@@ -44,7 +44,7 @@ public final class ItemFlashRing extends Item implements ISpellAcceptor.Provider
             if (world.isRemote) Psi.proxy.openFlashRing(player, stack);
             return stack;
         }
-        if (!world.isRemote && ISpellAcceptor.hasSpell(stack)) {
+        if (ISpellAcceptor.hasSpell(stack)) {
             ItemStack cad = PsiAPI.getPlayerCAD(player);
             if (cad != null) ItemCAD.cast(
                 world,
