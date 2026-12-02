@@ -46,6 +46,18 @@ public class CommonProxy {
         return null;
     }
 
+    public IIcon sensorIcon(int pass) {
+        return null;
+    }
+
+    public IIcon spellBulletActiveIcon(String baseTexture) {
+        return null;
+    }
+
+    public IIcon exosuitHelmetIcon(boolean sensor) {
+        return null;
+    }
+
     public boolean isShiftKeyDown() {
         return false;
     }

@@ -1,9 +1,0 @@
-{
-  "parent": "builtin/generated",
-  "textures": {
-    "layer0": "psi:items/dye_cannister",
-    "layer1": "psi:items/dye_cannister_inside",
-    "layer2": "psi:items/dye_cannister_overlay"
-  }
-}
-

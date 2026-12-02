@@ -24,6 +24,9 @@ import com.google.gson.JsonParser;
 
 class Stage2BResourcesTest {
 
+    private static final String[] ASSEMBLIES = { "iron", "gold", "psimetal", "ebony_psimetal", "ivory_psimetal",
+        "creative" };
+
     @Test
     void blockArmorAndCadSpritesDecodeAtTheirExpectedSizes() throws Exception {
         for (String block : new String[] { "psidust_block", "psimetal_block", "psigem_block", "black_psimetal_plate",
@@ -34,18 +37,47 @@ class Stage2BResourcesTest {
         assertTexture("models/armor/psimetal_exosuit_layer_1", 64, 32);
         assertTexture("models/armor/psimetal_exosuit_layer_2", 64, 32);
         assertTexture("items/cad_color", 16, 16);
-        for (String assembly : new String[] { "iron", "gold", "psimetal", "ebony_psimetal", "ivory_psimetal",
-            "creative" }) {
+        for (String assembly : ASSEMBLIES) {
             assertTexture("items/cad_assembly_" + assembly, 16, 16);
         }
     }
 
+    @Test
+    void cadTintCoversOnlyTheBarrelOnEveryAssembly() throws Exception {
+        BufferedImage mask = texture("items/cad_color");
+        assertTrue(mask.getColorModel().hasAlpha());
+        BufferedImage[] sprites = new BufferedImage[ASSEMBLIES.length];
+        for (int index = 0; index < sprites.length; index++) {
+            sprites[index] = texture("items/cad_assembly_" + ASSEMBLIES[index]);
+        }
+        int visible = 0;
+        for (int y = 0; y < mask.getHeight(); y++) {
+            for (int x = 0; x < mask.getWidth(); x++) {
+                int pixel = mask.getRGB(x, y);
+                if (pixel >>> 24 == 0) continue;
+                visible++;
+                assertTrue(y >= 4 && y <= 8 && x - y >= 1 && x - y <= 2, "Overlay leaves the barrel");
+                int light = pixel & 255;
+                assertTrue(light >= 150 && (pixel & 0xFFFFFF) == light * 0x010101, "Mask must accept any tint");
+                for (int index = 0; index < sprites.length; index++) {
+                    assertEquals(255, sprites[index].getRGB(x, y) >>> 24, ASSEMBLIES[index] + " at " + x + "," + y);
+                }
+            }
+        }
+        assertTrue(visible >= 4 && visible <= 18, "The sparse accent must leave the assembly visible");
+    }
+
     private static void assertTexture(String name, int width, int height) throws Exception {
+        BufferedImage image = texture(name);
+        assertEquals(width, image.getWidth(), name);
+        assertEquals(height, image.getHeight(), name);
+    }
+
+    private static BufferedImage texture(String name) throws Exception {
         try (InputStream input = resource("/assets/psi/textures/" + name + ".png")) {
             BufferedImage image = ImageIO.read(input);
             assertNotNull(image, name);
-            assertEquals(width, image.getWidth(), name);
-            assertEquals(height, image.getHeight(), name);
+            return image;
         }
     }
 

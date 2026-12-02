@@ -9,6 +9,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
 
 import vazkii.psi.client.gui.EncyclopaediaPages.Page;
 
@@ -20,19 +21,26 @@ import vazkii.psi.client.gui.EncyclopaediaPages.Page;
 public final class GuiEncyclopaedia extends GuiScreen {
 
     private static final ResourceLocation BOOK = new ResourceLocation("psi:textures/gui/book.png");
+    static final int TEXTURE_WIDTH = 512;
+    static final int TEXTURE_HEIGHT = 256;
     private static final int CLOSE = 0;
     private static final int PREVIOUS = 1;
     private static final int NEXT = 2;
     private final List<Page> pages = EncyclopaediaPages.ALL;
+    private Layout layout;
     private int page;
     private int scroll;
 
     @Override
     public void initGui() {
+        layout = new Layout(width, height);
         buttonList.clear();
-        buttonList.add(new GuiButton(CLOSE, width / 2 - 100, height / 2 + 88, 60, 20, I18n.format("gui.done")));
-        buttonList.add(new GuiButton(PREVIOUS, width / 2 - 98, height / 2 + 64, 80, 20, "<"));
-        buttonList.add(new GuiButton(NEXT, width / 2 + 18, height / 2 + 64, 80, 20, ">"));
+        buttonList.add(new GuiButton(CLOSE, layout.doneX(), layout.doneY(), Layout.DONE_WIDTH, Layout.BUTTON_HEIGHT,
+            I18n.format("gui.done")));
+        buttonList.add(new GuiButton(PREVIOUS, layout.previousX(), layout.navigationY(), Layout.NAVIGATION_WIDTH,
+            Layout.BUTTON_HEIGHT, "<"));
+        buttonList.add(new GuiButton(NEXT, layout.nextX(), layout.navigationY(), Layout.NAVIGATION_WIDTH,
+            Layout.BUTTON_HEIGHT, ">"));
         updateButtons();
     }
 
@@ -66,39 +74,83 @@ public final class GuiEncyclopaedia extends GuiScreen {
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         drawDefaultBackground();
-        int left = (width - 256) / 2;
-        int top = (height - 180) / 2 - 8;
         mc.getTextureManager().bindTexture(BOOK);
-        drawTexturedModalRect(left, top, 0, 0, 256, 180);
+        GL11.glColor4f(1F, 1F, 1F, 1F);
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        func_146110_a(layout.left, layout.top, 0F, 0F, Layout.BOOK_WIDTH, Layout.BOOK_HEIGHT, TEXTURE_WIDTH,
+            TEXTURE_HEIGHT);
         Page current = pages.get(page);
         String title = EncyclopaediaMarkup.format(I18n.format(current.title), I18n::format);
-        fontRendererObj.drawStringWithShadow(title, left + 18, top + 12, 0x3b2417);
-        List<String> lines = new ArrayList<String>();
+        fontRendererObj.drawStringWithShadow(fontRendererObj.trimStringToWidth(title, Layout.TEXT_WIDTH - 1),
+            layout.textX(), layout.titleY(), 0x3b2417);
+        List<String> lines = new ArrayList<>();
         for (String key : current.body) {
             String text = EncyclopaediaMarkup.format(I18n.format(key), I18n::format);
             String formatting = "";
             for (String line : text.split("\n", -1)) {
                 String formattedLine = formatting + line;
                 if (line.isEmpty()) lines.add("");
-                else lines.addAll(fontRendererObj.listFormattedStringToWidth(formattedLine, 212));
+                else lines.addAll(fontRendererObj.listFormattedStringToWidth(formattedLine, Layout.TEXT_WIDTH));
                 formatting = EncyclopaediaMarkup.activeFormatting(formattedLine);
             }
             lines.add("");
         }
-        int lineHeight = fontRendererObj.FONT_HEIGHT + 1;
-        int visibleLines = (157 - 30) / lineHeight + 1;
-        scroll = Math.min(scroll, Math.max(0, lines.size() - visibleLines));
-        int y = top + 30 - scroll * lineHeight;
-        for (String line : lines) {
-            if (y >= top + 25 && y <= top + 157) fontRendererObj.drawString(line, left + 18, y, 0x35291f);
-            y += lineHeight;
+        int fontHeight = fontRendererObj.FONT_HEIGHT;
+        int visibleLines = Layout.visibleLines(fontHeight);
+        scroll = Layout.clampScroll(scroll, lines.size(), visibleLines);
+        for (int row = 0; row < visibleLines && scroll + row < lines.size(); row++) {
+            fontRendererObj.drawString(lines.get(scroll + row), layout.textX(), layout.bodyY(row, fontHeight),
+                0x35291f);
         }
-        fontRendererObj.drawString((page + 1) + " / " + pages.size(), left + 112, top + 164, 0x5a4637);
+        String indicator = (page + 1) + " / " + pages.size();
+        fontRendererObj.drawString(indicator, layout.centerX() - fontRendererObj.getStringWidth(indicator) / 2,
+            layout.navigationY() + (Layout.BUTTON_HEIGHT - fontHeight) / 2, 0x5a4637);
         super.drawScreen(mouseX, mouseY, partialTicks);
     }
 
     @Override
     public boolean doesGuiPauseGame() {
         return false;
+    }
+
+    static final class Layout {
+
+        static final int BOOK_WIDTH = 272;
+        static final int BOOK_HEIGHT = 180;
+        static final int INSET = 18;
+        static final int TEXT_WIDTH = BOOK_WIDTH - 2 * INSET;
+        static final int BUTTON_HEIGHT = 20;
+        static final int NAVIGATION_WIDTH = 44;
+        static final int DONE_WIDTH = 72;
+        private static final int TITLE_TOP = 14;
+        private static final int BODY_TOP = 31;
+        private static final int NAVIGATION_TOP = 142;
+        private static final int BODY_BOTTOM = NAVIGATION_TOP - 5;
+        final int left;
+        final int top;
+
+        Layout(int width, int height) {
+            left = (width - BOOK_WIDTH) / 2;
+            top = (height - BOOK_HEIGHT) / 2 - 8;
+        }
+
+        int centerX() { return left + BOOK_WIDTH / 2; }
+        int textX() { return left + INSET; }
+        int titleY() { return top + TITLE_TOP; }
+        int bodyY(int row, int fontHeight) { return top + BODY_TOP + row * (fontHeight + 1); }
+        int navigationY() { return top + NAVIGATION_TOP; }
+        int previousX() { return textX(); }
+        int nextX() { return textX() + TEXT_WIDTH - NAVIGATION_WIDTH; }
+        int doneX() { return centerX() - DONE_WIDTH / 2; }
+        int doneY() { return top + BOOK_HEIGHT + 7; }
+
+        static int visibleLines(int fontHeight) {
+            return (BODY_BOTTOM - BODY_TOP + 1) / (fontHeight + 1);
+        }
+
+        static int clampScroll(int scroll, int lineCount, int visibleLines) {
+            return Math.max(0, Math.min(scroll, lineCount - visibleLines));
+        }
     }
 }

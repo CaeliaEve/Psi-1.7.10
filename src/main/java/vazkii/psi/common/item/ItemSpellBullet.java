@@ -8,11 +8,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.legacy.spell.SpellDocument;
@@ -29,6 +31,22 @@ public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {
     @Override
     public ISpellAcceptor getSpellAcceptor(ItemStack stack) {
         return new SpellAcceptor(stack);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIconIndex(ItemStack stack) {
+        if (ISpellAcceptor.hasSpell(stack)) {
+            IIcon active = Psi.proxy.spellBulletActiveIcon(getIconString());
+            if (active != null) return active;
+        }
+        return super.getIconIndex(stack);
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(ItemStack stack, int pass) {
+        return getIconIndex(stack);
     }
 
     @Override

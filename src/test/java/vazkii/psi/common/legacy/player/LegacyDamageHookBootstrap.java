@@ -56,17 +56,17 @@ public final class LegacyDamageHookBootstrap {
         plugins.setAccessible(true);
         plugins.set(null, new ArrayList<Object>());
         MixinTweaker tweaker = new MixinTweaker();
-        org.spongepowered.asm.mixin.MixinEnvironment env = org.spongepowered.asm.mixin.MixinEnvironment
-            .getCurrentEnvironment();
-        // The platform installs this official dev remapper in DEFAULT; early configs use PREINIT.
-        env.getRemappers()
-            .add(new org.spongepowered.asm.obfuscation.FMLLegacyDevRemapper(env));
         new io.github.legacymoddingmc.unimixins.mixinextras.MixinExtrasCore();
         if (manifestFirst) tweaker
             .acceptOptions(java.util.Arrays.asList("--mixin", "mixins.psi.json"), directory, directory, "psi-fixture");
         new GTNHMixinsCore().injectData(data);
         if (!manifestFirst) tweaker.acceptOptions(Collections.<String>emptyList(), directory, directory, "psi-fixture");
         tweaker.injectIntoClassLoader(loader);
+        // Advance Mixin through the platform's EnvironmentStateTweaker so DEFAULT configs (and FMLLegacyDevRemapper) activate cleanly.
+        org.spongepowered.asm.mixin.EnvironmentStateTweaker stateTweaker = new org.spongepowered.asm.mixin.EnvironmentStateTweaker();
+        stateTweaker.acceptOptions(Collections.<String>emptyList(), directory, directory, "psi-fixture");
+        stateTweaker.injectIntoClassLoader(loader);
+        stateTweaker.getLaunchArguments();
         System.out.println("PSI_EARLY_MIXINS " + early.getMixins(Collections.<String>emptySet()));
         System.out.println("PSI_MIXIN_CONFIGS " + Mixins.getConfigs());
         System.out.println("PSI_TRANSFORMERS " + loader.getTransformers());

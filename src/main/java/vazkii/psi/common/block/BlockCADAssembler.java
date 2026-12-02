@@ -36,7 +36,7 @@ public final class BlockCADAssembler extends BlockContainer {
 
     @Override
     public boolean renderAsNormalBlock() {
-        return true;
+        return false;
     }
 
     @Override

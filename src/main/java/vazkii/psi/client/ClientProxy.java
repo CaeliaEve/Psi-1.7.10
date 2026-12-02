@@ -341,6 +341,21 @@ public final class ClientProxy extends CommonProxy {
     }
 
     @Override
+    public IIcon sensorIcon(int pass) {
+        return ColorizerTextures.get(pass == 1 ? "psi:exosuit_sensor_overlay" : "psi:exosuit_sensor");
+    }
+
+    @Override
+    public IIcon spellBulletActiveIcon(String baseTexture) {
+        return ColorizerTextures.get(baseTexture + "_active");
+    }
+
+    @Override
+    public IIcon exosuitHelmetIcon(boolean sensor) {
+        return ColorizerTextures.get(sensor ? "psi:psimetal_exosuit_helmet_sensor" : "psi:psimetal_exosuit_helmet");
+    }
+
+    @Override
     public boolean isShiftKeyDown() {
         return GuiScreen.isShiftKeyDown();
     }

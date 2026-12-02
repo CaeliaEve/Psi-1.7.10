@@ -23,6 +23,7 @@ public class BlockConjured extends BlockContainer {
     public BlockConjured() {
         super(Material.glass);
         setBlockName("psi.conjured");
+        setBlockTextureName("psi:psidust_block");
         setHardness(0F);
         setStepSound(soundTypeGlass);
         setLightOpacity(0);
