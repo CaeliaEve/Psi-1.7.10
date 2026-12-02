@@ -166,25 +166,8 @@ final class LegacyAssemblerAndSpellScenarios {
     }
 
     private static void loopcast(File directory) throws Exception {
-        PsiNetwork.initialize();
-        PsiPlayerGameplay.register();
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
-        World world = player.worldObj;
-        player.setPosition(20.5D, 64D, 20.5D);
-        world.getChunkFromBlockCoords(20, 20);
-        EmbeddedChannel transport = LegacyEnergyNetworkScenarios.transport(player);
-        FMLCommonHandler common = FMLCommonHandler.instance();
-        FMLServerHandler server = FMLServerHandler.instance();
-        Field delegate = FMLCommonHandler.class.getDeclaredField("sidedDelegate");
-        Field instance = FMLServerHandler.class.getDeclaredField("server");
-        delegate.setAccessible(true);
-        instance.setAccessible(true);
-        Object oldDelegate = delegate.get(common);
-        Object oldInstance = instance.get(server);
-        delegate.set(common, server);
-        instance.set(server, player.mcServer);
-        player.mcServer.getConfigurationManager().playerEntityList.add(player);
-        try {
+        withLoopcastPlayer(directory, (player, transport) -> {
+            World world = player.worldObj;
             ItemStack cad = cad();
             ItemStack bullet = new ItemStack(ModSpellItems.SPELL_BULLET_LOOP);
             SpellDocument spell = new SpellDocument("loopcast smite", new UUID(0, 1));
@@ -236,6 +219,35 @@ final class LegacyAssemblerAndSpellScenarios {
             ModCADItem.CAD.onItemRightClick(cad, world, player);
             assertFalse(data.loopcasting(), "the client stops immediately before the server reply");
             assertNull(transport.readOutbound());
+        });
+    }
+
+    interface LoopcastScenario {
+
+        void run(EntityPlayerMP player, EmbeddedChannel transport);
+    }
+
+    static void withLoopcastPlayer(File directory, LoopcastScenario scenario) throws Exception {
+        PsiNetwork.initialize();
+        PsiPlayerGameplay.register();
+        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        World world = player.worldObj;
+        player.setPosition(20.5D, 64D, 20.5D);
+        world.getChunkFromBlockCoords(20, 20);
+        EmbeddedChannel transport = LegacyEnergyNetworkScenarios.transport(player);
+        FMLCommonHandler common = FMLCommonHandler.instance();
+        FMLServerHandler server = FMLServerHandler.instance();
+        Field delegate = FMLCommonHandler.class.getDeclaredField("sidedDelegate");
+        Field instance = FMLServerHandler.class.getDeclaredField("server");
+        delegate.setAccessible(true);
+        instance.setAccessible(true);
+        Object oldDelegate = delegate.get(common);
+        Object oldInstance = instance.get(server);
+        delegate.set(common, server);
+        instance.set(server, player.mcServer);
+        player.mcServer.getConfigurationManager().playerEntityList.add(player);
+        try {
+            scenario.run(player, transport);
         } finally {
             Object packet;
             while ((packet = transport.readOutbound()) != null) {
@@ -243,6 +255,7 @@ final class LegacyAssemblerAndSpellScenarios {
             }
             transport.finish();
             world.isRemote = false;
+            player.mcServer.getConfigurationManager().playerEntityList.remove(player);
             delegate.set(common, oldDelegate);
             instance.set(server, oldInstance);
         }
@@ -331,7 +344,16 @@ final class LegacyAssemblerAndSpellScenarios {
         }
     }
 
-    private static void assertLoopSync(EmbeddedChannel channel, EntityPlayer player, boolean active, int hand) {
+    static void assertLoopSync(EmbeddedChannel channel, EntityPlayer player, boolean active, int hand) {
+        assertLoopSyncs(channel, player, active, hand, 1);
+    }
+
+    static void assertNoLoopSync(EmbeddedChannel channel) {
+        assertLoopSyncs(channel, null, false, 0, 0);
+    }
+
+    private static void assertLoopSyncs(EmbeddedChannel channel, EntityPlayer player, boolean active, int hand,
+        int expectedCount) {
         Object next;
         int messages = 0;
         while ((next = channel.readOutbound()) != null) {
@@ -339,6 +361,7 @@ final class LegacyAssemblerAndSpellScenarios {
             FMLProxyPacket packet = (FMLProxyPacket) next;
             try {
                 if (packet.payload().readUnsignedByte() != 9) continue;
+                assertNotNull(player, "unexpected loopcast sync");
                 MessageLoopcastSync state = new MessageLoopcastSync();
                 state.fromBytes(packet.payload());
                 assertEquals(player.getEntityId(), state.entityId());
@@ -349,10 +372,10 @@ final class LegacyAssemblerAndSpellScenarios {
                 packet.payload().release();
             }
         }
-        assertEquals(1, messages);
+        assertEquals(expectedCount, messages, "number of loopcast sync packets");
     }
 
-    private static ItemStack cad() {
+    static ItemStack cad() {
         return ItemCAD.makeCAD(component("cad_assembly_psimetal", 1),
             component("cad_core_radiative", 1), component("cad_socket_huge", 1));
     }

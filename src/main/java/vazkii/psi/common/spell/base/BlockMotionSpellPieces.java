@@ -96,14 +96,11 @@ public final class BlockMotionSpellPieces {
             || world.getTileEntity(pos.posX, pos.posY, pos.posZ) != null) return true;
         int meta = world.getBlockMetadata(pos.posX, pos.posY, pos.posZ);
         world.setBlockToAir(pos.posX, pos.posY, pos.posZ);
-        if (!world.spawnEntityInWorld(
-            new EntityFallingBlock(
-                world,
-                pos.posX + 0.5D,
-                pos.posY + 0.5D,
-                pos.posZ + 0.5D,
-                block,
-                meta))) {
+        EntityFallingBlock falling = new EntityFallingBlock(
+            world, pos.posX + 0.5D, pos.posY + 0.5D, pos.posZ + 0.5D, block, meta);
+        // The first vanilla tick expects the source block, which the spell already removed.
+        falling.field_145812_b = 1;
+        if (!world.spawnEntityInWorld(falling)) {
             world.setBlock(pos.posX, pos.posY, pos.posZ, block, meta, 3);
         }
         return true;

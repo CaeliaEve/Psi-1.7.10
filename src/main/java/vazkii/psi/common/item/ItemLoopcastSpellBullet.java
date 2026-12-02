@@ -33,7 +33,12 @@ public final class ItemLoopcastSpellBullet extends ItemSpellBullet {
         if (!stopIfLoopcasting(stack, context.caster, data)) {
             data.setLoopcastState(true, hand);
             context.safeExecute();
-            NetworkPlayerPsiSync.INSTANCE.sendLoopcast(context.caster, true, hand);
+            if (context.stopped) {
+                data.setLoopcastState(false, 0);
+                NetworkPlayerPsiSync.INSTANCE.sendLoopcast(context.caster, false, 0);
+            } else {
+                NetworkPlayerPsiSync.INSTANCE.sendLoopcast(context.caster, true, hand);
+            }
         }
         return new ArrayList<>();
     }
@@ -46,6 +51,7 @@ public final class ItemLoopcastSpellBullet extends ItemSpellBullet {
             if (!stopIfLoopcasting(stack, context.caster, data)) {
                 data.setLoopcastState(true, hand);
                 context.safePredict();
+                if (context.stopped) data.setLoopcastState(false, 0);
             }
         }
     }
@@ -53,13 +59,13 @@ public final class ItemLoopcastSpellBullet extends ItemSpellBullet {
     /** Called by the CAD continuation path when a loopcast tick is accepted. */
     public boolean loopcastSpell(ItemStack stack, SpellContext context) {
         context.safeExecute();
-        return true;
+        return !context.stopped;
     }
 
     @Override
     public boolean predictLoopcastSpell(ItemStack stack, SpellContext context) {
         context.safePredict();
-        return true;
+        return !context.stopped;
     }
 
     @Override

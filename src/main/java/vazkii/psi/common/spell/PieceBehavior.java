@@ -56,6 +56,10 @@ public interface PieceBehavior {
 
         void stop();
 
+        default void breakLoop() {
+            stop();
+        }
+
         default void delay(int ticks) {
             throw new UnsupportedOperationException("This execution cannot delay");
         }

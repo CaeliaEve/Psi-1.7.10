@@ -183,7 +183,11 @@ public final class RaycastSpellPieces {
             double distance = MAX_DISTANCE;
             Vec3 start = origin.toVec3D();
             Vec3 end = start.addVector(look.x * distance, look.y * distance, look.z * distance);
-            MovingObjectPosition block = target.worldObj.rayTraceBlocks(start, end, false);
+            // The legacy block raycast mutates its start vector as it steps through blocks.
+            MovingObjectPosition block = target.worldObj.rayTraceBlocks(
+                Vec3.createVectorHelper(start.xCoord, start.yCoord, start.zCoord),
+                Vec3.createVectorHelper(end.xCoord, end.yCoord, end.zCoord),
+                false);
             double blockDistance = block == null || block.hitVec == null
                 ? distance * distance
                 : distanceSquared(start, block.hitVec);

@@ -55,6 +55,13 @@ public final class SpellExecutionContext implements PieceBehavior.Execution {
     }
 
     @Override
+    public void breakLoop() {
+        stop();
+        SpellContext slotContext = cast.slotContext();
+        if (slotContext != null) slotContext.stopped = true;
+    }
+
+    @Override
     public void delay(int ticks) {
         delayTicks = ticks;
     }

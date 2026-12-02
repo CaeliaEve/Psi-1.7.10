@@ -119,7 +119,7 @@ public final class FlowControlSpellPieces {
         }
     }
 
-    private static final class BreakLoop implements PieceBehavior {
+    private static final class BreakLoop implements PieceBehavior, IClientPredictable {
 
         public Kind kind() {
             return Kind.TRICK;
@@ -135,9 +135,13 @@ public final class FlowControlSpellPieces {
 
         public void addToMetadata(PieceDocument piece, SpellMetadata metadata) {}
 
+        public Object executePrediction(PieceDocument piece, Execution execution) {
+            return execute(piece, execution);
+        }
+
         public Object execute(PieceDocument piece, Execution execution) {
             Number value = (Number) execution.parameter(NUMBER);
-            if (value != null && Math.abs(value.doubleValue()) < 1D) execution.stop();
+            if (value != null && Math.abs(value.doubleValue()) < 1D) execution.breakLoop();
             return null;
         }
     }

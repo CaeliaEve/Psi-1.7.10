@@ -28,6 +28,8 @@ public final class SpellContext {
     /** Damage amount supplied by event-driven CAD casters such as Psi armor. */
     public double damageTaken;
     public int loopcastIndex;
+    /** Whether this cast requested that its loopcast end. */
+    public boolean stopped;
     public ItemStack tool;
     public int targetSlot = 1;
     public boolean shiftTargetSlot = true;
