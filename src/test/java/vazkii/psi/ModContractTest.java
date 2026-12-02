@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
 
+import cpw.mods.fml.common.API;
+import cpw.mods.fml.common.MissingModsException;
 import cpw.mods.fml.common.Mod;
 
 class ModContractTest {
@@ -20,13 +22,45 @@ class ModContractTest {
         Mod mod = entry.getAnnotation(Mod.class);
         assertNotNull(mod, "Forge must discover Psi through its real Mod annotation");
         assertEquals("psi", mod.modid());
+        assertEquals("1.7.10-0.1.0", mod.version());
         assertEquals("[1.7.10]", mod.acceptedMinecraftVersions());
         assertTrue(
             mod.dependencies()
-                .contains("required-after:angelica"));
+                .contains("required-after:gtnhlib"));
         assertTrue(
             mod.dependencies()
-                .contains("required-after:gtnhlib"));
+                .contains("after:angelica"));
+        assertTrue(
+            !mod.dependencies()
+                .contains("required-after:angelica"),
+            "Angelica is client-only and must not block dedicated server startup");
+        Package apiPackage = Package.getPackage("vazkii.psi.api");
+        if (apiPackage == null) {
+            try {
+                Class.forName("vazkii.psi.api.PsiAPI", true, getClass().getClassLoader());
+                apiPackage = Package.getPackage("vazkii.psi.api");
+            } catch (ClassNotFoundException absent) {
+                fail("PsiAPI must be present", absent);
+            }
+        }
+        API api = apiPackage.getAnnotation(API.class);
+        assertNotNull(api, "Psi API package must declare @API metadata");
+        assertEquals("psi", api.owner());
+        assertEquals("PsiAPI", api.provides());
+        assertEquals("1", api.apiVersion());
+    }
+
+    @Test
+    void dedicatedServerSkipsAngelicaWhileClientStillRequiresIt() throws Throwable {
+        assertDoesNotThrow(() -> new vazkii.psi.common.CommonProxy().verifyDependencies());
+        Class<?> clientProxy = Class.forName("vazkii.psi.client.ClientProxy", false, getClass().getClassLoader());
+        java.lang.reflect.Method verifyAngelica = clientProxy
+            .getDeclaredMethod("verifyAngelica", java.util.function.Function.class);
+        verifyAngelica.setAccessible(true);
+        java.lang.reflect.InvocationTargetException missing = assertThrows(
+            java.lang.reflect.InvocationTargetException.class,
+            () -> verifyAngelica.invoke(null, (java.util.function.Function<String, ?>) ignored -> null));
+        assertTrue(missing.getCause() instanceof MissingModsException);
     }
 
     // Detects client references in the entry's load, linking, or initialization path.

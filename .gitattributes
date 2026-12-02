@@ -1,2 +1,15 @@
-# Preserve copied CAD definitions byte-for-byte across Windows checkouts.
+# Normalize line endings across Windows, macOS, and Linux checkouts.
+* text=auto eol=lf
+
+# Keep Windows scripts with CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Preserve copied CAD definitions byte-for-byte across checkouts.
 /src/main/resources/data/psi/psi/cad_component/*.json -text
+
+# Treat binary assets strictly as binary.
+*.png binary
+*.ogg binary
+*.jar binary
+*.class binary

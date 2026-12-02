@@ -1,25 +1,19 @@
 Psi was created by Vazkii and its contributors.
-Original project: https://github.com/Vazkii/Psi
-License: https://psi.vazkii.net/license.php
+Original project: https://github.com/VazkiiMods/Psi
+License: https://psi.vazkii.net/license.php (preserved in LICENSE and docs/licenses/psi-license-source.php)
 
-This is an independent, modified Forge 1.7.10 backport project, prepared for
-Caelia with Codex assistance starting on 2026-10-06. It is not an official Psi
-release. The approved source baseline is the local Psi 110 / Minecraft 1.21.1
-snapshot documented in docs/source-inventory.json.
+This repository contains an independent, modified Minecraft 1.7.10 (Forge 10.13.4.1614)
+backport of Psi (based on the upstream Psi 110 / Minecraft 1.21.1 content baseline),
+maintained by CaeliaEve:
+https://github.com/CaeliaEve/Psi-1.7.10
 
-Initial changes establish an isolated GTNH Gradle build and a minimal Forge
-identity. Later migration work must retain original source copyright headers
-and record alterations. No original Psi API classes are copied in this baseline.
+This is NOT an official Psi release by Vazkii. All modifications, 1.7.10 platform
+adaptations, custom wrappers, and adapted assets in this backport remain open source
+under the terms of the Psi License (see LICENSE).
 
-The legacy spell document and NBT codec added in the foundation backport use
-the spell tag names and historical aliases documented by Psi's Spell, SpellGrid,
-and SpellPiece classes in the approved Psi 110 source snapshot. They are new
-storage classes for Minecraft 1.7.10, not copies of those API implementations.
-The legacy grid transform behavior follows the approved Psi source's SpellGrid
-coordinate changes and SpellParam.Side direction mapping. The implementation
-is new code in the independent backport.
-
-Gradle wrapper scripts and JAR originate from the GTNewHorizons ExampleMod1.7.10
-checkout and retain their upstream notices. Gradle is licensed under Apache 2.0.
-Build conventions originate from GTNewHorizons. Runtime dependencies remain
-separate artifacts and retain their own licenses; they are not shaded into Psi.
+Third-party build & runtime components:
+- Gradle wrapper scripts and build conventions originate from Gradle and
+  GTNewHorizons (Gradle is licensed under the Apache License, Version 2.0; see
+  docs/licenses/gradle-wrapper-APACHE-2.0.txt).
+- Runtime dependencies (such as GTNHLib and Angelica) remain external artifacts
+  governed by their own respective licenses and are not bundled into Psi JARs.

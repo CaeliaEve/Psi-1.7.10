@@ -1,0 +1,24 @@
+name: Feature or Compatibility Request
+description: Suggest an enhancement, 1.7.10 mod integration (e.g. NEI, Baubles), or localization update
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clearly describe what you would like added or improved.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation / Mod Compatibility Context
+      description: Explain the gameplay or modpack use case (e.g., NEI handlers, Baubles Exosuit integration).
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Details
+      description: Links, mod versions, or implementation notes if any.

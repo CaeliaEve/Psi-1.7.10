@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream Psi (VazkiiMods/Psi — MC 1.20/1.21+)
+    url: https://github.com/VazkiiMods/Psi
+    about: Upstream repository for modern Minecraft versions. Do NOT report issues from this 1.7.10 backport to VazkiiMods/Psi.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/CaeliaEve/Psi-1.7.10/security/advisories/new
+    about: Report server crash exploits, packet abuse, or item duplication bugs privately.

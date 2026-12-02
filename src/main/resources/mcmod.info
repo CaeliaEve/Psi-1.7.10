@@ -4,14 +4,14 @@
     {
       "modid": "${modId}",
       "name": "${modName}",
-      "description": "Independent Forge 1.7.10 backport of Psi. Partial implementation with CAD components and synchronized player energy; full gameplay port in progress.",
+      "description": "Independent Forge 1.7.10 backport of Psi (upstream Psi 110 baseline), featuring all 173 spell pieces, CADs, Psimetal equipment, Eidos mechanics, and GTNHLib/Angelica compatibility.",
       "version": "${modVersion}",
       "mcversion": "${minecraftVersion}",
-      "url": "https://github.com/Vazkii/Psi",
-      "authorList": ["Vazkii", "Psi contributors"],
-      "credits": "Original Psi by Vazkii and contributors. Independent 1.7.10 platform changes by Caelia with Codex assistance.",
-      "requiredMods": ["angelica", "gtnhlib"],
-      "dependencies": ["angelica", "gtnhlib"],
+      "url": "https://github.com/CaeliaEve/Psi-1.7.10",
+      "authorList": ["Vazkii", "Psi contributors", "CaeliaEve"],
+      "credits": "Original Psi created by Vazkii and Psi contributors (https://github.com/VazkiiMods/Psi). Independent Forge 1.7.10 backport maintained by CaeliaEve.",
+      "requiredMods": ["gtnhlib"],
+      "dependencies": ["gtnhlib", "angelica"],
       "useDependencyInformation": false
     }
   ]

@@ -25,12 +25,20 @@ import com.gtnewhorizon.gtnhlib.blockstate.properties.DirectionBlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 
+import java.util.Collections;
+import java.util.function.Function;
+
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.MissingModsException;
+import cpw.mods.fml.common.ModContainer;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
+import cpw.mods.fml.common.versioning.ArtifactVersion;
+import cpw.mods.fml.common.versioning.VersionParser;
 import vazkii.psi.client.core.handler.ColorizerTextures;
 import vazkii.psi.client.core.handler.HUDHandler;
 import vazkii.psi.client.core.handler.KeybindHandler;
@@ -202,6 +210,22 @@ public final class ClientProxy extends CommonProxy {
             // FXSparkle multiplies this value by three, giving the burst a 15–24 tick lifetime.
             int lifetime = 5 + world.rand.nextInt(4);
             renderer.addEffect(new FXSparkle(world, x, y, z, size, r, g, b, lifetime, mx, my, mz));
+        }
+    }
+
+    @Override
+    public void verifyDependencies() {
+        verifyAngelica(id -> Loader.instance()
+            .getIndexedModList()
+            .get(id));
+    }
+
+    static void verifyAngelica(Function<String, ModContainer> modLookup) {
+        ArtifactVersion required = VersionParser.parseVersionReference("angelica@[2.2.29,)");
+        ModContainer angelica = modLookup.apply("angelica");
+        if (angelica == null || angelica.getProcessedVersion() == null
+            || !required.containsVersion(angelica.getProcessedVersion())) {
+            throw new MissingModsException(Collections.singleton(required));
         }
     }
 

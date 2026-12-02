@@ -36,13 +36,13 @@ import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.ServerPacketQueue;
 import vazkii.psi.common.spell.DelayedSpellHandler;
 
-/** Forge identity for the independent 1.7.10 backport foundation. */
+/** Forge identity for the independent Psi 1.7.10 backport. */
 @Mod(
     modid = "psi",
     name = "Psi",
-    version = "1.7.10-0.1.0-foundation",
+    version = "1.7.10-0.1.0",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:angelica@[2.2.29,);required-after:gtnhlib@[0.11.52,)")
+    dependencies = "required-after:gtnhlib@[0.11.52,);after:angelica@[2.2.29,)")
 public final class Psi {
 
     @Mod.Instance("psi")
@@ -53,6 +53,7 @@ public final class Psi {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        proxy.verifyDependencies();
         File configFile = event.getSuggestedConfigurationFile();
         PsiConfig.load(configFile == null ? new File(event.getModConfigurationDirectory(), "psi.cfg") : configFile);
         ModCADComponents.register();

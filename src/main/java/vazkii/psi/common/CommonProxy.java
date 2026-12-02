@@ -62,6 +62,9 @@ public class CommonProxy {
         return false;
     }
 
+    /** Dedicated servers only require common dependencies verified through @Mod. */
+    public void verifyDependencies() {}
+
     public void registerHandlers() {}
 
     public void conjuredParticles(vazkii.psi.common.block.tile.TileConjured tile) {}

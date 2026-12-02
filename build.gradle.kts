@@ -2,16 +2,25 @@ plugins {
     id("com.gtnewhorizons.gtnhconvention")
 }
 
-version = "1.7.10-0.1.0-foundation"
+version = "1.7.10-0.1.0"
 
-// The shared convention installs formatters for languages absent from this
-// Java project; its Kotlin formatter crashes before empty-source detection.
-extensions.configure<com.diffplug.gradle.spotless.SpotlessExtension> {
+// The shared convention may install formatters for languages absent from this
+// Java project when Spotless is enabled.
+extensions.findByType<com.diffplug.gradle.spotless.SpotlessExtension>()?.apply {
     if (fileTree("src") { include("**/*.kt") }.isEmpty) {
         kotlin { clearSteps() }
     }
     if (fileTree("src") { include("**/*.scala") }.isEmpty) {
         scala { clearSteps() }
+    }
+}
+
+// Angelica is client-only and must not be loaded into dedicated server dev runs.
+tasks.withType<com.gtnewhorizons.retrofuturagradle.minecraft.RunMinecraftTask>().configureEach {
+    if (side == com.gtnewhorizons.retrofuturagradle.util.Distribution.DEDICATED_SERVER) {
+        doFirst {
+            classpath = classpath.filter { !it.name.contains("Angelica", ignoreCase = true) }
+        }
     }
 }
 

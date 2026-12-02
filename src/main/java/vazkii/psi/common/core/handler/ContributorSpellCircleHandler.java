@@ -2,7 +2,8 @@ package vazkii.psi.common.core.handler;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.net.URL;
+import java.net.URI;
+import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
@@ -53,12 +54,17 @@ public final class ContributorSpellCircleHandler {
     public static synchronized void firstStart() {
         if (startedLoading) return;
         Thread loader = new Thread(() -> {
-            try (InputStreamReader reader = new InputStreamReader(
-                new URL("https://raw.githubusercontent.com/VazkiiMods/Psi/master/contributors.properties").openStream(),
-                StandardCharsets.UTF_8)) {
-                Properties props = new Properties();
-                props.load(reader);
-                load(props);
+            try {
+                URLConnection connection = URI.create("https://raw.githubusercontent.com/VazkiiMods/Psi/master/contributors.properties")
+                    .toURL()
+                    .openConnection();
+                connection.setConnectTimeout(5000);
+                connection.setReadTimeout(5000);
+                try (InputStreamReader reader = new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8)) {
+                    Properties props = new Properties();
+                    props.load(reader);
+                    load(props);
+                }
             } catch (IOException error) {
                 LOGGER.info("Could not load contributors list. Offline contributor colors use the normal fallback.");
             }

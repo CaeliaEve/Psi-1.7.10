@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a crash, spell defect, rendering glitch, or compatibility bug in Psi 1.7.10
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **Psi for Forge 1.7.10**!
+        Please make sure this bug reproduces on the latest release and report 1.7.10 issues here (not to upstream `VazkiiMods/Psi`).
+  - type: input
+    id: mod_version
+    attributes:
+      label: Psi 1.7.10 Version
+      placeholder: e.g. 1.7.10-0.1.0 (or commit hash)
+    validations:
+      required: true
+  - type: input
+    id: env_versions
+    attributes:
+      label: Minecraft / Forge / Dependencies
+      description: Include GTNHLib, Angelica, lwjgl3ify (if used), Java version, and OptiFine check.
+      placeholder: "Forge 10.13.4.1614, GTNHLib 0.11.52, Angelica 2.2.29, Java 8 / 21 / 25"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Singleplayer (Client)
+        - Multiplayer Client + Dedicated Server
+        - Dedicated Server Only
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps
+      description: Step-by-step instructions to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: spell_or_logs
+    attributes:
+      label: Spell Export / Crash Report / Logs
+      description: Paste exported spell JSON, `latest.log`, or crash-report snippet if applicable.
+      render: text

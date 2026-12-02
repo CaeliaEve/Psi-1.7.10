@@ -3,7 +3,11 @@ build/
 run/
 /logs/
 .idea/
+.vscode/
 *.iml
 .superpowers/sdd/**/evidence/*.jar
 hs_err_pid*.log
+crash-reports/
 .mixin.out/
+.DS_Store
+Thumbs.db
