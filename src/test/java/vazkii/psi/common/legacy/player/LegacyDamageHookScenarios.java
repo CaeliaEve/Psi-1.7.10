@@ -30,6 +30,7 @@ import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellRuntimeException;

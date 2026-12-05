@@ -18,9 +18,9 @@ import vazkii.psi.client.gui.PsiGuiRender;
 import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.ItemExosuitController;
 import vazkii.psi.common.item.ItemFlashRing;
-import vazkii.psi.common.legacy.player.PlayerPsiState;
-import vazkii.psi.common.legacy.player.PsiPlayerEnergyView;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerEnergyView;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** The in-game Psi meter and selected spell preview. */
 public final class HUDHandler {

@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import vazkii.psi.common.legacy.player.PsiDamageHook;
+import vazkii.psi.common.player.PsiDamageHook;
 
 @Mixin(EntityPlayer.class)
 public abstract class EntityPlayerDamageMixin {

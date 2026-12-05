@@ -6,8 +6,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellContext;
 
 /** CAD-only bullet that executes its spell once per continued loopcast. */

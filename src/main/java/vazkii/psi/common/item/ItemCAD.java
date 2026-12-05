@@ -38,7 +38,7 @@ import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.cad.CADData;
 import vazkii.psi.common.cad.CADSpellAcceptor;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.InfusionCrafting;
 import vazkii.psi.common.spell.SpellCasting;
 import vazkii.psi.common.spell.SpellContext;

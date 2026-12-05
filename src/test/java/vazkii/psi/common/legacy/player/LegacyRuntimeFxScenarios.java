@@ -39,6 +39,8 @@ import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.item.component.ItemCADColorizer;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 final class LegacyRuntimeFxScenarios {
 

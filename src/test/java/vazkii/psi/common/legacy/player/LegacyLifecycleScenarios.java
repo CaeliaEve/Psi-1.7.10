@@ -15,6 +15,11 @@ import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerAttributes;
+import vazkii.psi.common.player.PsiPlayerLifecycle;
+import vazkii.psi.common.player.PsiPlayerProperties;
+
 public final class LegacyLifecycleScenarios {
 
     public static void run(String scenario, File directory) throws Exception {

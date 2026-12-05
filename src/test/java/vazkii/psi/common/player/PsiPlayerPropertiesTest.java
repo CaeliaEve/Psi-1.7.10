@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.common.player;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,6 +8,8 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher;
 
 class PsiPlayerPropertiesTest {
 

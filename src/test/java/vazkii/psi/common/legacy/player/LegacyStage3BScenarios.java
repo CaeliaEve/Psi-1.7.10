@@ -37,6 +37,8 @@ import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;

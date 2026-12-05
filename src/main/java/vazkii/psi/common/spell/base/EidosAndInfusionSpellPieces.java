@@ -9,8 +9,8 @@ import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 
 import vazkii.psi.api.internal.Vector3;
-import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.InfusionCrafting;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;

@@ -18,9 +18,9 @@ import vazkii.psi.api.spell.PreSpellCastEvent;
 import vazkii.psi.api.spell.SpellCastEvent;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.ItemLoopcastSpellBullet;
-import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
-import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PsiEnergyRuntime;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** Shared admission/payment with authoritative server execution and opt-in client prediction. */
 public final class SpellCasting {

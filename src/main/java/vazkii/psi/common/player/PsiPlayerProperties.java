@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.common.player;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;

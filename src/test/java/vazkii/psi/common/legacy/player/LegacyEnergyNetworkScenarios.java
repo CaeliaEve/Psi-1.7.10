@@ -36,6 +36,10 @@ import vazkii.psi.common.network.message.MessageBlink;
 import vazkii.psi.common.network.message.MessageDataSync;
 import vazkii.psi.common.network.message.MessageDeductPsi;
 import vazkii.psi.common.network.message.MessagePsiOverflow;
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PsiEnergyRuntime;
+import vazkii.psi.common.player.PsiPlayerEnergyView;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** Exercises production packets/queues through the wrapper's registered native codec. */
 public final class LegacyEnergyNetworkScenarios {

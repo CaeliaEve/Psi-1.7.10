@@ -47,6 +47,8 @@ import vazkii.psi.common.item.tool.ItemPsimetalAxe;
 import vazkii.psi.common.item.tool.ItemPsimetalPickaxe;
 import vazkii.psi.common.item.tool.ItemPsimetalShovel;
 import vazkii.psi.common.item.tool.ItemPsimetalSword;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.PieceBehavior;

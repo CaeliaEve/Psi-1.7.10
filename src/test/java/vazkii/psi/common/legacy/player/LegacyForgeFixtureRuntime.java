@@ -25,6 +25,8 @@ import cpw.mods.fml.relauncher.FMLInjectionData;
 import cpw.mods.fml.relauncher.FMLRelaunchLog;
 import cpw.mods.fml.relauncher.Side;
 
+import vazkii.psi.common.player.PsiPlayerProperties;
+
 public final class LegacyForgeFixtureRuntime {
 
     public static void run(String scenario, File directory) throws Exception {

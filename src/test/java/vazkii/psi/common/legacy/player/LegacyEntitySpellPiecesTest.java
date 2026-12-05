@@ -66,6 +66,8 @@ import vazkii.psi.api.spell.ISpellImmune;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.ClientProxy;
 import vazkii.psi.common.CommonProxy;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;

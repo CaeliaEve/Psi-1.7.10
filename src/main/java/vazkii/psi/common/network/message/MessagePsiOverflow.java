@@ -1,7 +1,7 @@
 package vazkii.psi.common.network.message;
 
 import io.netty.buffer.ByteBuf;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 public final class MessagePsiOverflow implements EnergyMessage {
 

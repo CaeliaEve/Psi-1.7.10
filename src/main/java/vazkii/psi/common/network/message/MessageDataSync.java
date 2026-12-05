@@ -4,7 +4,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import io.netty.buffer.ByteBuf;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** Full persisted state, isolated both at construction and after native decoding. */
 public final class MessageDataSync implements EnergyMessage {

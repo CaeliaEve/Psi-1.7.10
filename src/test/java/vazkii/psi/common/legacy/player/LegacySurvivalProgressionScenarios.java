@@ -39,6 +39,7 @@ import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModPsiItems;
 import vazkii.psi.common.item.base.ModRecipes;
 import vazkii.psi.common.item.base.ModSpellItems;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.InfusionCrafting;
 import vazkii.psi.common.spell.InfusionCrafting.Kind;
 import vazkii.psi.common.spell.SpellDocument;

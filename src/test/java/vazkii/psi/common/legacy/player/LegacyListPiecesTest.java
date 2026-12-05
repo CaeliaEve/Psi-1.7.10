@@ -17,6 +17,7 @@ import org.junit.jupiter.api.io.TempDir;
 import cpw.mods.fml.common.discovery.ASMDataTable;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import vazkii.psi.Psi;
+import vazkii.psi.common.player.PlayerPsiState;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 class LegacyListPiecesTest {

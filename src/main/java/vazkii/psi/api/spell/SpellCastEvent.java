@@ -4,7 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 

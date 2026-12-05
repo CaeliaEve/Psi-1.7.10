@@ -34,6 +34,11 @@ import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.embedded.EmbeddedChannel;
 
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PsiEnergyRuntime;
+import vazkii.psi.common.player.PsiPlayerAttributes;
+import vazkii.psi.common.player.PsiPlayerProperties;
+
 /** Literal expectations through native damage, armor, Forge events and owner transport. */
 public final class LegacyDamageHookMatrix {
 

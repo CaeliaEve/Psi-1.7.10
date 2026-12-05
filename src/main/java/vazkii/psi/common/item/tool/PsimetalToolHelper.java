@@ -20,10 +20,10 @@ import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.base.ModPsiItems;
-import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
-import vazkii.psi.common.legacy.player.PlayerPsiState;
-import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.NetworkPlayerPsiSync;
+import vazkii.psi.common.player.PlayerPsiState;
+import vazkii.psi.common.player.PsiEnergyRuntime;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 

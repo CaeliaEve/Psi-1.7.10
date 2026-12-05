@@ -5,8 +5,8 @@ import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.eventhandler.Cancelable;
 import cpw.mods.fml.common.eventhandler.Event;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.player.PsiRegeneration;
+import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiRegeneration;
 
 /** Cancellable snapshot of one regeneration tick; modifiers preserve source numeric ordering. */
 @Cancelable

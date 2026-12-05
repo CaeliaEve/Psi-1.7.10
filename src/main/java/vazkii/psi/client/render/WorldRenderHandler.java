@@ -19,7 +19,7 @@ import vazkii.psi.api.cad.EnumCADComponent;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.client.render.entity.RenderSpellCircle;
 import vazkii.psi.common.item.ItemVectorRuler;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** Draws world markers relative to the same camera origin as vanilla's entity renderers. */
 public final class WorldRenderHandler {

@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.common.player;
 
 /**
  * Isolated numeric allocation from RegenPsiEvent. A game adapter owns event cancellation

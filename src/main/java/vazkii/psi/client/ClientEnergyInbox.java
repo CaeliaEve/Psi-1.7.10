@@ -6,7 +6,7 @@ import java.util.Queue;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.INetHandler;
 
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.network.message.EnergyMessage;
 
 /** Connection-scoped FIFO: the network thread only copies, the game thread applies. */

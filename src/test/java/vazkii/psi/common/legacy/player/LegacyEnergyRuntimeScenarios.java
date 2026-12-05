@@ -18,6 +18,9 @@ import vazkii.psi.api.cad.CADStatEvent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.RegenPsiEvent;
 import vazkii.psi.common.item.ItemCAD;
+import vazkii.psi.common.player.PlayerPsiSync;
+import vazkii.psi.common.player.PsiEnergyRuntime;
+import vazkii.psi.common.player.PsiPlayerProperties;
 
 /** Literal, source-worked scenarios through actual Minecraft players, CADs and Forge event dispatch. */
 public final class LegacyEnergyRuntimeScenarios {

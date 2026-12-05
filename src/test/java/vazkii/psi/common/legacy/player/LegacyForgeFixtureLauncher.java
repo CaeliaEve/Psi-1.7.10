@@ -11,9 +11,11 @@ import java.util.Set;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 
-final class LegacyForgeFixtureLauncher {
+import vazkii.psi.common.player.PlayerPsiState;
 
-    static void run(String scenario, File directory) throws Throwable {
+public final class LegacyForgeFixtureLauncher {
+
+    public static void run(String scenario, File directory) throws Throwable {
         ClassLoader context = Thread.currentThread()
             .getContextClassLoader();
         LaunchClassLoader original = Launch.classLoader;

@@ -29,6 +29,8 @@ import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.cad.CADData;
+import vazkii.psi.common.player.PsiPlayerAttributes;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
 /** Real registered CAD stacks and native FML player ticks; no ItemStack or listener mocks. */

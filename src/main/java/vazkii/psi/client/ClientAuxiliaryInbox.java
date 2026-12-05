@@ -12,7 +12,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 
 import vazkii.psi.client.fx.FXSparkle;
-import vazkii.psi.common.legacy.player.PsiPlayerProperties;
+import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.network.message.MessageEidosSync;
 import vazkii.psi.common.network.message.MessageLoopcastSync;
 import vazkii.psi.common.network.message.MessageSpamlessChat;
