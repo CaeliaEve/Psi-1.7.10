@@ -9,7 +9,6 @@ import net.minecraft.util.Vec3;
 import org.junit.jupiter.api.Test;
 
 import vazkii.psi.api.internal.Vector3;
-import vazkii.psi.common.legacy.spell.PieceDocument;
 
 class SelectorSpellPiecesTest {
 

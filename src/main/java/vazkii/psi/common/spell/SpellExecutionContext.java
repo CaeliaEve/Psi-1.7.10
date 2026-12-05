@@ -6,8 +6,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import vazkii.psi.common.legacy.spell.SpellDocument;
-
 /** Remaining actions, results and suspension state owned by one cast session. */
 public final class SpellExecutionContext implements PieceBehavior.Execution {
 

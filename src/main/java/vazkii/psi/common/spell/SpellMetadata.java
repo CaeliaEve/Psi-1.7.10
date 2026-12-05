@@ -10,7 +10,6 @@ import net.minecraft.item.ItemStack;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.spell.EnumSpellStat;
-import vazkii.psi.common.legacy.spell.SpellDocument;
 
 /** Checked raw integer stats with read-time scaling; graph reachability belongs to the compiler. */
 public final class SpellMetadata {

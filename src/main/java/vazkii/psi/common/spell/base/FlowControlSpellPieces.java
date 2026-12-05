@@ -8,7 +8,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import vazkii.psi.api.spell.IClientPredictable;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageSpamlessChat;
 import vazkii.psi.common.spell.PieceBehavior;

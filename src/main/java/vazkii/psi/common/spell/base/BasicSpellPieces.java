@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRedirector;
 import vazkii.psi.common.spell.PieceRegistry;

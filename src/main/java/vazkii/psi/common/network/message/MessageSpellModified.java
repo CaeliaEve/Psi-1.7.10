@@ -7,8 +7,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import io.netty.buffer.ByteBuf;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 
 /** A validated editor document addressed to one live server tile instance. */
 public final class MessageSpellModified implements IMessage {

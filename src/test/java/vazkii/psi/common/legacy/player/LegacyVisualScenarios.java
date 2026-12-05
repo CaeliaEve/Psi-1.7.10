@@ -42,7 +42,7 @@ import vazkii.psi.common.item.armor.ItemPsimetalExosuitHelmet;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.item.component.ItemCADColorizer;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 
 final class LegacyVisualScenarios {
 

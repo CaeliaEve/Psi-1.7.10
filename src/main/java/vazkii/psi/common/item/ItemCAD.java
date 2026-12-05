@@ -39,8 +39,8 @@ import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.cad.CADData;
 import vazkii.psi.common.cad.CADSpellAcceptor;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
-import vazkii.psi.common.legacy.spell.LegacySpellCasting;
+import vazkii.psi.common.spell.InfusionCrafting;
+import vazkii.psi.common.spell.SpellCasting;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.HarvestBlockSpellPieces;
@@ -78,7 +78,7 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
     public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
         ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure,
         int reservoir) {
-        return LegacySpellCasting
+        return SpellCasting
             .cast(world, player, data, bullet, cad, cooldown, particles, sound, configure, reservoir);
     }
 
@@ -104,7 +104,7 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
         if (ISpellAcceptor.hasSpell(bullet)) {
             cast(world, player, data, bullet, stack, 40, 25, 0.5F, null);
         } else if (!world.isRemote && isTruePlayer(player)) {
-            LegacyInfusionCrafting.craft(player, LegacyInfusionCrafting.Kind.PSIDUST);
+            InfusionCrafting.craft(player, InfusionCrafting.Kind.PSIDUST);
         }
         return stack;
     }

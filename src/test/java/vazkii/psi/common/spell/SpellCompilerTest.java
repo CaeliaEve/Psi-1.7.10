@@ -10,9 +10,6 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-
 class SpellCompilerTest {
 
     @Test

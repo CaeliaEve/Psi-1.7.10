@@ -41,17 +41,17 @@ class SpellMetadataTest {
 
     @Test
     void bandwidthMeasuresAllOccupiedCellsAndResetsForEmptyGrid() throws Exception {
-        vazkii.psi.common.legacy.spell.SpellDocument grid = new vazkii.psi.common.legacy.spell.SpellDocument(
+        SpellDocument grid = new SpellDocument(
             "bounds",
             java.util.UUID.randomUUID());
         SpellMetadata stats = new SpellMetadata();
         stats.setBandwidth(grid);
         assertEquals(0, stats.bandwidth());
-        grid.put(2, 3, new vazkii.psi.common.legacy.spell.PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
-        grid.put(7, 4, new vazkii.psi.common.legacy.spell.PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
+        grid.put(2, 3, new PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
+        grid.put(7, 4, new PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
         stats.setBandwidth(grid);
         assertEquals(6, stats.bandwidth());
-        grid.put(2, 8, new vazkii.psi.common.legacy.spell.PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
+        grid.put(2, 8, new PieceDocument(new net.minecraft.nbt.NBTTagCompound()));
         stats.setBandwidth(grid);
         assertEquals(6, stats.bandwidth());
         grid.put(7, 4, null);

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.message.MessageChangeControllerSlot;
 import vazkii.psi.common.network.message.MessageEidosSync;
 import vazkii.psi.common.network.message.MessageFlashRingSync;

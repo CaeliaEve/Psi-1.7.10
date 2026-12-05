@@ -32,7 +32,7 @@ import vazkii.psi.common.item.armor.ItemPsimetalExosuitBoots;
 import vazkii.psi.common.item.armor.ItemPsimetalExosuitHelmet;
 import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModSpellItems;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageChangeControllerSlot;
 import vazkii.psi.common.network.message.MessageChangeSocketableSlot;

@@ -9,8 +9,6 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 import vazkii.psi.api.spell.IClientPredictable;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
 
 /** Reusable compiled actions; evaluation state belongs to each execution. */
 public final class CompiledSpell {

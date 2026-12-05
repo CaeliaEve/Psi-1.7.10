@@ -16,9 +16,9 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.PieceDocument;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.spell.CompiledSpell;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;

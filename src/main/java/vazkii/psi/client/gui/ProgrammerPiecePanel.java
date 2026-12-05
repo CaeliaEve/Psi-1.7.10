@@ -14,7 +14,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellParameter;
 
 /** Pure search and page state used by both keyboard and mouse selection. */

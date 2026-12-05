@@ -24,7 +24,7 @@ import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.legacy.player.PlayerPsiState;
 import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 
 /** Shared casting, programming and repair for Psimetal equipment. */

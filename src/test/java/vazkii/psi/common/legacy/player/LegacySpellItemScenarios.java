@@ -27,9 +27,9 @@ import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.item.base.ModSpellItems;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.PieceDocument;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 
 /** Real registered items, native NBT, inventory insertion and entity drops. */
 public final class LegacySpellItemScenarios {

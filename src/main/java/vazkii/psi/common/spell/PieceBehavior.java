@@ -3,8 +3,6 @@ package vazkii.psi.common.spell;
 import java.util.List;
 import java.util.function.Supplier;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-
 public interface PieceBehavior {
 
     enum Kind {

@@ -11,8 +11,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
 
-import vazkii.psi.common.legacy.spell.SpellDocument;
-
 class SpellExecutionTest {
 
     @Test

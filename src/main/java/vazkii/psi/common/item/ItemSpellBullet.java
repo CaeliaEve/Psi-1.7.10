@@ -17,7 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import vazkii.psi.Psi;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.BlockProgrammer;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 
 public class ItemSpellBullet extends Item implements ISpellAcceptor.Provider {

@@ -37,9 +37,9 @@ import io.netty.handler.codec.DecoderException;
 import vazkii.psi.Psi;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.programmer.ProgrammerEditQueue;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.PieceDocument;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageSpellModified;
 

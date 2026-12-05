@@ -6,8 +6,8 @@ import java.util.UUID;
 
 import net.minecraft.nbt.NBTTagCompound;
 
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 
 /** An independent spell draft with bounded local edit history. */
 public final class ProgrammerEditor {

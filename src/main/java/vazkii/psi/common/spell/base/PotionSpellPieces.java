@@ -9,7 +9,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellCastContext;

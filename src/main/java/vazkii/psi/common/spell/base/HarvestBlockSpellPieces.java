@@ -18,7 +18,7 @@ import vazkii.psi.api.PsiAPI;
 import vazkii.psi.api.internal.MathHelper;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.core.handler.PsiConfig;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
 /** Native harvesting preserves Forge callbacks and the caster-bound mining manager. */

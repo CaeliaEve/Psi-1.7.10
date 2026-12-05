@@ -11,9 +11,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-
 /** Compiles document snapshots using Psi's reusable Action stack ordering. */
 public final class SpellCompiler {
 

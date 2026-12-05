@@ -12,7 +12,7 @@ import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageBlink;
 import vazkii.psi.common.spell.*;

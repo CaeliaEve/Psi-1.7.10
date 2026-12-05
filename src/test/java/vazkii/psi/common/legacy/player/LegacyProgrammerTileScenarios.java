@@ -26,9 +26,9 @@ import io.netty.buffer.Unpooled;
 import vazkii.psi.Psi;
 import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.block.tile.TileProgrammer;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.PieceDocument;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 
 /** Native preInit registration, real WorldServer/MP, persistence and S35 wire snapshots. */
 public final class LegacyProgrammerTileScenarios {

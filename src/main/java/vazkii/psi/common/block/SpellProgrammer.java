@@ -2,7 +2,7 @@ package vazkii.psi.common.block;
 
 import net.minecraft.entity.player.EntityPlayer;
 
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 
 public interface SpellProgrammer {
 

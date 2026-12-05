@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.spell;
+package vazkii.psi.common.spell;
 
 import static org.junit.jupiter.api.Assertions.*;
 

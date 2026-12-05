@@ -6,7 +6,7 @@ import net.minecraft.item.ItemStack;
 import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 
 /** Programs the selected bullet copy, then commits it to this CAD's magazine on the server. */
 public final class CADSpellAcceptor implements ISpellAcceptor {

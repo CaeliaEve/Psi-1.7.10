@@ -9,9 +9,6 @@ import java.util.function.Consumer;
 
 import net.minecraft.nbt.NBTTagCompound;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-
 final class SpellFixtures {
 
     static final String INPUT = "psi.spellparam.number1";

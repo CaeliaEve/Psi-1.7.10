@@ -8,7 +8,7 @@ import java.util.function.Function;
 
 import net.minecraft.nbt.NBTTagCompound;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellParameter;

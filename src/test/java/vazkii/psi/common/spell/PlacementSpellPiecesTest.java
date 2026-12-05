@@ -31,7 +31,7 @@ class PlacementSpellPiecesTest {
         doc.put(4, 4, piece("trick_switch_target_slot", "_position", 4));
         var value = piece("constant_number").data();
         value.setString("constantValue", "7");
-        doc.put(5, 4, new vazkii.psi.common.legacy.spell.PieceDocument(value));
+        doc.put(5, 4, new vazkii.psi.common.spell.PieceDocument(value));
         CompiledSpell compiled = compile(registry, doc);
         SpellContext first = compiled.execute(s -> {})
             .castContext()

@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.PieceDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellParameter.Side;
 

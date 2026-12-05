@@ -2,8 +2,6 @@ package vazkii.psi.common.spell;
 
 import net.minecraft.nbt.NBTTagCompound;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-
 /** Input type and NBT direction contract for a component parameter. */
 public final class SpellParameter {
 

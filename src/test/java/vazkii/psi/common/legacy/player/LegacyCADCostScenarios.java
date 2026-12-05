@@ -21,7 +21,7 @@ import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModSpellItems;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellMetadata;
 
 /** Native CAD items and Forge stat events, including the public acceptor extension contract. */

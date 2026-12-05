@@ -11,8 +11,8 @@ import net.minecraft.item.ItemStack;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.InfusionCrafting;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceBehavior.Evaluation;
 import vazkii.psi.common.spell.PieceRegistry;
@@ -34,13 +34,13 @@ public final class EidosAndInfusionSpellPieces {
         registry.register("psi:trick_eidos_anchor", new EidosAnchor());
         registry.register("psi:trick_eidos_reversal", new EidosReversal());
         registry.register("psi:selector_sucession_counter", new SuccessCounter());
-        registry.register("psi:trick_infusion", new Infusion(100, 1200, LegacyInfusionCrafting.Kind.INFUSION));
+        registry.register("psi:trick_infusion", new Infusion(100, 1200, InfusionCrafting.Kind.INFUSION));
         registry.register(
             "psi:trick_greater_infusion",
-            new Infusion(250, 2600, LegacyInfusionCrafting.Kind.GREATER_INFUSION));
+            new Infusion(250, 2600, InfusionCrafting.Kind.GREATER_INFUSION));
         registry.register(
             "psi:trick_ebony_ivory",
-            new Infusion(250, 3000, LegacyInfusionCrafting.Kind.EBONY_IVORY));
+            new Infusion(250, 3000, InfusionCrafting.Kind.EBONY_IVORY));
     }
 
     private abstract static class Base implements PieceBehavior {
@@ -185,9 +185,9 @@ public final class EidosAndInfusionSpellPieces {
 
         private final int potency;
         private final int cost;
-        private final LegacyInfusionCrafting.Kind kind;
+        private final InfusionCrafting.Kind kind;
 
-        private Infusion(int potency, int cost, LegacyInfusionCrafting.Kind kind) {
+        private Infusion(int potency, int cost, InfusionCrafting.Kind kind) {
             this.potency = potency;
             this.cost = cost;
             this.kind = kind;
@@ -205,7 +205,7 @@ public final class EidosAndInfusionSpellPieces {
 
         public Object execute(PieceDocument piece, Execution execution) {
             EntityPlayer caster = execution.castContext().caster();
-            LegacyInfusionCrafting.craft(caster, kind);
+            InfusionCrafting.craft(caster, kind);
             return null;
         }
     }

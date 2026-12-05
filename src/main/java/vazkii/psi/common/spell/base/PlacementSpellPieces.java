@@ -19,7 +19,7 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import vazkii.psi.api.internal.MathHelper;
 import vazkii.psi.api.internal.Vector3;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
 /** Placement keeps native item callbacks, with the directional context bridged to legacy player pose. */

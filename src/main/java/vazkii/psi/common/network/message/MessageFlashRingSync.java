@@ -10,8 +10,8 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import io.netty.buffer.ByteBuf;
 import vazkii.psi.common.item.ItemFlashRing;
 import vazkii.psi.common.item.ItemSpellDrive;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 
 /** Serverbound flash ring editor update using the legacy spell document codec. */
 public final class MessageFlashRingSync implements IMessage {

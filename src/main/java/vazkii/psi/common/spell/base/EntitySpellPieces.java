@@ -19,7 +19,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import vazkii.psi.Psi;
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellMetadata;

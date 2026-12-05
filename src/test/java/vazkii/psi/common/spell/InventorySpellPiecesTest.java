@@ -79,7 +79,7 @@ class InventorySpellPiecesTest {
         assertEquals(4, error.y());
         var data = piece("constant_number").data();
         data.setString("constantValue", "18.75");
-        doc.put(4, 4, new vazkii.psi.common.legacy.spell.PieceDocument(data));
+        doc.put(4, 4, new vazkii.psi.common.spell.PieceDocument(data));
         SpellContext owner = new SpellContext();
         owner.shiftTargetSlot = false;
         compile(registry, doc)

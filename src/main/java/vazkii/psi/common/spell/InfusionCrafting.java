@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.spell;
+package vazkii.psi.common.spell;
 
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,7 +22,7 @@ import vazkii.psi.common.network.message.MessageVisualEffect;
  * 1.7.10 bridge for modern Psi trick recipes. The CAD acts on dropped item
  * entities around the caster, matching the native trick-crafting behavior.
  */
-public final class LegacyInfusionCrafting {
+public final class InfusionCrafting {
 
     private static final double CRAFT_RANGE = 8D;
 
@@ -39,7 +39,7 @@ public final class LegacyInfusionCrafting {
         }
     }
 
-    private LegacyInfusionCrafting() {}
+    private InfusionCrafting() {}
 
     public static boolean craft(EntityPlayer player, Kind kind) {
         if (player == null || player.worldObj == null || player.worldObj.isRemote) return false;

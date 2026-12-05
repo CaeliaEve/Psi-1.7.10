@@ -17,7 +17,7 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import vazkii.psi.api.internal.MathHelper;
 import vazkii.psi.api.internal.Vector3;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
 /** Block effects delegated to native item use, explosions and furnace recipes. */

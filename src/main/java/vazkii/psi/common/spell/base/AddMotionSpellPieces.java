@@ -10,7 +10,7 @@ import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.IClientPredictable;
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.common.core.handler.AdditiveMotionHandler;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
 /** Source single/group motion with shared fall-distance and prediction eligibility rules. */

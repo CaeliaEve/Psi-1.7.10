@@ -6,8 +6,6 @@ import java.util.Objects;
 
 import net.minecraft.nbt.NBTTagCompound;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-
 /** Behavior lookup independent of the lossless NBT document model. */
 public final class PieceRegistry {
 

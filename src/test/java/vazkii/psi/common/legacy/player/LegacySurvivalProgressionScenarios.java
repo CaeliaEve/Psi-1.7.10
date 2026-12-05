@@ -39,9 +39,9 @@ import vazkii.psi.common.item.base.ModCADItem;
 import vazkii.psi.common.item.base.ModPsiItems;
 import vazkii.psi.common.item.base.ModRecipes;
 import vazkii.psi.common.item.base.ModSpellItems;
-import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
-import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting.Kind;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.InfusionCrafting;
+import vazkii.psi.common.spell.InfusionCrafting.Kind;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageVisualEffect;
 
@@ -98,15 +98,15 @@ final class LegacySurvivalProgressionScenarios {
 
             EntityItem diamond = drop(player, new ItemStack(Items.diamond), 3D);
             holdCad(player, "gold");
-            assertFalse(LegacyInfusionCrafting.craft(player, Kind.GREATER_INFUSION));
-            assertTrue(LegacyInfusionCrafting.craft(player, Kind.INFUSION));
+            assertFalse(InfusionCrafting.craft(player, Kind.GREATER_INFUSION));
+            assertTrue(InfusionCrafting.craft(player, Kind.INFUSION));
             assertStack(ModPsiItems.PSIMETAL, 2, gold.getEntityItem());
             assertStack(Items.diamond, 1, diamond.getEntityItem());
             assertCraftEffect(transport, gold);
 
             holdCad(player, "ebony_psimetal");
             EntityItem assembly = drop(player, new ItemStack(ModCADComponents.get("cad_assembly_gold")), 4D);
-            assertTrue(LegacyInfusionCrafting.craft(player, Kind.GREATER_INFUSION));
+            assertTrue(InfusionCrafting.craft(player, Kind.GREATER_INFUSION));
             assertStack(ModPsiItems.PSIGEM, 1, diamond.getEntityItem());
             assertStack(ModCADComponents.get("cad_assembly_psimetal"), 1, assembly.getEntityItem());
 
@@ -115,14 +115,14 @@ final class LegacySurvivalProgressionScenarios {
             EntityItem charcoal = drop(player, new ItemStack(Items.coal, 4, 1), 2D);
             EntityItem quartz = drop(player, new ItemStack(Items.quartz, 5), 2D);
             EntityItem anotherDiamond = drop(player, new ItemStack(Items.diamond), 3D);
-            assertTrue(LegacyInfusionCrafting.craft(player, Kind.EBONY_IVORY), "lower recipes also work outside the End");
+            assertTrue(InfusionCrafting.craft(player, Kind.EBONY_IVORY), "lower recipes also work outside the End");
             assertStack(ModPsiItems.PSIGEM, 1, anotherDiamond.getEntityItem());
             assertStack(Items.coal, 3, coal.getEntityItem());
             assertStack(Items.quartz, 5, quartz.getEntityItem());
 
             world.provider.dimensionId = 1;
             player.dimension = 1;
-            assertTrue(LegacyInfusionCrafting.craft(player, Kind.EBONY_IVORY));
+            assertTrue(InfusionCrafting.craft(player, Kind.EBONY_IVORY));
             assertStack(ModPsiItems.EBONY_SUBSTANCE, 3, coal.getEntityItem());
             assertStack(Items.coal, 4, charcoal.getEntityItem());
             assertEquals(1, charcoal.getEntityItem().getItemDamage());

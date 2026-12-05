@@ -12,7 +12,6 @@ import net.minecraft.util.MovingObjectPosition;
 
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import vazkii.psi.api.PsiAPI;
-import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageSpellError;
 import vazkii.psi.common.spell.base.BasicSpellPieces;

@@ -9,8 +9,6 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.junit.jupiter.api.Test;
 
-import vazkii.psi.common.legacy.spell.PieceDocument;
-
 class PieceRegistryTest {
 
     @Test

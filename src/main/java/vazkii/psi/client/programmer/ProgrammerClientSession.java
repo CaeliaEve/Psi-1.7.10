@@ -13,7 +13,7 @@ import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.block.tile.TileProgrammer.ClientSnapshot;
 import vazkii.psi.common.item.ItemFlashRing;
 import vazkii.psi.common.item.ItemSpellDrive;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.message.MessageFlashRingSync;
 import vazkii.psi.common.network.message.MessageSpellModified;
 

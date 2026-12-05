@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.spell;
+package vazkii.psi.common.spell;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -21,12 +21,11 @@ import vazkii.psi.common.item.ItemLoopcastSpellBullet;
 import vazkii.psi.common.legacy.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.legacy.player.PsiEnergyRuntime;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
-import vazkii.psi.common.spell.SpellContext;
 
 /** Shared admission/payment with authoritative server execution and opt-in client prediction. */
-public final class LegacySpellCasting {
+public final class SpellCasting {
 
-    private LegacySpellCasting() {}
+    private SpellCasting() {}
 
     public static Optional<ArrayList<Entity>> cast(World world, EntityPlayer player, PsiPlayerProperties data,
         ItemStack bullet, ItemStack cad, int cooldown, int particles, float sound, Consumer<SpellContext> configure,

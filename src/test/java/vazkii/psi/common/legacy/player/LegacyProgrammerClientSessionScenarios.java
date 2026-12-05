@@ -20,8 +20,8 @@ import vazkii.psi.client.programmer.ProgrammerClientSession.State;
 import vazkii.psi.common.block.base.ModProgrammerBlock;
 import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.block.tile.TileProgrammer.ClientSnapshot;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.network.message.MessageSpellModified;
 
 /**
@@ -63,7 +63,7 @@ public final class LegacyProgrammerClientSessionScenarios {
             accepted.document()
                 .name());
         SpellDocument exposedSnapshot = accepted.document();
-        exposedSnapshot.put(0, 0, new vazkii.psi.common.legacy.spell.PieceDocument(number()));
+        exposedSnapshot.put(0, 0, new vazkii.psi.common.spell.PieceDocument(number()));
         assertNull(
             accepted.document()
                 .get(0, 0));
@@ -142,7 +142,7 @@ public final class LegacyProgrammerClientSessionScenarios {
             outgoing.spell()
                 .name());
         SpellDocument exposedDraft = first.document();
-        exposedDraft.put(0, 0, new vazkii.psi.common.legacy.spell.PieceDocument(number()));
+        exposedDraft.put(0, 0, new vazkii.psi.common.spell.PieceDocument(number()));
         assertNull(
             first.document()
                 .get(0, 0));

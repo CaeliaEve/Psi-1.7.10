@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 
 import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.api.spell.ISpellImmune;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.PieceRegistry;
 import vazkii.psi.common.spell.SpellMetadata;

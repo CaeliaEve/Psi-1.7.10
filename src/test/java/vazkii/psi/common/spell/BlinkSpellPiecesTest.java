@@ -9,8 +9,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import org.junit.jupiter.api.Test;
 
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
-import vazkii.psi.common.legacy.spell.PieceDocument;
-import vazkii.psi.common.legacy.spell.SpellDocument;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 
 class BlinkSpellPiecesTest {

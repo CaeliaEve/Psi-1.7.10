@@ -19,7 +19,7 @@ import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.block.BlockConjured;
 import vazkii.psi.common.block.base.ModConjuredBlock;
 import vazkii.psi.common.block.tile.TileConjured;
-import vazkii.psi.common.legacy.spell.PieceDocument;
+import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.*;
 
 public final class ConjureSpellPieces {

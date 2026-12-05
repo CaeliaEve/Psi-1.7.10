@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.spell;
+package vazkii.psi.common.spell;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,7 +17,7 @@ class SpellGridTransformsTest {
     @Test
     void transformsClassExists() {
         try {
-            Class.forName("vazkii.psi.common.legacy.spell.SpellGridTransforms");
+            Class.forName("vazkii.psi.common.spell.SpellGridTransforms");
         } catch (ClassNotFoundException failure) {
             fail("SpellGridTransforms is not implemented", failure);
         }

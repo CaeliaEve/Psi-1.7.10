@@ -23,7 +23,7 @@ import vazkii.psi.client.ClientProxy;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
 import vazkii.psi.client.render.spell.SpellPieceRenderer;
 import vazkii.psi.common.block.tile.TileProgrammer;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 
 /** Source projection drawn immediately on the native client render thread. */
 public final class RenderTileProgrammer extends TileEntitySpecialRenderer {

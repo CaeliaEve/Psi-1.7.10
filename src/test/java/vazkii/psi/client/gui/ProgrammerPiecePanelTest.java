@@ -14,8 +14,8 @@ import org.junit.jupiter.api.Test;
 
 import vazkii.psi.api.spell.wrapper.EntityListWrapper;
 import vazkii.psi.client.programmer.ProgrammerPieceCatalog;
-import vazkii.psi.common.legacy.spell.SpellDocument;
-import vazkii.psi.common.legacy.spell.SpellDocumentCodec;
+import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.spell.SpellParameter;
 
 class ProgrammerPiecePanelTest {

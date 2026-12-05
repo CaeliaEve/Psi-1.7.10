@@ -13,7 +13,7 @@ import vazkii.psi.api.cad.ICAD;
 import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.item.ItemCAD;
-import vazkii.psi.common.legacy.spell.SpellDocument;
+import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellContext;
 
 /** Source-ordered CAD clock, energy tick and synchronization lifecycle. */
