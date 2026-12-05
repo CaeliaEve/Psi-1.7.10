@@ -19,7 +19,7 @@ import com.gtnewhorizon.gtnhmixins.core.GTNHMixinsCore;
 import cpw.mods.fml.relauncher.FMLRelaunchLog;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import cpw.mods.fml.relauncher.Side;
-import vazkii.psi.common.legacy.loading.PsiEarlyMixinLoader;
+import vazkii.psi.common.core.loading.PsiEarlyMixinLoader;
 
 /** Installs the same early config in a fresh official LaunchClassLoader before EntityPlayer loads. */
 public final class LegacyDamageHookBootstrap {

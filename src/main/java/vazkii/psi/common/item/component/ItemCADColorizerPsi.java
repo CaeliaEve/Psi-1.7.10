@@ -6,7 +6,7 @@ import java.util.Locale;
 import net.minecraft.item.ItemStack;
 
 import vazkii.psi.Psi;
-import vazkii.psi.common.client.PsiColorHelper;
+import vazkii.psi.common.core.handler.PsiColorHelper;
 import vazkii.psi.common.core.handler.ContributorSpellCircleHandler;
 
 public final class ItemCADColorizerPsi extends ItemCADColorizer {

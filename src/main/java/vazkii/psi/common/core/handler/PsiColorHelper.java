@@ -1,4 +1,4 @@
-package vazkii.psi.common.client;
+package vazkii.psi.common.core.handler;
 
 import net.minecraft.util.MathHelper;
 

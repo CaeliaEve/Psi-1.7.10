@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.loading;
+package vazkii.psi.common.core.loading;
 
 import java.util.Arrays;
 import java.util.List;
