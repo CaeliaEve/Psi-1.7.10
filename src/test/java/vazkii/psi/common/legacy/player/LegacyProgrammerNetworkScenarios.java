@@ -42,6 +42,7 @@ import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageSpellModified;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /** Real registered codec/handler/MP connection and native SERVER bus; no launched game. */
 public final class LegacyProgrammerNetworkScenarios {
@@ -59,7 +60,7 @@ public final class LegacyProgrammerNetworkScenarios {
             11,
             LegacyEnergyNetworkScenarios.handlerCount(NetworkRegistry.INSTANCE.getChannel("psi", Side.CLIENT)));
         handlerName(server);
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         player.setPosition(0.5, 64.5, 0.5);
         EmbeddedChannel transport = LegacyEnergyNetworkScenarios.transport(player);
@@ -92,7 +93,7 @@ public final class LegacyProgrammerNetworkScenarios {
                 .set(null);
             transport.finish();
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 

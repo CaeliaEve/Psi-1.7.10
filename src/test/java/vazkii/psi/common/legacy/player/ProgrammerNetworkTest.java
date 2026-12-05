@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class ProgrammerNetworkTest {
 
     @TempDir
@@ -12,11 +14,11 @@ class ProgrammerNetworkTest {
 
     @Test
     void registeredEditPacketAppliesOnlyOnServerEndTick() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-network-application", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-network-application", directory.toFile());
     }
 
     @Test
     void staleOrInvalidEditsCannotMutateProgrammerState() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-network-rejection", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-network-rejection", directory.toFile());
     }
 }

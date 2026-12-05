@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 /** Native player attack through the production Mixin startup path. */
 class PsiDamageHookTest {
 
@@ -14,6 +16,6 @@ class PsiDamageHookTest {
     @Test
     void nativePlayerDamageDeductsAfterMitigationAndPersistsOwnerState() throws Throwable {
         // Catches a missing Mixin, an injection in the wrong method, or missing server persistence.
-        LegacyForgeFixtureLauncher.run("damage-hook-basic", directory.toFile());
+        ForgeFixtureLauncher.run("damage-hook-basic", directory.toFile());
     }
 }

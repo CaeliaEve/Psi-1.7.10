@@ -50,10 +50,12 @@ import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageLoopcastSync;
 import vazkii.psi.common.spell.SpellContext;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
-final class LegacyAssemblerAndSpellScenarios {
+public final class LegacyAssemblerAndSpellScenarios {
 
-    static void run(String scenario, File directory) throws Exception {
+    public static void run(String scenario, File directory) throws Exception {
         ModCADComponents.register();
         ModCADItem.register();
         ModSpellItems.register();
@@ -72,15 +74,15 @@ final class LegacyAssemblerAndSpellScenarios {
                     throw new IllegalArgumentException(scenario);
             }
         } finally {
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }
 
     private static void assembler(File directory) {
         ModCADAssemblerBlock.register();
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "assembler");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "assembler");
         TileCADAssembler tile = new TileCADAssembler();
         ContainerCADAssembler container = new ContainerCADAssembler(player.inventory, tile);
         int bulletIndex = slot(container, tile, BULLET_START);
@@ -232,7 +234,7 @@ final class LegacyAssemblerAndSpellScenarios {
     static void withLoopcastPlayer(File directory, LoopcastScenario scenario) throws Exception {
         PsiNetwork.initialize();
         PsiPlayerGameplay.register();
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         World world = player.worldObj;
         player.setPosition(20.5D, 64D, 20.5D);
         world.getChunkFromBlockCoords(20, 20);
@@ -264,7 +266,7 @@ final class LegacyAssemblerAndSpellScenarios {
     }
 
     private static void projectiles(File directory) throws Exception {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         World world = player.worldObj;
         world.setBlock(4, 64, 4, Blocks.stone);
         EntitySpellGrenade grenade = new EntitySpellGrenade(world);

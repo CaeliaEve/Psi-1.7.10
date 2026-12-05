@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsimetalEquipmentTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class PsimetalEquipmentTest {
 
     @Test
     void toolsSocketAndProgramBulletsAndCastWithTheCorrectContext() throws Throwable {
-        LegacyForgeFixtureLauncher.run("psimetal-tools", directory.toFile());
+        ForgeFixtureLauncher.run("psimetal-tools", directory.toFile());
     }
 
     @Test
     void armorRepairsAndTracksConsecutiveCastsForTheSelector() throws Throwable {
-        LegacyForgeFixtureLauncher.run("psimetal-armor", directory.toFile());
+        ForgeFixtureLauncher.run("psimetal-armor", directory.toFile());
     }
 
     @Test
     void lightSensorRespondsToTransitionsAcrossCombinedLightSeven() throws Throwable {
-        LegacyForgeFixtureLauncher.run("psimetal-light", directory.toFile());
+        ForgeFixtureLauncher.run("psimetal-light", directory.toFile());
     }
 }

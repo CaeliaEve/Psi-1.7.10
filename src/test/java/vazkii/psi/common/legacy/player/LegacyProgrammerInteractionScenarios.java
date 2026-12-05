@@ -40,13 +40,14 @@ import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /** Real manager interaction, registered items/tile, MP S35, and native block-position S29 sound delivery. */
 public final class LegacyProgrammerInteractionScenarios {
 
     public static void run(String scenario, File directory) throws Exception {
         new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         player.setPosition(0.5, 64.5, 2.5); // Deliberately distinct from the sound's block center.
         PsiPlayerProperties.attach(player);
@@ -73,7 +74,7 @@ public final class LegacyProgrammerInteractionScenarios {
             player.mcServer.getConfigurationManager().playerEntityList.remove(player);
             channel.finish();
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 

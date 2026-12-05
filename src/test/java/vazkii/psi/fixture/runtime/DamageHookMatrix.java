@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,9 +38,11 @@ import vazkii.psi.common.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.player.PsiEnergyRuntime;
 import vazkii.psi.common.player.PsiPlayerAttributes;
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.common.legacy.player.LegacyCADItemScenarios;
+import vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios;
 
 /** Literal expectations through native damage, armor, Forge events and owner transport. */
-public final class LegacyDamageHookMatrix {
+public final class DamageHookMatrix {
 
     public static void run(File directory) throws Exception {
         try (Context context = new Context(directory)) {
@@ -321,7 +323,7 @@ public final class LegacyDamageHookMatrix {
         final List<Case> cases = new ArrayList<Case>();
 
         Context(File directory) {
-            first = LegacyEnergyServerFixture.player(directory);
+            first = EnergyServerFixture.player(directory);
         }
 
         Case fresh(String name) throws Exception {

@@ -19,6 +19,7 @@ import vazkii.psi.common.player.PlayerPsiState;
 import vazkii.psi.common.player.PsiPlayerAttributes;
 import vazkii.psi.common.player.PsiPlayerLifecycle;
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 public final class LegacyLifecycleScenarios {
 
@@ -31,11 +32,11 @@ public final class LegacyLifecycleScenarios {
             new cpw.mods.fml.common.event.FMLPreInitializationEvent(
                 new cpw.mods.fml.common.discovery.ASMDataTable(),
                 directory));
-        World world = LegacyPlayerFixture.world(directory);
+        World world = PlayerFixture.world(directory);
         if (scenario.equals("lifecycle-attributes")) {
             ConstructionProbe probe = new ConstructionProbe();
             MinecraftForge.EVENT_BUS.register(probe);
-            EntityPlayer player = LegacyPlayerFixture.player(world, "attributes");
+            EntityPlayer player = PlayerFixture.player(world, "attributes");
             assertTrue(probe.sawEarlyPlayer, "actual constructor event precedes inventory/profile initialization");
             PsiPlayerProperties data = PsiPlayerProperties.get(player);
             assertSame(player, data.boundPlayer());
@@ -111,7 +112,7 @@ public final class LegacyLifecycleScenarios {
             assertNull(mob.getEntityAttribute(PsiPlayerAttributes.REGEN));
             MinecraftForge.EVENT_BUS.unregister(probe);
             MinecraftForge.EVENT_BUS.unregister(PsiPlayerLifecycle.INSTANCE);
-            EntityPlayer unregistered = LegacyPlayerFixture.player(world, "unregistered");
+            EntityPlayer unregistered = PlayerFixture.player(world, "unregistered");
             assertNull(unregistered.getEntityAttribute(PsiPlayerAttributes.TOTAL_PSI));
             assertNull(unregistered.getEntityAttribute(PsiPlayerAttributes.REGEN));
             assertEquals(5000, PsiPlayerAttributes.totalPsi(unregistered));
@@ -120,8 +121,8 @@ public final class LegacyLifecycleScenarios {
             boolean transfer = scenario.equals("lifecycle-transfer");
             world.getGameRules()
                 .setOrCreateGameRule("keepInventory", String.valueOf(scenario.equals("lifecycle-keep")));
-            EntityPlayer oldPlayer = LegacyPlayerFixture.player(world, "old");
-            EntityPlayer newPlayer = LegacyPlayerFixture.player(world, "new");
+            EntityPlayer oldPlayer = PlayerFixture.player(world, "old");
+            EntityPlayer newPlayer = PlayerFixture.player(world, "new");
             PsiPlayerProperties oldData = PsiPlayerProperties.get(oldPlayer);
             NBTTagCompound tag = new NBTTagCompound();
             NBTTagCompound state = new NBTTagCompound();

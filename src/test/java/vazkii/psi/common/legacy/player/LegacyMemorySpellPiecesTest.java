@@ -53,6 +53,9 @@ import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellExecutionContext;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.FeedbackPackets;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
 
 class LegacyMemorySpellPiecesTest {
 
@@ -132,7 +135,7 @@ class LegacyMemorySpellPiecesTest {
     public static final class Runtime {
 
         public static void run(File directory) throws Exception {
-            LegacyForgeFixtureRuntime.run("environment", directory);
+            ForgeFixtureRuntime.run("environment", directory);
             new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
             try {
                 nativeMemory(directory);
@@ -142,7 +145,7 @@ class LegacyMemorySpellPiecesTest {
         }
 
         private static void nativeMemory(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             Events events = null;
             try {
@@ -241,7 +244,7 @@ class LegacyMemorySpellPiecesTest {
                 FMLCommonHandler.instance()
                     .bus()
                     .post(new TickEvent.ServerTickEvent(TickEvent.Phase.END));
-                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.lockedmemory", 4, 4);
+                FeedbackPackets.spellError(channel, "psi.spellerror.lockedmemory", 4, 4);
                 assertNull(channel.readOutbound());
                 assertEquals(
                     a,
@@ -334,7 +337,7 @@ class LegacyMemorySpellPiecesTest {
                 SpellContext bounds = new SpellContext().setPlayer(player)
                     .setCompiledSpell(compile(writer));
                 bounds.safeExecute();
-                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.memoryoutofbounds", 2, 2);
+                FeedbackPackets.spellError(channel, "psi.spellerror.memoryoutofbounds", 2, 2);
                 assertNull(channel.readOutbound());
                 assertFalse(execution(bounds).isMemorySlotLocked(7));
                 assertFalse(
@@ -377,7 +380,7 @@ class LegacyMemorySpellPiecesTest {
                 }
             } finally {
                 net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-                LegacyEnergyServerFixture.cleanup();
+                EnergyServerFixture.cleanup();
             }
         }
 

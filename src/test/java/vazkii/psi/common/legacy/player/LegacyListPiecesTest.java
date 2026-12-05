@@ -19,6 +19,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import vazkii.psi.Psi;
 import vazkii.psi.common.player.PlayerPsiState;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
 
 class LegacyListPiecesTest {
 
@@ -93,15 +95,15 @@ class LegacyListPiecesTest {
     public static final class Runtime {
 
         public static void run(File directory) throws Exception {
-            LegacyForgeFixtureRuntime.run("environment", directory);
+            ForgeFixtureRuntime.run("environment", directory);
             new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
             try {
-                LegacyListPieceScenarios.run(LegacyEnergyServerFixture.player(directory));
+                LegacyListPieceScenarios.run(EnergyServerFixture.player(directory));
             } finally {
                 try {
                     net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
                 } finally {
-                    LegacyEnergyServerFixture.cleanup();
+                    EnergyServerFixture.cleanup();
                 }
             }
         }

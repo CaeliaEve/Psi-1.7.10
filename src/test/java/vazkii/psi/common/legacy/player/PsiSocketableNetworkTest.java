@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiSocketableNetworkTest {
 
     @TempDir
@@ -12,6 +14,6 @@ class PsiSocketableNetworkTest {
 
     @Test
     void registeredServerboundMessagesOnlyApplyOnEndTick() throws Throwable {
-        LegacyForgeFixtureLauncher.run("socketable-network-selected-slot", directory.toFile());
+        ForgeFixtureLauncher.run("socketable-network-selected-slot", directory.toFile());
     }
 }

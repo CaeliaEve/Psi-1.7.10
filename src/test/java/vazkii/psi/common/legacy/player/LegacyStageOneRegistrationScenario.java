@@ -26,9 +26,9 @@ import vazkii.psi.common.block.base.ModConjuredBlock;
 import vazkii.psi.common.item.base.ModPsimetalItems;
 import vazkii.psi.common.item.base.PsiCreativeTab;
 
-final class LegacyStageOneRegistrationScenario {
+public final class LegacyStageOneRegistrationScenario {
 
-    static void run(File directory, ModContainer owner) throws Exception {
+    public static void run(File directory, ModContainer owner) throws Exception {
         Psi.INSTANCE.preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
         assertEquals("psi:psimetal_pickaxe", Item.itemRegistry.getNameForObject(ModPsimetalItems.PSIMETAL_PICKAXE));
         assertEquals("psi:psimetal_exosuit_boots", Item.itemRegistry.getNameForObject(ModPsimetalItems.EXOSUIT_BOOTS));

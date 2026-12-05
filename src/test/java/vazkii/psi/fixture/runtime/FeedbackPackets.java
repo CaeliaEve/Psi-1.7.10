@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,9 +8,9 @@ import io.netty.buffer.ByteBuf;
 import io.netty.channel.embedded.EmbeddedChannel;
 import vazkii.psi.common.network.message.MessageSpellError;
 
-final class LegacyFeedbackPackets {
+public final class FeedbackPackets {
 
-    static <T extends IMessage> T read(EmbeddedChannel channel, int discriminator, T message) {
+    public static <T extends IMessage> T read(EmbeddedChannel channel, int discriminator, T message) {
         FMLProxyPacket packet = assertInstanceOf(FMLProxyPacket.class, channel.readOutbound());
         ByteBuf payload = packet.payload();
         try {
@@ -24,7 +24,7 @@ final class LegacyFeedbackPackets {
         }
     }
 
-    static MessageSpellError spellError(EmbeddedChannel channel, String key, int x, int y) {
+    public static MessageSpellError spellError(EmbeddedChannel channel, String key, int x, int y) {
         MessageSpellError error = read(channel, 11, new MessageSpellError());
         assertEquals(key, error.message());
         assertEquals(x, error.x(), "one-based error column");

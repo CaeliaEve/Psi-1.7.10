@@ -41,22 +41,25 @@ configurations.named("lwjgl3Classpath") {
 }
 
 // Forge's ASM5 transformer must read Java8 fixture listeners and a fresh Java8 event.
-val compileLegacyForgeFixtures = tasks.register<JavaCompile>("compileLegacyForgeFixtures") {
+val compileForgeFixtures = tasks.register<JavaCompile>("compileForgeFixtures") {
     dependsOn(tasks.named("compileJava"))
     source(fileTree("src/test/java") {
+        include("vazkii/psi/fixture/runtime/**/*.java")
+        include("vazkii/psi/fixture/scenarios/**/*.java")
+        // Keep compiling the legacy scenarios and nested runtimes until they move.
         include("**/Legacy*.java")
-        exclude("**/LegacyForgeFixtureLauncher.java")
+        exclude("vazkii/psi/fixture/launcher/**")
     })
     classpath = sourceSets["test"].compileClasspath + files(tasks.named<JavaCompile>("compileJava").flatMap { it.destinationDirectory })
-    destinationDirectory.set(layout.buildDirectory.dir("classes/java/legacyForgeFixtures"))
+    destinationDirectory.set(layout.buildDirectory.dir("classes/java/forgeFixtures"))
     options.release.set(8)
     options.compilerArgs.add("-Xlint:-options")
 }
 
 tasks.withType<Test>().configureEach {
-    dependsOn(tasks.named("downgradeMainClasses"), compileLegacyForgeFixtures)
+    dependsOn(tasks.named("downgradeMainClasses"), compileForgeFixtures)
     systemProperty("psi.fixture.main", layout.buildDirectory.dir("tmp/downgradeMainClasses/main").get().asFile.absolutePath)
-    systemProperty("psi.fixture.classes", compileLegacyForgeFixtures.get().destinationDirectory.get().asFile.absolutePath)
+    systemProperty("psi.fixture.classes", compileForgeFixtures.get().destinationDirectory.get().asFile.absolutePath)
     // The actual fixture classes use MCP names; keep the production SRG refmap and remap it for PREINIT.
     systemProperty("psi.fixture.srgToMcp",
         tasks.named<com.gtnewhorizons.retrofuturagradle.mcp.GenSrgMappingsTask>("generateForgeSrgMappings")

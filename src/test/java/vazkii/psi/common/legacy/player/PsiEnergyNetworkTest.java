@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiEnergyNetworkTest {
 
     @TempDir
@@ -46,6 +48,6 @@ class PsiEnergyNetworkTest {
     }
 
     private void run(String scenario) throws Throwable {
-        LegacyForgeFixtureLauncher.run("energy-network-" + scenario, directory.toFile());
+        ForgeFixtureLauncher.run("energy-network-" + scenario, directory.toFile());
     }
 }

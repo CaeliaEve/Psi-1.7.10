@@ -40,6 +40,8 @@ import vazkii.psi.common.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.player.PsiEnergyRuntime;
 import vazkii.psi.common.player.PsiPlayerEnergyView;
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Exercises production packets/queues through the wrapper's registered native codec. */
 public final class LegacyEnergyNetworkScenarios {
@@ -65,11 +67,11 @@ public final class LegacyEnergyNetworkScenarios {
             }
             if (scenario.endsWith("codec")) codec();
             else {
-                EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "clientenergy");
+                EntityPlayer player = PlayerFixture.player(PlayerFixture.world(directory), "clientenergy");
                 PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
                 if (scenario.endsWith("application")) application(properties);
                 else if (scenario.endsWith("handlers")) {
-                    EntityPlayer nativePlayer = LegacyEnergyServerFixture.player(directory);
+                    EntityPlayer nativePlayer = EnergyServerFixture.player(directory);
                     ((net.minecraft.world.WorldServer) nativePlayer.worldObj).onEntityAdded(nativePlayer);
                     nativePlayer.worldObj.isRemote = true;
                     handlers(nativePlayer, PsiPlayerProperties.attach(nativePlayer));
@@ -80,7 +82,7 @@ public final class LegacyEnergyNetworkScenarios {
                     + " native registered codec/production messages/inbox; no game acceptance");
         } finally {
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
@@ -504,7 +506,7 @@ public final class LegacyEnergyNetworkScenarios {
         FMLPreInitializationEvent event = new FMLPreInitializationEvent(new ASMDataTable(), directory);
         psi.preInit(event);
         psi.preInit(event);
-        EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "tickenergy");
+        EntityPlayer player = PlayerFixture.player(PlayerFixture.world(directory), "tickenergy");
         PsiPlayerProperties properties = PsiPlayerProperties.get(player);
         FMLCommonHandler.instance()
             .bus()
@@ -747,7 +749,7 @@ public final class LegacyEnergyNetworkScenarios {
             .unregister(proxy);
     }
 
-    static EmbeddedChannel transport(net.minecraft.entity.player.EntityPlayerMP player) throws Exception {
+    public static EmbeddedChannel transport(net.minecraft.entity.player.EntityPlayerMP player) throws Exception {
         net.minecraft.network.NetworkManager manager = new net.minecraft.network.NetworkManager(false);
         EmbeddedChannel channel = new EmbeddedChannel(manager);
         manager.setConnectionState(net.minecraft.network.EnumConnectionState.PLAY);
@@ -759,7 +761,7 @@ public final class LegacyEnergyNetworkScenarios {
 
     static void outbound(File directory) throws Exception {
         // Catches send-to-owner being omitted or using the wrong packet/side, through native MP/dispatcher/codec.
-        net.minecraft.entity.player.EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        net.minecraft.entity.player.EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         properties.state()
             .read(full());
@@ -865,7 +867,7 @@ public final class LegacyEnergyNetworkScenarios {
         SimpleNetworkWrapper initial = PsiNetwork.channel();
         psi.preInit(preInit);
         assertSame(initial, PsiNetwork.channel());
-        net.minecraft.entity.player.EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        net.minecraft.entity.player.EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.get(player);
         properties.state()
             .read(full());

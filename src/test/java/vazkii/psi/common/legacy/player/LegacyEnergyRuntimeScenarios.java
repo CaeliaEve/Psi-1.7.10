@@ -21,6 +21,8 @@ import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.player.PlayerPsiSync;
 import vazkii.psi.common.player.PsiEnergyRuntime;
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Literal, source-worked scenarios through actual Minecraft players, CADs and Forge event dispatch. */
 public final class LegacyEnergyRuntimeScenarios {
@@ -48,7 +50,7 @@ public final class LegacyEnergyRuntimeScenarios {
             else tick(scenario, directory);
         } finally {
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
         System.out.println(
             "ENERGY_RUNTIME_EVIDENCE scenario=" + scenario
@@ -71,7 +73,7 @@ public final class LegacyEnergyRuntimeScenarios {
     }
 
     static void tick(String scenario, File directory) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         RecordingSync sync = new RecordingSync(player);
         RegenListener listener = new RegenListener();
@@ -208,7 +210,7 @@ public final class LegacyEnergyRuntimeScenarios {
     }
 
     static void hurt(String scenario, File directory) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         ItemStack cad = LegacyCADItemScenarios.cad();
         player.inventory.mainInventory[0] = cad;
@@ -323,7 +325,7 @@ public final class LegacyEnergyRuntimeScenarios {
     }
 
     static void damage(File directory) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         ItemStack cad = LegacyCADItemScenarios.cad();
         player.inventory.mainInventory[0] = cad;
@@ -359,7 +361,7 @@ public final class LegacyEnergyRuntimeScenarios {
     }
 
     static void boundaries(File directory) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         RecordingSync sync = new RecordingSync(player);
         // Catches stored=-1 early return, duplicate CAD consumption, unconditional sync/client damage/save, or owner
@@ -476,7 +478,7 @@ public final class LegacyEnergyRuntimeScenarios {
             player.getEntityData()
                 .hasKey("PlayerPersisted"));
         player.worldObj.isRemote = false;
-        EntityPlayer ordinary = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "ordinary");
+        EntityPlayer ordinary = PlayerFixture.player(PlayerFixture.world(directory), "ordinary");
         ordinary.setHealth(20F);
         PsiPlayerProperties ordinaryProperties = PsiPlayerProperties.attach(ordinary);
         state(ordinaryProperties, 20, 0, false);
@@ -506,7 +508,7 @@ public final class LegacyEnergyRuntimeScenarios {
     }
 
     static void save(File directory) {
-        EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "save");
+        EntityPlayer player = PlayerFixture.player(PlayerFixture.world(directory), "save");
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         NBTTagCompound persisted = new NBTTagCompound();
         persisted.setString("otherMod", "keep");

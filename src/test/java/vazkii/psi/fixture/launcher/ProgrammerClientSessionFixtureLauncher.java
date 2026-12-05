@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.launcher;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
@@ -11,10 +11,10 @@ import java.util.Set;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 
-/** Independent narrow launcher. Existing launcher/runtime/fixtures remain unchanged. */
-final class ProgrammerClientSessionFixtureLauncher {
+/** Runs the programmer client session in its own Forge environment. */
+public final class ProgrammerClientSessionFixtureLauncher {
 
-    static void run(String scenario, File directory) throws Throwable {
+    public static void run(String scenario, File directory) throws Throwable {
         ClassLoader context = Thread.currentThread()
             .getContextClassLoader();
         LaunchClassLoader original = Launch.classLoader;
@@ -56,7 +56,7 @@ final class ProgrammerClientSessionFixtureLauncher {
             runtime.registerTransformer("cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer");
             try {
                 // Reuse only the existing official bootstrap, without adding a shared scenario branch.
-                runtime.loadClass("vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime")
+                runtime.loadClass("vazkii.psi.fixture.runtime.ForgeFixtureRuntime")
                     .getMethod("run", String.class, File.class)
                     .invoke(null, "environment", directory);
                 runtime.loadClass("vazkii.psi.common.legacy.player.LegacyProgrammerClientSessionScenarios")

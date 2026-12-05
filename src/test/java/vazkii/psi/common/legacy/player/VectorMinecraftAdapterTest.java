@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class VectorMinecraftAdapterTest {
 
     @TempDir
@@ -12,6 +14,6 @@ class VectorMinecraftAdapterTest {
 
     @Test
     void nativeConversionsPreserveCoordinatesFloorAndIndependence() throws Throwable {
-        LegacyForgeFixtureLauncher.run("vector-adapters", directory.toFile());
+        ForgeFixtureLauncher.run("vector-adapters", directory.toFile());
     }
 }

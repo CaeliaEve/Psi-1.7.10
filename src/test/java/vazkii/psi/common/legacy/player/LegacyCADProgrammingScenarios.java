@@ -33,13 +33,15 @@ import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Real CAD magazine, registered bullet acceptor, MP transport, Forge clone and FML tick bus. */
 public final class LegacyCADProgrammingScenarios {
 
     public static void run(String scenario, File directory) throws Exception {
         new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties data = PsiPlayerProperties.attach(player);
         data.state()
             .availablePsi(1000);
@@ -68,7 +70,7 @@ public final class LegacyCADProgrammingScenarios {
             MinecraftForge.EVENT_BUS.unregister(events);
             channel.finish();
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
@@ -132,7 +134,7 @@ public final class LegacyCADProgrammingScenarios {
                 .write(),
             loaded.state()
                 .write());
-        EntityPlayer clone = LegacyPlayerFixture.player(player.worldObj, "programming-clone");
+        EntityPlayer clone = PlayerFixture.player(player.worldObj, "programming-clone");
         MinecraftForge.EVENT_BUS.post(new Clone(clone, player, true));
         assertEquals(
             0,

@@ -63,6 +63,9 @@ import vazkii.psi.common.spell.SpellExecutionContext;
 import vazkii.psi.common.spell.SpellMetadata;
 import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.FeedbackPackets;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
 
 class LegacyWrapperDelayTest {
 
@@ -143,7 +146,7 @@ class LegacyWrapperDelayTest {
     public static final class Runtime {
 
         public static void run(File directory) throws Exception {
-            LegacyForgeFixtureRuntime.run("environment", directory);
+            ForgeFixtureRuntime.run("environment", directory);
             new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
             DelayedSpellHandler.register(); // An accidental second subscription would shorten every wait below.
             try {
@@ -156,7 +159,7 @@ class LegacyWrapperDelayTest {
         }
 
         private static void paidCast(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             Events events = null;
             try {
@@ -282,7 +285,7 @@ class LegacyWrapperDelayTest {
         }
 
         private static void runtimeBound(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             try {
                 PsiPlayerProperties.attach(player);
@@ -392,7 +395,7 @@ class LegacyWrapperDelayTest {
         }
 
         private static void discardedWork(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             try {
                 PsiPlayerProperties.attach(player);
@@ -418,7 +421,7 @@ class LegacyWrapperDelayTest {
                 error.safeExecute();
                 error.cspell = replacement;
                 tick(TickEvent.Phase.END);
-                LegacyFeedbackPackets.spellError(channel, "psi.spellerror.nan", 1, 4);
+                FeedbackPackets.spellError(channel, "psi.spellerror.nan", 1, 4);
                 error.safeExecute();
                 tick(TickEvent.Phase.END);
                 assertNull(channel.readOutbound(), "failed sessions terminate and retain their original error policy");
@@ -511,7 +514,7 @@ class LegacyWrapperDelayTest {
                 }
             } finally {
                 net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-                LegacyEnergyServerFixture.cleanup();
+                EnergyServerFixture.cleanup();
             }
         }
 

@@ -18,6 +18,7 @@ import vazkii.psi.api.cad.EnumCADComponent;
 import vazkii.psi.api.cad.EnumCADStat;
 import vazkii.psi.api.cad.ICADComponent;
 import vazkii.psi.common.item.base.ModCADComponents;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 public final class LegacyCADScenarios {
 
@@ -114,7 +115,7 @@ public final class LegacyCADScenarios {
                 return ticks[0];
             }
         };
-        net.minecraft.entity.player.EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        net.minecraft.entity.player.EntityPlayerMP player = EnergyServerFixture.player(directory);
         try {
             assertEquals(0F, new vazkii.psi.common.CommonProxy().colorizerTime());
             ItemStack rainbow = new ItemStack(ModCADComponents.get("cad_colorizer_rainbow"));
@@ -280,7 +281,7 @@ public final class LegacyCADScenarios {
             vazkii.psi.Psi.proxy = previous;
             vazkii.psi.common.core.handler.ContributorSpellCircleHandler.load(new java.util.Properties());
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 

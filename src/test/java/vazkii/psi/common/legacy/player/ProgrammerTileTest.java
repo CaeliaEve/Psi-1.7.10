@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class ProgrammerTileTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class ProgrammerTileTest {
 
     @Test
     void registeredTilePersistsSpellLockAndComparatorState() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-tile-storage", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-tile-storage", directory.toFile());
     }
 
     @Test
     void tileOwnershipAndInteractionChecksProtectEdits() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-tile-ownership", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-tile-ownership", directory.toFile());
     }
 
     @Test
     void nativeTilePacketsCopyStateAndInvalidateOldInstances() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-tile-packets", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-tile-packets", directory.toFile());
     }
 }

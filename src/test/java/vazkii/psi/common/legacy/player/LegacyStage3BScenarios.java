@@ -52,13 +52,16 @@ import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.FeedbackPackets;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Native packet and cast fixtures, with a probe at the client GUI opening boundary. */
-final class LegacyStage3BScenarios {
+public final class LegacyStage3BScenarios {
 
-    static void run(String scenario, File directory) throws Exception {
+    public static void run(String scenario, File directory) throws Exception {
         Psi.INSTANCE.preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         EmbeddedChannel transport = LegacyEnergyNetworkScenarios.transport(player);
         try {
             switch (scenario) {
@@ -81,7 +84,7 @@ final class LegacyStage3BScenarios {
         } finally {
             ServerPacketQueue.clear();
             transport.finish();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }
@@ -202,7 +205,7 @@ final class LegacyStage3BScenarios {
         int bulletCost = startingPsi - energy.availablePsi();
         assertTrue(bulletCost > 0);
         assertSame(Blocks.fire, world.getBlock(3, 64, 3));
-        LegacyFeedbackPackets.read(transport, 1, new MessageDeductPsi());
+        FeedbackPackets.read(transport, 1, new MessageDeductPsi());
 
         assertTrue(world.setBlockToAir(3, 64, 3));
         ItemStack ring = new ItemStack(ModSpellItems.FLASH_RING);
@@ -215,7 +218,7 @@ final class LegacyStage3BScenarios {
         assertSame(ring, ring.getItem().onItemRightClick(ring, world, player));
         assertSame(Blocks.fire, world.getBlock(3, 64, 3), "the ring must execute its spell");
         assertEquals(2 * bulletCost, startingPsi - energy.availablePsi());
-        LegacyFeedbackPackets.read(transport, 1, new MessageDeductPsi());
+        FeedbackPackets.read(transport, 1, new MessageDeductPsi());
     }
 
     private static void spamlessChat(EntityPlayerMP player, EmbeddedChannel transport) {
@@ -231,7 +234,7 @@ final class LegacyStage3BScenarios {
 
         List<String> chat = new ArrayList<>();
         EntityPlayer recipient =
-            LegacyPlayerFixture.player(player.worldObj, "chat", message -> chat.add(message.getUnformattedText()));
+            PlayerFixture.player(player.worldObj, "chat", message -> chat.add(message.getUnformattedText()));
         NetHandlerPlayClient connection = new NetHandlerPlayClient(null, null, new NetworkManager(true));
         ClientAuxiliaryInbox inbox = new ClientAuxiliaryInbox();
         inbox.connected(connection);
@@ -249,7 +252,7 @@ final class LegacyStage3BScenarios {
         doc.put(5, 4, number(target));
         if (label != null) doc.put(4, 3, number(label));
         new SpellContext().setPlayer(player).setCompiledSpell(compile(doc)).safeExecute();
-        return LegacyFeedbackPackets.read(transport, 10, new MessageSpamlessChat());
+        return FeedbackPackets.read(transport, 10, new MessageSpamlessChat());
     }
 
     private static void runtimeError(EntityPlayerMP player, EmbeddedChannel transport) {
@@ -264,7 +267,7 @@ final class LegacyStage3BScenarios {
         assertEquals(5, error.x());
         assertEquals(3, error.y());
         new SpellContext().setPlayer(player).setCompiledSpell(compiled).safeExecute();
-        LegacyFeedbackPackets.spellError(transport, error.getMessage(), error.x(), error.y());
+        FeedbackPackets.spellError(transport, error.getMessage(), error.x(), error.y());
         assertNull(transport.readOutbound());
 
         doc.put(3, 1, piece("error_suppressor"));

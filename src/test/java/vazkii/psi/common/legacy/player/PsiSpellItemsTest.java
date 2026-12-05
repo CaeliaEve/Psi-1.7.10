@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiSpellItemsTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class PsiSpellItemsTest {
 
     @Test
     void spellItemsKeepIndependentSpellsThroughNativeNbt() throws Throwable {
-        LegacyForgeFixtureLauncher.run("spell-items-storage", directory.toFile());
+        ForgeFixtureLauncher.run("spell-items-storage", directory.toFile());
     }
 
     @Test
     void programmingOneBulletConservesTheStackWithEitherInventoryOutcome() throws Throwable {
-        LegacyForgeFixtureLauncher.run("spell-items-programming", directory.toFile());
+        ForgeFixtureLauncher.run("spell-items-programming", directory.toFile());
     }
 
     @Test
     void onlySneakingRightClickClearsTheStoredSpell() throws Throwable {
-        LegacyForgeFixtureLauncher.run("spell-items-clear", directory.toFile());
+        ForgeFixtureLauncher.run("spell-items-clear", directory.toFile());
     }
 }

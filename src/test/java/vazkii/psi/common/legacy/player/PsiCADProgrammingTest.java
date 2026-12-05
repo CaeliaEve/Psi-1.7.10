@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiCADProgrammingTest {
 
     @TempDir
@@ -12,11 +14,11 @@ class PsiCADProgrammingTest {
 
     @Test
     void programmingTargetsTheSelectedBulletAndPreservesOtherCadData() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-programming-selected", directory.toFile());
+        ForgeFixtureLauncher.run("cad-programming-selected", directory.toFile());
     }
 
     @Test
     void onlyTenEndTicksReleaseTheProgrammingCastCooldown() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-programming-cooldown", directory.toFile());
+        ForgeFixtureLauncher.run("cad-programming-cooldown", directory.toFile());
     }
 }

@@ -38,11 +38,12 @@ import vazkii.psi.common.network.message.MessageChangeControllerSlot;
 import vazkii.psi.common.network.message.MessageChangeSocketableSlot;
 import vazkii.psi.common.network.message.MessageFlashRingSync;
 import vazkii.psi.common.network.message.MessageTriggerJumpSpell;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /** Exercise the registered client-to-server handlers through Forge on a worker thread. */
-final class LegacySocketableNetworkScenarios {
+public final class LegacySocketableNetworkScenarios {
 
-    static void run(String scenario, File directory) throws Exception {
+    public static void run(String scenario, File directory) throws Exception {
         if (!scenario.endsWith("selected-slot")) throw new IllegalArgumentException(scenario);
         PsiNetwork.initialize();
 
@@ -69,7 +70,7 @@ final class LegacySocketableNetworkScenarios {
         }
         assertEquals(-3, decoded.slot());
 
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         EmbeddedChannel transport = LegacyEnergyNetworkScenarios.transport(player);
         server.attr(NetworkRegistry.NET_HANDLER).set(player.playerNetServerHandler);
         try {
@@ -138,7 +139,7 @@ final class LegacySocketableNetworkScenarios {
             Psi.INSTANCE.serverStopped(new FMLServerStoppedEvent());
             server.attr(NetworkRegistry.NET_HANDLER).set(null);
             transport.finish();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
         }
     }

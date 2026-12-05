@@ -29,6 +29,7 @@ import vazkii.psi.common.block.tile.TileProgrammer;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /** Native preInit registration, real WorldServer/MP, persistence and S35 wire snapshots. */
 public final class LegacyProgrammerTileScenarios {
@@ -46,7 +47,7 @@ public final class LegacyProgrammerTileScenarios {
         new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
         assertSame(registered, GameRegistry.findBlock("psi", "programmer"));
         assertSame(item, GameRegistry.findItem("psi", "programmer"));
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         player.setPosition(0.5, 64.5, 0.5);
         try {
@@ -64,7 +65,7 @@ public final class LegacyProgrammerTileScenarios {
         } finally {
             world.isRemote = false;
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
@@ -181,7 +182,7 @@ public final class LegacyProgrammerTileScenarios {
         assertFalse(tile.canPlayerInteract(owner));
         rejected(tile, owner, guarded);
         owner.isDead = false;
-        EntityPlayerMP away = LegacyEnergyServerFixture.player(new File(directory, "other-world"));
+        EntityPlayerMP away = EnergyServerFixture.player(new File(directory, "other-world"));
         owner.worldObj = away.worldObj;
         assertFalse(tile.canPlayerInteract(owner));
         rejected(tile, owner, guarded);

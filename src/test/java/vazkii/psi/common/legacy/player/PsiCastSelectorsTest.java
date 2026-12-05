@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiCastSelectorsTest {
 
     @TempDir
@@ -12,26 +14,26 @@ class PsiCastSelectorsTest {
 
     @Test
     void explicitContextSelectsLiveCasterFocalPointAndSignedLoopIndex() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cast-selectors-context", directory.toFile());
+        ForgeFixtureLauncher.run("cast-selectors-context", directory.toFile());
     }
 
     @Test
     void playerSelectorsReadLiveSneakingAndSignedEnergyWithoutMutation() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cast-selectors-player-state", directory.toFile());
+        ForgeFixtureLauncher.run("cast-selectors-player-state", directory.toFile());
     }
 
     @Test
     void cadSelectorsReadLiveTimeCapacityAndForgeEventValuesWithoutMutation() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cast-selectors-cad-values", directory.toFile());
+        ForgeFixtureLauncher.run("cast-selectors-cad-values", directory.toFile());
     }
 
     @Test
     void cadSelectorsRejectMissingAmbiguousAndZeroStacksThenRecover() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cast-selectors-cad-errors", directory.toFile());
+        ForgeFixtureLauncher.run("cast-selectors-cad-errors", directory.toFile());
     }
 
     @Test
     void selectorContractsPreserveTypesMetadataCompilationAndLegacyAliases() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cast-selectors-contracts", directory.toFile());
+        ForgeFixtureLauncher.run("cast-selectors-contracts", directory.toFile());
     }
 }

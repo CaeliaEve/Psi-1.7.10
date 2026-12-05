@@ -27,7 +27,7 @@ public final class LegacyCADItemScenarios {
         return new ItemStack(ModCADComponents.get(id));
     }
 
-    static ItemStack cad() {
+    public static ItemStack cad() {
         return ItemCAD.makeCAD(component("cad_assembly_iron"), component("cad_battery_basic"));
     }
 
@@ -35,13 +35,13 @@ public final class LegacyCADItemScenarios {
         return (ICAD) stack.getItem();
     }
 
-    static void raw(ItemStack stack, int value) {
+    public static void raw(ItemStack stack, int value) {
         if (!stack.hasTagCompound()) stack.setTagCompound(new NBTTagCompound());
         stack.getTagCompound()
             .setInteger("storedPsi", value);
     }
 
-    static int raw(ItemStack stack) {
+    public static int raw(ItemStack stack) {
         return stack.getTagCompound()
             .getInteger("storedPsi");
     }

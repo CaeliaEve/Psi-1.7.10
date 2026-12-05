@@ -23,6 +23,7 @@ import vazkii.psi.common.block.tile.TileProgrammer.ClientSnapshot;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;
 import vazkii.psi.common.network.message.MessageSpellModified;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /**
  * Native WorldServer/EntityPlayerMP plus real NetworkManager/EmbeddedChannel.
@@ -37,7 +38,7 @@ public final class LegacyProgrammerClientSessionScenarios {
             else throw new IllegalArgumentException(scenario);
         } finally {
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
@@ -237,7 +238,7 @@ public final class LegacyProgrammerClientSessionScenarios {
 
         Fixture(File directory) {
             ModProgrammerBlock.register();
-            player = LegacyEnergyServerFixture.player(directory);
+            player = EnergyServerFixture.player(directory);
             world = (WorldServer) player.worldObj;
             player.setPosition(0.5D, 64.5D, 0.5D);
             assertTrue(world.setBlock(0, 64, 0, GameRegistry.findBlock("psi", "programmer"), 0, 3));

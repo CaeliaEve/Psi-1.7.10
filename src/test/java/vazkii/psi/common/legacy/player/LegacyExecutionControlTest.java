@@ -49,6 +49,9 @@ import vazkii.psi.common.spell.DelayedSpellHandler;
 import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.FeedbackPackets;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
 
 class LegacyExecutionControlTest {
 
@@ -130,7 +133,7 @@ class LegacyExecutionControlTest {
     public static final class Runtime {
 
         public static void run(File directory) throws Exception {
-            LegacyForgeFixtureRuntime.run("environment", directory);
+            ForgeFixtureRuntime.run("environment", directory);
             new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
             try {
                 stoppedPaidCast(directory);
@@ -141,7 +144,7 @@ class LegacyExecutionControlTest {
         }
 
         private static void stoppedPaidCast(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             Events events = null;
             try {
@@ -193,7 +196,7 @@ class LegacyExecutionControlTest {
         }
 
         private static void suppressedPaidCasts(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             Events events = null;
             try {
@@ -225,7 +228,7 @@ class LegacyExecutionControlTest {
                     noOutput(channel, "failure must remain delayed after payment");
                     assertTrue(waiting(events.context));
                     tick(TickEvent.Phase.END);
-                    if (i == 0) LegacyFeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 2, 2);
+                    if (i == 0) FeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 2, 2);
                     noOutput(channel, "neither failure may continue to debug9");
                     assertFalse(waiting(events.context));
                     tick(TickEvent.Phase.END);
@@ -314,7 +317,7 @@ class LegacyExecutionControlTest {
                 }
             } finally {
                 net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-                LegacyEnergyServerFixture.cleanup();
+                EnergyServerFixture.cleanup();
             }
         }
 

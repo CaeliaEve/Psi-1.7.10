@@ -66,13 +66,16 @@ import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 import vazkii.psi.common.spell.base.BlinkSpellPieces;
 import vazkii.psi.common.spell.base.HarvestBlockSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.FeedbackPackets;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Real MP, transport, default compiler, stack magazine and transformed Forge events. */
 public final class LegacyCADCastingScenarios {
 
     public static void run(String scenario, File directory) throws Exception {
         new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties data = PsiPlayerProperties.attach(player);
         data.state()
             .availablePsi(1000);
@@ -105,7 +108,7 @@ public final class LegacyCADCastingScenarios {
             MinecraftForge.EVENT_BUS.unregister(events);
             channel.finish();
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
@@ -883,7 +886,7 @@ public final class LegacyCADCastingScenarios {
                 blockSequenceSpell("trick_place_in_sequence", "31.25", "3"),
                 null,
                 28);
-            LegacyFeedbackPackets.spellError(channel, SpellRuntimeException.OUTSIDE_RADIUS, 5, 5);
+            FeedbackPackets.spellError(channel, SpellRuntimeException.OUTSIDE_RADIUS, 5, 5);
             assertSame(Blocks.stone, world.getBlock(31, 64, 3));
             assertSame(Blocks.stone, world.getBlock(32, 64, 3));
             assertSame(Blocks.air, world.getBlock(33, 64, 3));
@@ -2846,7 +2849,7 @@ public final class LegacyCADCastingScenarios {
                 .isPresent(),
             "a handled runtime error retains the cast result");
         deduction(channel, 1000, 875, 40);
-        renderedSpellError(player, LegacyFeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 6, 5));
+        renderedSpellError(player, FeedbackPackets.spellError(channel, "psi.spellerror.dividebyzero", 6, 5));
         assertEquals(
             875,
             data.state()
@@ -3076,7 +3079,7 @@ public final class LegacyCADCastingScenarios {
 
     private static ChatComponentTranslation renderedSpellError(EntityPlayerMP player, MessageSpellError error) {
         List<IChatComponent> chat = new ArrayList<>();
-        EntityPlayer recipient = LegacyPlayerFixture.player(player.worldObj, "feedback", chat::add);
+        EntityPlayer recipient = PlayerFixture.player(player.worldObj, "feedback", chat::add);
         ClientAuxiliaryInbox inbox = new ClientAuxiliaryInbox();
         inbox.connected(player.playerNetServerHandler);
         inbox.enqueue(player.playerNetServerHandler, error);
@@ -3091,7 +3094,7 @@ public final class LegacyCADCastingScenarios {
     private static void readableNonFinite(EntityPlayerMP player, EmbeddedChannel channel) throws Exception {
         ChatComponentTranslation message = renderedSpellError(
             player,
-            LegacyFeedbackPackets.spellError(channel, "psi.spellerror.nan", 5, 5));
+            FeedbackPackets.spellError(channel, "psi.spellerror.nan", 5, 5));
         assertEquals(0, message.getFormatArgs().length);
         String[] languages = { "en_US", "zh_CN" };
         String[] feedback = { "ERROR: A number is not finite.", "错误:数值不是有限数." };

@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,14 +26,41 @@ import cpw.mods.fml.relauncher.FMLRelaunchLog;
 import cpw.mods.fml.relauncher.Side;
 
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.common.legacy.player.LegacyAssemblerAndSpellScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADCastingScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADCostScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADItemScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADMagazineScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADMemoryScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADProgrammingScenarios;
+import vazkii.psi.common.legacy.player.LegacyCADScenarios;
+import vazkii.psi.common.legacy.player.LegacyCastSelectorScenarios;
+import vazkii.psi.common.legacy.player.LegacyDamageHookScenarios;
+import vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios;
+import vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios;
+import vazkii.psi.common.legacy.player.LegacyEnergySelectionScenarios;
+import vazkii.psi.common.legacy.player.LegacyLifecycleScenarios;
+import vazkii.psi.common.legacy.player.LegacyProgrammerInteractionScenarios;
+import vazkii.psi.common.legacy.player.LegacyProgrammerNetworkScenarios;
+import vazkii.psi.common.legacy.player.LegacyProgrammerTileScenarios;
+import vazkii.psi.common.legacy.player.LegacyPsimetalEquipmentScenarios;
+import vazkii.psi.common.legacy.player.LegacyRuntimeFxScenarios;
+import vazkii.psi.common.legacy.player.LegacySocketableNetworkScenarios;
+import vazkii.psi.common.legacy.player.LegacySpellItemScenarios;
+import vazkii.psi.common.legacy.player.LegacySpellPieceRegressionScenarios;
+import vazkii.psi.common.legacy.player.LegacyStage3BScenarios;
+import vazkii.psi.common.legacy.player.LegacyStageOneRegistrationScenario;
+import vazkii.psi.common.legacy.player.LegacySurvivalProgressionScenarios;
+import vazkii.psi.common.legacy.player.LegacyVectorAdapterScenarios;
+import vazkii.psi.common.legacy.player.LegacyVisualScenarios;
 
-public final class LegacyForgeFixtureRuntime {
+public final class ForgeFixtureRuntime {
 
     public static void run(String scenario, File directory) throws Exception {
         set(FMLRelaunchLog.class, null, "side", Side.SERVER);
         set(FMLRelaunchLog.class, null, "minecraftHome", directory);
         assertSame(
-            LegacyForgeFixtureRuntime.class.getClassLoader(),
+            ForgeFixtureRuntime.class.getClassLoader(),
             cpw.mods.fml.common.asm.transformers.EventSubscriptionTransformer.class.getClassLoader());
         EntityConstructing constructing = EntityConstructing.class.getConstructor()
             .newInstance();
@@ -45,7 +72,7 @@ public final class LegacyForgeFixtureRuntime {
             "Official event transformation required");
         Method build = FMLInjectionData.class.getDeclaredMethod("build", File.class, LaunchClassLoader.class);
         build.setAccessible(true);
-        build.invoke(null, directory, LegacyForgeFixtureRuntime.class.getClassLoader());
+        build.invoke(null, directory, ForgeFixtureRuntime.class.getClassLoader());
         Loader.injectData(FMLInjectionData.data());
         Loader loader = Loader.instance();
         LoadController controller = new LoadController(loader);
@@ -175,9 +202,9 @@ public final class LegacyForgeFixtureRuntime {
             LegacyLifecycleScenarios.run(scenario, directory);
             return;
         }
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer oldPlayer = LegacyPlayerFixture.player(world, "old");
-        EntityPlayer newPlayer = LegacyPlayerFixture.player(world, "new");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer oldPlayer = PlayerFixture.player(world, "old");
+        EntityPlayer newPlayer = PlayerFixture.player(world, "new");
         if (scenario.equals("owners")) {
             PsiPlayerProperties oldData = PsiPlayerProperties.attach(oldPlayer);
             assertSame(oldData, PsiPlayerProperties.attach(oldPlayer));

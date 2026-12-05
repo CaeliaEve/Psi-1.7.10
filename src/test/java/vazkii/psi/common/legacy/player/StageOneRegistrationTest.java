@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class StageOneRegistrationTest {
 
     @TempDir
@@ -12,6 +14,6 @@ class StageOneRegistrationTest {
 
     @Test
     void registersOwnedEntitiesAndListsEveryItemWithLocalizedNames() throws Throwable {
-        LegacyForgeFixtureLauncher.run("stage1a-registration", directory.toFile());
+        ForgeFixtureLauncher.run("stage1a-registration", directory.toFile());
     }
 }

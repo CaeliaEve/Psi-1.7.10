@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiCADTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class PsiCADTest {
 
     @Test
     void slotsStoreOnlyIdentityAndReadsDoNotMutate() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-slots", directory.toFile());
+        ForgeFixtureLauncher.run("cad-slots", directory.toFile());
     }
 
     @Test
     void batteryUsesSourceSignedArithmeticAndIndependentNbt() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-battery", directory.toFile());
+        ForgeFixtureLauncher.run("cad-battery", directory.toFile());
     }
 
     @Test
     void forgeEventsAreTransformedAndCreativeStatsRemainEditable() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-events", directory.toFile());
+        ForgeFixtureLauncher.run("cad-events", directory.toFile());
     }
 }

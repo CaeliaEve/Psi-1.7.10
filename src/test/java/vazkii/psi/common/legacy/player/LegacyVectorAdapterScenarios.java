@@ -11,13 +11,14 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import vazkii.psi.api.internal.Vector3;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 public final class LegacyVectorAdapterScenarios {
 
     // Detects truncation toward zero, native/vector aliasing, swapped native fields, or wrong direction offsets.
     public static void run(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "vector");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "vector");
         player.setPosition(12.25, -8.5, 9.75);
         Vector3 captured = Vector3.fromEntity(player);
         assertVector(12.25, -8.5, 9.75, captured);

@@ -38,6 +38,7 @@ import vazkii.psi.common.spell.SpellMetadata;
 import vazkii.psi.common.spell.SpellParameter;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Real player, inventory, CAD and Forge-event scenarios for source context selectors. */
 public final class LegacyCastSelectorScenarios {
@@ -63,9 +64,9 @@ public final class LegacyCastSelectorScenarios {
 
     // Detects cached/global players or focal points, ignored signed loop indices, and changed legacy-entry defaults.
     private static void context(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer first = LegacyPlayerFixture.player(world, "first");
-        EntityPlayer second = LegacyPlayerFixture.player(world, "second");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer first = PlayerFixture.player(world, "first");
+        EntityPlayer second = PlayerFixture.player(world, "second");
         EntityItem focal = new EntityItem(world, 1, 2, 3, new ItemStack(ModCADItem.CAD));
         CompiledSpell caster = compileSelector("psi:selector_caster");
         CompiledSpell focalPoint = compileSelector("psi:selector_focal_point");
@@ -88,8 +89,8 @@ public final class LegacyCastSelectorScenarios {
 
     // Detects inverted sneaking values, stale energy snapshots, signed-value coercion, and selector-side state writes.
     private static void playerState(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "state");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "state");
         PsiPlayerProperties properties = PsiPlayerProperties.attach(player);
         CompiledSpell sneak = compileSelector("psi:selector_sneak_status");
         CompiledSpell energy = compileSelector("psi:selector_caster_energy");
@@ -119,8 +120,8 @@ public final class LegacyCastSelectorScenarios {
 
     // Detects NBT-allocation reads, stored-balance substitution, missing live event reads, or hotbar-only lookup.
     private static void cadValues(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "cad-values");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "cad-values");
         PsiPlayerProperties.attach(player);
         CompiledSpell time = compileSelector("psi:selector_time");
         CompiledSpell battery = compileSelector("psi:selector_caster_battery");
@@ -182,8 +183,8 @@ public final class LegacyCastSelectorScenarios {
 
     // Detects accepting absent/zero/ambiguous CADs, a battery error instead of zero, or poisoned reusable executions.
     private static void cadErrors(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "cad-errors");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "cad-errors");
         CompiledSpell time = compileSelector("psi:selector_time");
         CompiledSpell battery = compileSelector("psi:selector_caster_battery");
 
@@ -208,8 +209,8 @@ public final class LegacyCastSelectorScenarios {
 
     // Detects wrong registration/type/kind/metadata, parameters added to selectors, or broken legacy aliases.
     private static void contracts(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "contracts");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "contracts");
         PsiPlayerProperties.attach(player)
             .state()
             .availablePsi(29);

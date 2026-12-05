@@ -9,7 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import vazkii.psi.common.legacy.player.LegacyForgeFixtureLauncher;
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
 
 class PsiPlayerPropertiesTest {
 
@@ -18,17 +18,17 @@ class PsiPlayerPropertiesTest {
 
     @Test
     void officialForgeEnvironmentIsReady() throws Throwable {
-        LegacyForgeFixtureLauncher.run("environment", directory.toFile());
+        ForgeFixtureLauncher.run("environment", directory.toFile());
     }
 
     @Test
     void bindsRealPlayersAndCopiesWithoutSharingOwnersOrData() throws Throwable {
-        LegacyForgeFixtureLauncher.run("owners", directory.toFile());
+        ForgeFixtureLauncher.run("owners", directory.toFile());
     }
 
     @Test
     void rejectsMissingAndWrongTypedRegistration() throws Throwable {
-        LegacyForgeFixtureLauncher.run("collision", directory.toFile());
+        ForgeFixtureLauncher.run("collision", directory.toFile());
     }
 
     @Test

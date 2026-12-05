@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiItemVisualsTest {
 
     @TempDir
@@ -12,36 +14,36 @@ class PsiItemVisualsTest {
 
     @Test
     void sensorsUseTwoPassesWithDistinctTintedCores() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-sensors", directory.toFile());
+        ForgeFixtureLauncher.run("visual-sensors", directory.toFile());
     }
 
     @Test
     void everyBulletUsesItsOwnActiveSpriteOnlyWhileProgrammed() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-bullets", directory.toFile());
+        ForgeFixtureLauncher.run("visual-bullets", directory.toFile());
     }
 
     @Test
     void animatedBulletSpritesKeepValidFrameMetadata() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-bullet-animation", directory.toFile());
+        ForgeFixtureLauncher.run("visual-bullet-animation", directory.toFile());
     }
 
     @Test
     void helmetTintTracksInstalledSensorAndClearsWhenItIsRemoved() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-helmet", directory.toFile());
+        ForgeFixtureLauncher.run("visual-helmet", directory.toFile());
     }
 
     @Test
     void cadKeepsUntintedAssemblyAndUsesCurrentColorOnlyForItsAccent() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-cad", directory.toFile());
+        ForgeFixtureLauncher.run("visual-cad", directory.toFile());
     }
 
     @Test
     void blockRenderingKeepsThePedestalModeAndConjuredParticleSprite() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-blocks", directory.toFile());
+        ForgeFixtureLauncher.run("visual-blocks", directory.toFile());
     }
 
     @Test
     void angelicaTestSpriteUsesTheBlockAtlasPrefix() throws Throwable {
-        LegacyForgeFixtureLauncher.run("visual-angelica-atlas", directory.toFile());
+        ForgeFixtureLauncher.run("visual-angelica-atlas", directory.toFile());
     }
 }

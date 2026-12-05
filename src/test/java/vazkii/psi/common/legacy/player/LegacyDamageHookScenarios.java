@@ -36,6 +36,8 @@ import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
 import vazkii.psi.mixins.NetHandlerPlayServerAccessor;
+import vazkii.psi.fixture.runtime.DamageHookMatrix;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
 /** Assertions run in the LaunchClassLoader after native Forge bootstrap. */
 public final class LegacyDamageHookScenarios {
@@ -46,16 +48,16 @@ public final class LegacyDamageHookScenarios {
                 new cpw.mods.fml.common.discovery.ASMDataTable(),
                 directory));
         try {
-            LegacyDamageHookMatrix.run(directory);
+            DamageHookMatrix.run(directory);
             additiveMotionCad(directory);
         } finally {
             net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
     private static void additiveMotionCad(File directory) throws Exception {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         EntityPlayerMP observer = new EntityPlayerMP(
             player.mcServer,

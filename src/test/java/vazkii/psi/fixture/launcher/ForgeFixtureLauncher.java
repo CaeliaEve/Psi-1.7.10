@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.launcher;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
@@ -13,7 +13,7 @@ import net.minecraft.launchwrapper.LaunchClassLoader;
 
 import vazkii.psi.common.player.PlayerPsiState;
 
-public final class LegacyForgeFixtureLauncher {
+public final class ForgeFixtureLauncher {
 
     public static void run(String scenario, File directory) throws Throwable {
         ClassLoader context = Thread.currentThread()
@@ -21,44 +21,7 @@ public final class LegacyForgeFixtureLauncher {
         LaunchClassLoader original = Launch.classLoader;
         File originalHome = Launch.minecraftHome;
         Map<String, Object> blackboard = Launch.blackboard;
-        Set<URL> urls = new LinkedHashSet<>();
-        urls.add(
-            new File(System.getProperty("psi.fixture.classes")).toURI()
-                .toURL());
-        urls.add(
-            new File(System.getProperty("psi.fixture.main")).toURI()
-                .toURL());
-        for (ClassLoader loader = LegacyForgeFixtureLauncher.class.getClassLoader(); loader
-            != null; loader = loader.getParent()) {
-            if (loader instanceof URLClassLoader) {
-                for (URL url : ((URLClassLoader) loader).getURLs()) {
-                    urls.add(url);
-                }
-            }
-        }
-        // JDK 9+ application loaders expose their runtime paths through this property.
-        if (urls.size() == 2) {
-            for (String path : System.getProperty("java.class.path")
-                .split(java.util.regex.Pattern.quote(File.pathSeparator))) {
-                urls.add(
-                    new File(path).toURI()
-                        .toURL());
-            }
-        }
-        urls.add(
-            LegacyForgeFixtureLauncher.class.getProtectionDomain()
-                .getCodeSource()
-                .getLocation());
-        for (Class<?> type : new Class<?>[] { PlayerPsiState.class, net.minecraft.entity.player.EntityPlayer.class,
-            net.minecraftforge.common.IExtendedEntityProperties.class, LaunchClassLoader.class }) {
-            URL source = type.getProtectionDomain()
-                .getCodeSource()
-                .getLocation();
-            if (!urls.contains(source)) {
-                throw new IllegalStateException("Missing runtime code source: " + source);
-            }
-        }
-        try (LaunchClassLoader runtime = new LaunchClassLoader(urls.toArray(new URL[0]))) {
+        try (LaunchClassLoader runtime = new LaunchClassLoader(fixtureUrls())) {
             runtime.addClassLoaderExclusion("org.junit.");
             runtime.addClassLoaderExclusion("org.opentest4j.");
             if (scenario.startsWith("damage-hook-")) {
@@ -75,12 +38,12 @@ public final class LegacyForgeFixtureLauncher {
             if (scenario.startsWith("damage-hook-")) {
                 Launch.minecraftHome = directory;
                 // Bootstrap and register the production early config before the runtime loads EntityPlayer.
-                runtime.loadClass("vazkii.psi.common.legacy.player.LegacyDamageHookBootstrap")
+                runtime.loadClass("vazkii.psi.fixture.runtime.DamageHookBootstrap")
                     .getMethod("install", LaunchClassLoader.class, File.class, boolean.class)
                     .invoke(null, runtime, directory, scenario.equals("damage-hook-manifest-first"));
             }
             try {
-                runtime.loadClass("vazkii.psi.common.legacy.player.LegacyForgeFixtureRuntime")
+                runtime.loadClass("vazkii.psi.fixture.runtime.ForgeFixtureRuntime")
                     .getMethod("run", String.class, File.class)
                     .invoke(null, scenario, directory);
                 if (scenario.startsWith("damage-hook-")) {
@@ -98,6 +61,47 @@ public final class LegacyForgeFixtureLauncher {
             Thread.currentThread()
                 .setContextClassLoader(context);
         }
+    }
+
+    static URL[] fixtureUrls() throws java.net.MalformedURLException {
+        Set<URL> urls = new LinkedHashSet<>();
+        urls.add(
+            new File(System.getProperty("psi.fixture.classes")).toURI()
+                .toURL());
+        urls.add(
+            new File(System.getProperty("psi.fixture.main")).toURI()
+                .toURL());
+        for (ClassLoader loader = ForgeFixtureLauncher.class.getClassLoader(); loader
+            != null; loader = loader.getParent()) {
+            if (loader instanceof URLClassLoader) {
+                for (URL url : ((URLClassLoader) loader).getURLs()) {
+                    urls.add(url);
+                }
+            }
+        }
+        // JDK 9+ application loaders expose their runtime paths through this property.
+        if (urls.size() == 2) {
+            for (String path : System.getProperty("java.class.path")
+                .split(java.util.regex.Pattern.quote(File.pathSeparator))) {
+                urls.add(
+                    new File(path).toURI()
+                        .toURL());
+            }
+        }
+        urls.add(
+            ForgeFixtureLauncher.class.getProtectionDomain()
+                .getCodeSource()
+                .getLocation());
+        for (Class<?> type : new Class<?>[] { PlayerPsiState.class, net.minecraft.entity.player.EntityPlayer.class,
+            net.minecraftforge.common.IExtendedEntityProperties.class, LaunchClassLoader.class }) {
+            URL source = type.getProtectionDomain()
+                .getCodeSource()
+                .getLocation();
+            if (!urls.contains(source)) {
+                throw new IllegalStateException("Missing runtime code source: " + source);
+            }
+        }
+        return urls.toArray(new URL[0]);
     }
 
     @SuppressWarnings("unchecked")

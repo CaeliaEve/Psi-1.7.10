@@ -50,6 +50,8 @@ import vazkii.psi.common.spell.DelayedSpellHandler;
 import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
 
 class LegacyErrorCatchTest {
 
@@ -130,7 +132,7 @@ class LegacyErrorCatchTest {
 
         public static void run(File directory) throws Exception {
             try {
-                LegacyForgeFixtureRuntime.run("environment", directory);
+                ForgeFixtureRuntime.run("environment", directory);
                 new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
                 paidCatch(directory);
             } finally {
@@ -139,7 +141,7 @@ class LegacyErrorCatchTest {
         }
 
         private static void paidCatch(File directory) throws Exception {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             EmbeddedChannel channel = null;
             Events events = null;
             try {
@@ -267,7 +269,7 @@ class LegacyErrorCatchTest {
                 }
             } finally {
                 net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-                LegacyEnergyServerFixture.cleanup();
+                EnergyServerFixture.cleanup();
             }
         }
 

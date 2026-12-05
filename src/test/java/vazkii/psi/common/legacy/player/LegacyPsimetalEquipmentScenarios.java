@@ -55,17 +55,19 @@ import vazkii.psi.common.spell.PieceBehavior;
 import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellContext;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
-final class LegacyPsimetalEquipmentScenarios {
+public final class LegacyPsimetalEquipmentScenarios {
 
-    static void run(String scenario, File directory) {
+    public static void run(String scenario, File directory) {
         ModCADComponents.register();
         ModCADItem.register();
         ModSpellItems.register();
         ModProgrammerBlock.register();
-        WorldServer world = (WorldServer) LegacyEnergyServerFixture.player(directory).worldObj;
+        WorldServer world = (WorldServer) EnergyServerFixture.player(directory).worldObj;
         world.theChunkProviderServer.loadChunk(0, 0);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "equipment");
+        EntityPlayer player = PlayerFixture.player(world, "equipment");
         PlayerPsiState energy = PsiPlayerProperties.attach(player).state();
         energy.availablePsi(3000);
         player.inventory.setInventorySlotContents(8, ItemCAD.makeCAD(
@@ -88,7 +90,7 @@ final class LegacyPsimetalEquipmentScenarios {
             }
         } finally {
             MinecraftForge.EVENT_BUS.unregister(casts);
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }

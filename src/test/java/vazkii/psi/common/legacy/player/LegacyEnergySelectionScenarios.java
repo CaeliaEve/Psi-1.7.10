@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 import vazkii.psi.api.PsiAPI;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 public final class LegacyEnergySelectionScenarios {
 
@@ -18,7 +19,7 @@ public final class LegacyEnergySelectionScenarios {
             new cpw.mods.fml.common.event.FMLPreInitializationEvent(
                 new cpw.mods.fml.common.discovery.ASMDataTable(),
                 directory));
-        EntityPlayer player = LegacyPlayerFixture.player(LegacyPlayerFixture.world(directory), "selection");
+        EntityPlayer player = PlayerFixture.player(PlayerFixture.world(directory), "selection");
         // Ensures the new API executes fresh downgraded production under the official fixture loader.
         try (DataInputStream stream = new DataInputStream(PsiAPI.class.getResourceAsStream("PsiAPI.class"))) {
             assertEquals(0xCAFEBABE, stream.readInt());

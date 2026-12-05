@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import java.io.File;
 import java.lang.reflect.Constructor;
@@ -22,7 +22,7 @@ import cpw.mods.fml.relauncher.Side;
 import vazkii.psi.common.core.loading.PsiEarlyMixinLoader;
 
 /** Installs the same early config in a fresh official LaunchClassLoader before EntityPlayer loads. */
-public final class LegacyDamageHookBootstrap {
+public final class DamageHookBootstrap {
 
     public static void install(LaunchClassLoader loader, File directory, boolean manifestFirst) throws Exception {
         setFml("side", Side.SERVER);

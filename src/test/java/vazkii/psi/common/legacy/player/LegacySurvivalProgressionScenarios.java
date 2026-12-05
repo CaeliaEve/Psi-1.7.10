@@ -45,10 +45,12 @@ import vazkii.psi.common.spell.InfusionCrafting.Kind;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.network.PsiNetwork;
 import vazkii.psi.common.network.message.MessageVisualEffect;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
-final class LegacySurvivalProgressionScenarios {
+public final class LegacySurvivalProgressionScenarios {
 
-    static void run(String scenario, File directory) throws Exception {
+    public static void run(String scenario, File directory) throws Exception {
         ModCADComponents.register();
         ModCADItem.register();
         ModPsiItems.register();
@@ -59,7 +61,7 @@ final class LegacySurvivalProgressionScenarios {
 
     private static void infusion(File directory) throws Exception {
         PsiNetwork.initialize();
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         PsiPlayerProperties.attach(player);
         World world = player.worldObj;
         player.setPosition(1.5D, 64D, 1.5D);
@@ -137,7 +139,7 @@ final class LegacySurvivalProgressionScenarios {
             transport.finish();
             delegate.set(common, oldDelegate);
             instance.set(server, oldInstance);
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }
@@ -184,8 +186,8 @@ final class LegacySurvivalProgressionScenarios {
         ModCADAssemblerBlock.register();
         ModProgrammerBlock.register();
         ModRecipes.register();
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "crafter");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "crafter");
         ItemStack iron = new ItemStack(Items.iron_ingot);
         ItemStack dust = new ItemStack(ModPsiItems.PSIDUST);
         ItemStack glass = new ItemStack(Blocks.glass);

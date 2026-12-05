@@ -44,7 +44,7 @@ import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.item.component.ItemCADColorizer;
 import vazkii.psi.common.spell.SpellDocument;
 
-final class LegacyVisualScenarios {
+public final class LegacyVisualScenarios {
 
     private static final String ITEMS = "/assets/psi/textures/items/";
     private static final String[] BULLETS = { "spell_bullet", "spell_bullet_projectile", "spell_bullet_loop",
@@ -58,7 +58,7 @@ final class LegacyVisualScenarios {
         new ColorizerTextures().stitch(new TextureStitchEvent.Pre(items));
     }
 
-    static void run(String scenario) throws Exception {
+    public static void run(String scenario) throws Exception {
         CommonProxy previous = Psi.proxy;
         ModCADComponents.register();
         ModSpellItems.register();

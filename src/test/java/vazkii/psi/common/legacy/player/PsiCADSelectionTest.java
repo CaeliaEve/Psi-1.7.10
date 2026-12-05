@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiCADSelectionTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class PsiCADSelectionTest {
 
     @Test
     void uniqueCadIncludesEveryInventorySlotWithoutMutatingStack() throws Throwable {
-        LegacyForgeFixtureLauncher.run("energy-selection-unique", directory.toFile());
+        ForgeFixtureLauncher.run("energy-selection-unique", directory.toFile());
     }
 
     @Test
     void duplicateCadSlotsAreRejectedEvenWhenTheyShareIdentity() throws Throwable {
-        LegacyForgeFixtureLauncher.run("energy-selection-duplicates", directory.toFile());
+        ForgeFixtureLauncher.run("energy-selection-duplicates", directory.toFile());
     }
 
     @Test
     void emptyInvalidAndOrdinaryStacksAreIgnored() throws Throwable {
-        LegacyForgeFixtureLauncher.run("energy-selection-empty", directory.toFile());
+        ForgeFixtureLauncher.run("energy-selection-empty", directory.toFile());
     }
 }

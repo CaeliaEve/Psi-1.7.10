@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import java.io.File;
 import java.util.UUID;
@@ -18,17 +18,17 @@ import net.minecraft.world.storage.SaveHandler;
 
 import com.mojang.authlib.GameProfile;
 
-final class LegacyPlayerFixture {
+public final class PlayerFixture {
 
-    static World world(File directory) {
+    public static World world(File directory) {
         return new FixtureWorld(directory);
     }
 
-    static EntityPlayer player(World world, String name) {
+    public static EntityPlayer player(World world, String name) {
         return player(world, name, ignored -> {});
     }
 
-    static EntityPlayer player(World world, String name, Consumer<IChatComponent> chat) {
+    public static EntityPlayer player(World world, String name, Consumer<IChatComponent> chat) {
         return new FixturePlayer(world, name, chat);
     }
 

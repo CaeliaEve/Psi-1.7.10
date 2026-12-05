@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ProgrammerClientSessionFixtureLauncher;
+
 /** Two native controlled-logical-side scenarios; no real client game is launched. */
 class ProgrammerClientSessionTest {
 

@@ -41,10 +41,12 @@ import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.item.component.ItemCADColorizer;
 import vazkii.psi.common.player.PlayerPsiState;
 import vazkii.psi.common.player.PsiPlayerProperties;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
-final class LegacyRuntimeFxScenarios {
+public final class LegacyRuntimeFxScenarios {
 
-    static void run(String scenario, File directory) {
+    public static void run(String scenario, File directory) {
         Psi.INSTANCE.preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
         CommonProxy previous = Psi.proxy;
         try {
@@ -53,20 +55,20 @@ final class LegacyRuntimeFxScenarios {
                     colors();
                     break;
                 case "runtime-fx-grenade":
-                    grenade(LegacyEnergyServerFixture.player(directory));
+                    grenade(EnergyServerFixture.player(directory));
                     break;
                 case "runtime-fx-loopcast":
-                    loopcast(LegacyEnergyServerFixture.player(directory));
+                    loopcast(EnergyServerFixture.player(directory));
                     break;
                 case "runtime-fx-ring":
-                    ring(LegacyPlayerFixture.world(directory));
+                    ring(PlayerFixture.world(directory));
                     break;
                 default:
                     throw new IllegalArgumentException(scenario);
             }
         } finally {
             Psi.proxy = previous;
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }
@@ -125,7 +127,7 @@ final class LegacyRuntimeFxScenarios {
 
     private static void loopcast(EntityPlayerMP fixture) {
         World world = fixture.worldObj;
-        EntityPlayer player = LegacyPlayerFixture.player(world, "looper");
+        EntityPlayer player = PlayerFixture.player(world, "looper");
         ItemStack cad = ItemCAD.makeCAD(component("cad_assembly_creative"));
         loadBullet(cad, ModSpellItems.SPELL_BULLET_LOOP);
         player.inventory.setInventorySlotContents(0, cad);
@@ -163,7 +165,7 @@ final class LegacyRuntimeFxScenarios {
 
     private static void ring(World world) {
         world.isRemote = true;
-        EntityPlayer player = LegacyPlayerFixture.player(world, "caster");
+        EntityPlayer player = PlayerFixture.player(world, "caster");
         ItemStack cad = ItemCAD.makeCAD(
             component("cad_assembly_iron"),
             component("cad_core_basic"),

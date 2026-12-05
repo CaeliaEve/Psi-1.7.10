@@ -41,13 +41,14 @@ import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellParameter.Side;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
 
-final class LegacySpellPieceRegressionScenarios {
+public final class LegacySpellPieceRegressionScenarios {
 
     private static final int HAND = 4;
     private static final int SOURCE_Y = 68;
 
-    static void run(String scenario, File directory) throws Exception {
+    public static void run(String scenario, File directory) throws Exception {
         try {
             switch (scenario) {
                 case "spell-piece-regression-focused-entity":
@@ -75,13 +76,13 @@ final class LegacySpellPieceRegressionScenarios {
                     throw new IllegalArgumentException(scenario);
             }
         } finally {
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
             RegionFileCache.clearRegionFileReferences();
         }
     }
 
     private static void focusedEntity(File directory) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         world.getChunkProvider().loadChunk(0, 0);
         player.setPositionAndRotation(8.5D, 64D, 4.5D, 0F, 0F);
@@ -213,7 +214,7 @@ final class LegacySpellPieceRegressionScenarios {
     }
 
     private static void collapse(File directory, boolean sequence, boolean obstructed) {
-        EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+        EntityPlayerMP player = EnergyServerFixture.player(directory);
         WorldServer world = (WorldServer) player.worldObj;
         player.setPosition(5.5D, 65D, 8.5D);
         // Vanilla only updates entities with a 32 block neighborhood of loaded chunks.

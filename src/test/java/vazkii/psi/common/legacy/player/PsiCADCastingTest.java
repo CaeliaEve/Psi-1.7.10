@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiCADCastingTest {
 
     @TempDir
@@ -12,16 +14,16 @@ class PsiCADCastingTest {
 
     @Test
     void rightClickExecutesTheSelectedSpellAfterServerPayment() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-casting-success", directory.toFile());
+        ForgeFixtureLauncher.run("cad-casting-success", directory.toFile());
     }
 
     @Test
     void deniedOrCanceledCastsHaveNoPaymentOrExecution() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-casting-denied", directory.toFile());
+        ForgeFixtureLauncher.run("cad-casting-denied", directory.toFile());
     }
 
     @Test
     void runtimeErrorsKeepPaymentAndRespectSuppression() throws Throwable {
-        LegacyForgeFixtureLauncher.run("cad-casting-errors", directory.toFile());
+        ForgeFixtureLauncher.run("cad-casting-errors", directory.toFile());
     }
 }

@@ -30,6 +30,7 @@ import vazkii.psi.common.item.base.ModSpellItems;
 import vazkii.psi.common.spell.PieceDocument;
 import vazkii.psi.common.spell.SpellDocument;
 import vazkii.psi.common.spell.SpellDocumentCodec;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Real registered items, native NBT, inventory insertion and entity drops. */
 public final class LegacySpellItemScenarios {
@@ -160,8 +161,8 @@ public final class LegacySpellItemScenarios {
     }
 
     private static void programming(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "programmer");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "programmer");
         SpellDocument oldSpell = document("Old Spell", DRIVE_ID, "fixture:old", 53);
         SpellDocument newSpell = document("New Spell", BULLET_ID, "fixture:new", 59);
 
@@ -236,8 +237,8 @@ public final class LegacySpellItemScenarios {
     }
 
     private static void clear(File directory) {
-        World world = LegacyPlayerFixture.world(directory);
-        EntityPlayer player = LegacyPlayerFixture.player(world, "clearer");
+        World world = PlayerFixture.world(directory);
+        EntityPlayer player = PlayerFixture.player(world, "clearer");
         PlaySoundProbe sound = new PlaySoundProbe();
         MinecraftForge.EVENT_BUS.register(sound);
         try {

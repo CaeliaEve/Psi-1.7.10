@@ -7,6 +7,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiPlayerLifecycleTest {
 
     @TempDir
@@ -14,22 +16,22 @@ class PsiPlayerLifecycleTest {
 
     @Test
     void constructorRegistersRealAttributesWithoutFillingEnergy() throws Throwable {
-        LegacyForgeFixtureLauncher.run("lifecycle-attributes", directory.toFile());
+        ForgeFixtureLauncher.run("lifecycle-attributes", directory.toFile());
     }
 
     @Test
     void deathCloneDeepCopiesState() throws Throwable {
-        LegacyForgeFixtureLauncher.run("lifecycle-death", directory.toFile());
+        ForgeFixtureLauncher.run("lifecycle-death", directory.toFile());
     }
 
     @Test
     void keepInventoryDeathCloneDeepCopiesState() throws Throwable {
-        LegacyForgeFixtureLauncher.run("lifecycle-keep", directory.toFile());
+        ForgeFixtureLauncher.run("lifecycle-keep", directory.toFile());
     }
 
     @Test
     void dimensionCloneTransfersOwnershipWithoutLookupRebinding() throws Throwable {
-        LegacyForgeFixtureLauncher.run("lifecycle-transfer", directory.toFile());
+        ForgeFixtureLauncher.run("lifecycle-transfer", directory.toFile());
     }
 
 }

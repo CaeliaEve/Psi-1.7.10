@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class ProgrammerInteractionTest {
 
     @TempDir
@@ -12,11 +14,11 @@ class ProgrammerInteractionTest {
 
     @Test
     void blockProgramsRealBulletsAndSelectedCadWithFreshIdentity() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-interaction-programming", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-interaction-programming", directory.toFile());
     }
 
     @Test
     void drivesImportExportAndHonorTheProgrammerLock() throws Throwable {
-        LegacyForgeFixtureLauncher.run("programmer-interaction-drives", directory.toFile());
+        ForgeFixtureLauncher.run("programmer-interaction-drives", directory.toFile());
     }
 }

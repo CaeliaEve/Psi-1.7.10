@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class PsiEnergyRuntimeTest {
 
     @TempDir
@@ -26,6 +28,6 @@ class PsiEnergyRuntimeTest {
     }
 
     private void run(String scenario) throws Throwable {
-        LegacyForgeFixtureLauncher.run("energy-runtime-" + scenario, directory.toFile());
+        ForgeFixtureLauncher.run("energy-runtime-" + scenario, directory.toFile());
     }
 }

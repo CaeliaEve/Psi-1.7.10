@@ -32,6 +32,8 @@ import vazkii.psi.common.cad.CADData;
 import vazkii.psi.common.player.PsiPlayerAttributes;
 import vazkii.psi.common.player.PsiPlayerProperties;
 import vazkii.psi.common.spell.SpellRuntimeException;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 /** Real registered CAD stacks and native FML player ticks; no ItemStack or listener mocks. */
 public final class LegacyCADMemoryScenarios {
@@ -49,7 +51,7 @@ public final class LegacyCADMemoryScenarios {
                 tick(directory);
             } finally {
                 net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
-                LegacyEnergyServerFixture.cleanup();
+                EnergyServerFixture.cleanup();
             }
         } else throw new IllegalArgumentException(scenario);
         System.out.println("CAD_MEMORY_EVIDENCE scenario=" + scenario + " registered CAD/native FML tick");
@@ -235,7 +237,7 @@ public final class LegacyCADMemoryScenarios {
         assertFalse(PsiAPI.canCADBeUpdated(null));
 
         // Catches a regression that skips CAD clocks only for native SERVER player ticks.
-        EntityPlayerMP server = LegacyEnergyServerFixture.player(new File(directory, "server"));
+        EntityPlayerMP server = EnergyServerFixture.player(new File(directory, "server"));
         PsiPlayerProperties.attach(server);
         PsiPlayerAttributes.register(server);
         EmbeddedChannel serverChannel = LegacyEnergyNetworkScenarios.transport(server);
@@ -274,7 +276,7 @@ public final class LegacyCADMemoryScenarios {
                 .bus()
                 .unregister(serverTicks);
             serverChannel.finish();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
 
         EntityPlayer client = player(new File(directory, "client"), "client", true);
@@ -342,7 +344,7 @@ public final class LegacyCADMemoryScenarios {
         FMLCommonHandler.instance()
             .onPlayerPostTick(noCad);
 
-        EntityPlayerMP ordered = LegacyEnergyServerFixture.player(new File(directory, "ordered"));
+        EntityPlayerMP ordered = EnergyServerFixture.player(new File(directory, "ordered"));
         PsiPlayerProperties.attach(ordered);
         PsiPlayerAttributes.register(ordered);
         EmbeddedChannel orderedChannel = LegacyEnergyNetworkScenarios.transport(ordered);
@@ -382,14 +384,14 @@ public final class LegacyCADMemoryScenarios {
                 .bus()
                 .unregister(orderedTicks);
             orderedChannel.finish();
-            LegacyEnergyServerFixture.cleanup();
+            EnergyServerFixture.cleanup();
         }
     }
 
     private static EntityPlayer player(File directory, String name, boolean remote) {
-        World world = LegacyPlayerFixture.world(directory);
+        World world = PlayerFixture.world(directory);
         world.isRemote = remote;
-        EntityPlayer player = LegacyPlayerFixture.player(world, name);
+        EntityPlayer player = PlayerFixture.player(world, name);
         PsiPlayerProperties.attach(player);
         PsiPlayerAttributes.register(player);
         return player;

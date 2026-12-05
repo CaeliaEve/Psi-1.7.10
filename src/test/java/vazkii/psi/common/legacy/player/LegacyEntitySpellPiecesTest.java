@@ -77,6 +77,9 @@ import vazkii.psi.common.spell.SpellCastContext;
 import vazkii.psi.common.spell.SpellCompiler;
 import vazkii.psi.common.spell.SpellRuntimeException;
 import vazkii.psi.common.spell.base.BasicSpellPieces;
+import vazkii.psi.fixture.runtime.EnergyServerFixture;
+import vazkii.psi.fixture.runtime.ForgeFixtureRuntime;
+import vazkii.psi.fixture.runtime.PlayerFixture;
 
 class LegacyEntitySpellPiecesTest {
 
@@ -153,13 +156,13 @@ class LegacyEntitySpellPiecesTest {
     public static final class Runtime {
 
         public static void run(File directory) throws Exception {
-            LegacyForgeFixtureRuntime.run("environment", directory);
+            ForgeFixtureRuntime.run("environment", directory);
             new Psi().preInit(new FMLPreInitializationEvent(new ASMDataTable(), directory));
             nativeEntityReaders(directory);
         }
 
         private static void nativeEntityReaders(File directory) {
-            EntityPlayerMP player = LegacyEnergyServerFixture.player(directory);
+            EntityPlayerMP player = EnergyServerFixture.player(directory);
             double maxBase = player.getEntityAttribute(SharedMonsterAttributes.maxHealth)
                 .getBaseValue();
             float initialHealth = player.getHealth();
@@ -525,7 +528,7 @@ class LegacyEntitySpellPiecesTest {
                     assertNotSame(itemMotion, itemAgain);
                     assertVector(itemAgain, 1, -2, 3);
                     assertVector(new Vector3(item.motionX, item.motionY, item.motionZ), 0.3, -0.6, 0.9);
-                    EntityPlayer target = LegacyPlayerFixture.player(player.worldObj, "motion-target");
+                    EntityPlayer target = PlayerFixture.player(player.worldObj, "motion-target");
                     target.motionX = 0.3;
                     target.motionY = -0.6;
                     target.motionZ = 0.9;
@@ -591,7 +594,7 @@ class LegacyEntitySpellPiecesTest {
                     NBTTagCompound saved = new NBTTagCompound();
                     targetData.saveNBTData(saved);
                     assertEquals(beforeHistory, saved);
-                    EntityPlayer clone = LegacyPlayerFixture.player(player.worldObj, "motion-clone");
+                    EntityPlayer clone = PlayerFixture.player(player.worldObj, "motion-clone");
                     PsiPlayerProperties.get(clone)
                         .loadNBTData(saved);
                     clone.setPosition(4.5, 64, 0);
@@ -820,7 +823,7 @@ class LegacyEntitySpellPiecesTest {
                 assertFalse(nearbyAdded);
                 Entity[] nearbyPool = { player, new EntityItem(player.worldObj, 8, 64, 8, new ItemStack(Items.stick)),
                     new EntityItem(player.worldObj, 8, 62, 8, new ItemStack(Items.stick)),
-                    LegacyPlayerFixture.player(player.worldObj, "nearby-target"),
+                    PlayerFixture.player(player.worldObj, "nearby-target"),
                     new EntityFallingBlock(player.worldObj), new EntityPig(player.worldObj),
                     new EntitySquid(player.worldObj), new EntitySlime(player.worldObj), new EntityBat(player.worldObj),
                     new EntityItem(player.worldObj, 12, 68, 8, new ItemStack(Items.stick)),
@@ -1021,7 +1024,7 @@ class LegacyEntitySpellPiecesTest {
                     try {
                         net.minecraft.world.chunk.storage.RegionFileCache.clearRegionFileReferences();
                     } finally {
-                        LegacyEnergyServerFixture.cleanup();
+                        EnergyServerFixture.cleanup();
                     }
                 }
             }

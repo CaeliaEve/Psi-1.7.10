@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.player;
+package vazkii.psi.fixture.runtime;
 
 import java.io.File;
 import java.net.Proxy;
@@ -19,11 +19,11 @@ import net.minecraft.world.storage.SaveHandler;
 import com.mojang.authlib.GameProfile;
 
 /** Native constructors without starting a server thread, socket or game loop. */
-final class LegacyEnergyServerFixture {
+public final class EnergyServerFixture {
 
     private static WorldServer activeWorld;
 
-    static EntityPlayerMP player(File directory) {
+    public static EntityPlayerMP player(File directory) {
         try {
             java.lang.reflect.Field side = cpw.mods.fml.relauncher.FMLRelaunchLog.class.getDeclaredField("side");
             side.setAccessible(true);
@@ -67,7 +67,7 @@ final class LegacyEnergyServerFixture {
         return player;
     }
 
-    static void cleanup() {
+    public static void cleanup() {
         if (activeWorld != null && net.minecraftforge.common.DimensionManager.getWorld(0) == activeWorld)
             net.minecraftforge.common.DimensionManager.setWorld(0, null);
         activeWorld = null;

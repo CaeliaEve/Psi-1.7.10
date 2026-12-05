@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import vazkii.psi.fixture.launcher.ForgeFixtureLauncher;
+
 class Stage3BFeedbackAndFlashRingTest {
 
     @TempDir
@@ -12,21 +14,21 @@ class Stage3BFeedbackAndFlashRingTest {
 
     @Test
     void sneakingPreservesTheSpellAndOpensTheClientEditorForQueuedUpdates() throws Throwable {
-        LegacyForgeFixtureLauncher.run("stage3b-ring-edit", directory.toFile());
+        ForgeFixtureLauncher.run("stage3b-ring-edit", directory.toFile());
     }
 
     @Test
     void flashRingRightClickCastsForTwiceTheBulletCost() throws Throwable {
-        LegacyForgeFixtureLauncher.run("stage3b-ring-cast", directory.toFile());
+        ForgeFixtureLauncher.run("stage3b-ring-cast", directory.toFile());
     }
 
     @Test
     void spamlessDebugSendsMagicIdsAndTheInboxDeliversChangedTextForTheSameId() throws Throwable {
-        LegacyForgeFixtureLauncher.run("stage3b-spamless-chat", directory.toFile());
+        ForgeFixtureLauncher.run("stage3b-spamless-chat", directory.toFile());
     }
 
     @Test
     void runtimeErrorsCarryOneBasedCoordinatesUnlessSuppressed() throws Throwable {
-        LegacyForgeFixtureLauncher.run("stage3b-runtime-error", directory.toFile());
+        ForgeFixtureLauncher.run("stage3b-runtime-error", directory.toFile());
     }
 }
