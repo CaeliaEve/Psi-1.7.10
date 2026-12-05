@@ -26,33 +26,33 @@ import cpw.mods.fml.relauncher.FMLRelaunchLog;
 import cpw.mods.fml.relauncher.Side;
 
 import vazkii.psi.common.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.player.LegacyAssemblerAndSpellScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADCastingScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADCostScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADItemScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADMagazineScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADMemoryScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADProgrammingScenarios;
-import vazkii.psi.common.legacy.player.LegacyCADScenarios;
-import vazkii.psi.common.legacy.player.LegacyCastSelectorScenarios;
-import vazkii.psi.common.legacy.player.LegacyDamageHookScenarios;
-import vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios;
-import vazkii.psi.common.legacy.player.LegacyEnergyRuntimeScenarios;
-import vazkii.psi.common.legacy.player.LegacyEnergySelectionScenarios;
-import vazkii.psi.common.legacy.player.LegacyLifecycleScenarios;
-import vazkii.psi.common.legacy.player.LegacyProgrammerInteractionScenarios;
-import vazkii.psi.common.legacy.player.LegacyProgrammerNetworkScenarios;
-import vazkii.psi.common.legacy.player.LegacyProgrammerTileScenarios;
-import vazkii.psi.common.legacy.player.LegacyPsimetalEquipmentScenarios;
-import vazkii.psi.common.legacy.player.LegacyRuntimeFxScenarios;
-import vazkii.psi.common.legacy.player.LegacySocketableNetworkScenarios;
-import vazkii.psi.common.legacy.player.LegacySpellItemScenarios;
-import vazkii.psi.common.legacy.player.LegacySpellPieceRegressionScenarios;
-import vazkii.psi.common.legacy.player.LegacyStage3BScenarios;
-import vazkii.psi.common.legacy.player.LegacyStageOneRegistrationScenario;
-import vazkii.psi.common.legacy.player.LegacySurvivalProgressionScenarios;
-import vazkii.psi.common.legacy.player.LegacyVectorAdapterScenarios;
-import vazkii.psi.common.legacy.player.LegacyVisualScenarios;
+import vazkii.psi.fixture.scenarios.AssemblerAndSpellScenarios;
+import vazkii.psi.fixture.scenarios.CADCastingScenarios;
+import vazkii.psi.fixture.scenarios.CADCostScenarios;
+import vazkii.psi.fixture.scenarios.CADItemScenarios;
+import vazkii.psi.fixture.scenarios.CADMagazineScenarios;
+import vazkii.psi.fixture.scenarios.CADMemoryScenarios;
+import vazkii.psi.fixture.scenarios.CADProgrammingScenarios;
+import vazkii.psi.fixture.scenarios.CADScenarios;
+import vazkii.psi.fixture.scenarios.CastSelectorScenarios;
+import vazkii.psi.fixture.scenarios.DamageHookScenarios;
+import vazkii.psi.fixture.scenarios.EnergyNetworkScenarios;
+import vazkii.psi.fixture.scenarios.EnergyRuntimeScenarios;
+import vazkii.psi.fixture.scenarios.EnergySelectionScenarios;
+import vazkii.psi.fixture.scenarios.FeedbackAndFlashRingScenarios;
+import vazkii.psi.fixture.scenarios.LifecycleScenarios;
+import vazkii.psi.fixture.scenarios.ProgrammerInteractionScenarios;
+import vazkii.psi.fixture.scenarios.ProgrammerNetworkScenarios;
+import vazkii.psi.fixture.scenarios.ProgrammerTileScenarios;
+import vazkii.psi.fixture.scenarios.PsimetalEquipmentScenarios;
+import vazkii.psi.fixture.scenarios.RegistrationScenarios;
+import vazkii.psi.fixture.scenarios.RuntimeFxScenarios;
+import vazkii.psi.fixture.scenarios.SocketableNetworkScenarios;
+import vazkii.psi.fixture.scenarios.SpellItemScenarios;
+import vazkii.psi.fixture.scenarios.SpellPieceRegressionScenarios;
+import vazkii.psi.fixture.scenarios.SurvivalProgressionScenarios;
+import vazkii.psi.fixture.scenarios.VectorAdapterScenarios;
+import vazkii.psi.fixture.scenarios.VisualScenarios;
 
 public final class ForgeFixtureRuntime {
 
@@ -95,111 +95,111 @@ public final class ForgeFixtureRuntime {
         vazkii.psi.Psi.proxy = new vazkii.psi.common.CommonProxy();
         if (scenario.equals("environment")) return;
         if (scenario.equals("stage1a-registration")) {
-            LegacyStageOneRegistrationScenario.run(directory, owner);
+            RegistrationScenarios.run(directory, owner);
             return;
         }
         if (scenario.startsWith("stage1b-")) {
-            LegacySurvivalProgressionScenarios.run(scenario, directory);
+            SurvivalProgressionScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("stage3b-")) {
-            LegacyStage3BScenarios.run(scenario, directory);
+            FeedbackAndFlashRingScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("mechanics-")) {
-            LegacyAssemblerAndSpellScenarios.run(scenario, directory);
+            AssemblerAndSpellScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("spell-piece-regression-")) {
-            LegacySpellPieceRegressionScenarios.run(scenario, directory);
+            SpellPieceRegressionScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("runtime-fx-")) {
-            LegacyRuntimeFxScenarios.run(scenario, directory);
+            RuntimeFxScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("psimetal-")) {
-            LegacyPsimetalEquipmentScenarios.run(scenario, directory);
+            PsimetalEquipmentScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("programmer-network-")) {
-            LegacyProgrammerNetworkScenarios.run(scenario, directory);
+            ProgrammerNetworkScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("programmer-interaction-")) {
-            LegacyProgrammerInteractionScenarios.run(scenario, directory);
+            ProgrammerInteractionScenarios.run(scenario, directory);
             return;
         }
         if (scenario.equals("vector-adapters")) {
-            LegacyVectorAdapterScenarios.run(directory);
+            VectorAdapterScenarios.run(directory);
             return;
         }
         if (scenario.startsWith("cast-selectors-")) {
-            LegacyCastSelectorScenarios.run(scenario, directory);
+            CastSelectorScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("damage-hook-")) {
-            LegacyDamageHookScenarios.run(scenario, directory);
+            DamageHookScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("energy-network-")) {
-            LegacyEnergyNetworkScenarios.run(scenario, directory);
+            EnergyNetworkScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("socketable-network-")) {
-            LegacySocketableNetworkScenarios.run(scenario, directory);
+            SocketableNetworkScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("energy-runtime-")) {
-            LegacyEnergyRuntimeScenarios.run(scenario, directory);
+            EnergyRuntimeScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("energy-selection-")) {
-            LegacyEnergySelectionScenarios.run(scenario, directory);
+            EnergySelectionScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-memory-")) {
-            LegacyCADMemoryScenarios.run(scenario, directory);
+            CADMemoryScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("spell-items-")) {
-            LegacySpellItemScenarios.run(scenario, directory);
+            SpellItemScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("visual-")) {
-            LegacyVisualScenarios.run(scenario);
+            VisualScenarios.run(scenario);
             return;
         }
         if (scenario.startsWith("programmer-tile-")) {
-            LegacyProgrammerTileScenarios.run(scenario, directory);
+            ProgrammerTileScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-magazine-")) {
-            LegacyCADMagazineScenarios.run(scenario, directory);
+            CADMagazineScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-casting-")) {
-            LegacyCADCastingScenarios.run(scenario, directory);
+            CADCastingScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-programming-")) {
-            LegacyCADProgrammingScenarios.run(scenario, directory);
+            CADProgrammingScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-cost-")) {
-            LegacyCADCostScenarios.run(scenario, directory);
+            CADCostScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-") && !scenario.startsWith("cad-components-")) {
-            LegacyCADItemScenarios.run(scenario, directory);
+            CADItemScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("cad-components-")) {
-            LegacyCADScenarios.run(scenario, directory);
+            CADScenarios.run(scenario, directory);
             return;
         }
         if (scenario.startsWith("lifecycle-")) {
-            LegacyLifecycleScenarios.run(scenario, directory);
+            LifecycleScenarios.run(scenario, directory);
             return;
         }
         World world = PlayerFixture.world(directory);

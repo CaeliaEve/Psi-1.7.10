@@ -38,8 +38,8 @@ import vazkii.psi.common.player.NetworkPlayerPsiSync;
 import vazkii.psi.common.player.PsiEnergyRuntime;
 import vazkii.psi.common.player.PsiPlayerAttributes;
 import vazkii.psi.common.player.PsiPlayerProperties;
-import vazkii.psi.common.legacy.player.LegacyCADItemScenarios;
-import vazkii.psi.common.legacy.player.LegacyEnergyNetworkScenarios;
+import vazkii.psi.fixture.scenarios.CADItemScenarios;
+import vazkii.psi.fixture.scenarios.EnergyNetworkScenarios;
 
 /** Literal expectations through native damage, armor, Forge events and owner transport. */
 public final class DamageHookMatrix {
@@ -159,13 +159,13 @@ public final class DamageHookMatrix {
 
         // Catches charging the CAD, overdrawing current energy, or recursively overloading incoming damage.
         Case capped = c.fresh("current_energy_cap");
-        ItemStack cad = LegacyCADItemScenarios.cad();
-        LegacyCADItemScenarios.raw(cad, 10);
+        ItemStack cad = CADItemScenarios.cad();
+        CADItemScenarios.raw(cad, 10);
         capped.player.inventory.mainInventory[0] = cad;
         capped.data.state()
             .availablePsi(3);
         capped.hit(4F, 0, 16F, 3);
-        assertEquals(10, LegacyCADItemScenarios.raw(cad));
+        assertEquals(10, CADItemScenarios.raw(cad));
 
         // Catches hard-coding total capacity instead of reading the player's live attribute.
         Case capacity = c.fresh("live_capacity");
@@ -362,7 +362,7 @@ public final class DamageHookMatrix {
             data.state()
                 .availablePsi(1000);
             player.setHealth(20F);
-            channel = LegacyEnergyNetworkScenarios.transport(player);
+            channel = EnergyNetworkScenarios.transport(player);
         }
 
         void hit(float amount, int energy, float health) {

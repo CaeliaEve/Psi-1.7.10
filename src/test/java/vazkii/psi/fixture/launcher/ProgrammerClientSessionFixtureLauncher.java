@@ -59,7 +59,7 @@ public final class ProgrammerClientSessionFixtureLauncher {
                 runtime.loadClass("vazkii.psi.fixture.runtime.ForgeFixtureRuntime")
                     .getMethod("run", String.class, File.class)
                     .invoke(null, "environment", directory);
-                runtime.loadClass("vazkii.psi.common.legacy.player.LegacyProgrammerClientSessionScenarios")
+                runtime.loadClass("vazkii.psi.fixture.scenarios.ProgrammerClientSessionScenarios")
                     .getMethod("run", String.class, File.class)
                     .invoke(null, scenario, directory);
             } catch (InvocationTargetException failure) {

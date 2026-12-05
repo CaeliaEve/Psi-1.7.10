@@ -46,9 +46,6 @@ val compileForgeFixtures = tasks.register<JavaCompile>("compileForgeFixtures") {
     source(fileTree("src/test/java") {
         include("vazkii/psi/fixture/runtime/**/*.java")
         include("vazkii/psi/fixture/scenarios/**/*.java")
-        // Keep compiling the legacy scenarios and nested runtimes until they move.
-        include("**/Legacy*.java")
-        exclude("vazkii/psi/fixture/launcher/**")
     })
     classpath = sourceSets["test"].compileClasspath + files(tasks.named<JavaCompile>("compileJava").flatMap { it.destinationDirectory })
     destinationDirectory.set(layout.buildDirectory.dir("classes/java/forgeFixtures"))
