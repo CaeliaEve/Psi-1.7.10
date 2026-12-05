@@ -7,7 +7,7 @@ import net.minecraft.item.Item;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import vazkii.psi.common.item.component.ItemCADComponent;
-import vazkii.psi.common.legacy.cad.CADComponentRegistry;
+import vazkii.psi.common.cad.CADComponentRegistry;
 
 /** All physical components; dynamic colorizers intentionally have no builtin static definition. */
 public final class ModCADComponents {

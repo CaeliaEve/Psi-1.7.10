@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -9,11 +9,11 @@ import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 
 /** Programs the selected bullet copy, then commits it to this CAD's magazine on the server. */
-public final class LegacyCADSpellAcceptor implements ISpellAcceptor {
+public final class CADSpellAcceptor implements ISpellAcceptor {
 
     private final ItemStack cad;
 
-    public LegacyCADSpellAcceptor(ItemStack cad) {
+    public CADSpellAcceptor(ItemStack cad) {
         this.cad = cad;
     }
 

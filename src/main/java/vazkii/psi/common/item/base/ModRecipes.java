@@ -28,14 +28,62 @@ public final class ModRecipes {
     public static synchronized void register() {
         if (registered) return;
 
+        registerEquipmentAndUtilityRecipes();
         registerCADParts();
         registerColorizers();
         registerMaterials();
         registerBlocks();
         registerUtilityItems();
         registerBullets();
-        LegacyCraftingRecipes.register();
+        DynamicCraftingRecipes.register();
         registered = true;
+    }
+
+    private static void registerEquipmentAndUtilityRecipes() {
+        shaped(new ItemStack(ModSpellItems.EXOSUIT_CONTROLLER),
+            "R", "G", "I",
+            'R', "dustRedstone", 'G', "blockGlass", 'I', "ingotPsimetal");
+
+        addSensor(ModSpellItems.SENSOR_LIGHT, "dustGlowstone");
+        // 1.7.10 has no prismarine item; a water bucket is the closest native
+        // ingredient and keeps the water sensor craftable without a modern tag.
+        addSensor(ModSpellItems.SENSOR_WATER, Items.water_bucket);
+        addSensor(ModSpellItems.SENSOR_HEAT, Items.fire_charge);
+        addSensor(ModSpellItems.SENSOR_STRESS, Items.speckled_melon);
+        addSensor(ModSpellItems.SENSOR_TRIGGER, Items.gunpowder);
+
+        shaped(new ItemStack(ModPsimetalItems.EXOSUIT_HELMET),
+            "GPG", "P P", 'G', "gemPsigem", 'P', "ingotPsimetal");
+        shaped(new ItemStack(ModPsimetalItems.EXOSUIT_CHESTPLATE),
+            "P P", "GPG", "PPP", 'G', "gemPsigem", 'P', "ingotPsimetal");
+        shaped(new ItemStack(ModPsimetalItems.EXOSUIT_LEGGINGS),
+            "GPG", "P P", "P P", 'G', "gemPsigem", 'P', "ingotPsimetal");
+        shaped(new ItemStack(ModPsimetalItems.EXOSUIT_BOOTS),
+            "G G", "P P", 'G', "gemPsigem", 'P', "ingotPsimetal");
+
+        shaped(new ItemStack(ModPsimetalItems.PSIMETAL_SWORD),
+            "P", "G", "I", 'P', "ingotPsimetal", 'G', "gemPsigem", 'I', "ingotIron");
+        shaped(new ItemStack(ModPsimetalItems.PSIMETAL_PICKAXE),
+            "PGP", " I ", " I ", 'P', "ingotPsimetal", 'G', "gemPsigem", 'I', "ingotIron");
+        shaped(new ItemStack(ModPsimetalItems.PSIMETAL_AXE),
+            "GP", "PI", " I", 'P', "ingotPsimetal", 'G', "gemPsigem", 'I', "ingotIron");
+        shaped(new ItemStack(ModPsimetalItems.PSIMETAL_SHOVEL),
+            "GP", " I", " I", 'P', "ingotPsimetal", 'G', "gemPsigem", 'I', "ingotIron");
+
+        shaped(new ItemStack(ModSpellItems.SPELL_DRIVE),
+            "I", "R", "I", 'I', "ingotPsimetal", 'R', "dustRedstone");
+        shaped(new ItemStack(ModSpellItems.VECTOR_RULER),
+            "D", "I", "I", 'D', "dustPsidust", 'I', "ingotIron");
+        shaped(new ItemStack(ModSpellItems.FLASH_RING),
+            " E ", "EGE", " P ", 'E', "ingotEbonyPsimetal", 'G', "dustGlowstone", 'P', "gemPsigem");
+        shaped(new ItemStack(ModBookItems.ENCYCLOPAEDIA),
+            "PBP", "BGB", "PBP", 'P', "ingotPsimetal", 'B', Items.book, 'G', "gemPsigem");
+    }
+
+    private static void addSensor(Object result, Object middle) {
+        ItemStack output = result instanceof ItemStack ? ((ItemStack) result).copy() : new ItemStack((Item) result);
+        shaped(output,
+            " I ", "IMR", " R ", 'I', "ingotPsimetal", 'M', middle, 'R', "ingotIron");
     }
 
     private static void registerCADParts() {

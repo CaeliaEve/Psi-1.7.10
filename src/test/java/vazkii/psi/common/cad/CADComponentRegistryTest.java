@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import static org.junit.jupiter.api.Assertions.*;
 

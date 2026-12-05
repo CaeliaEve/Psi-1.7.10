@@ -36,8 +36,8 @@ import vazkii.psi.api.spell.ISpellAcceptor;
 import vazkii.psi.common.block.BlockProgrammer;
 import vazkii.psi.common.core.handler.PsiConfig;
 import vazkii.psi.common.item.base.ModCADItem;
-import vazkii.psi.common.legacy.cad.LegacyCADData;
-import vazkii.psi.common.legacy.cad.LegacyCADSpellAcceptor;
+import vazkii.psi.common.cad.CADData;
+import vazkii.psi.common.cad.CADSpellAcceptor;
 import vazkii.psi.common.legacy.player.PsiPlayerProperties;
 import vazkii.psi.common.legacy.spell.LegacyInfusionCrafting;
 import vazkii.psi.common.legacy.spell.LegacySpellCasting;
@@ -125,7 +125,7 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
 
     @Override
     public ISpellAcceptor getSpellAcceptor(ItemStack stack) {
-        return new LegacyCADSpellAcceptor(stack);
+        return new CADSpellAcceptor(stack);
     }
 
     public static int getRealCost(ItemStack cad, ItemStack bullet, int cost) {
@@ -230,7 +230,7 @@ public final class ItemCAD extends Item implements ICAD, ISpellAcceptor.Provider
     }
 
     private ICADData getCADData(ItemStack stack) {
-        return new LegacyCADData(stack);
+        return new CADData(stack);
     }
 
     @Override

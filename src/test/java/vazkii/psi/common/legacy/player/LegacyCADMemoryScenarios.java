@@ -28,7 +28,7 @@ import vazkii.psi.api.internal.Vector3;
 import vazkii.psi.common.item.ItemCAD;
 import vazkii.psi.common.item.base.ModCADComponents;
 import vazkii.psi.common.item.base.ModCADItem;
-import vazkii.psi.common.legacy.cad.LegacyCADData;
+import vazkii.psi.common.cad.CADData;
 import vazkii.psi.common.spell.SpellRuntimeException;
 
 /** Real registered CAD stacks and native FML player ticks; no ItemStack or listener mocks. */
@@ -78,7 +78,7 @@ public final class LegacyCADMemoryScenarios {
 
     private static void nbt() throws Exception {
         ItemStack empty = new ItemStack(ModCADItem.CAD);
-        ICADData direct = new LegacyCADData(empty);
+        ICADData direct = new CADData(empty);
         assertEquals(0, direct.getTime());
         assertEquals(0, direct.getBattery());
         direct.setTime(0);
@@ -99,7 +99,7 @@ public final class LegacyCADMemoryScenarios {
             .setInteger("addon", 91);
         NBTTagCompound invalidBefore = (NBTTagCompound) invalidData.getTagCompound()
             .copy();
-        ICADData invalid = new LegacyCADData(invalidData);
+        ICADData invalid = new CADData(invalidData);
         assertThrows(IndexOutOfBoundsException.class, () -> invalid.getSavedVector(-1));
         assertEquals(invalidBefore, invalidData.getTagCompound());
         assertThrows(IndexOutOfBoundsException.class, () -> invalid.setSavedVector(-1, new Vector3(1, 2, 3)));
@@ -141,7 +141,7 @@ public final class LegacyCADMemoryScenarios {
             assertEquals(33, root.getInteger("addon"));
             assertEquals(44, root.getInteger("storedPsi"));
             assertTrue(root.hasKey("psi:cad_components", 10));
-            assertVector(7, 8, 9, new LegacyCADData(stack).getSavedVector(7));
+            assertVector(7, 8, 9, new CADData(stack).getSavedVector(7));
 
             assertMemoryError(stack, -1);
             assertMemoryError(stack, 2);

@@ -16,16 +16,16 @@ import vazkii.psi.common.item.ItemSpellDrive;
 import vazkii.psi.common.legacy.spell.SpellDocument;
 
 /** Crafting recipes whose result depends on the input stacks' data. */
-public final class LegacyCraftingRecipes {
+public final class DynamicCraftingRecipes {
 
-    private final DynamicRecipe spellCopy = new DynamicRecipe(2, LegacyCraftingRecipes::copySpell);
-    private final DynamicRecipe sensorRemove = new DynamicRecipe(1, LegacyCraftingRecipes::removeSensor);
+    private final DynamicRecipe spellCopy = new DynamicRecipe(2, DynamicCraftingRecipes::copySpell);
+    private final DynamicRecipe sensorRemove = new DynamicRecipe(1, DynamicCraftingRecipes::removeSensor);
 
-    private LegacyCraftingRecipes() {}
+    private DynamicCraftingRecipes() {}
 
     static void register() {
-        LegacyCraftingRecipes recipes = new LegacyCraftingRecipes();
-        GameRegistry.addRecipe(new DynamicRecipe(2, LegacyCraftingRecipes::attachSensor));
+        DynamicCraftingRecipes recipes = new DynamicCraftingRecipes();
+        GameRegistry.addRecipe(new DynamicRecipe(2, DynamicCraftingRecipes::attachSensor));
         GameRegistry.addRecipe(recipes.sensorRemove);
         GameRegistry.addRecipe(recipes.spellCopy);
         FMLCommonHandler.instance().bus().register(recipes);

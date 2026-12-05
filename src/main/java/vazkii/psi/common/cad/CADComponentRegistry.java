@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import java.io.BufferedReader;
 import java.io.IOException;

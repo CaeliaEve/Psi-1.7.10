@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.programmer;
+package vazkii.psi.common.programmer;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 

@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,13 +9,13 @@ import vazkii.psi.api.cad.ISocketable;
 import vazkii.psi.api.spell.ISpellAcceptor;
 
 /** Stack-bound adapter for the legacy bulletN and selectedSlot CAD tags. */
-public final class LegacyCADMagazine implements ISocketable {
+public final class CADMagazine implements ISocketable {
 
     private static final String BULLET = "bullet";
     private static final String SELECTED_SLOT = "selectedSlot";
     private final ItemStack cad;
 
-    public LegacyCADMagazine(ItemStack cad) {
+    public CADMagazine(ItemStack cad) {
         if (!ISocketable.isSocketable(cad)) throw new IllegalArgumentException("CAD magazine requires a non-empty CAD");
         this.cad = cad;
     }

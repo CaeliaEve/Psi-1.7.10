@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import java.util.Objects;
 
@@ -8,14 +8,14 @@ import net.minecraft.nbt.NBTTagCompound;
 import vazkii.psi.api.cad.ICADData;
 import vazkii.psi.api.internal.Vector3;
 
-public final class LegacyCADData implements ICADData {
+public final class CADData implements ICADData {
 
     private static final String TIME = "time";
     private static final String BATTERY = "storedPsi";
     private static final String VECTOR = "storedVector";
     private final ItemStack cad;
 
-    public LegacyCADData(ItemStack cad) {
+    public CADData(ItemStack cad) {
         this.cad = Objects.requireNonNull(cad, "cad");
     }
 

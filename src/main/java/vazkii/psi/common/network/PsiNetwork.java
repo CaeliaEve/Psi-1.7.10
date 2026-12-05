@@ -7,7 +7,7 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
 import vazkii.psi.Psi;
-import vazkii.psi.common.legacy.programmer.ProgrammerEditQueue;
+import vazkii.psi.common.programmer.ProgrammerEditQueue;
 import vazkii.psi.common.network.message.MessageAdditiveMotion;
 import vazkii.psi.common.network.message.MessageBlink;
 import vazkii.psi.common.network.message.MessageChangeSocketableSlot;

@@ -4,8 +4,8 @@ import net.minecraft.item.ItemStack;
 
 import vazkii.psi.common.item.armor.ItemPsimetalArmor;
 import vazkii.psi.common.item.tool.IPsimetalTool;
-import vazkii.psi.common.legacy.cad.LegacyArmorMagazine;
-import vazkii.psi.common.legacy.cad.LegacyCADMagazine;
+import vazkii.psi.common.cad.ArmorMagazine;
+import vazkii.psi.common.cad.CADMagazine;
 
 /** Legacy contract for equipment stacks that store selectable spell bullets. */
 public interface ISocketable {
@@ -20,7 +20,7 @@ public interface ISocketable {
 
     static ISocketable socketable(ItemStack stack) {
         if (!isSocketable(stack)) throw new IllegalArgumentException("Item stack has no socketable magazine");
-        return stack.getItem() instanceof ICAD ? new LegacyCADMagazine(stack) : new LegacyArmorMagazine(stack);
+        return stack.getItem() instanceof ICAD ? new CADMagazine(stack) : new ArmorMagazine(stack);
     }
 
     boolean isSocketSlotAvailable(int slot);

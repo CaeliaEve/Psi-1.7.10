@@ -1,4 +1,4 @@
-package vazkii.psi.common.legacy.cad;
+package vazkii.psi.common.cad;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,13 +9,13 @@ import vazkii.psi.common.item.armor.ItemPsimetalArmor;
 import vazkii.psi.common.item.tool.IPsimetalTool;
 
 /** Stack-bound three-slot magazine used by Psimetal tools and exosuit pieces. */
-public final class LegacyArmorMagazine implements ISocketable {
+public final class ArmorMagazine implements ISocketable {
 
     private static final int SLOTS = 3;
     private static final String SELECTED_SLOT = "selectedSlot";
     private final ItemStack equipment;
 
-    public LegacyArmorMagazine(ItemStack equipment) {
+    public ArmorMagazine(ItemStack equipment) {
         if (equipment == null || !(equipment.getItem() instanceof ItemPsimetalArmor
             || equipment.getItem() instanceof IPsimetalTool)) {
             throw new IllegalArgumentException("Psimetal magazine requires a tool or exosuit stack");
