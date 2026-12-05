@@ -42,6 +42,33 @@ Launch local dev environments with JDK 25 (`lwjgl3ify` + `Hodgepodge` + `GTNHLib
    - Bug fixes and new spell/gameplay behavior must include JUnit 5 tests (`src/test/java`) covering regression cases.
    - Do not weaken assertions, add `@Disabled` tests, or commit local `run/` test worlds or proxy settings.
 
+## Source and Test Layout
+
+Production packages live under `src/main/java/vazkii/psi`. The shared gameplay code is grouped by domain:
+
+| Package | What belongs here |
+| --- | --- |
+| `common.cad` | CAD component registry, stored data, magazines, and spell acceptance |
+| `common.core.handler` | Shared handlers and helpers, including config and color utilities |
+| `common.core.loading` | Early Forge Mixin loading (`PsiEarlyMixinLoader`) |
+| `common.player` | Player state, Psi energy, regeneration, damage handling, and lifecycle |
+| `common.programmer` | Shared spell programmer logic, including the edit queue |
+| `common.spell` | Spell documents and codecs, grid transforms, compilation, casting, and infusion |
+
+Recipe registration lives in `common.item.base.ModRecipes`. Client-only code lives in `vazkii.psi.client`.
+
+Put JUnit tests under `src/test/java/vazkii/psi` in the package for the behavior they cover (for example, `common.network` for packet tests or `client` for visual tests). Tests that need a Forge runtime call into `vazkii.psi.fixture`:
+
+- `fixture.launcher` starts the Forge test environment from JUnit on JDK 25.
+- `fixture.runtime` contains shared Forge bootstrap and test helpers.
+- `fixture.scenarios` contains the scenario code that runs inside the Forge fixture.
+
+Gradle's `test` task runs `compileForgeFixtures` automatically. That task compiles `fixture.runtime` and `fixture.scenarios` to Java 8 bytecode in `build/classes/java/forgeFixtures` for Forge's ASM transformer. To run one domain's tests:
+
+```powershell
+.\gradlew.bat test --tests "vazkii.psi.common.spell.*" --offline --console=plain
+```
+
 ## License & Attribution
 
 All contributions must comply with the **Psi License** ([LICENSE](LICENSE)), including its Copyleft, Attribution, Non-Monetary, and API clauses. Do **not** submit bugs or PRs specific to this 1.7.10 backport to the upstream `VazkiiMods/Psi` repository.

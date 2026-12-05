@@ -36,3 +36,13 @@
 2. **后续可选扩展**：
    - 真人多客户端连接 Dedicated Server 的长期联机与权限边界测试。
    - NEI 注魔配方插件、Baubles 外骨骼控制器饰品位支持。
+
+---
+
+## 四、当前源码与测试结构
+
+- `vazkii.psi.common` 按功能划分：`cad` 管理 CAD 组件与存储，`player` 管理玩家能量和生命周期，`programmer` 管理编程器编辑队列，`spell` 管理法术文档、编译、施法与注魔。通用处理器位于 `common.core.handler`，早期 Mixin 加载器 `PsiEarlyMixinLoader` 位于 `common.core.loading`。
+- 配方统一由 `common.item.base.ModRecipes` 注册。客户端实现留在 `vazkii.psi.client`，通过代理与通用逻辑交互。
+- JUnit 测试按功能放在对应包中。`vazkii.psi.fixture.launcher` 负责从 JDK 25 测试进程启动 Forge 测试环境；`vazkii.psi.fixture.runtime` 提供引导与通用辅助代码，`vazkii.psi.fixture.scenarios` 存放场景。Gradle 的 `test` 任务会调用 `compileForgeFixtures`，将后两个包编译为 Forge 可加载的 Java 8 字节码。
+
+测试放置与按包运行的示例见 [贡献指南](../CONTRIBUTING.md#source-and-test-layout)。

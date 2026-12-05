@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Organized shared gameplay code into CAD, core, player, programmer, and spell packages, and consolidated recipe registration in `ModRecipes`.
+- Moved JUnit suites into their domain packages and grouped Forge fixture launchers, runtime helpers, and scenarios under `vazkii.psi.fixture`. Gradle now builds the Java 8 fixture classes with `compileForgeFixtures`.
+
 ## [1.7.10-0.1.0] - 2026-12-02
 
 ### Added
